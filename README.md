@@ -7,6 +7,11 @@ structures and rules, and groundwork for a port to
 Place a copy of the single player z80 snapshot file named `Rebelstar1P.Z80`
 in the `Games` folder (it is not in the repository).
 
+The whole map, drawn by SkoolKit from the snapshot with the game's own tiles
+(the game shows 11 x 11 cells of it at a time):
+
+![The Rebelstar map, rendered from the snapshot with the game's own tiles](Docs/map.png)
+
 ## Documents
 
 | | |
@@ -16,8 +21,6 @@ in the `Games` folder (it is not in the repository).
 | [Docs/turns.md](Docs/turns.md) | Turn sequence, recovery, opportunity fire, deployment, difficulty, victory |
 | [Docs/ai.md](Docs/ai.md) | How the computer plays the Operatives |
 | [Docs/porting-m80.md](Docs/porting-m80.md) | The M80 port: what exists, plan, findings |
-
-![The Rebelstar map, rendered from the snapshot with the game's own tiles](Docs/map.png)
 
 ## The disassembly (SkoolKit)
 
