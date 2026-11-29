@@ -5,12 +5,12 @@ structures and rules, and groundwork for a port to
 [M80](https://arlorean.github.io/M80/).
 
 **The disassembly is published at <https://arlorean.github.io/Rebelstar/>.**
-It is rebuilt on every push to `main` by `.github/workflows/pages.yml`, which
-downloads the tape from
-[Spectrum Computing](https://spectrumcomputing.co.uk/pub/sinclair/games/r/Rebelstar(1Player).tap.zip),
-loads it into a snapshot with SkoolKit's `tap2sna.py` (stopping at the
-difficulty prompt, `$60A4`), and runs `m80 skool` with this repository's
-annotations. Nothing of the game itself is stored here.
+It is built locally and pushed to the `gh-pages` branch, which holds only the
+generated site:
+
+```
+dotnet run tools/publish.cs [--m80 <path to m80>]
+```
 
 To work locally, place a copy of the single player z80 snapshot file named
 `Rebelstar1P.Z80` in the `Games` folder (it is not in the repository), or make
@@ -81,6 +81,7 @@ the released installer yet): `dotnet build` in the M80 repository and run
 | `tools/dump_tables.py` | Decoded tables as Markdown / JSON |
 | `tools/dump_ai.py` | Decoded AI zone, route and weight tables |
 | `tools/gen_data_ctl.py` | Regenerates `skool/annotations/data.ctl` from the table layouts |
+| `tools/publish.cs` | Builds the HTML with `m80 skool` and publishes it to GitHub Pages |
 | `tools/render_endings.py` | Renders the game-over pictures by running the game's own code |
 | `tools/z80call.py` | Call any routine of the original in a Z80 simulator |
 | `tools/rules.py`, `tools/test_rules.py` | Reference rules, checked against the original code |
