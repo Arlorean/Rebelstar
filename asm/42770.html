@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at A712</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42767.html">A70F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A712">Map</a></td>
+<td class="next">
+Next: <a href="42840.html">A758</a>
+</td>
+</tr>
+</table>
+<div class="description">A712: PlaySoundInBuffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="31806.html">ShowDamageAnimationForHitUnit</a>, <a href="33384.html">L8268</a> and <a href="40229.html">DrawShotExplosionAnimation</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlaySoundInBuffer</td>
+<td class="address-2"><span id="A712"></span>A712</td>
+<td class="instruction">LD A,($A6F1)</td>
+<td class="comment-1" rowspan="1">A=1st of copied 20 bytes</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A715"></span>A715</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=A (1st of copied 20 bytes)</td>
+</tr>
+<tr>
+<td class="asm-label">PlaySoundInBuffer_0</td>
+<td class="address-2"><span id="A716"></span>A716</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Store 1st copied byte on stack in BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A717"></span>A717</td>
+<td class="instruction">LD A,($A6F2)</td>
+<td class="comment-1" rowspan="1">A=2nd copied byte</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A71A"></span>A71A</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=A (2nd copied byte)</td>
+</tr>
+<tr>
+<td class="asm-label">PlaySoundInBuffer_1</td>
+<td class="address-2"><span id="A71B"></span>A71B</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Store 2nd copied byte on stack in BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A71C"></span>A71C</td>
+<td class="instruction">LD A,($A6F4)</td>
+<td class="comment-1" rowspan="1">A=4th copied byte</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A71F"></span>A71F</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=A (4th copied byte)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A720"></span>A720</td>
+<td class="instruction">LD HL,$A6F5</td>
+<td class="comment-1" rowspan="1">HL=Address of 5th copied byte</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A723"></span>A723</td>
+<td class="instruction">LD DE,$0002</td>
+<td class="comment-1" rowspan="1">DE=2</td>
+</tr>
+<tr>
+<td class="asm-label">PlaySoundInBuffer_2</td>
+<td class="address-2"><span id="A726"></span>A726</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Store 4th copied byte on stack in BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A727"></span>A727</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=5th copied byte</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A728"></span>A728</td>
+<td class="instruction">LD A,($A6F3)</td>
+<td class="comment-1" rowspan="1">A=3rd copied byte</td>
+</tr>
+<tr>
+<td class="asm-label">CountdownToZero_B</td>
+<td class="address-2"><span id="A72B"></span>A72B</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=A (3rd copied byte)</td>
+</tr>
+<tr>
+<td class="asm-label">CountDownToZero_C</td>
+<td class="address-2"><span id="A72C"></span>A72C</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">C=C-1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A72D"></span>A72D</td>
+<td class="instruction">JR NZ,<a href="42770.html#A72C">CountDownToZero_C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A72F"></span>A72F</td>
+<td class="instruction">DJNZ <a href="42770.html#A72B">CountdownToZero_B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A731"></span>A731</td>
+<td class="instruction">LD A,($A705)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A734"></span>A734</td>
+<td class="instruction">XOR $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A736"></span>A736</td>
+<td class="instruction">LD ($A705),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A739"></span>A739</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A73B"></span>A73B</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A73C"></span>A73C</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A73D"></span>A73D</td>
+<td class="instruction">DJNZ <a href="42770.html#A726">PlaySoundInBuffer_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A73F"></span>A73F</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A740"></span>A740</td>
+<td class="instruction">DJNZ <a href="42770.html#A71B">PlaySoundInBuffer_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A742"></span>A742</td>
+<td class="instruction">LD HL,$A6F5</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A745"></span>A745</td>
+<td class="instruction">LD A,($A6F4)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A748"></span>A748</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A749"></span>A749</td>
+<td class="instruction">LD DE,$0002</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">PlaySoundInBuffer_3</td>
+<td class="address-2"><span id="A74C"></span>A74C</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A74D"></span>A74D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A74E"></span>A74E</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A74F"></span>A74F</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A750"></span>A750</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A751"></span>A751</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A752"></span>A752</td>
+<td class="instruction">DJNZ <a href="42770.html#A74C">PlaySoundInBuffer_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A754"></span>A754</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A755"></span>A755</td>
+<td class="instruction">DJNZ <a href="42770.html#A716">PlaySoundInBuffer_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A757"></span>A757</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">End of play sound loop</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42767.html">A70F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A712">Map</a></td>
+<td class="next">
+Next: <a href="42840.html">A758</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

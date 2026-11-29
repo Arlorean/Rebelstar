@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 68BD</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="26811.html">68BB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#68BD">Map</a></td>
+<td class="next">
+Next: <a href="26962.html">6952</a>
+</td>
+</tr>
+</table>
+<div class="description">68BD: AI: score the zones by the Raiders in them</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Clears <a href="26529.html#6893">AIZoneScores</a>, then for each Raider (team 0) on the map adds weight[group][zone] * (Raider's +$02 value / 4) to the score of the zone the Raider stands in. The value is 12 for human Raiders and 8 for combat droids. The sum is 8-bit and can wrap.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AIScoreZones</td>
+<td class="address-2"><span id="68BD"></span>68BD</td>
+<td class="instruction">LD HL,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68C0"></span>68C0</td>
+<td class="instruction">LD ($68BB),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68C3"></span>68C3</td>
+<td class="instruction">LD HL,$677B</td>
+<td class="comment-1" rowspan="1">Weight tables start at <a href="26529.html#67A3">AIGroupWeights</a> for group 201</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68C6"></span>68C6</td>
+<td class="instruction">LD DE,$0028</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68C9"></span>68C9</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68CD"></span>68CD</td>
+<td class="instruction">LD A,(IX+$11)</td>
+<td class="comment-1" rowspan="1">Group = unit +$11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68D0"></span>68D0</td>
+<td class="instruction">SUB $C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68D2"></span>68D2</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIScoreZones_0</td>
+<td class="address-2"><span id="68D3"></span>68D3</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68D4"></span>68D4</td>
+<td class="instruction">DJNZ <a href="26813.html#68D3">AIScoreZones_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68D6"></span>68D6</td>
+<td class="instruction">LD ($67A1),HL</td>
+<td class="comment-1" rowspan="1">Weight table for this unit's group</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68D9"></span>68D9</td>
+<td class="instruction">LD HL,$6893</td>
+<td class="comment-1" rowspan="1">Clear the 40 zone scores</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68DC"></span>68DC</td>
+<td class="instruction">LD DE,$6894</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68DF"></span>68DF</td>
+<td class="instruction">LD BC,$0027</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68E2"></span>68E2</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68E4"></span>68E4</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68E6"></span>68E6</td>
+<td class="instruction">LD HL,$C350</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68E9"></span>68E9</td>
+<td class="instruction">LD ($6336),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIScoreZones_1</td>
+<td class="address-2"><span id="68EC"></span>68EC</td>
+<td class="instruction">LD HL,($6336)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68EF"></span>68EF</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68F0"></span>68F0</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">A unit?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68F2"></span>68F2</td>
+<td class="instruction">JR C,<a href="26813.html#6932">AIScoreZones_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68F4"></span>68F4</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68F7"></span>68F7</td>
+<td class="instruction">LD A,(IX+$12)</td>
+<td class="comment-1" rowspan="1">Raiders only (team 0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68FA"></span>68FA</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68FB"></span>68FB</td>
+<td class="instruction">JR NZ,<a href="26813.html#6932">AIScoreZones_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="68FD"></span>68FD</td>
+<td class="instruction">LD HL,($6336)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6900"></span>6900</td>
+<td class="instruction">CALL <a href="36028.html">L8CBC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6903"></span>6903</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6907"></span>6907</td>
+<td class="instruction">CALL <a href="25252.html">GetZoneAt_DE</a></td>
+<td class="comment-1" rowspan="1">Zone of the Raider</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="690A"></span>690A</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="690C"></span>690C</td>
+<td class="instruction">JR Z,<a href="26813.html#6932">AIScoreZones_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="690E"></span>690E</td>
+<td class="instruction">LD HL,$6893</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6911"></span>6911</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6913"></span>6913</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6914"></span>6914</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6915"></span>6915</td>
+<td class="instruction">LD ($6338),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6918"></span>6918</td>
+<td class="instruction">LD HL,($67A1)</td>
+<td class="comment-1" rowspan="1">Weight of that zone for this group</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="691B"></span>691B</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="691C"></span>691C</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="691D"></span>691D</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="691E"></span>691E</td>
+<td class="instruction">JR Z,<a href="26813.html#6932">AIScoreZones_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6920"></span>6920</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6921"></span>6921</td>
+<td class="instruction">LD C,(IX+$02)</td>
+<td class="comment-1" rowspan="1">Raider's value (+$02) / 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6924"></span>6924</td>
+<td class="instruction">SRL C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6926"></span>6926</td>
+<td class="instruction">SRL C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6928"></span>6928</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIScoreZones_2</td>
+<td class="address-2"><span id="692A"></span>692A</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">weight * value/4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="692B"></span>692B</td>
+<td class="instruction">DJNZ <a href="26813.html#692A">AIScoreZones_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="692D"></span>692D</td>
+<td class="instruction">LD HL,($6338)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6930"></span>6930</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Add to the zone's score</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6931"></span>6931</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIScoreZones_3</td>
+<td class="address-2"><span id="6932"></span>6932</td>
+<td class="instruction">LD HL,($6336)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6935"></span>6935</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6936"></span>6936</td>
+<td class="instruction">LD ($6336),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6939"></span>6939</td>
+<td class="instruction">LD DE,$D2F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="693C"></span>693C</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="693D"></span>693D</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="693F"></span>693F</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6940"></span>6940</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6941"></span>6941</td>
+<td class="instruction">JR NZ,<a href="26813.html#68EC">AIScoreZones_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6943"></span>6943</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6944"></span>6944</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6945"></span>6945</td>
+<td class="instruction">JR NZ,<a href="26813.html#68EC">AIScoreZones_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6947"></span>6947</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="694B"></span>694B</td>
+<td class="instruction">LD HL,($68BB)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="694E"></span>694E</td>
+<td class="instruction">LD ($8BDC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6951"></span>6951</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="26811.html">68BB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#68BD">Map</a></td>
+<td class="next">
+Next: <a href="26962.html">6952</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

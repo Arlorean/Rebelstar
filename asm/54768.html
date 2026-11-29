@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Data at D5F0</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54000.html">D2F0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#D5F0">Map</a></td>
+<td class="next">
+Next: <a href="55533.html">D8ED</a>
+</td>
+</tr>
+</table>
+<div class="description">D5F0: FireModeElementGraphicsTable</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Fire-mode view (same format as <a href="54000.html">MapElementGraphics</a>): see-through scenery and objects are drawn as blank floor, units as circles. The fire line is stopped by any pixel these pictures set (<a href="32341.html">TraceFireLineUntilItCollidesOrHitsMaxRange</a>).
+</div>
+<div class="paragraph">
+The map as fire mode sees it: a shot stops at the first pixel set here. <img alt="map_fire_mode" src="../images/udgs/map_fire_mode.png" />
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FireModeElementGraphics</td>
+<td class="address-1"><span id="D5F0"></span>D5F0</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode000" src="../images/udgs/firemode000.png" /> 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D5F3"></span>D5F3</td>
+<td class="instruction">DEFB $0F,$D9,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode001" src="../images/udgs/firemode001.png" /> 1 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D5F6"></span>D5F6</td>
+<td class="instruction">DEFB $2F,$D9,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode002" src="../images/udgs/firemode002.png" /> 2 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D5F9"></span>D5F9</td>
+<td class="instruction">DEFB $4F,$D9,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode003" src="../images/udgs/firemode003.png" /> 3 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D5FC"></span>D5FC</td>
+<td class="instruction">DEFB $6F,$D9,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode004" src="../images/udgs/firemode004.png" /> 4 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D5FF"></span>D5FF</td>
+<td class="instruction">DEFB $8F,$D9,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode005" src="../images/udgs/firemode005.png" /> 5 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D602"></span>D602</td>
+<td class="instruction">DEFB $AF,$D9,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode006" src="../images/udgs/firemode006.png" /> 6 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D605"></span>D605</td>
+<td class="instruction">DEFB $CF,$D9,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode007" src="../images/udgs/firemode007.png" /> 7 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D608"></span>D608</td>
+<td class="instruction">DEFB $EF,$D9,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode008" src="../images/udgs/firemode008.png" /> 8 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D60B"></span>D60B</td>
+<td class="instruction">DEFB $0F,$DA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode009" src="../images/udgs/firemode009.png" /> 9 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D60E"></span>D60E</td>
+<td class="instruction">DEFB $2F,$DA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode010" src="../images/udgs/firemode010.png" /> 10 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D611"></span>D611</td>
+<td class="instruction">DEFB $4F,$DA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode011" src="../images/udgs/firemode011.png" /> 11 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D614"></span>D614</td>
+<td class="instruction">DEFB $6F,$DA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode012" src="../images/udgs/firemode012.png" /> 12 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D617"></span>D617</td>
+<td class="instruction">DEFB $8F,$DA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode013" src="../images/udgs/firemode013.png" /> 13 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D61A"></span>D61A</td>
+<td class="instruction">DEFB $AF,$DA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode014" src="../images/udgs/firemode014.png" /> 14 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D61D"></span>D61D</td>
+<td class="instruction">DEFB $CF,$DA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode015" src="../images/udgs/firemode015.png" /> 15 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D620"></span>D620</td>
+<td class="instruction">DEFB $EF,$DA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode016" src="../images/udgs/firemode016.png" /> 16 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D623"></span>D623</td>
+<td class="instruction">DEFB $0F,$DB,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode017" src="../images/udgs/firemode017.png" /> 17 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D626"></span>D626</td>
+<td class="instruction">DEFB $2F,$DB,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode018" src="../images/udgs/firemode018.png" /> 18 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D629"></span>D629</td>
+<td class="instruction">DEFB $4F,$DB,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode019" src="../images/udgs/firemode019.png" /> 19 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D62C"></span>D62C</td>
+<td class="instruction">DEFB $6F,$DB,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode020" src="../images/udgs/firemode020.png" /> 20 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D62F"></span>D62F</td>
+<td class="instruction">DEFB $8F,$DB,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode021" src="../images/udgs/firemode021.png" /> 21 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D632"></span>D632</td>
+<td class="instruction">DEFB $AF,$DB,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode022" src="../images/udgs/firemode022.png" /> 22 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D635"></span>D635</td>
+<td class="instruction">DEFB $CF,$DB,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode023" src="../images/udgs/firemode023.png" /> 23 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D638"></span>D638</td>
+<td class="instruction">DEFB $EF,$DB,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode024" src="../images/udgs/firemode024.png" /> 24 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D63B"></span>D63B</td>
+<td class="instruction">DEFB $0F,$DC,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode025" src="../images/udgs/firemode025.png" /> 25 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D63E"></span>D63E</td>
+<td class="instruction">DEFB $2F,$DC,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode026" src="../images/udgs/firemode026.png" /> 26 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D641"></span>D641</td>
+<td class="instruction">DEFB $4F,$DC,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode027" src="../images/udgs/firemode027.png" /> 27 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D644"></span>D644</td>
+<td class="instruction">DEFB $6F,$DC,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode028" src="../images/udgs/firemode028.png" /> 28 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D647"></span>D647</td>
+<td class="instruction">DEFB $8F,$DC,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode029" src="../images/udgs/firemode029.png" /> 29 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D64A"></span>D64A</td>
+<td class="instruction">DEFB $AF,$DC,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode030" src="../images/udgs/firemode030.png" /> 30 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D64D"></span>D64D</td>
+<td class="instruction">DEFB $CF,$DC,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode031" src="../images/udgs/firemode031.png" /> 31 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D650"></span>D650</td>
+<td class="instruction">DEFB $EF,$DC,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode032" src="../images/udgs/firemode032.png" /> 32 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D653"></span>D653</td>
+<td class="instruction">DEFB $0F,$DD,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode033" src="../images/udgs/firemode033.png" /> 33 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D656"></span>D656</td>
+<td class="instruction">DEFB $2F,$DD,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode034" src="../images/udgs/firemode034.png" /> 34 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D659"></span>D659</td>
+<td class="instruction">DEFB $4F,$DD,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode035" src="../images/udgs/firemode035.png" /> 35 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D65C"></span>D65C</td>
+<td class="instruction">DEFB $6F,$DD,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode036" src="../images/udgs/firemode036.png" /> 36 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D65F"></span>D65F</td>
+<td class="instruction">DEFB $8F,$DD,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode037" src="../images/udgs/firemode037.png" /> 37 WALL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D662"></span>D662</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode038" src="../images/udgs/firemode038.png" /> 38 DROID BAY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D665"></span>D665</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode039" src="../images/udgs/firemode039.png" /> 39 DROID BAY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D668"></span>D668</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode040" src="../images/udgs/firemode040.png" /> 40 DROID MEND</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D66B"></span>D66B</td>
+<td class="instruction">DEFB $0F,$DE,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode041" src="../images/udgs/firemode041.png" /> 41 PILLAR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D66E"></span>D66E</td>
+<td class="instruction">DEFB $2F,$DE,$56</td>
+<td class="comment-1" rowspan="1"><img alt="firemode042" src="../images/udgs/firemode042.png" /> 42 DEFENCE LASER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D671"></span>D671</td>
+<td class="instruction">DEFB $4F,$DE,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode043" src="../images/udgs/firemode043.png" /> 43 SUIT RACK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D674"></span>D674</td>
+<td class="instruction">DEFB $6F,$DE,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode044" src="../images/udgs/firemode044.png" /> 44 GAS CANNIS-TERS</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D677"></span>D677</td>
+<td class="instruction">DEFB $8F,$DE,$43</td>
+<td class="comment-1" rowspan="1"><img alt="firemode045" src="../images/udgs/firemode045.png" /> 45 FUEL DRUMS</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D67A"></span>D67A</td>
+<td class="instruction">DEFB $AF,$DE,$06</td>
+<td class="comment-1" rowspan="1"><img alt="firemode046" src="../images/udgs/firemode046.png" /> 46 MOON ROVER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D67D"></span>D67D</td>
+<td class="instruction">DEFB $CF,$DE,$06</td>
+<td class="comment-1" rowspan="1"><img alt="firemode047" src="../images/udgs/firemode047.png" /> 47 MOON ROVER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D680"></span>D680</td>
+<td class="instruction">DEFB $EF,$DE,$06</td>
+<td class="comment-1" rowspan="1"><img alt="firemode048" src="../images/udgs/firemode048.png" /> 48 MOON ROVER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D683"></span>D683</td>
+<td class="instruction">DEFB $0F,$DF,$06</td>
+<td class="comment-1" rowspan="1"><img alt="firemode049" src="../images/udgs/firemode049.png" /> 49 MOON ROVER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D686"></span>D686</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode050" src="../images/udgs/firemode050.png" /> 50 LOO</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D689"></span>D689</td>
+<td class="instruction">DEFB $4F,$DF,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode051" src="../images/udgs/firemode051.png" /> 51 SPARE ENGINE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D68C"></span>D68C</td>
+<td class="instruction">DEFB $6F,$DF,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode052" src="../images/udgs/firemode052.png" /> 52 WALL CONTROLS</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D68F"></span>D68F</td>
+<td class="instruction">DEFB $8F,$DF,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode053" src="../images/udgs/firemode053.png" /> 53 WALL CONTROLS</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D692"></span>D692</td>
+<td class="instruction">DEFB $AF,$DF,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode054" src="../images/udgs/firemode054.png" /> 54 WALL CONTROLS</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D695"></span>D695</td>
+<td class="instruction">DEFB $CF,$DF,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode055" src="../images/udgs/firemode055.png" /> 55 WALL CONTROLS</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D698"></span>D698</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode056" src="../images/udgs/firemode056.png" /> 56 SMALL CRATER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D69B"></span>D69B</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode057" src="../images/udgs/firemode057.png" /> 57 LARGE CRATER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D69E"></span>D69E</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode058" src="../images/udgs/firemode058.png" /> 58 LARGE CRATER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6A1"></span>D6A1</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode059" src="../images/udgs/firemode059.png" /> 59 LARGE CRATER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6A4"></span>D6A4</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode060" src="../images/udgs/firemode060.png" /> 60 LARGE CRATER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6A7"></span>D6A7</td>
+<td class="instruction">DEFB $8F,$E0,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode061" src="../images/udgs/firemode061.png" /> 61 AIRLOCK DOOR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6AA"></span>D6AA</td>
+<td class="instruction">DEFB $AF,$E0,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode062" src="../images/udgs/firemode062.png" /> 62 AIRLOCK DOOR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6AD"></span>D6AD</td>
+<td class="instruction">DEFB $CF,$E0,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode063" src="../images/udgs/firemode063.png" /> 63 SPARE TYRES</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6B0"></span>D6B0</td>
+<td class="instruction">DEFB $EF,$E0,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode064" src="../images/udgs/firemode064.png" /> 64 SLIDING DOOR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6B3"></span>D6B3</td>
+<td class="instruction">DEFB $0F,$E1,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode065" src="../images/udgs/firemode065.png" /> 65 SLIDING DOOR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6B6"></span>D6B6</td>
+<td class="instruction">DEFB $2F,$E1,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode066" src="../images/udgs/firemode066.png" /> 66 SECURITY DOOR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6B9"></span>D6B9</td>
+<td class="instruction">DEFB $4F,$E1,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode067" src="../images/udgs/firemode067.png" /> 67 SECURITY DOOR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6BC"></span>D6BC</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode068" src="../images/udgs/firemode068.png" /> 68 DESK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6BF"></span>D6BF</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode069" src="../images/udgs/firemode069.png" /> 69 DESK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6C2"></span>D6C2</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode070" src="../images/udgs/firemode070.png" /> 70 CHAIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6C5"></span>D6C5</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode071" src="../images/udgs/firemode071.png" /> 71 CHAIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6C8"></span>D6C8</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode072" src="../images/udgs/firemode072.png" /> 72 CHAIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6CB"></span>D6CB</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode073" src="../images/udgs/firemode073.png" /> 73 CHAIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6CE"></span>D6CE</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode074" src="../images/udgs/firemode074.png" /> 74 WORK BENCH</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6D1"></span>D6D1</td>
+<td class="instruction">DEFB $4F,$E2,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode075" src="../images/udgs/firemode075.png" /> 75 ANALYSER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6D4"></span>D6D4</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode076" src="../images/udgs/firemode076.png" /> 76 CHAIRS</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6D7"></span>D6D7</td>
+<td class="instruction">DEFB $8F,$E2,$53</td>
+<td class="comment-1" rowspan="1"><img alt="firemode077" src="../images/udgs/firemode077.png" /> 77 COFFEE MACHINE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6DA"></span>D6DA</td>
+<td class="instruction">DEFB $AF,$E2,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode078" src="../images/udgs/firemode078.png" /> 78 WINDOW</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6DD"></span>D6DD</td>
+<td class="instruction">DEFB $CF,$E2,$4D</td>
+<td class="comment-1" rowspan="1"><img alt="firemode079" src="../images/udgs/firemode079.png" /> 79 WATER TANK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6E0"></span>D6E0</td>
+<td class="instruction">DEFB $EF,$E2,$4D</td>
+<td class="comment-1" rowspan="1"><img alt="firemode080" src="../images/udgs/firemode080.png" /> 80 WATER TANK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6E3"></span>D6E3</td>
+<td class="instruction">DEFB $0F,$E3,$4D</td>
+<td class="comment-1" rowspan="1"><img alt="firemode081" src="../images/udgs/firemode081.png" /> 81 WATER TANK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6E6"></span>D6E6</td>
+<td class="instruction">DEFB $2F,$E3,$4D</td>
+<td class="comment-1" rowspan="1"><img alt="firemode082" src="../images/udgs/firemode082.png" /> 82 WATER TANK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6E9"></span>D6E9</td>
+<td class="instruction">DEFB $4F,$E3,$4D</td>
+<td class="comment-1" rowspan="1"><img alt="firemode083" src="../images/udgs/firemode083.png" /> 83 WATER TANK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6EC"></span>D6EC</td>
+<td class="instruction">DEFB $6F,$E3,$4D</td>
+<td class="comment-1" rowspan="1"><img alt="firemode084" src="../images/udgs/firemode084.png" /> 84 WATER TANK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6EF"></span>D6EF</td>
+<td class="instruction">DEFB $8F,$E3,$4D</td>
+<td class="comment-1" rowspan="1"><img alt="firemode085" src="../images/udgs/firemode085.png" /> 85 WATER TANK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6F2"></span>D6F2</td>
+<td class="instruction">DEFB $AF,$E3,$4D</td>
+<td class="comment-1" rowspan="1"><img alt="firemode086" src="../images/udgs/firemode086.png" /> 86 WATER TANK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6F5"></span>D6F5</td>
+<td class="instruction">DEFB $CF,$E3,$4D</td>
+<td class="comment-1" rowspan="1"><img alt="firemode087" src="../images/udgs/firemode087.png" /> 87 WATER TANK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6F8"></span>D6F8</td>
+<td class="instruction">DEFB $EF,$E3,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode088" src="../images/udgs/firemode088.png" /> 88 WATER PUMP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6FB"></span>D6FB</td>
+<td class="instruction">DEFB $0F,$E4,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode089" src="../images/udgs/firemode089.png" /> 89 PROCESS REDUCER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D6FE"></span>D6FE</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode090" src="../images/udgs/firemode090.png" /> 90 CONVEYOR BELT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D701"></span>D701</td>
+<td class="instruction">DEFB $4F,$E4,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode091" src="../images/udgs/firemode091.png" /> 91 PROCESS REDUCER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D704"></span>D704</td>
+<td class="instruction">DEFB $6F,$E4,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode092" src="../images/udgs/firemode092.png" /> 92 PROCESS REDUCER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D707"></span>D707</td>
+<td class="instruction">DEFB $8F,$E4,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode093" src="../images/udgs/firemode093.png" /> 93 PROCESS REDUCER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D70A"></span>D70A</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode094" src="../images/udgs/firemode094.png" /> 94 CONVEYOR BELT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D70D"></span>D70D</td>
+<td class="instruction">DEFB $CF,$E4,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode095" src="../images/udgs/firemode095.png" /> 95 PROCESS REDUCER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D710"></span>D710</td>
+<td class="instruction">DEFB $EF,$E4,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode096" src="../images/udgs/firemode096.png" /> 96 PROCESS REDUCER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D713"></span>D713</td>
+<td class="instruction">DEFB $0F,$E5,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode097" src="../images/udgs/firemode097.png" /> 97 PROCESS REDUCER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D716"></span>D716</td>
+<td class="instruction">DEFB $2F,$E5,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode098" src="../images/udgs/firemode098.png" /> 98 PROCESS REDUCER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D719"></span>D719</td>
+<td class="instruction">DEFB $4F,$E5,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode099" src="../images/udgs/firemode099.png" /> 99 EXTRACT MACHINE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D71C"></span>D71C</td>
+<td class="instruction">DEFB $6F,$E5,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode100" src="../images/udgs/firemode100.png" /> 100 PROCESS REDUCER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D71F"></span>D71F</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode101" src="../images/udgs/firemode101.png" /> 101 PILE OF RUBBLE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D722"></span>D722</td>
+<td class="instruction">DEFB $AF,$E5,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode102" src="../images/udgs/firemode102.png" /> 102 ALGAE TANK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D725"></span>D725</td>
+<td class="instruction">DEFB $CF,$E5,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode103" src="../images/udgs/firemode103.png" /> 103 ALGAE TANK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D728"></span>D728</td>
+<td class="instruction">DEFB $EF,$E5,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode104" src="../images/udgs/firemode104.png" /> 104 ALGAE TANK</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D72B"></span>D72B</td>
+<td class="instruction">DEFB $0F,$E6,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode105" src="../images/udgs/firemode105.png" /> 105 CONTROL SYSTEM</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D72E"></span>D72E</td>
+<td class="instruction">DEFB $2F,$E6,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode106" src="../images/udgs/firemode106.png" /> 106 CONTROL SYSTEM</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D731"></span>D731</td>
+<td class="instruction">DEFB $4F,$E6,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode107" src="../images/udgs/firemode107.png" /> 107 CONTROL SYSTEM</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D734"></span>D734</td>
+<td class="instruction">DEFB $6F,$E6,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode108" src="../images/udgs/firemode108.png" /> 108 CONTROL SYSTEM</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D737"></span>D737</td>
+<td class="instruction">DEFB $8F,$E6,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode109" src="../images/udgs/firemode109.png" /> 109 VID-SCREEN</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D73A"></span>D73A</td>
+<td class="instruction">DEFB $AF,$E6,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode110" src="../images/udgs/firemode110.png" /> 110 CONTROL SYSTEM</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D73D"></span>D73D</td>
+<td class="instruction">DEFB $CF,$E6,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode111" src="../images/udgs/firemode111.png" /> 111 CONTROL SYSTEM</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D740"></span>D740</td>
+<td class="instruction">DEFB $EF,$E6,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode112" src="../images/udgs/firemode112.png" /> 112 CONTROL SYSTEM</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D743"></span>D743</td>
+<td class="instruction">DEFB $0F,$E7,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode113" src="../images/udgs/firemode113.png" /> 113 CONTROL SYSTEM</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D746"></span>D746</td>
+<td class="instruction">DEFB $2F,$E7,$D6</td>
+<td class="comment-1" rowspan="1"><img alt="firemode114" src="../images/udgs/firemode114.png" /> 114 ISAAC COMP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D749"></span>D749</td>
+<td class="instruction">DEFB $CF,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode115" src="../images/udgs/firemode115.png" /> 115 BUSH</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D74C"></span>D74C</td>
+<td class="instruction">DEFB $AF,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode116" src="../images/udgs/firemode116.png" /> 116 TREE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D74F"></span>D74F</td>
+<td class="instruction">DEFB $8F,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode117" src="../images/udgs/firemode117.png" /> 117 TREE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D752"></span>D752</td>
+<td class="instruction">DEFB $4F,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode118" src="../images/udgs/firemode118.png" /> 118 TREE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D755"></span>D755</td>
+<td class="instruction">DEFB $6F,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode119" src="../images/udgs/firemode119.png" /> 119 TREE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D758"></span>D758</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode120" src="../images/udgs/firemode120.png" /> 120 FOUNTAIN</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D75B"></span>D75B</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode121" src="../images/udgs/firemode121.png" /> 121 FLOWER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D75E"></span>D75E</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode122" src="../images/udgs/firemode122.png" /> 122 FLOWER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D761"></span>D761</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode123" src="../images/udgs/firemode123.png" /> 123 FLOWER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D764"></span>D764</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode124" src="../images/udgs/firemode124.png" /> 124 GRASS</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D767"></span>D767</td>
+<td class="instruction">DEFB $8F,$E8,$D6</td>
+<td class="comment-1" rowspan="1"><img alt="firemode125" src="../images/udgs/firemode125.png" /> 125 REACTOR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D76A"></span>D76A</td>
+<td class="instruction">DEFB $AF,$E8,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode126" src="../images/udgs/firemode126.png" /> 126 ACCESS WAY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D76D"></span>D76D</td>
+<td class="instruction">DEFB $CF,$E8,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode127" src="../images/udgs/firemode127.png" /> 127 GENERA-TOR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D770"></span>D770</td>
+<td class="instruction">DEFB $EF,$E8,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode128" src="../images/udgs/firemode128.png" /> 128 GENERA-TOR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D773"></span>D773</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode129" src="../images/udgs/firemode129.png" /> 129 BED</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D776"></span>D776</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode130" src="../images/udgs/firemode130.png" /> 130 BED</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D779"></span>D779</td>
+<td class="instruction">DEFB $4F,$E9,$05</td>
+<td class="comment-1" rowspan="1"><img alt="firemode131" src="../images/udgs/firemode131.png" /> 131 SHOWER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D77C"></span>D77C</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode132" src="../images/udgs/firemode132.png" /> 132 BATH</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D77F"></span>D77F</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode133" src="../images/udgs/firemode133.png" /> 133 TABLE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D782"></span>D782</td>
+<td class="instruction">DEFB $AF,$E9,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode134" src="../images/udgs/firemode134.png" /> 134 LOCKERS</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D785"></span>D785</td>
+<td class="instruction">DEFB $CF,$E9,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode135" src="../images/udgs/firemode135.png" /> 135 LOCKERS</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D788"></span>D788</td>
+<td class="instruction">DEFB $EF,$E9,$06</td>
+<td class="comment-1" rowspan="1"><img alt="firemode136" src="../images/udgs/firemode136.png" /> 136 FOOD MACHINE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D78B"></span>D78B</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode137" src="../images/udgs/firemode137.png" /> 137 MEDI-BE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D78E"></span>D78E</td>
+<td class="instruction">DEFB $2F,$EA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode138" src="../images/udgs/firemode138.png" /> 138 LIFE MONITORS</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D791"></span>D791</td>
+<td class="instruction">DEFB $4F,$EA,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode139" src="../images/udgs/firemode139.png" /> 139 CUPBOARD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D794"></span>D794</td>
+<td class="instruction">DEFB $6F,$EA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode140" src="../images/udgs/firemode140.png" /> 140 OPEN DOOR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D797"></span>D797</td>
+<td class="instruction">DEFB $8F,$EA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode141" src="../images/udgs/firemode141.png" /> 141 OPEN DOOR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D79A"></span>D79A</td>
+<td class="instruction">DEFB $AF,$EA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode142" src="../images/udgs/firemode142.png" /> 142</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D79D"></span>D79D</td>
+<td class="instruction">DEFB $CF,$EA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode143" src="../images/udgs/firemode143.png" /> 143</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7A0"></span>D7A0</td>
+<td class="instruction">DEFB $EF,$EA,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode144" src="../images/udgs/firemode144.png" /> 144</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7A3"></span>D7A3</td>
+<td class="instruction">DEFB $0F,$EB,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode145" src="../images/udgs/firemode145.png" /> 145</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7A6"></span>D7A6</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode146" src="../images/udgs/firemode146.png" /> 146 LASER GUN</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7A9"></span>D7A9</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode147" src="../images/udgs/firemode147.png" /> 147 LASER PISTOL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7AC"></span>D7AC</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode148" src="../images/udgs/firemode148.png" /> 148 LASER HEAD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7AF"></span>D7AF</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode149" src="../images/udgs/firemode149.png" /> 149 PISTOL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7B2"></span>D7B2</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode150" src="../images/udgs/firemode150.png" /> 150 AUTO-RIFLE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7B5"></span>D7B5</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode151" src="../images/udgs/firemode151.png" /> 151 ZEEKER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7B8"></span>D7B8</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode152" src="../images/udgs/firemode152.png" /> 152 BLAST TORCH</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7BB"></span>D7BB</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode153" src="../images/udgs/firemode153.png" /> 153 LIGHT SABRE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7BE"></span>D7BE</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode154" src="../images/udgs/firemode154.png" /> 154 PHOTON</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7C1"></span>D7C1</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode155" src="../images/udgs/firemode155.png" /> 155 DEAD BODY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7C4"></span>D7C4</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode156" src="../images/udgs/firemode156.png" /> 156 SENTRY DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7C7"></span>D7C7</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode157" src="../images/udgs/firemode157.png" /> 157 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7CA"></span>D7CA</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode158" src="../images/udgs/firemode158.png" /> 158 MASTER DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7CD"></span>D7CD</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode159" src="../images/udgs/firemode159.png" /> 159 PATROL DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7D0"></span>D7D0</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode160" src="../images/udgs/firemode160.png" /> 160 COMBAT DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7D3"></span>D7D3</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode161" src="../images/udgs/firemode161.png" /> 161 COFFEE TOKEN</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7D6"></span>D7D6</td>
+<td class="instruction">DEFB $CF,$EE,$06</td>
+<td class="comment-1" rowspan="1"><img alt="firemode162" src="../images/udgs/firemode162.png" /> 162 CRATES</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7D9"></span>D7D9</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode163" src="../images/udgs/firemode163.png" /> 163 DROID PROBE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7DC"></span>D7DC</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode164" src="../images/udgs/firemode164.png" /> 164 MEDI-PROBE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7DF"></span>D7DF</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode165" src="../images/udgs/firemode165.png" /> 165 DROID KEY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7E2"></span>D7E2</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode166" src="../images/udgs/firemode166.png" /> 166 LAWN MOWER</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7E5"></span>D7E5</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode167" src="../images/udgs/firemode167.png" /> 167 LASER PACK-1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7E8"></span>D7E8</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode168" src="../images/udgs/firemode168.png" /> 168 LASER PACK-2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7EB"></span>D7EB</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode169" src="../images/udgs/firemode169.png" /> 169 PISTOL CLIP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7EE"></span>D7EE</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode170" src="../images/udgs/firemode170.png" /> 170 RIFLE CLIP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7F1"></span>D7F1</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode171" src="../images/udgs/firemode171.png" /> 171 KEY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7F4"></span>D7F4</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode172" src="../images/udgs/firemode172.png" /> 172 LASER PACK-3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7F7"></span>D7F7</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode173" src="../images/udgs/firemode173.png" /> 173 COFFEE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7FA"></span>D7FA</td>
+<td class="instruction">DEFB $EF,$D8,$47</td>
+<td class="comment-1" rowspan="1"><img alt="firemode174" src="../images/udgs/firemode174.png" /> 174 DEAD BODY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D7FD"></span>D7FD</td>
+<td class="instruction">DEFB $CF,$EE,$06</td>
+<td class="comment-1" rowspan="1"><img alt="firemode175" src="../images/udgs/firemode175.png" /> 175</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D800"></span>D800</td>
+<td class="instruction">DEFB $EF,$EE,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode176" src="../images/udgs/firemode176.png" /> 176</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D803"></span>D803</td>
+<td class="instruction">DEFB $0F,$EF,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode177" src="../images/udgs/firemode177.png" /> 177</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D806"></span>D806</td>
+<td class="instruction">DEFB $2F,$EF,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode178" src="../images/udgs/firemode178.png" /> 178</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D809"></span>D809</td>
+<td class="instruction">DEFB $4F,$EF,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode179" src="../images/udgs/firemode179.png" /> 179</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D80C"></span>D80C</td>
+<td class="instruction">DEFB $6F,$EF,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode180" src="../images/udgs/firemode180.png" /> 180</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D80F"></span>D80F</td>
+<td class="instruction">DEFB $8F,$EF,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode181" src="../images/udgs/firemode181.png" /> 181</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D812"></span>D812</td>
+<td class="instruction">DEFB $AF,$EF,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode182" src="../images/udgs/firemode182.png" /> 182</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D815"></span>D815</td>
+<td class="instruction">DEFB $CF,$EF,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode183" src="../images/udgs/firemode183.png" /> 183</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D818"></span>D818</td>
+<td class="instruction">DEFB $EF,$EF,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode184" src="../images/udgs/firemode184.png" /> 184</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D81B"></span>D81B</td>
+<td class="instruction">DEFB $0F,$F0,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode185" src="../images/udgs/firemode185.png" /> 185</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D81E"></span>D81E</td>
+<td class="instruction">DEFB $2F,$F0,$06</td>
+<td class="comment-1" rowspan="1"><img alt="firemode186" src="../images/udgs/firemode186.png" /> 186</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D821"></span>D821</td>
+<td class="instruction">DEFB $4F,$F0,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode187" src="../images/udgs/firemode187.png" /> 187</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D824"></span>D824</td>
+<td class="instruction">DEFB $6F,$F0,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode188" src="../images/udgs/firemode188.png" /> 188</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D827"></span>D827</td>
+<td class="instruction">DEFB $8F,$F0,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode189" src="../images/udgs/firemode189.png" /> 189</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D82A"></span>D82A</td>
+<td class="instruction">DEFB $AF,$F0,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode190" src="../images/udgs/firemode190.png" /> 190</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D82D"></span>D82D</td>
+<td class="instruction">DEFB $CF,$F0,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode191" src="../images/udgs/firemode191.png" /> 191</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D830"></span>D830</td>
+<td class="instruction">DEFB $EF,$F0,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode192" src="../images/udgs/firemode192.png" /> 192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D833"></span>D833</td>
+<td class="instruction">DEFB $0F,$F1,$45</td>
+<td class="comment-1" rowspan="1"><img alt="firemode193" src="../images/udgs/firemode193.png" /> 193</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D836"></span>D836</td>
+<td class="instruction">DEFB $2F,$F1,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode194" src="../images/udgs/firemode194.png" /> 194</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D839"></span>D839</td>
+<td class="instruction">DEFB $4F,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode195" src="../images/udgs/firemode195.png" /> 195</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D83C"></span>D83C</td>
+<td class="instruction">DEFB $6F,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode196" src="../images/udgs/firemode196.png" /> 196</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D83F"></span>D83F</td>
+<td class="instruction">DEFB $8F,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode197" src="../images/udgs/firemode197.png" /> 197</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D842"></span>D842</td>
+<td class="instruction">DEFB $AF,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode198" src="../images/udgs/firemode198.png" /> 198</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D845"></span>D845</td>
+<td class="instruction">DEFB $CF,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode199" src="../images/udgs/firemode199.png" /> 199</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D848"></span>D848</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode200" src="../images/udgs/firemode200.png" /> 200 LEEDER KRENON</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D84B"></span>D84B</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode201" src="../images/udgs/firemode201.png" /> 201 LEON TROTSKY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D84E"></span>D84E</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode202" src="../images/udgs/firemode202.png" /> 202 BILLY BRAGG</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D851"></span>D851</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode203" src="../images/udgs/firemode203.png" /> 203 ELANE FREUYH</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D854"></span>D854</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode204" src="../images/udgs/firemode204.png" /> 204 JIM DIGRIZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D857"></span>D857</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode205" src="../images/udgs/firemode205.png" /> 205 JILL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D85A"></span>D85A</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode206" src="../images/udgs/firemode206.png" /> 206 KURT LEVINE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D85D"></span>D85D</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode207" src="../images/udgs/firemode207.png" /> 207 JOEY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D860"></span>D860</td>
+<td class="instruction">DEFB $4F,$EF,$06</td>
+<td class="comment-1" rowspan="1"><img alt="firemode208" src="../images/udgs/firemode208.png" /> 208 COMBAT DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D863"></span>D863</td>
+<td class="instruction">DEFB $4F,$EF,$06</td>
+<td class="comment-1" rowspan="1"><img alt="firemode209" src="../images/udgs/firemode209.png" /> 209 COMBAT DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D866"></span>D866</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode210" src="../images/udgs/firemode210.png" /> 210 TOPPER HENLEY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D869"></span>D869</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode211" src="../images/udgs/firemode211.png" /> 211 OBIWAN KENOBI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D86C"></span>D86C</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode212" src="../images/udgs/firemode212.png" /> 212 JASPER PRUNE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D86F"></span>D86F</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode213" src="../images/udgs/firemode213.png" /> 213 NELSON SMITH</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D872"></span>D872</td>
+<td class="instruction">DEFB $4F,$EF,$06</td>
+<td class="comment-1" rowspan="1"><img alt="firemode214" src="../images/udgs/firemode214.png" /> 214 COMBAT DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D875"></span>D875</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode215" src="../images/udgs/firemode215.png" /> 215 ZEERA CAMAY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D878"></span>D878</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode216" src="../images/udgs/firemode216.png" /> 216 SLARTY BARTFAST</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D87B"></span>D87B</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode217" src="../images/udgs/firemode217.png" /> 217 DON CALONI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D87E"></span>D87E</td>
+<td class="instruction">DEFB $AF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode218" src="../images/udgs/firemode218.png" /> 218 RITA RUMPOLE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D881"></span>D881</td>
+<td class="instruction">DEFB $4F,$EF,$06</td>
+<td class="comment-1" rowspan="1"><img alt="firemode219" src="../images/udgs/firemode219.png" /> 219 COMBAT DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D884"></span>D884</td>
+<td class="instruction">DEFB $CF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode220" src="../images/udgs/firemode220.png" /> 220 SENTRY DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D887"></span>D887</td>
+<td class="instruction">DEFB $CF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode221" src="../images/udgs/firemode221.png" /> 221 SENTRY DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D88A"></span>D88A</td>
+<td class="instruction">DEFB $CF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode222" src="../images/udgs/firemode222.png" /> 222 SENTRY DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D88D"></span>D88D</td>
+<td class="instruction">DEFB $CF,$ED,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode223" src="../images/udgs/firemode223.png" /> 223 SENTRY DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D890"></span>D890</td>
+<td class="instruction">DEFB $CF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode224" src="../images/udgs/firemode224.png" /> 224 SENTRY DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D893"></span>D893</td>
+<td class="instruction">DEFB $CF,$ED,$46</td>
+<td class="comment-1" rowspan="1"><img alt="firemode225" src="../images/udgs/firemode225.png" /> 225 SENTRY DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D896"></span>D896</td>
+<td class="instruction">DEFB $CF,$ED,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode226" src="../images/udgs/firemode226.png" /> 226 SENTRY DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D899"></span>D899</td>
+<td class="instruction">DEFB $CF,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode227" src="../images/udgs/firemode227.png" /> 227 SENTRY DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D89C"></span>D89C</td>
+<td class="instruction">DEFB $CF,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode228" src="../images/udgs/firemode228.png" /> 228 SENTRY DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D89F"></span>D89F</td>
+<td class="instruction">DEFB $CF,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode229" src="../images/udgs/firemode229.png" /> 229 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8A2"></span>D8A2</td>
+<td class="instruction">DEFB $AF,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode230" src="../images/udgs/firemode230.png" /> 230 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8A5"></span>D8A5</td>
+<td class="instruction">DEFB $AF,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode231" src="../images/udgs/firemode231.png" /> 231 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8A8"></span>D8A8</td>
+<td class="instruction">DEFB $AF,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode232" src="../images/udgs/firemode232.png" /> 232 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8AB"></span>D8AB</td>
+<td class="instruction">DEFB $AF,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode233" src="../images/udgs/firemode233.png" /> 233 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8AE"></span>D8AE</td>
+<td class="instruction">DEFB $AF,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode234" src="../images/udgs/firemode234.png" /> 234 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8B1"></span>D8B1</td>
+<td class="instruction">DEFB $AF,$ED,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode235" src="../images/udgs/firemode235.png" /> 235 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8B4"></span>D8B4</td>
+<td class="instruction">DEFB $AF,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode236" src="../images/udgs/firemode236.png" /> 236 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8B7"></span>D8B7</td>
+<td class="instruction">DEFB $AF,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode237" src="../images/udgs/firemode237.png" /> 237 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8BA"></span>D8BA</td>
+<td class="instruction">DEFB $AF,$ED,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode238" src="../images/udgs/firemode238.png" /> 238 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8BD"></span>D8BD</td>
+<td class="instruction">DEFB $AF,$ED,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode239" src="../images/udgs/firemode239.png" /> 239 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8C0"></span>D8C0</td>
+<td class="instruction">DEFB $8F,$ED,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode240" src="../images/udgs/firemode240.png" /> 240 ANDROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8C3"></span>D8C3</td>
+<td class="instruction">DEFB $8F,$ED,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode241" src="../images/udgs/firemode241.png" /> 241 PATROL DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8C6"></span>D8C6</td>
+<td class="instruction">DEFB $8F,$ED,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode242" src="../images/udgs/firemode242.png" /> 242 PATROL DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8C9"></span>D8C9</td>
+<td class="instruction">DEFB $8F,$ED,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode243" src="../images/udgs/firemode243.png" /> 243 PATROL DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8CC"></span>D8CC</td>
+<td class="instruction">DEFB $8F,$ED,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode244" src="../images/udgs/firemode244.png" /> 244 PATROL DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8CF"></span>D8CF</td>
+<td class="instruction">DEFB $8F,$ED,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode245" src="../images/udgs/firemode245.png" /> 245 PATROL DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8D2"></span>D8D2</td>
+<td class="instruction">DEFB $8F,$ED,$07</td>
+<td class="comment-1" rowspan="1"><img alt="firemode246" src="../images/udgs/firemode246.png" /> 246 PATROL DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8D5"></span>D8D5</td>
+<td class="instruction">DEFB $8F,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode247" src="../images/udgs/firemode247.png" /> 247 PATROL DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8D8"></span>D8D8</td>
+<td class="instruction">DEFB $8F,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode248" src="../images/udgs/firemode248.png" /> 248 PATROL DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8DB"></span>D8DB</td>
+<td class="instruction">DEFB $8F,$ED,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode249" src="../images/udgs/firemode249.png" /> 249 PATROL DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8DE"></span>D8DE</td>
+<td class="instruction">DEFB $2F,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode250" src="../images/udgs/firemode250.png" /> 250 MASTER DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8E1"></span>D8E1</td>
+<td class="instruction">DEFB $2F,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode251" src="../images/udgs/firemode251.png" /> 251 MASTER DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8E4"></span>D8E4</td>
+<td class="instruction">DEFB $2F,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode252" src="../images/udgs/firemode252.png" /> 252 MASTER DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8E7"></span>D8E7</td>
+<td class="instruction">DEFB $2F,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode253" src="../images/udgs/firemode253.png" /> 253 MASTER DROID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="D8EA"></span>D8EA</td>
+<td class="instruction">DEFB $2F,$F1,$44</td>
+<td class="comment-1" rowspan="1"><img alt="firemode254" src="../images/udgs/firemode254.png" /> 254 MASTER DROID</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54000.html">D2F0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#D5F0">Map</a></td>
+<td class="next">
+Next: <a href="55533.html">D8ED</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

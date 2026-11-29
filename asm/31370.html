@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 7A8A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31354.html">7A7A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7A8A">Map</a></td>
+<td class="next">
+Next: <a href="31388.html">7A9C</a>
+</td>
+</tr>
+</table>
+<div class="description">7A8A: Calculate_Ax8_div_B_Returns_C</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+C = (A*8) div B, truncated. Used for action point costs (APmax*8/divisor) and for morale loss. Never returns if B is 0.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Calculate_Ax8_div_B_Returns_C</td>
+<td class="address-2"><span id="7A8A"></span>7A8A</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7A8C"></span>7A8C</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">HL=ActionPointsMax or DamageToUnit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7A8D"></span>7A8D</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7A8E"></span>7A8E</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7A8F"></span>7A8F</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">HL=8*(ActionPointsMax or DamageToUnit)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7A90"></span>7A90</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7A92"></span>7A92</td>
+<td class="instruction">LD E,B</td>
+<td class="comment-1" rowspan="1">DE=(Aimed/Snap AP Factor Weapon[6/7]) or ConstitutionMax</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7A93"></span>7A93</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7A94"></span>7A94</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DivisionLoop</td>
+<td class="address-2"><span id="7A96"></span>7A96</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7A98"></span>7A98</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7A99"></span>7A99</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7A9A"></span>7A9A</td>
+<td class="instruction">JR <a href="31370.html#7A96">DivisionLoop</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31354.html">7A7A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7A8A">Map</a></td>
+<td class="next">
+Next: <a href="31388.html">7A9C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

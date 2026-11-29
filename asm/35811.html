@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8BE3</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35810.html">8BE2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8BE3">Map</a></td>
+<td class="next">
+Next: <a href="35921.html">8C51</a>
+</td>
+</tr>
+</table>
+<div class="description">8BE3: GatherObjectsOnSquare</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Collect the floor objects (<a href="63900.html">FloorObjects</a>) on the selected square (<a href="35804.html">SelectedUnitXYPosition</a>) into the list at $8BAE as (object, ammo) pairs; $8BAD receives the scenery element underneath the pile. Stops after 20 objects, although only the first 10 pairs are cleared.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GatherObjectsOnSquare</td>
+<td class="address-2"><span id="8BE3"></span>8BE3</td>
+<td class="instruction">LD HL,$8BAE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8BE6"></span>8BE6</td>
+<td class="instruction">LD DE,$8BAF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8BE9"></span>8BE9</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8BEB"></span>8BEB</td>
+<td class="instruction">LD BC,$0013</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8BEE"></span>8BEE</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8BF0"></span>8BF0</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8BF2"></span>8BF2</td>
+<td class="instruction">LD ($8BE2),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8BF5"></span>8BF5</td>
+<td class="instruction">CALL <a href="35921.html">UpdateSelectedUnitXYPosition</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8BF8"></span>8BF8</td>
+<td class="instruction">LD HL,$8BAE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8BFB"></span>8BFB</td>
+<td class="instruction">LD ($8BD8),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8BFE"></span>8BFE</td>
+<td class="instruction">LD HL,$F99C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C01"></span>8C01</td>
+<td class="instruction">LD ($8BDA),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C04"></span>8C04</td>
+<td class="instruction">LD B,$C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">GatherObjectsOnSquare_0</td>
+<td class="address-2"><span id="8C06"></span>8C06</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C07"></span>8C07</td>
+<td class="instruction">LD IX,($8BDA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C0B"></span>8C0B</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="1">floor entry +0 object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C0E"></span>8C0E</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C0F"></span>8C0F</td>
+<td class="instruction">JR Z,<a href="35811.html#8C42">GatherObjectsOnSquare_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C11"></span>8C11</td>
+<td class="instruction">LD A,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C14"></span>8C14</td>
+<td class="instruction">CP (IX+$01)</td>
+<td class="comment-1" rowspan="1">floor entry +1 Y</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C17"></span>8C17</td>
+<td class="instruction">JR NZ,<a href="35811.html#8C42">GatherObjectsOnSquare_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C19"></span>8C19</td>
+<td class="instruction">LD A,($8BDD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C1C"></span>8C1C</td>
+<td class="instruction">CP (IX+$02)</td>
+<td class="comment-1" rowspan="1">floor entry +2 X</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C1F"></span>8C1F</td>
+<td class="instruction">JR NZ,<a href="35811.html#8C42">GatherObjectsOnSquare_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C21"></span>8C21</td>
+<td class="instruction">LD A,(IX+$03)</td>
+<td class="comment-1" rowspan="1">floor entry +3 scenery underneath</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C24"></span>8C24</td>
+<td class="instruction">LD ($8BAD),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C27"></span>8C27</td>
+<td class="instruction">LD HL,($8BD8)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C2A"></span>8C2A</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="1">floor entry +0 object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C2D"></span>8C2D</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C2E"></span>8C2E</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C2F"></span>8C2F</td>
+<td class="instruction">LD A,(IX+$04)</td>
+<td class="comment-1" rowspan="1">floor entry +4 ammo</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C32"></span>8C32</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C33"></span>8C33</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C34"></span>8C34</td>
+<td class="instruction">LD ($8BD8),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C37"></span>8C37</td>
+<td class="instruction">LD A,($8BE2)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C3A"></span>8C3A</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C3B"></span>8C3B</td>
+<td class="instruction">LD ($8BE2),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C3E"></span>8C3E</td>
+<td class="instruction">CP $14</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C40"></span>8C40</td>
+<td class="instruction">JR Z,<a href="35811.html#8C4F">GatherObjectsOnSquare_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">GatherObjectsOnSquare_1</td>
+<td class="address-2"><span id="8C42"></span>8C42</td>
+<td class="instruction">LD DE,$0005</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C45"></span>8C45</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C47"></span>8C47</td>
+<td class="instruction">LD ($8BDA),IX</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C4B"></span>8C4B</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C4C"></span>8C4C</td>
+<td class="instruction">DJNZ <a href="35811.html#8C06">GatherObjectsOnSquare_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C4E"></span>8C4E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">GatherObjectsOnSquare_2</td>
+<td class="address-2"><span id="8C4F"></span>8C4F</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C50"></span>8C50</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35810.html">8BE2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8BE3">Map</a></td>
+<td class="next">
+Next: <a href="35921.html">8C51</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

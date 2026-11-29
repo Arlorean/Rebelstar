@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8591</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34192.html">8590</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8591">Map</a></td>
+<td class="next">
+Next: <a href="34209.html">85A1</a>
+</td>
+</tr>
+</table>
+<div class="description">8591: HandleMoveKeysBeingPressed</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="34024.html">ScanKeyboard</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HandleMoveKeysBeingPressed</td>
+<td class="address-2"><span id="8591"></span>8591</td>
+<td class="instruction">CALL <a href="34209.html">CheckForUnitMovementKeyPress</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8594"></span>8594</td>
+<td class="instruction">LD A,($80FF)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8597"></span>8597</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is Fire Mode Enabled?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8598"></span>8598</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if Fire Mode is enabled</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8599"></span>8599</td>
+<td class="instruction">LD A,($858F)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="859C"></span>859C</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="859D"></span>859D</td>
+<td class="instruction">CALL NZ,<a href="34502.html">MoveKeyWasPressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85A0"></span>85A0</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34192.html">8590</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8591">Map</a></td>
+<td class="next">
+Next: <a href="34209.html">85A1</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Overview</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="skoolkit.css" />
+</head>
+<body class="Overview">
+<table class="header">
+<tr>
+<td class="logo"><a href="index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Overview</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#Loader">The BASIC loader</a></li>
+<li><a href="#Documents">Documents</a></li>
+</ul>
+<div><span id="Loader"></span></div>
+<div class="box box-1">
+<div class="box-title">The BASIC loader</div>
+<div class="paragraph">
+The game is loaded and run by a BASIC program, disassembled at <a href="asm/23755.html">L5CCB</a> and saved beside the .asm as Rebelstar1P.bas:
+</div>
+<div class="paragraph">
+<ul class="">
+<li>1 BORDER 0: PAPER 0: CLS</li>
+<li>2 CLEAR 24699: LOAD ""SCREEN$</li>
+<li>3 PRINT AT 5,0</li>
+<li>4 LOAD ""CODE : RANDOMIZE USR 24700 - <a href="asm/24700.html">InitGameAndChooseDifficulty</a> (initialise, choose the difficulty)</li>
+<li>5 RANDOMIZE USR 24900: GO TO 5 - <a href="asm/24900.html">GameStep</a> (play a round, forever)</li>
+</ul>
+</div>
+</div>
+<div><span id="Documents"></span></div>
+<div class="box box-2">
+<div class="box-title">Documents</div>
+<div class="paragraph">
+The data structures and the rules (combat, turns, the computer's play) are written up in the repository's Docs folder.
+</div>
+</div>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

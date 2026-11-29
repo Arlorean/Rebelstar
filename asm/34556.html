@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 86FC</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34502.html">86C6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#86FC">Map</a></td>
+<td class="next">
+Next: <a href="34584.html">8718</a>
+</td>
+</tr>
+</table>
+<div class="description">86FC: DrawSelectionCursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="34024.html">ScanKeyboard</a> and <a href="34502.html">MoveKeyWasPressed</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawSelectionCursor</td>
+<td class="address-2"><span id="86FC"></span>86FC</td>
+<td class="instruction">LD A,($80FF)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86FF"></span>86FF</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8700"></span>8700</td>
+<td class="instruction">JP NZ,<a href="32906.html">HandleFireModeCursorMovement</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8703"></span>8703</td>
+<td class="instruction">LD HL,($84E0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8706"></span>8706</td>
+<td class="instruction">LD ($5C36),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8709"></span>8709</td>
+<td class="instruction">LD A,$47</td>
+<td class="comment-1" rowspan="1">Bright, White on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="870B"></span>870B</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="870E"></span>870E</td>
+<td class="instruction">LD HL,($84DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8711"></span>8711</td>
+<td class="instruction">LD ($82BA),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8714"></span>8714</td>
+<td class="instruction">CALL <a href="33782.html">Draw4x4Tile</a></td>
+<td class="comment-1" rowspan="1">Draw map cell selection cursor</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8717"></span>8717</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34502.html">86C6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#86FC">Map</a></td>
+<td class="next">
+Next: <a href="34584.html">8718</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

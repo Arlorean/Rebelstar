@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 7C92</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31889.html">7C91</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7C92">Map</a></td>
+<td class="next">
+Next: <a href="31961.html">7CD9</a>
+</td>
+</tr>
+</table>
+<div class="description">7C92: DrawNextFireLinePixelToScreen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="32053.html">StorePixelXYInFireLineViewBuffer</a>, <a href="32498.html">HasTheWeaponBulletMaxRangeBeenHit_NC</a> and <a href="32978.html">L80D2</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawNextFireLinePixelToScreen</td>
+<td class="address-2"><span id="7C92"></span>7C92</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7C94"></span>7C94</td>
+<td class="instruction">LD A,($7C8F)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7C97"></span>7C97</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">HL=Fire line view pixel Y</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7C98"></span>7C98</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">HL=FireLinePixelY lookup table offset (table of screen addresses)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7C99"></span>7C99</td>
+<td class="instruction">LD DE,$BEC8</td>
+<td class="comment-1" rowspan="1">Y view pixel -&gt; Screen address (For X=0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7C9C"></span>7C9C</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7C9D"></span>7C9D</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7C9E"></span>7C9E</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7C9F"></span>7C9F</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">DE=Screen Address of pixel Y line</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CA0"></span>7CA0</td>
+<td class="instruction">LD A,($7C8E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CA3"></span>7CA3</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CA5"></span>7CA5</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CA7"></span>7CA7</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CA9"></span>7CA9</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CAB"></span>7CAB</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">HL=FireLineViewCharacterX (PixelX/8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CAC"></span>7CAC</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=Screen address of view CharacterX,PixelY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CAD"></span>7CAD</td>
+<td class="instruction">LD A,($7C8E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CB0"></span>7CB0</td>
+<td class="instruction">AND $07</td>
+<td class="comment-1" rowspan="1">Get the bit to set in the screen address, A=[0-7]</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CB2"></span>7CB2</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">A=[1-8]</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CB3"></span>7CB3</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=[1-8]</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CB4"></span>7CB4</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set bit 8 of A to 1 (carry flag)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CB5"></span>7CB5</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="asm-label">CreatePixelScreenByte</td>
+<td class="address-2"><span id="7CB7"></span>7CB7</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Before:A+CF=%1,0000,0000, After: A=%1000,0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CB8"></span>7CB8</td>
+<td class="instruction">DJNZ <a href="31890.html#7CB7">CreatePixelScreenByte</a></td>
+<td class="comment-1" rowspan="1">Move bit 7 of A into correct pixel position B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CBA"></span>7CBA</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=Pixel pattern</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CBB"></span>7CBB</td>
+<td class="instruction">LD A,($7C91)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CBE"></span>7CBE</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CC0"></span>7CC0</td>
+<td class="instruction">JR Z,<a href="31890.html#7CCF">DrawNextFireLinePixelToScreen_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CC2"></span>7CC2</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CC4"></span>7CC4</td>
+<td class="instruction">JR Z,<a href="31890.html#7CD5">DrawNextFireLinePixelToScreen_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CC6"></span>7CC6</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=Pixel pattern</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CC7"></span>7CC7</td>
+<td class="instruction">AND (HL)</td>
+<td class="comment-1" rowspan="1">AND pixel pattern with existing screen pixels</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CC8"></span>7CC8</td>
+<td class="instruction">LD ($7C90),A</td>
+<td class="comment-1" rowspan="1">Store bit pattern</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CCB"></span>7CCB</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CCC"></span>7CCC</td>
+<td class="instruction">OR (HL)</td>
+<td class="comment-1" rowspan="1">OR pixel pattern with screen pixels</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CCD"></span>7CCD</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store updated pixel back to the screen buffer</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CCE"></span>7CCE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Pixel updated and we're done, on to the next pixel</td>
+</tr>
+<tr>
+<td class="asm-label">DrawNextFireLinePixelToScreen_0</td>
+<td class="address-2"><span id="7CCF"></span>7CCF</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CD0"></span>7CD0</td>
+<td class="instruction">XOR $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CD2"></span>7CD2</td>
+<td class="instruction">AND (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CD3"></span>7CD3</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CD4"></span>7CD4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DrawNextFireLinePixelToScreen_1</td>
+<td class="address-2"><span id="7CD5"></span>7CD5</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CD6"></span>7CD6</td>
+<td class="instruction">XOR (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CD7"></span>7CD7</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7CD8"></span>7CD8</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31889.html">7C91</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7C92">Map</a></td>
+<td class="next">
+Next: <a href="31961.html">7CD9</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

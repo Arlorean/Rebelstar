@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8766</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34661.html">8765</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8766">Map</a></td>
+<td class="next">
+Next: <a href="34767.html">87CF</a>
+</td>
+</tr>
+</table>
+<div class="description">8766: DrawMapCellDescriptionText</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="30853.html">DrawCursorModeMenu</a> and <a href="34112.html">UpdateMenuIfCursorMoved</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawMapCellDescriptionText</td>
+<td class="address-2"><span id="8766"></span>8766</td>
+<td class="instruction">LD DE,($84DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="876A"></span>876A</td>
+<td class="instruction">LD HL,($82B8)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="876D"></span>876D</td>
+<td class="instruction">LD A,$46</td>
+<td class="comment-1" rowspan="1">Bright Yellow on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="876F"></span>876F</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8772"></span>8772</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8773"></span>8773</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8774"></span>8774</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8777"></span>8777</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8778"></span>8778</td>
+<td class="instruction">LD ($8765),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="877B"></span>877B</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Is the map element under the cursor another unit?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="877D"></span>877D</td>
+<td class="instruction">JR NC,<a href="34662.html#878A">DrawUnitDescriptionText</a></td>
+<td class="comment-1" rowspan="1">Jump forward if it is a unit under the cursor (Map Element Id &gt;= 200)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="877F"></span>877F</td>
+<td class="instruction">CP $92</td>
+<td class="comment-1" rowspan="1">Is it a destructible scenery element(?) - not sure about this</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8781"></span>8781</td>
+<td class="instruction">JR NC,<a href="34662.html#87B9">DrawMapCellDescriptionText_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8783"></span>8783</td>
+<td class="instruction">LD HL,$1801</td>
+<td class="comment-1" rowspan="1">X=24,Y=1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8786"></span>8786</td>
+<td class="instruction">CALL <a href="34767.html">DisplayMapElementName_A_Pos_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8789"></span>8789</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DrawUnitDescriptionText</td>
+<td class="address-2"><span id="878A"></span>878A</td>
+<td class="instruction">LD HL,$1809</td>
+<td class="comment-1" rowspan="1">X=24,Y=9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="878D"></span>878D</td>
+<td class="instruction">CALL <a href="34767.html">DisplayMapElementName_A_Pos_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8790"></span>8790</td>
+<td class="instruction">LD A,($8765)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8793"></span>8793</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8796"></span>8796</td>
+<td class="instruction">LD A,(IX+$13)</td>
+<td class="comment-1" rowspan="1">Unit Object in use</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8799"></span>8799</td>
+<td class="instruction">LD HL,$180E</td>
+<td class="comment-1" rowspan="1">X=24,Y=14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="879C"></span>879C</td>
+<td class="instruction">CALL <a href="34767.html">DisplayMapElementName_A_Pos_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="879F"></span>879F</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Map cell under unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87A2"></span>87A2</td>
+<td class="instruction">CP $92</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87A4"></span>87A4</td>
+<td class="instruction">JR C,<a href="34662.html#87B2">DrawMapCellDescriptionText_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87A6"></span>87A6</td>
+<td class="instruction">LD HL,$1805</td>
+<td class="comment-1" rowspan="1">X=24,Y=5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87A9"></span>87A9</td>
+<td class="instruction">CALL <a href="34767.html">DisplayMapElementName_A_Pos_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87AC"></span>87AC</td>
+<td class="instruction">CALL <a href="35811.html">GatherObjectsOnSquare</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87AF"></span>87AF</td>
+<td class="instruction">LD A,($8BAD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DrawMapCellDescriptionText_0</td>
+<td class="address-2"><span id="87B2"></span>87B2</td>
+<td class="instruction">LD HL,$1801</td>
+<td class="comment-1" rowspan="1">X=24,Y=1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87B5"></span>87B5</td>
+<td class="instruction">CALL <a href="34767.html">DisplayMapElementName_A_Pos_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87B8"></span>87B8</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DrawMapCellDescriptionText_1</td>
+<td class="address-2"><span id="87B9"></span>87B9</td>
+<td class="instruction">CALL <a href="35811.html">GatherObjectsOnSquare</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87BC"></span>87BC</td>
+<td class="instruction">LD A,($8BAD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87BF"></span>87BF</td>
+<td class="instruction">LD HL,$1801</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87C2"></span>87C2</td>
+<td class="instruction">CALL <a href="34767.html">DisplayMapElementName_A_Pos_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87C5"></span>87C5</td>
+<td class="instruction">LD A,($8765)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87C8"></span>87C8</td>
+<td class="instruction">LD HL,$1805</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87CB"></span>87CB</td>
+<td class="instruction">CALL <a href="34767.html">DisplayMapElementName_A_Pos_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87CE"></span>87CE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34661.html">8765</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8766">Map</a></td>
+<td class="next">
+Next: <a href="34767.html">87CF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

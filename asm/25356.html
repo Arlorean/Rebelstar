@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 630C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25351.html">6307</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#630C">Map</a></td>
+<td class="next">
+Next: <a href="25396.html">6334</a>
+</td>
+</tr>
+</table>
+<div class="description">630C: AI: distance between two cells (2*max + min)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Returns 2*max(|dY|,|dX|) + min(|dY|,|dX|) between <a href="25351.html">DistancePointA</a> and <a href="25351.html#6309">DistancePointB</a>. This is the exact cost of the shortest 8-way path when straight steps cost 2 and diagonal steps cost 3.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Distance</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Distance2MaxPlusMin</td>
+<td class="address-2"><span id="630C"></span>630C</td>
+<td class="instruction">LD A,($6307)</td>
+<td class="comment-1" rowspan="1">|Ya - Yb|</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="630F"></span>630F</td>
+<td class="instruction">LD HL,$6309</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6312"></span>6312</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6313"></span>6313</td>
+<td class="instruction">JP P,<a href="25356.html#6318">Distance2MaxPlusMin_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6316"></span>6316</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Distance2MaxPlusMin_0</td>
+<td class="address-2"><span id="6318"></span>6318</td>
+<td class="instruction">LD ($630B),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="631B"></span>631B</td>
+<td class="instruction">LD A,($6308)</td>
+<td class="comment-1" rowspan="1">|Xa - Xb|</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="631E"></span>631E</td>
+<td class="instruction">LD HL,$630A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6321"></span>6321</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6322"></span>6322</td>
+<td class="instruction">JP P,<a href="25356.html#6327">Distance2MaxPlusMin_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6325"></span>6325</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Distance2MaxPlusMin_1</td>
+<td class="address-2"><span id="6327"></span>6327</td>
+<td class="instruction">LD HL,$630B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="632A"></span>632A</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">|dX| &lt; |dY|?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="632B"></span>632B</td>
+<td class="instruction">JR C,<a href="25356.html#6331">Distance2MaxPlusMin_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="632D"></span>632D</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1">2*|dX| + |dY|</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="632F"></span>632F</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6330"></span>6330</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Distance2MaxPlusMin_2</td>
+<td class="address-2"><span id="6331"></span>6331</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">|dX| + 2*|dY|</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6332"></span>6332</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6333"></span>6333</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25351.html">6307</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#630C">Map</a></td>
+<td class="next">
+Next: <a href="25396.html">6334</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 874C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34611.html">8733</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#874C">Map</a></td>
+<td class="next">
+Next: <a href="34661.html">8765</a>
+</td>
+</tr>
+</table>
+<div class="description">874C: ClearMenuArea</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="24956.html">PlayRound</a>, <a href="37174.html">DropObject</a>, <a href="37378.html">TrySpend_B_ActionPoints_NZ_success</a>, <a href="37740.html">HasFreeSlot_NZ</a>, <a href="37965.html">PickupObject</a>, <a href="38483.html">SelectedUnitMenuKeyboardHandler</a>, <a href="38746.html">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B</a>, <a href="39382.html">NoAmmoLeft</a>, <a href="40370.html">LoadWeapon</a>, <a href="41132.html">DeclareOpportunityFire</a>, <a href="42086.html">LA466</a> and <a href="42321.html">LA551</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ClearMenuArea</td>
+<td class="address-2"><span id="874C"></span>874C</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="874D"></span>874D</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="874E"></span>874E</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="874F"></span>874F</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8750"></span>8750</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">Black on black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8752"></span>8752</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8755"></span>8755</td>
+<td class="instruction">LD HL,$1800</td>
+<td class="comment-1" rowspan="1">X=24,Y=0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8758"></span>8758</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="875B"></span>875B</td>
+<td class="instruction">LD A,$36</td>
+<td class="comment-1" rowspan="1">Clear menu area</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="875D"></span>875D</td>
+<td class="instruction">CALL <a href="34852.html">ShowMapItemName_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8760"></span>8760</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8761"></span>8761</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8762"></span>8762</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8763"></span>8763</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8764"></span>8764</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34611.html">8733</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#874C">Map</a></td>
+<td class="next">
+Next: <a href="34661.html">8765</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

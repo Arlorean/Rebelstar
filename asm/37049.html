@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 90B9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37048.html">90B8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#90B9">Map</a></td>
+<td class="next">
+Next: <a href="37116.html">90FC</a>
+</td>
+</tr>
+</table>
+<div class="description">90B9: FindTopObjectOfPile</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+$90B8 = the object in the $8BAE list with the highest display priority (object +$0A); this is the element shown on the map square.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindTopObjectOfPile</td>
+<td class="address-2"><span id="90B9"></span>90B9</td>
+<td class="instruction">LD HL,$8BAE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90BC"></span>90BC</td>
+<td class="instruction">LD ($82C0),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90BF"></span>90BF</td>
+<td class="instruction">LD A,($8BAE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90C2"></span>90C2</td>
+<td class="instruction">LD ($90B8),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90C5"></span>90C5</td>
+<td class="instruction">LD B,$0A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FindTopObjectOfPile_0</td>
+<td class="address-2"><span id="90C7"></span>90C7</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90C8"></span>90C8</td>
+<td class="instruction">LD HL,($82C0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90CB"></span>90CB</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90CC"></span>90CC</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90CD"></span>90CD</td>
+<td class="instruction">JR Z,<a href="37049.html#90E7">FindTopObjectOfPile_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90CF"></span>90CF</td>
+<td class="instruction">CALL <a href="34811.html">GetStatsForWeapon_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90D2"></span>90D2</td>
+<td class="instruction">LD A,(IX+$0A)</td>
+<td class="comment-1" rowspan="1">object +$0A priority</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90D5"></span>90D5</td>
+<td class="instruction">LD ($8F16),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90D8"></span>90D8</td>
+<td class="instruction">LD A,($90B8)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90DB"></span>90DB</td>
+<td class="instruction">CALL <a href="34811.html">GetStatsForWeapon_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90DE"></span>90DE</td>
+<td class="instruction">LD A,(IX+$0A)</td>
+<td class="comment-1" rowspan="1">object +$0A priority</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90E1"></span>90E1</td>
+<td class="instruction">LD HL,$8F16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90E4"></span>90E4</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90E5"></span>90E5</td>
+<td class="instruction">JR C,<a href="37049.html#90F3">FindTopObjectOfPile_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FindTopObjectOfPile_1</td>
+<td class="address-2"><span id="90E7"></span>90E7</td>
+<td class="instruction">LD HL,($82C0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90EA"></span>90EA</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90EB"></span>90EB</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90EC"></span>90EC</td>
+<td class="instruction">LD ($82C0),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90EF"></span>90EF</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90F0"></span>90F0</td>
+<td class="instruction">DJNZ <a href="37049.html#90C7">FindTopObjectOfPile_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90F2"></span>90F2</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FindTopObjectOfPile_2</td>
+<td class="address-2"><span id="90F3"></span>90F3</td>
+<td class="instruction">LD HL,($82C0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90F6"></span>90F6</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90F7"></span>90F7</td>
+<td class="instruction">LD ($90B8),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90FA"></span>90FA</td>
+<td class="instruction">JR <a href="37049.html#90E7">FindTopObjectOfPile_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37048.html">90B8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#90B9">Map</a></td>
+<td class="next">
+Next: <a href="37116.html">90FC</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

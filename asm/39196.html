@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 991C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39100.html">98BC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#991C">Map</a></td>
+<td class="next">
+Next: <a href="39330.html">99A2</a>
+</td>
+</tr>
+</table>
+<div class="description">991C: FireMode</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="38483.html">SelectedUnitMenuKeyboardHandler</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FireMode</td>
+<td class="address-2"><span id="991C"></span>991C</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9920"></span>9920</td>
+<td class="instruction">LD A,(IX+$10)</td>
+<td class="comment-1" rowspan="1">A=Weapon Skill</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9923"></span>9923</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9925"></span>9925</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if weapon skill is 255 (Seen on enemy robots)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9926"></span>9926</td>
+<td class="instruction">LD A,(IX+$13)</td>
+<td class="comment-1" rowspan="1">A=Current object in use</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9929"></span>9929</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="992A"></span>992A</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if no object in use</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="992B"></span>992B</td>
+<td class="instruction">CALL <a href="34811.html">GetStatsForWeapon_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="992E"></span>992E</td>
+<td class="instruction">LD ($8108),IX</td>
+<td class="comment-1" rowspan="1">Store selected weapon stats pointer in memory</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9932"></span>9932</td>
+<td class="instruction">BIT 0,(IX+$00)</td>
+<td class="comment-1" rowspan="1">Is selected object a weapon? (Includes Light Sabre)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9936"></span>9936</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9937"></span>9937</td>
+<td class="instruction">BIT 1,(IX+$00)</td>
+<td class="comment-1" rowspan="1">Is selected object a range weapon? (Excludes Light Sabre)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="993B"></span>993B</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="993C"></span>993C</td>
+<td class="instruction">CALL <a href="39100.html">SetFireModeCursorCircle</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="993F"></span>993F</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1">Draw Fire Mode View of the map (where relevant to LOS) and units (as circles)</td>
+</tr>
+<tr>
+<td class="asm-label">FireModeMenuLoop</td>
+<td class="address-2"><span id="9942"></span>9942</td>
+<td class="instruction">CALL <a href="33087.html">DrawFireModeMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FireModeScanKeyboard</td>
+<td class="address-2"><span id="9945"></span>9945</td>
+<td class="instruction">CALL <a href="34024.html">ScanKeyboard</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9948"></span>9948</td>
+<td class="instruction">CALL $028E</td>
+<td class="comment-1" rowspan="1">Keycode returned in E?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="994B"></span>994B</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=Key code of key pressed</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="994C"></span>994C</td>
+<td class="instruction">CP $1C</td>
+<td class="comment-1" rowspan="1">Is Key '2' Pressed? - Snap Shot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="994E"></span>994E</td>
+<td class="instruction">JR Z,<a href="39196.html#9968">SnapShot</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9950"></span>9950</td>
+<td class="instruction">CP $24</td>
+<td class="comment-1" rowspan="1">Is Key '1' Pressed? - Aimed Shot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9952"></span>9952</td>
+<td class="instruction">JR Z,<a href="39196.html#9963">AimedShot</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9954"></span>9954</td>
+<td class="instruction">CP $0A</td>
+<td class="comment-1" rowspan="1">Is Key 'U' Pressed? - Opportunity Fire</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9956"></span>9956</td>
+<td class="instruction">JR Z,<a href="39196.html#9998">OpportunityFire</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9958"></span>9958</td>
+<td class="instruction">CP $12</td>
+<td class="comment-1" rowspan="1">Is Key 'I' Pressed? - Info</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="995A"></span>995A</td>
+<td class="instruction">CALL Z,<a href="42050.html">FireModeUnitInfo</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="995D"></span>995D</td>
+<td class="instruction">CP $11</td>
+<td class="comment-1" rowspan="1">Is Key 'K' Pressed? - Cancel Fire Mode</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="995F"></span>995F</td>
+<td class="instruction">JR Z,<a href="39196.html#996D">CancelFireMode</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9961"></span>9961</td>
+<td class="instruction">JR <a href="39196.html#9945">FireModeScanKeyboard</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AimedShot</td>
+<td class="address-2"><span id="9963"></span>9963</td>
+<td class="instruction">CALL <a href="39330.html">ExecuteAimedShot</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9966"></span>9966</td>
+<td class="instruction">JR <a href="39196.html#9942">FireModeMenuLoop</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">SnapShot</td>
+<td class="address-2"><span id="9968"></span>9968</td>
+<td class="instruction">CALL <a href="39348.html">ExecuteSnapShot</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="996B"></span>996B</td>
+<td class="instruction">JR <a href="39196.html#9942">FireModeMenuLoop</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CancelFireMode</td>
+<td class="address-2"><span id="996D"></span>996D</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="996F"></span>996F</td>
+<td class="instruction">LD ($80FF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9972"></span>9972</td>
+<td class="instruction">LD A,$0A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9974"></span>9974</td>
+<td class="instruction">LD ($863E),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9977"></span>9977</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9979"></span>9979</td>
+<td class="instruction">LD ($863F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="997C"></span>997C</td>
+<td class="instruction">LD HL,($8102)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="997F"></span>997F</td>
+<td class="instruction">LD ($82B8),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9982"></span>9982</td>
+<td class="instruction">LD HL,($8106)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9985"></span>9985</td>
+<td class="instruction">LD ($84DE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9988"></span>9988</td>
+<td class="instruction">LD HL,$D2F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="998B"></span>998B</td>
+<td class="instruction">LD ($779A),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="998E"></span>998E</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9991"></span>9991</td>
+<td class="instruction">CALL <a href="36390.html">ShowSelectedUnitMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9994"></span>9994</td>
+<td class="instruction">CALL <a href="31155.html">WaitForNoKeysToBePressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9997"></span>9997</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">OpportunityFire</td>
+<td class="address-2"><span id="9998"></span>9998</td>
+<td class="instruction">CALL <a href="33426.html">IfFiringAtSelfSet_Z</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="999B"></span>999B</td>
+<td class="instruction">JR Z,<a href="39196.html#9945">FireModeScanKeyboard</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="999D"></span>999D</td>
+<td class="instruction">CALL <a href="41132.html">DeclareOpportunityFire</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99A0"></span>99A0</td>
+<td class="instruction">JR <a href="39196.html#996D">CancelFireMode</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39100.html">98BC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#991C">Map</a></td>
+<td class="next">
+Next: <a href="39330.html">99A2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

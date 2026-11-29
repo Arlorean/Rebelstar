@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 813F</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33086.html">813E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#813F">Map</a></td>
+<td class="next">
+Next: <a href="33257.html">81E9</a>
+</td>
+</tr>
+</table>
+<div class="description">813F: DrawFireModeMenu</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Show the fire mode menu and compute: chance to hit = weapon +$03 + skill * weapon +$04; aimed shot AP = APmax*8/(weapon +$06); snap shot AP = APmax*8/(weapon +$07).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFireModeMenu</td>
+<td class="address-2"><span id="813F"></span>813F</td>
+<td class="instruction">LD A,$44</td>
+<td class="comment-1" rowspan="1">Green on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8141"></span>8141</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8144"></span>8144</td>
+<td class="instruction">LD HL,$1800</td>
+<td class="comment-1" rowspan="1">X=18,Y=0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8147"></span>8147</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="814A"></span>814A</td>
+<td class="instruction">LD A,$22</td>
+<td class="comment-1" rowspan="1">Show message 22h (34)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="814C"></span>814C</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="814F"></span>814F</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1">Cyan on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8151"></span>8151</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8154"></span>8154</td>
+<td class="instruction">LD A,$23</td>
+<td class="comment-1" rowspan="1">1=AIMED SHOT,,2=SNAP SHOT,,U=OPPORTUNITY FIRE,K=CANCEL,I=INFO</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8156"></span>8156</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8159"></span>8159</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="1">White on black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="815B"></span>815B</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="815E"></span>815E</td>
+<td class="instruction">LD HL,$180F</td>
+<td class="comment-1" rowspan="1">X=18h(24),Y=0Fh(15)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8161"></span>8161</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8164"></span>8164</td>
+<td class="instruction">LD A,$24</td>
+<td class="comment-1" rowspan="1">Cost=,,,Cost=</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8166"></span>8166</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8169"></span>8169</td>
+<td class="instruction">LD A,$46</td>
+<td class="comment-1" rowspan="1">Yellow on black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="816B"></span>816B</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="816E"></span>816E</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8172"></span>8172</td>
+<td class="instruction">LD A,(IX+$13)</td>
+<td class="comment-1" rowspan="1">Current Object in use</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8175"></span>8175</td>
+<td class="instruction">LD HL,$1800</td>
+<td class="comment-1" rowspan="1">X=24,Y=0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8178"></span>8178</td>
+<td class="instruction">CALL <a href="34767.html">DisplayMapElementName_A_Pos_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="817B"></span>817B</td>
+<td class="instruction">LD B,(IX+$10)</td>
+<td class="comment-1" rowspan="1">Weapon Skill</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="817E"></span>817E</td>
+<td class="instruction">LD IX,($8108)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8182"></span>8182</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">A=0 (%Chance To Hit)</td>
+</tr>
+<tr>
+<td class="asm-label">DrawFireModeMenu_0</td>
+<td class="address-2"><span id="8184"></span>8184</td>
+<td class="instruction">ADD A,(IX+$04)</td>
+<td class="comment-1" rowspan="1">Weapon Skill %Chance To Hit Multiplier</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8187"></span>8187</td>
+<td class="instruction">DJNZ <a href="33087.html#8184">DrawFireModeMenu_0</a></td>
+<td class="comment-1" rowspan="1">A=WeaponSkill*WeaponStat(IX+04h)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8189"></span>8189</td>
+<td class="instruction">ADD A,(IX+$03)</td>
+<td class="comment-1" rowspan="1">Base Weapon %Chance To Hit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="818C"></span>818C</td>
+<td class="instruction">LD ($813C),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="818F"></span>818F</td>
+<td class="instruction">LD HL,$1804</td>
+<td class="comment-1" rowspan="1">X=24,Y=4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8192"></span>8192</td>
+<td class="instruction">LD ($82BC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8195"></span>8195</td>
+<td class="instruction">CALL <a href="36282.html">DrawNumberStoredIn_A</a></td>
+<td class="comment-1" rowspan="1">Draw %Chance to hit to screen</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8198"></span>8198</td>
+<td class="instruction">LD B,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Action Points for Aimed Shot Factor (Photon=32, Light Sabre=0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="819B"></span>819B</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="819F"></span>819F</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Selected Unit Action Points Max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81A2"></span>81A2</td>
+<td class="instruction">CALL <a href="31370.html">Calculate_Ax8_div_B_Returns_C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81A5"></span>81A5</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=Action Points for Aimed Shot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81A6"></span>81A6</td>
+<td class="instruction">LD ($813D),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81A9"></span>81A9</td>
+<td class="instruction">LD HL,$1D0F</td>
+<td class="comment-1" rowspan="1">X=29,Y=15</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81AC"></span>81AC</td>
+<td class="instruction">LD ($82BC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81AF"></span>81AF</td>
+<td class="instruction">CALL <a href="36282.html">DrawNumberStoredIn_A</a></td>
+<td class="comment-1" rowspan="1">Draw action points for aimed shot to screen</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81B2"></span>81B2</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Action Points Max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81B5"></span>81B5</td>
+<td class="instruction">LD IX,($8108)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81B9"></span>81B9</td>
+<td class="instruction">LD B,(IX+$07)</td>
+<td class="comment-1" rowspan="1">Action Points for Snap Shot Factor</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81BC"></span>81BC</td>
+<td class="instruction">CALL <a href="31370.html">Calculate_Ax8_div_B_Returns_C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81BF"></span>81BF</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Action Points for Snap Shot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81C0"></span>81C0</td>
+<td class="instruction">LD ($813E),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81C3"></span>81C3</td>
+<td class="instruction">LD HL,$1D12</td>
+<td class="comment-1" rowspan="1">X=29,Y=18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81C6"></span>81C6</td>
+<td class="instruction">LD ($82BC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81C9"></span>81C9</td>
+<td class="instruction">CALL <a href="36282.html">DrawNumberStoredIn_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81CC"></span>81CC</td>
+<td class="instruction">LD HL,$1806</td>
+<td class="comment-1" rowspan="1">X=24,Y=6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81CF"></span>81CF</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81D3"></span>81D3</td>
+<td class="instruction">LD ($82BC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81D6"></span>81D6</td>
+<td class="instruction">LD A,(IX+$01)</td>
+<td class="comment-1" rowspan="1">A=Ammo Count for current object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81D9"></span>81D9</td>
+<td class="instruction">CALL <a href="36282.html">DrawNumberStoredIn_A</a></td>
+<td class="comment-1" rowspan="1">Draw ammo count to screen</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81DC"></span>81DC</td>
+<td class="instruction">LD HL,$1809</td>
+<td class="comment-1" rowspan="1">X=24,Y=9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81DF"></span>81DF</td>
+<td class="instruction">LD ($82BC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81E2"></span>81E2</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1">Action Points Remaining</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81E5"></span>81E5</td>
+<td class="instruction">CALL <a href="36282.html">DrawNumberStoredIn_A</a></td>
+<td class="comment-1" rowspan="1">Draw action points left to screen</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81E8"></span>81E8</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33086.html">813E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#813F">Map</a></td>
+<td class="next">
+Next: <a href="33257.html">81E9</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

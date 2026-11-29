@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at A75B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42841.html">A759</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A75B">Map</a></td>
+<td class="next">
+Next: <a href="42923.html">A7AB</a>
+</td>
+</tr>
+</table>
+<div class="description">A75B: PlaySoundForFireLinePixel</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+This is called for each pixel in the fire line
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="A75B"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/fire_line.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/fire_line.wav">link to the audio</a> instead.</p>
+</audio>  Sixty pixels of a fire line, as a shot sounds while it travels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlaySoundForFireLinePixel</td>
+<td class="address-2"><span id="A75B"></span>A75B</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1">Initialize FireLineSoundCounter to 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A75E"></span>A75E</td>
+<td class="instruction">LD ($A759),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FireSoundLoop1</td>
+<td class="address-2"><span id="A761"></span>A761</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A763"></span>A763</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1">Make a sound</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A765"></span>A765</td>
+<td class="instruction">LD A,($A758)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A768"></span>A768</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FireSoundPauseLoop1</td>
+<td class="address-2"><span id="A769"></span>A769</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A76A"></span>A76A</td>
+<td class="instruction">DJNZ <a href="42843.html#A769">FireSoundPauseLoop1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A76C"></span>A76C</td>
+<td class="instruction">LD A,($A758)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A76F"></span>A76F</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A771"></span>A771</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A772"></span>A772</td>
+<td class="instruction">LD HL,($A759)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A775"></span>A775</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A776"></span>A776</td>
+<td class="instruction">LD ($A759),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A779"></span>A779</td>
+<td class="instruction">LD DE,$0082</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A77C"></span>A77C</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A77D"></span>A77D</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A77F"></span>A77F</td>
+<td class="instruction">JR NC,<a href="42843.html#A79C">FireSoundLoopCompletion</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A781"></span>A781</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A783"></span>A783</td>
+<td class="instruction">OUT ($FE),A</td>
+<td class="comment-1" rowspan="1">Make a sound</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A785"></span>A785</td>
+<td class="instruction">LD A,($A758)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A788"></span>A788</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FireSoundPauseLoop2</td>
+<td class="address-2"><span id="A789"></span>A789</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A78A"></span>A78A</td>
+<td class="instruction">DJNZ <a href="42843.html#A789">FireSoundPauseLoop2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A78C"></span>A78C</td>
+<td class="instruction">LD HL,$A758</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A78F"></span>A78F</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A790"></span>A790</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A791"></span>A791</td>
+<td class="instruction">CP $84</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A793"></span>A793</td>
+<td class="instruction">JR NZ,<a href="42843.html#A761">FireSoundLoop1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A795"></span>A795</td>
+<td class="instruction">LD A,$83</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A797"></span>A797</td>
+<td class="instruction">LD ($A758),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A79A"></span>A79A</td>
+<td class="instruction">JR <a href="42843.html#A761">FireSoundLoop1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FireSoundLoopCompletion</td>
+<td class="address-2"><span id="A79C"></span>A79C</td>
+<td class="instruction">LD A,($A758)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A79F"></span>A79F</td>
+<td class="instruction">CP $83</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A7A1"></span>A7A1</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A7A2"></span>A7A2</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FireSoundPauseLoop3</td>
+<td class="address-2"><span id="A7A4"></span>A7A4</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A7A5"></span>A7A5</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A7A6"></span>A7A6</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A7A7"></span>A7A7</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A7A8"></span>A7A8</td>
+<td class="instruction">DJNZ <a href="42843.html#A7A4">FireSoundPauseLoop3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A7AA"></span>A7AA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42841.html">A759</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A75B">Map</a></td>
+<td class="next">
+Next: <a href="42923.html">A7AB</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

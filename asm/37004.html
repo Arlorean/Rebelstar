@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 908C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36939.html">904B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#908C">Map</a></td>
+<td class="next">
+Next: <a href="37048.html">90B8</a>
+</td>
+</tr>
+</table>
+<div class="description">908C: Routine at $908C</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="31394.html">ApplyWeaponDamageToHitUnit_A</a> and <a href="37174.html">DropObject</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">L908C</td>
+<td class="address-2"><span id="908C"></span>908C</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9090"></span>9090</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9093"></span>9093</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9094"></span>9094</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Is the target map position a unit?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9096"></span>9096</td>
+<td class="instruction">JR C,<a href="37004.html#90A6">GetNonUnitFireTarget</a></td>
+<td class="comment-1" rowspan="1">If it's not a unit jump ahead</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9098"></span>9098</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1">A=Unit hit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="909B"></span>909B</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Get cached map cell under unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="909E"></span>909E</td>
+<td class="instruction">CP $92</td>
+<td class="comment-1" rowspan="1">Check for destructible scenery (?)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90A0"></span>90A0</td>
+<td class="instruction">JR NC,<a href="37004.html#90AE">L908C_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90A2"></span>90A2</td>
+<td class="instruction">LD ($8BDF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90A5"></span>90A5</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">GetNonUnitFireTarget</td>
+<td class="address-2"><span id="90A6"></span>90A6</td>
+<td class="instruction">CP $92</td>
+<td class="comment-1" rowspan="1">Check for destructible scenery (?)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90A8"></span>90A8</td>
+<td class="instruction">JR NC,<a href="37004.html#90AE">L908C_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90AA"></span>90AA</td>
+<td class="instruction">LD ($8BDF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90AD"></span>90AD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">L908C_0</td>
+<td class="address-2"><span id="90AE"></span>90AE</td>
+<td class="instruction">CALL <a href="35811.html">GatherObjectsOnSquare</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90B1"></span>90B1</td>
+<td class="instruction">LD A,($8BAD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90B4"></span>90B4</td>
+<td class="instruction">LD ($8BDF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90B7"></span>90B7</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36939.html">904B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#908C">Map</a></td>
+<td class="next">
+Next: <a href="37048.html">90B8</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

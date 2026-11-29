@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 87CF</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34662.html">8766</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#87CF">Map</a></td>
+<td class="next">
+Next: <a href="34782.html">87DE</a>
+</td>
+</tr>
+</table>
+<div class="description">87CF: DisplayMapElementName_A_Pos_HL</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="33087.html">DrawFireModeMenu</a>, <a href="34662.html">DrawMapCellDescriptionText</a>, <a href="36390.html">ShowSelectedUnitMenu</a>, <a href="36635.html">ChangeObject</a>, <a href="37517.html">ShowPickupList</a> and <a href="42086.html">LA466</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DisplayMapElementName_A_Pos_HL</td>
+<td class="address-2"><span id="87CF"></span>87CF</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87D2"></span>87D2</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87D4"></span>87D4</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=MapElementId (154=PHOTON, 61=AIRLOCK DOOR)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87D5"></span>87D5</td>
+<td class="instruction">LD HL,$AF4C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87D8"></span>87D8</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87D9"></span>87D9</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87DA"></span>87DA</td>
+<td class="instruction">CALL <a href="34852.html">ShowMapItemName_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87DD"></span>87DD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34662.html">8766</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#87CF">Map</a></td>
+<td class="next">
+Next: <a href="34782.html">87DE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

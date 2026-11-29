@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8688</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34404.html">8664</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8688">Map</a></td>
+<td class="next">
+Next: <a href="34471.html">86A7</a>
+</td>
+</tr>
+</table>
+<div class="description">8688: MoveSelectedUnitCursorNorth</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+'W' key pressed
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveSelectedUnitCursorNorth</td>
+<td class="address-2"><span id="8688"></span>8688</td>
+<td class="instruction">LD HL,($84DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="868B"></span>868B</td>
+<td class="instruction">LD A,($863F)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="868E"></span>868E</td>
+<td class="instruction">CP L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="868F"></span>868F</td>
+<td class="instruction">JR NZ,<a href="34440.html#86A2">MoveSelectedUnitCursorNorth_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8691"></span>8691</td>
+<td class="instruction">LD HL,($82B8)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8694"></span>8694</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8696"></span>8696</td>
+<td class="instruction">CP L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8697"></span>8697</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8698"></span>8698</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8699"></span>8699</td>
+<td class="instruction">LD ($82B8),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="869C"></span>869C</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="869E"></span>869E</td>
+<td class="instruction">LD ($863D),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86A1"></span>86A1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">MoveSelectedUnitCursorNorth_0</td>
+<td class="address-2"><span id="86A2"></span>86A2</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="1">Subtract 1 from Y cursor position</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86A3"></span>86A3</td>
+<td class="instruction">LD ($84DE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86A6"></span>86A6</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34404.html">8664</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8688">Map</a></td>
+<td class="next">
+Next: <a href="34471.html">86A7</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

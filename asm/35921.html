@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8C51</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35811.html">8BE3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8C51">Map</a></td>
+<td class="next">
+Next: <a href="35933.html">8C5D</a>
+</td>
+</tr>
+</table>
+<div class="description">8C51: UpdateSelectedUnitXYPosition</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="33345.html">GetMapCellHitAddressInto_HL</a>, <a href="35811.html">GatherObjectsOnSquare</a>, <a href="36121.html">UpdateViewStartPositionXY</a>, <a href="36194.html">CancelLastMoveAsUnitUnderneathWhenExitingMenu</a>, <a href="36259.html">StoreSelectedUnitLastXYpositionAndActionPoints</a>, <a href="38483.html">SelectedUnitMenuKeyboardHandler</a>, <a href="41374.html">CheckOpportunityFire</a>, <a href="42066.html">LA452</a> and <a href="42076.html">ShowUnitInfo</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateSelectedUnitXYPosition</td>
+<td class="address-2"><span id="8C51"></span>8C51</td>
+<td class="instruction">LD DE,($84DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C55"></span>8C55</td>
+<td class="instruction">LD HL,($82B8)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C58"></span>8C58</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add view map XY positions to get overall unit position</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C59"></span>8C59</td>
+<td class="instruction">LD ($8BDC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C5C"></span>8C5C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35811.html">8BE3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8C51">Map</a></td>
+<td class="next">
+Next: <a href="35933.html">8C5D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

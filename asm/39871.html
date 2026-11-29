@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 9BBF</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39711.html">9B1F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9BBF">Map</a></td>
+<td class="next">
+Next: <a href="39974.html">9C26</a>
+</td>
+</tr>
+</table>
+<div class="description">9BBF: ShotHitUnit</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="39711.html">ShotOnTarget</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShotHitUnit</td>
+<td class="address-2"><span id="9BBF"></span>9BBF</td>
+<td class="instruction">LD ($7A9C),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BC2"></span>9BC2</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BC5"></span>9BC5</td>
+<td class="instruction">LD IY,($8108)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BC9"></span>9BC9</td>
+<td class="instruction">LD A,(IY+$0C)</td>
+<td class="comment-1" rowspan="1">Weapon Type (2=LaserGun,...,9=Light Sabre,10=Photon)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BCC"></span>9BCC</td>
+<td class="instruction">LD B,(IX+$0E)</td>
+<td class="comment-1" rowspan="1">Unit Type (0=Human, 1=Robot)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BCF"></span>9BCF</td>
+<td class="instruction">CALL <a href="31354.html">LookupWeaponTypeVsUnitTypeMaxDamage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BD2"></span>9BD2</td>
+<td class="instruction">LD HL,$810A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BD5"></span>9BD5</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">Subtract damage lost through distance bullet travelled</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BD6"></span>9BD6</td>
+<td class="instruction">JR C,<a href="39871.html#9BDB">NoDamage</a></td>
+<td class="comment-1" rowspan="1">Jump ahead if damage reduced to less than zero</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BD8"></span>9BD8</td>
+<td class="instruction">CALL <a href="31394.html">ApplyWeaponDamageToHitUnit_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9BDB"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="39711.html">ShotOnTarget</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">NoDamage</td>
+<td class="address-2"><span id="9BDB"></span>9BDB</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BDE"></span>9BDE</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">PostDamagePauseLoop</td>
+<td class="address-2"><span id="9BE0"></span>9BE0</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BE3"></span>9BE3</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BE6"></span>9BE6</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BE9"></span>9BE9</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BEC"></span>9BEC</td>
+<td class="instruction">DJNZ <a href="39871.html#9BE0">PostDamagePauseLoop</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BEE"></span>9BEE</td>
+<td class="instruction">LD A,($9201)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BF1"></span>9BF1</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BF5"></span>9BF5</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1">Action points for the shot are only taken now (TrySpend only checked them)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BF8"></span>9BF8</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BFA"></span>9BFA</td>
+<td class="instruction">LD ($8089),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BFD"></span>9BFD</td>
+<td class="instruction">LD A,($9C26)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C00"></span>9C00</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C01"></span>9C01</td>
+<td class="instruction">JR NZ,<a href="39871.html#9C1C">StillExecutingShot</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C03"></span>9C03</td>
+<td class="instruction">LD HL,($810D)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C06"></span>9C06</td>
+<td class="instruction">LD ($84DE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C09"></span>9C09</td>
+<td class="instruction">LD HL,($810B)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C0C"></span>9C0C</td>
+<td class="instruction">LD ($82B8),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C0F"></span>9C0F</td>
+<td class="instruction">LD HL,$D5F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C12"></span>9C12</td>
+<td class="instruction">LD ($779A),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C15"></span>9C15</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C18"></span>9C18</td>
+<td class="instruction">CALL <a href="33087.html">DrawFireModeMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C1B"></span>9C1B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">StillExecutingShot</td>
+<td class="address-2"><span id="9C1C"></span>9C1C</td>
+<td class="instruction">LD HL,$D5F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C1F"></span>9C1F</td>
+<td class="instruction">LD ($779A),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C22"></span>9C22</td>
+<td class="instruction">CALL <a href="33087.html">DrawFireModeMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9C25"></span>9C25</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39711.html">9B1F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9BBF">Map</a></td>
+<td class="next">
+Next: <a href="39974.html">9C26</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

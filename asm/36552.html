@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8EC8</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36390.html">8E26</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8EC8">Map</a></td>
+<td class="next">
+Next: <a href="36612.html">8F04</a>
+</td>
+</tr>
+</table>
+<div class="description">8EC8: DisplayActionPoints</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="26258.html">AIStepTowards</a>, <a href="36194.html">CancelLastMoveAsUnitUnderneathWhenExitingMenu</a>, <a href="36390.html">ShowSelectedUnitMenu</a> and <a href="38483.html">SelectedUnitMenuKeyboardHandler</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DisplayActionPoints</td>
+<td class="address-2"><span id="8EC8"></span>8EC8</td>
+<td class="instruction">LD HL,$BF30</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ECB"></span>8ECB</td>
+<td class="instruction">LD ($5C36),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ECE"></span>8ECE</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ED2"></span>8ED2</td>
+<td class="instruction">LD A,$47</td>
+<td class="comment-1" rowspan="1">White on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ED4"></span>8ED4</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ED7"></span>8ED7</td>
+<td class="instruction">LD HL,$1808</td>
+<td class="comment-1" rowspan="1">X=24,Y=8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EDA"></span>8EDA</td>
+<td class="instruction">LD ($82BC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EDD"></span>8EDD</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1">Action Points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EE0"></span>8EE0</td>
+<td class="instruction">CALL <a href="36282.html">DrawNumberStoredIn_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EE3"></span>8EE3</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Cached Map Cell Under Unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EE6"></span>8EE6</td>
+<td class="instruction">CP $92</td>
+<td class="comment-1" rowspan="1">Is the map cell id under the unit less than 146?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EE8"></span>8EE8</td>
+<td class="instruction">JR C,<a href="36552.html#8EF0">DisplayProtec</a></td>
+<td class="comment-1" rowspan="1">If the cached map cell under the unit is less than 146 then jump ahead</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EEA"></span>8EEA</td>
+<td class="instruction">CALL <a href="35811.html">GatherObjectsOnSquare</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EED"></span>8EED</td>
+<td class="instruction">LD A,($8BAD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DisplayProtec</td>
+<td class="address-2"><span id="8EF0"></span>8EF0</td>
+<td class="instruction">CALL <a href="34828.html">GetMapCellStatsFrom_A_Into_IY</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EF3"></span>8EF3</td>
+<td class="instruction">LD HL,$180A</td>
+<td class="comment-1" rowspan="1">X=24,Y=10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EF6"></span>8EF6</td>
+<td class="instruction">LD ($82BC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EF9"></span>8EF9</td>
+<td class="instruction">LD A,(IY+$07)</td>
+<td class="comment-1" rowspan="1">Map Cell Protec(tion) Value</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EFC"></span>8EFC</td>
+<td class="instruction">CALL <a href="36282.html">DrawNumberStoredIn_A</a></td>
+<td class="comment-1" rowspan="1">Display Protec(tion) value provided by map cell</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EFF"></span>8EFF</td>
+<td class="instruction">LD IY,$0000</td>
+<td class="comment-1" rowspan="1">Reset IY to 0000h</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8F03"></span>8F03</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36390.html">8E26</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8EC8">Map</a></td>
+<td class="next">
+Next: <a href="36612.html">8F04</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

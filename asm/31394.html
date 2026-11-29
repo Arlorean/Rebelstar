@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 7AA2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31393.html">7AA1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7AA2">Map</a></td>
+<td class="next">
+Next: <a href="31741.html">7BFD</a>
+</td>
+</tr>
+</table>
+<div class="description">7AA2: ApplyWeaponDamageToHitUnit_A</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Apply a hit to unit UnitHitByShot. Damage = rand(A+1) + rand(A+1); minus the target's armour (+$0D); minus the protection (+$07) of the map cell the target stands on; clamped to remaining constitution (+$09). A surviving target loses 16 morale per whole eighth of its maximum constitution lost. A killed target is replaced on the map by the cell it stood on, drops its objects, and the killer's team scores the victim's points value (+$02): the killer gains that much morale and every unit gains points/4 morale, or loses points/4 if it is on the victim's team.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Maximum damage (from <a href="31354.html">LookupWeaponTypeVsUnitTypeMaxDamage_A</a>, less any range reduction)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ApplyWeaponDamageToHitUnit_A</td>
+<td class="address-2"><span id="7AA2"></span>7AA2</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AA3"></span>7AA3</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if weapon damage is zero</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AA4"></span>7AA4</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Get random number up to, and including, the max value from the table</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AA5"></span>7AA5</td>
+<td class="instruction">LD ($7A47),A</td>
+<td class="comment-1" rowspan="1">Store random number max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AA8"></span>7AA8</td>
+<td class="instruction">CALL <a href="31304.html">GetRandomNumberIn_A</a></td>
+<td class="comment-1" rowspan="1">Random number from [0-MaxWeaponDamage] inclusive</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AAB"></span>7AAB</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Random number from [0-MaxWeaponDamage] inclusive</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AAC"></span>7AAC</td>
+<td class="instruction">CALL <a href="31304.html">GetRandomNumberIn_A</a></td>
+<td class="comment-1" rowspan="1">Random number from [0-MaxWeaponDamage] inclusive</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AAF"></span>7AAF</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">A=sum of 2 random numbers from [0-MaxWeaponDamage]</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AB0"></span>7AB0</td>
+<td class="instruction">LD ($7AA1),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AB3"></span>7AB3</td>
+<td class="instruction">LD A,($7A9C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AB6"></span>7AB6</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AB9"></span>7AB9</td>
+<td class="instruction">LD ($7A9D),IX</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ABD"></span>7ABD</td>
+<td class="instruction">LD A,($7AA1)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AC0"></span>7AC0</td>
+<td class="instruction">SUB (IX+$0D)</td>
+<td class="comment-1" rowspan="1">Reduce damage by unit Armour stat, e.g. 12 for a combat droid</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AC3"></span>7AC3</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Return if armour reduced damage to less than zero</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AC4"></span>7AC4</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if armour reduced damage to zero</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AC5"></span>7AC5</td>
+<td class="instruction">LD ($7AA1),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AC8"></span>7AC8</td>
+<td class="instruction">CALL <a href="37004.html">L908C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ACB"></span>7ACB</td>
+<td class="instruction">LD A,($8BDF)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ACE"></span>7ACE</td>
+<td class="instruction">CALL <a href="34828.html">GetMapCellStatsFrom_A_Into_IY</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AD1"></span>7AD1</td>
+<td class="instruction">LD A,($7AA1)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AD4"></span>7AD4</td>
+<td class="instruction">SUB (IY+$07)</td>
+<td class="comment-1" rowspan="1">Protection from map cell?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AD7"></span>7AD7</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Return if cell protection reduced damage to less than zero</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AD8"></span>7AD8</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if cell protection reduced damage to zero</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AD9"></span>7AD9</td>
+<td class="instruction">LD ($7AA1),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ADC"></span>7ADC</td>
+<td class="instruction">LD IX,($7A9D)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AE0"></span>7AE0</td>
+<td class="instruction">CP (IX+$09)</td>
+<td class="comment-1" rowspan="1">Compare damage with unit hit's constitution</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AE3"></span>7AE3</td>
+<td class="instruction">JR C,<a href="31394.html#7AE8">ApplyWeaponDamageToHitUnit_A_0</a></td>
+<td class="comment-1" rowspan="1">If still alive, jump forward (constitution&gt;damage ?)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AE5"></span>7AE5</td>
+<td class="instruction">LD A,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Set damage to be equal to remaing constituion, since damage would have reduced it to below zero</td>
+</tr>
+<tr>
+<td class="asm-label">ApplyWeaponDamageToHitUnit_A_0</td>
+<td class="address-2"><span id="7AE8"></span>7AE8</td>
+<td class="instruction">LD ($7AA1),A</td>
+<td class="comment-1" rowspan="1">Update damage to be clamped to no more than the target unit constitution</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AEB"></span>7AEB</td>
+<td class="instruction">CALL <a href="31806.html">ShowDamageAnimationForHitUnit</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AEE"></span>7AEE</td>
+<td class="instruction">LD A,(IX+$09)</td>
+<td class="comment-1" rowspan="1">A=Hit unit consitution</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AF1"></span>7AF1</td>
+<td class="instruction">LD HL,$7AA1</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AF4"></span>7AF4</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">Subtract damage done by shot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AF5"></span>7AF5</td>
+<td class="instruction">LD (IX+$09),A</td>
+<td class="comment-1" rowspan="1">Store new lower consittion value back in character stats</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AF8"></span>7AF8</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the unit's constitution zero now?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AF9"></span>7AF9</td>
+<td class="instruction">JR Z,<a href="31394.html#7B1E">ShotUnitIsDead</a></td>
+<td class="comment-1" rowspan="1">Jump ahead if unit is now dead</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AFB"></span>7AFB</td>
+<td class="instruction">LD A,($7AA1)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7AFE"></span>7AFE</td>
+<td class="instruction">LD B,(IX+$08)</td>
+<td class="comment-1" rowspan="1">Constitution Max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B01"></span>7B01</td>
+<td class="instruction">CALL <a href="31370.html">Calculate_Ax8_div_B_Returns_C</a></td>
+<td class="comment-1" rowspan="1">C=INT((Damage*8)/ConsitutionMax)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B04"></span>7B04</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B05"></span>7B05</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B07"></span>7B07</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B09"></span>7B09</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B0B"></span>7B0B</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1">A=16*INT((Damage*8)/ConstitutionMax)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B0D"></span>7B0D</td>
+<td class="instruction">CP (IX+$0C)</td>
+<td class="comment-1" rowspan="1">Is A &lt; Morale ?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B10"></span>7B10</td>
+<td class="instruction">JR C,<a href="31394.html#7B15">LowerMorale</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B12"></span>7B12</td>
+<td class="instruction">LD A,(IX+$0C)</td>
+<td class="comment-1" rowspan="1">Clamp morale loss to no more than morale (i.e. don't let it go negative)</td>
+</tr>
+<tr>
+<td class="asm-label">LowerMorale</td>
+<td class="address-2"><span id="7B15"></span>7B15</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=MoraleLoss</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B16"></span>7B16</td>
+<td class="instruction">LD A,(IX+$0C)</td>
+<td class="comment-1" rowspan="1">A=Morale</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B19"></span>7B19</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">A=Morale-MoraleLoss</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B1A"></span>7B1A</td>
+<td class="instruction">LD (IX+$0C),A</td>
+<td class="comment-1" rowspan="1">Store new lower Morale value</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B1D"></span>7B1D</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ShotUnitIsDead</td>
+<td class="address-2"><span id="7B1E"></span>7B1E</td>
+<td class="instruction">CALL <a href="37004.html">L908C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B21"></span>7B21</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B25"></span>7B25</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B28"></span>7B28</td>
+<td class="instruction">LD ($7A9F),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B2B"></span>7B2B</td>
+<td class="instruction">LD A,($8BDF)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B2E"></span>7B2E</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Show unit hit back on map</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B2F"></span>7B2F</td>
+<td class="instruction">LD IX,($7A9D)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B33"></span>7B33</td>
+<td class="instruction">LD A,(IX+$04)</td>
+<td class="comment-1" rowspan="1">unit +$04 remains</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B36"></span>7B36</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B37"></span>7B37</td>
+<td class="instruction">JR Z,<a href="31394.html#7B4A">ApplyWeaponDamageToHitUnit_A_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B39"></span>7B39</td>
+<td class="instruction">LD ($90FC),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B3C"></span>7B3C</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B3E"></span>7B3E</td>
+<td class="instruction">LD ($90FD),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B41"></span>7B41</td>
+<td class="instruction">CALL <a href="37118.html">AddFloorObject</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B44"></span>7B44</td>
+<td class="instruction">BIT 3,(IX+$27)</td>
+<td class="comment-1" rowspan="1">unit +$27 flags</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B48"></span>7B48</td>
+<td class="instruction">JR NZ,<a href="31394.html#7B74">ApplyWeaponDamageToHitUnit_A_4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ApplyWeaponDamageToHitUnit_A_1</td>
+<td class="address-2"><span id="7B4A"></span>7B4A</td>
+<td class="instruction">LD HL,($7A9D)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B4D"></span>7B4D</td>
+<td class="instruction">LD DE,$0015</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B50"></span>7B50</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B51"></span>7B51</td>
+<td class="instruction">LD ($8F18),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B54"></span>7B54</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ApplyWeaponDamageToHitUnit_A_2</td>
+<td class="address-2"><span id="7B56"></span>7B56</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B57"></span>7B57</td>
+<td class="instruction">LD HL,($8F18)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B5A"></span>7B5A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B5B"></span>7B5B</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B5C"></span>7B5C</td>
+<td class="instruction">JR Z,<a href="31394.html#7B69">ApplyWeaponDamageToHitUnit_A_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B5E"></span>7B5E</td>
+<td class="instruction">LD ($90FC),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B61"></span>7B61</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B62"></span>7B62</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B63"></span>7B63</td>
+<td class="instruction">LD ($90FD),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B66"></span>7B66</td>
+<td class="instruction">CALL <a href="37118.html">AddFloorObject</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ApplyWeaponDamageToHitUnit_A_3</td>
+<td class="address-2"><span id="7B69"></span>7B69</td>
+<td class="instruction">LD HL,($8F18)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B6C"></span>7B6C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B6D"></span>7B6D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B6E"></span>7B6E</td>
+<td class="instruction">LD ($8F18),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B71"></span>7B71</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B72"></span>7B72</td>
+<td class="instruction">DJNZ <a href="31394.html#7B56">ApplyWeaponDamageToHitUnit_A_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ApplyWeaponDamageToHitUnit_A_4</td>
+<td class="address-2"><span id="7B74"></span>7B74</td>
+<td class="instruction">CALL <a href="35811.html">GatherObjectsOnSquare</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B77"></span>7B77</td>
+<td class="instruction">LD A,($8BAE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B7A"></span>7B7A</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B7B"></span>7B7B</td>
+<td class="instruction">JR Z,<a href="31394.html#7B87">ApplyWeaponDamageToHitUnit_A_5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B7D"></span>7B7D</td>
+<td class="instruction">CALL <a href="37049.html">FindTopObjectOfPile</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B80"></span>7B80</td>
+<td class="instruction">LD A,($90B8)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B83"></span>7B83</td>
+<td class="instruction">LD HL,($7A9F)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B86"></span>7B86</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ApplyWeaponDamageToHitUnit_A_5</td>
+<td class="address-2"><span id="7B87"></span>7B87</td>
+<td class="instruction">LD IX,($7A9D)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B8B"></span>7B8B</td>
+<td class="instruction">LD A,(IX+$02)</td>
+<td class="comment-1" rowspan="1">unit +$02 value</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B8E"></span>7B8E</td>
+<td class="instruction">LD ($9D7F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B91"></span>7B91</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B95"></span>7B95</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B96"></span>7B96</td>
+<td class="instruction">LD A,(IX+$12)</td>
+<td class="comment-1" rowspan="1">unit +$12 team</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B99"></span>7B99</td>
+<td class="instruction">LD ($9D65),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B9C"></span>7B9C</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7B9D"></span>7B9D</td>
+<td class="instruction">CALL <a href="40294.html">AddToTeamScore</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BA0"></span>7BA0</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BA2"></span>7BA2</td>
+<td class="instruction">LD ($9D80),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BA5"></span>7BA5</td>
+<td class="instruction">CALL <a href="40321.html">AdjustUnitStat</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BA8"></span>7BA8</td>
+<td class="instruction">LD A,($9D7F)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BAB"></span>7BAB</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BAD"></span>7BAD</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BAF"></span>7BAF</td>
+<td class="instruction">LD ($A081),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7BB2"></span>
+<div class="comments">
+<div class="paragraph">
+Every unit (200-254): +points/4 morale, or -points/4 if on the victim's team.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BB2"></span>7BB2</td>
+<td class="instruction">LD B,$37</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BB4"></span>7BB4</td>
+<td class="instruction">LD A,$C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BB6"></span>7BB6</td>
+<td class="instruction">LD ($8F18),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ApplyWeaponDamageToHitUnit_A_6</td>
+<td class="address-2"><span id="7BB9"></span>7BB9</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BBA"></span>7BBA</td>
+<td class="instruction">LD A,($8F18)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BBD"></span>7BBD</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BC0"></span>7BC0</td>
+<td class="instruction">LD A,(IX+$12)</td>
+<td class="comment-1" rowspan="1">Get selected unit team</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BC3"></span>7BC3</td>
+<td class="instruction">LD IY,($7A9D)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BC7"></span>7BC7</td>
+<td class="instruction">CP (IY+$12)</td>
+<td class="comment-1" rowspan="1">Compare with team of unit being shot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BCA"></span>7BCA</td>
+<td class="instruction">JR Z,<a href="31394.html#7BDC">VictimsTeamLosesMorale</a></td>
+<td class="comment-1" rowspan="1">Same team as the victim? Then this unit loses morale (not "friendly fire")</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BCC"></span>7BCC</td>
+<td class="instruction">LD A,($A081)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BCF"></span>7BCF</td>
+<td class="instruction">LD ($9D7F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BD2"></span>7BD2</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BD4"></span>7BD4</td>
+<td class="instruction">LD ($9D80),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BD7"></span>7BD7</td>
+<td class="instruction">CALL <a href="40321.html">AdjustUnitStat</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BDA"></span>7BDA</td>
+<td class="instruction">JR <a href="31394.html#7BEC">ApplyWeaponDamageToHitUnit_A_7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">VictimsTeamLosesMorale</td>
+<td class="address-2"><span id="7BDC"></span>7BDC</td>
+<td class="instruction">LD A,($A081)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BDF"></span>7BDF</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BE1"></span>7BE1</td>
+<td class="instruction">LD ($9D7F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BE4"></span>7BE4</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BE6"></span>7BE6</td>
+<td class="instruction">LD ($9D80),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BE9"></span>7BE9</td>
+<td class="instruction">CALL <a href="40321.html">AdjustUnitStat</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ApplyWeaponDamageToHitUnit_A_7</td>
+<td class="address-2"><span id="7BEC"></span>7BEC</td>
+<td class="instruction">LD HL,$8F18</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BEF"></span>7BEF</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BF0"></span>7BF0</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BF1"></span>7BF1</td>
+<td class="instruction">DJNZ <a href="31394.html#7BB9">ApplyWeaponDamageToHitUnit_A_6</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BF3"></span>7BF3</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BF6"></span>7BF6</td>
+<td class="instruction">LD HL,$A657</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BF9"></span>7BF9</td>
+<td class="instruction">CALL <a href="42767.html">PlaySoundCopiedIntoBufferFrom_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7BFC"></span>7BFC</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31393.html">7AA1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7AA2">Map</a></td>
+<td class="next">
+Next: <a href="31741.html">7BFD</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 6415</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25619.html">6413</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6415">Map</a></td>
+<td class="next">
+Next: <a href="25752.html">6498</a>
+</td>
+</tr>
+</table>
+<div class="description">6415: AI: play the computer's (Operatives') turn</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called from <a href="24956.html">PlayRound</a> when team 1 is to move. Scans the map from the top-left cell to the bottom-right, so units act in map order (row by row). Each unit of the current team with at least 2 action points is selected, the view is centred on it and <a href="25811.html">AIUnitThink</a> decides what it does. Afterwards its action points are set to 0 so it is not picked again when it has moved further down the map.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AIPlayTurn</td>
+<td class="address-2"><span id="6415"></span>6415</td>
+<td class="instruction">LD HL,$C350</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6418"></span>6418</td>
+<td class="instruction">LD ($6413),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIPlayTurn_0</td>
+<td class="address-2"><span id="641B"></span>641B</td>
+<td class="instruction">LD HL,($6413)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="641E"></span>641E</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="641F"></span>641F</td>
+<td class="instruction">LD ($8765),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6422"></span>6422</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Is it a unit?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6424"></span>6424</td>
+<td class="instruction">JR C,<a href="25621.html#6482">AIPlayTurn_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6426"></span>6426</td>
+<td class="instruction">CALL <a href="36059.html">SelectUnitUnderCursor</a></td>
+<td class="comment-1" rowspan="1">Current team with action points?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6429"></span>6429</td>
+<td class="instruction">JR Z,<a href="25621.html#6482">AIPlayTurn_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="642B"></span>642B</td>
+<td class="instruction">LD A,($8765)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="642E"></span>642E</td>
+<td class="instruction">LD ($8BDE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6431"></span>6431</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6434"></span>6434</td>
+<td class="instruction">LD ($93AA),IX</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6438"></span>6438</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1">Action points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="643B"></span>643B</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1">Fewer than 2: skip it</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="643D"></span>643D</td>
+<td class="instruction">JR C,<a href="25621.html#6482">AIPlayTurn_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="643F"></span>643F</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6442"></span>6442</td>
+<td class="instruction">LD ($84DE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6445"></span>6445</td>
+<td class="instruction">LD HL,($6413)</td>
+<td class="comment-1" rowspan="1">Remember the unit's map cell address</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6448"></span>6448</td>
+<td class="instruction">LD ($6499),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="644B"></span>644B</td>
+<td class="instruction">CALL <a href="36028.html">L8CBC</a></td>
+<td class="comment-1" rowspan="1">Map address -&gt; (Y,X)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="644E"></span>644E</td>
+<td class="instruction">CALL <a href="36124.html">L8D1C</a></td>
+<td class="comment-1" rowspan="1">Centre the view on the unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6451"></span>6451</td>
+<td class="instruction">CALL <a href="36259.html">StoreSelectedUnitLastXYpositionAndActionPoints</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6454"></span>6454</td>
+<td class="instruction">CALL <a href="37888.html">UpdateBurdenedFlag</a></td>
+<td class="comment-1" rowspan="1">Burdened?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6457"></span>6457</td>
+<td class="instruction">CALL <a href="38158.html">UpdateWoundedFlag</a></td>
+<td class="comment-1" rowspan="1">Wounded?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="645A"></span>645A</td>
+<td class="instruction">CALL <a href="36390.html">ShowSelectedUnitMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="645D"></span>645D</td>
+<td class="instruction">LD HL,$649B</td>
+<td class="comment-1" rowspan="1">Clear the trail of visited cells</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6460"></span>6460</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6462"></span>6462</td>
+<td class="instruction">LD DE,$649C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6465"></span>6465</td>
+<td class="instruction">LD BC,$0033</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6468"></span>6468</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="646A"></span>646A</td>
+<td class="instruction">LD HL,($8BDC)</td>
+<td class="comment-1" rowspan="1">The trail starts with the unit's own cell</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="646D"></span>646D</td>
+<td class="instruction">LD ($649B),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6470"></span>6470</td>
+<td class="instruction">LD HL,$649D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6473"></span>6473</td>
+<td class="instruction">LD ($64D1),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6476"></span>6476</td>
+<td class="instruction">CALL <a href="25811.html">AIUnitThink</a></td>
+<td class="comment-1" rowspan="1">Decide and act</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6479"></span>6479</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="647D"></span>647D</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">The unit has finished: no action points left</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="647F"></span>647F</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIPlayTurn_1</td>
+<td class="address-2"><span id="6482"></span>6482</td>
+<td class="instruction">LD HL,($6413)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6485"></span>6485</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6486"></span>6486</td>
+<td class="instruction">LD ($6413),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6489"></span>6489</td>
+<td class="instruction">LD DE,$D2F0</td>
+<td class="comment-1" rowspan="1">Until the end of the map</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="648C"></span>648C</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="648D"></span>648D</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="648F"></span>648F</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6490"></span>6490</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6491"></span>6491</td>
+<td class="instruction">JR NZ,<a href="25621.html#641B">AIPlayTurn_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6493"></span>6493</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6494"></span>6494</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6495"></span>6495</td>
+<td class="instruction">JR NZ,<a href="25621.html#641B">AIPlayTurn_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6497"></span>6497</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25619.html">6413</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6415">Map</a></td>
+<td class="next">
+Next: <a href="25752.html">6498</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

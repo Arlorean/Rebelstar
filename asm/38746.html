@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 975A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38483.html">9653</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#975A">Map</a></td>
+<td class="next">
+Next: <a href="38961.html">9831</a>
+</td>
+</tr>
+</table>
+<div class="description">975A: SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Melee setup. With a weapon in use (weapon +$00 bit 0): chance = weapon +$03 + weapon skill, returns A = weapon +$0B (damage row), B = weapon +$0D (AP divisor). Unarmed: chance = 20 + 2*skill, A = unit +$0F, B = 40.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Damage table row for the attack</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">AP divisor (cost = APmax*8/B)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B</td>
+<td class="address-2"><span id="975A"></span>975A</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="975E"></span>975E</td>
+<td class="instruction">LD A,(IX+$13)</td>
+<td class="comment-1" rowspan="1">Current object in use</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9761"></span>9761</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is there an objecty in use?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9762"></span>9762</td>
+<td class="instruction">JR Z,<a href="38746.html#9782">NoObjectInUse</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9764"></span>9764</td>
+<td class="instruction">CALL <a href="34811.html">GetStatsForWeapon_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9767"></span>9767</td>
+<td class="instruction">BIT 0,(IX+$00)</td>
+<td class="comment-1" rowspan="1">object +$00 flags</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="976B"></span>976B</td>
+<td class="instruction">JR Z,<a href="38746.html#9782">NoObjectInUse</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="976D"></span>976D</td>
+<td class="instruction">LD E,(IX+$0B)</td>
+<td class="comment-1" rowspan="1">Is it a light sabre?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9770"></span>9770</td>
+<td class="instruction">LD B,(IX+$0D)</td>
+<td class="comment-1" rowspan="1">Weapon Power(?)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9773"></span>9773</td>
+<td class="instruction">LD A,(IX+$03)</td>
+<td class="comment-1" rowspan="1">Base %Chance to Hit Target</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9776"></span>9776</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="977A"></span>977A</td>
+<td class="instruction">ADD A,(IX+$10)</td>
+<td class="comment-1" rowspan="1">Unit weapon skill</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="977D"></span>977D</td>
+<td class="instruction">LD ($9831),A</td>
+<td class="comment-1" rowspan="1">%ChanceToHit + Weapon Skill</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9780"></span>9780</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">Is it a light sabre?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9781"></span>9781</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">NoObjectInUse</td>
+<td class="address-2"><span id="9782"></span>9782</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9786"></span>9786</td>
+<td class="instruction">LD A,$14</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9788"></span>9788</td>
+<td class="instruction">ADD A,(IX+$10)</td>
+<td class="comment-1" rowspan="1">unit +$10 skill</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="978B"></span>978B</td>
+<td class="instruction">ADD A,(IX+$10)</td>
+<td class="comment-1" rowspan="1">unit +$10 skill</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="978E"></span>978E</td>
+<td class="instruction">LD ($9831),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9791"></span>9791</td>
+<td class="instruction">LD A,(IX+$0F)</td>
+<td class="comment-1" rowspan="1">unit +$0F unarmed_row</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9794"></span>9794</td>
+<td class="instruction">LD B,$28</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9796"></span>9796</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9797"></span>
+<div class="comments">
+<div class="paragraph">
+Melee attack on an enemy unit (movement result 0): costs APmax*8/B AP (also added to +$22), hits if rand(100) &lt; ChanceToHitPlusWeaponSkill, damage via <a href="31394.html">ApplyWeaponDamageToHitUnit_A</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MovementResultWas0</td>
+<td class="address-2"><span id="9797"></span>9797</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="979A"></span>979A</td>
+<td class="instruction">CALL <a href="38746.html#975A">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="979D"></span>979D</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="979E"></span>979E</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97A2"></span>97A2</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="1">unit +$06 ap_max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97A5"></span>97A5</td>
+<td class="instruction">CALL <a href="31370.html">Calculate_Ax8_div_B_Returns_C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97A8"></span>97A8</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1">unit +$07 ap</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97AB"></span>97AB</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97AC"></span>97AC</td>
+<td class="instruction">JR NC,<a href="38746.html#97DF">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97AE"></span>97AE</td>
+<td class="instruction">CALL <a href="34636.html">ClearMenuArea</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97B1"></span>97B1</td>
+<td class="instruction">LD A,$47</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97B3"></span>97B3</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97B6"></span>97B6</td>
+<td class="instruction">LD HL,$1800</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97B9"></span>97B9</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97BC"></span>97BC</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97BE"></span>97BE</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97C1"></span>97C1</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B_0</td>
+<td class="address-2"><span id="97C3"></span>97C3</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97C6"></span>97C6</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97C9"></span>97C9</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97CC"></span>97CC</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97CF"></span>97CF</td>
+<td class="instruction">DJNZ <a href="38746.html#97C3">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B_1</td>
+<td class="address-2"><span id="97D1"></span>97D1</td>
+<td class="instruction">CALL <a href="36085.html">RestoreView</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97D4"></span>97D4</td>
+<td class="instruction">CALL <a href="36390.html">ShowSelectedUnitMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97D7"></span>97D7</td>
+<td class="instruction">CALL <a href="31155.html">WaitForNoKeysToBePressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97DA"></span>97DA</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97DB"></span>97DB</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97DD"></span>97DD</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97DE"></span>97DE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B_2</td>
+<td class="address-2"><span id="97DF"></span>97DF</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97E0"></span>97E0</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1">unit +$07 ap</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97E3"></span>97E3</td>
+<td class="instruction">LD A,(IX+$22)</td>
+<td class="comment-1" rowspan="1">unit +$22 ap_spent</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97E6"></span>97E6</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97E7"></span>97E7</td>
+<td class="instruction">LD (IX+$22),A</td>
+<td class="comment-1" rowspan="1">unit +$22 ap_spent</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97EA"></span>97EA</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97EE"></span>97EE</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97F1"></span>97F1</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97F2"></span>97F2</td>
+<td class="instruction">LD ($7A9C),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97F5"></span>97F5</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97F8"></span>97F8</td>
+<td class="instruction">LD ($7A9D),IX</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97FC"></span>97FC</td>
+<td class="instruction">LD A,$64</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97FE"></span>97FE</td>
+<td class="instruction">LD ($7A47),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9801"></span>9801</td>
+<td class="instruction">CALL <a href="31304.html">GetRandomNumberIn_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9804"></span>9804</td>
+<td class="instruction">LD HL,$9831</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9807"></span>9807</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9808"></span>9808</td>
+<td class="instruction">JR C,<a href="38746.html#980C">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="980A"></span>980A</td>
+<td class="instruction">JR <a href="38746.html#97D1">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B_3</td>
+<td class="address-2"><span id="980C"></span>980C</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="980D"></span>980D</td>
+<td class="instruction">LD B,(IX+$0E)</td>
+<td class="comment-1" rowspan="1">unit +$0E body</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9810"></span>9810</td>
+<td class="instruction">CALL <a href="31354.html">LookupWeaponTypeVsUnitTypeMaxDamage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9813"></span>9813</td>
+<td class="instruction">CALL <a href="31394.html">ApplyWeaponDamageToHitUnit_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9816"></span>9816</td>
+<td class="instruction">CALL <a href="36085.html">RestoreView</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9819"></span>9819</td>
+<td class="instruction">CALL <a href="36390.html">ShowSelectedUnitMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="981C"></span>981C</td>
+<td class="instruction">CALL <a href="31155.html">WaitForNoKeysToBePressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="981F"></span>981F</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9823"></span>9823</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1">unit +$07 ap</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9826"></span>9826</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9827"></span>9827</td>
+<td class="instruction">JR Z,<a href="38746.html#982D">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B_4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9829"></span>9829</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="982B"></span>982B</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="982C"></span>982C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B_4</td>
+<td class="address-2"><span id="982D"></span>982D</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="982F"></span>982F</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9830"></span>9830</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38483.html">9653</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#975A">Map</a></td>
+<td class="next">
+Next: <a href="38961.html">9831</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

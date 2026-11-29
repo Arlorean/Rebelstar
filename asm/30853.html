@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 7885</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30694.html">77E6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7885">Map</a></td>
+<td class="next">
+Next: <a href="30876.html">789C</a>
+</td>
+</tr>
+</table>
+<div class="description">7885: Draw the cursor-mode menu</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="24956.html">PlayRound</a>, <a href="35943.html">MoveCursorToNextUnit</a> and <a href="42066.html">LA452</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawCursorModeMenu</td>
+<td class="address-2"><span id="7885"></span>7885</td>
+<td class="instruction">CALL <a href="34611.html">DrawCursorHighlightMenuText</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7888"></span>7888</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1">Cyan on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="788A"></span>788A</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="788D"></span>788D</td>
+<td class="instruction">LD HL,$1811</td>
+<td class="comment-1" rowspan="1">X=24,Y=11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7890"></span>7890</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7893"></span>7893</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="1">4: S=SELECT,0=END TURN, N=NEXT UNIT, I=INFO, J=CENTRE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7895"></span>7895</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7898"></span>7898</td>
+<td class="instruction">CALL <a href="34662.html">DrawMapCellDescriptionText</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="789B"></span>789B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30694.html">77E6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7885">Map</a></td>
+<td class="next">
+Next: <a href="30876.html">789C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

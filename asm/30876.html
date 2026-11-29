@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 789C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30853.html">7885</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#789C">Map</a></td>
+<td class="next">
+Next: <a href="30911.html">78BF</a>
+</td>
+</tr>
+</table>
+<div class="description">789C: TestForMovingOntoAnotherUnit</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="26258.html">AIStepTowards</a> and <a href="38483.html">SelectedUnitMenuKeyboardHandler</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TestForMovingOntoAnotherUnit</td>
+<td class="address-2"><span id="789C"></span>789C</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="789E"></span>789E</td>
+<td class="instruction">LD ($8BE0),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78A1"></span>78A1</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78A5"></span>78A5</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78A8"></span>78A8</td>
+<td class="instruction">LD ($82C0),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78AB"></span>78AB</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78AC"></span>78AC</td>
+<td class="instruction">LD ($8BDF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78AF"></span>78AF</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Is the target map cell another unit?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78B1"></span>78B1</td>
+<td class="instruction">JR C,<a href="30911.html#78F2">TestForMovingOntoAnObject</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">MoveOntoanotherUnit</td>
+<td class="address-1"><span id="78B3"></span>78B3</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78B6"></span>78B6</td>
+<td class="instruction">LD A,(IX+$12)</td>
+<td class="comment-1" rowspan="1">Unit Team (Unit being moved onto)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78B9"></span>78B9</td>
+<td class="instruction">LD HL,$8C5D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78BC"></span>78BC</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Are we moving over one of our own units?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="78BD"></span>78BD</td>
+<td class="instruction">JR Z,<a href="30911.html#78D4">MoveOverUnitOfSameTeam</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30853.html">7885</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#789C">Map</a></td>
+<td class="next">
+Next: <a href="30911.html">78BF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at A0AC</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41095.html">A087</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A0AC">Map</a></td>
+<td class="next">
+Next: <a href="41339.html">A17B</a>
+</td>
+</tr>
+</table>
+<div class="description">A0AC: Declare opportunity fire</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called when U is pressed in fire mode. Marks the unit as on opportunity fire (bit 7 of +$27, which also stops it being selected again this turn) and traces a line of map cells from the unit to the cursor cell using the fire-line stepping code (2 per straight step, 3 per diagonal, so the line stops at the cursor). Each cell is appended to <a href="46100.html">OpportunityFireBuffer</a> as (row, column, unit). No AP are spent now: the unit keeps its remaining AP for the enemy's turn.
+</div>
+<div class="paragraph">
+If the 166-cell allowance (<a href="41092.html">OpportunityFireCellsLeft</a>) runs out, NO MORE OPPORTUNITY FIRE AVAILABLE is shown.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DeclareOpportunityFire</td>
+<td class="address-2"><span id="A0AC"></span>A0AC</td>
+<td class="instruction">LD A,($A084)</td>
+<td class="comment-1" rowspan="1">Any cells left this turn?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0AF"></span>A0AF</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0B0"></span>A0B0</td>
+<td class="instruction">JP Z,<a href="41132.html#A154">NoMoreOpportunityFire</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0B3"></span>A0B3</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0B6"></span>A0B6</td>
+<td class="instruction">LD ($7D70),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0B9"></span>A0B9</td>
+<td class="instruction">LD ($7D72),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0BC"></span>A0BC</td>
+<td class="instruction">LD ($7D74),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0BF"></span>A0BF</td>
+<td class="instruction">LD ($7D76),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0C2"></span>A0C2</td>
+<td class="instruction">SET 7,(IX+$27)</td>
+<td class="comment-1" rowspan="1">Unit is on opportunity fire</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0C6"></span>A0C6</td>
+<td class="instruction">CALL <a href="41095.html">GetFireCursorMapCell</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0C9"></span>A0C9</td>
+<td class="instruction">LD HL,($8102)</td>
+<td class="comment-1" rowspan="1">Firing unit's map cell</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0CC"></span>A0CC</td>
+<td class="instruction">LD DE,($8106)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0D0"></span>A0D0</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0D1"></span>A0D1</td>
+<td class="instruction">LD ($8BDC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0D4"></span>A0D4</td>
+<td class="instruction">LD A,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0D7"></span>A0D7</td>
+<td class="instruction">LD ($7D72),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0DA"></span>A0DA</td>
+<td class="instruction">LD ($7D7A),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0DD"></span>A0DD</td>
+<td class="instruction">LD A,($8BDD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0E0"></span>A0E0</td>
+<td class="instruction">LD ($7D70),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0E3"></span>A0E3</td>
+<td class="instruction">LD ($7D78),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0E6"></span>A0E6</td>
+<td class="instruction">LD A,($A085)</td>
+<td class="comment-1" rowspan="1">Cursor's map cell is the target</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0E9"></span>A0E9</td>
+<td class="instruction">LD ($7D76),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0EC"></span>A0EC</td>
+<td class="instruction">LD A,($A086)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0EF"></span>A0EF</td>
+<td class="instruction">LD ($7D74),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0F2"></span>A0F2</td>
+<td class="instruction">CALL <a href="32169.html">CalculateFireLineDirection</a></td>
+<td class="comment-1" rowspan="1">Set up the line, in map cells not pixels</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0F5"></span>A0F5</td>
+<td class="instruction">LD HL,($7D8A)</td>
+<td class="comment-1" rowspan="1">Range = 2*longest+shortest: exactly reaches the target</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0F8"></span>A0F8</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0F9"></span>A0F9</td>
+<td class="instruction">LD DE,($7D8C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0FD"></span>A0FD</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A0FE"></span>A0FE</td>
+<td class="instruction">LD ($7D8E),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DeclareOpportunityFireLoop</td>
+<td class="address-2"><span id="A101"></span>A101</td>
+<td class="instruction">CALL <a href="32146.html">ShouldFireLineAdvanceOnBothAxis_CF</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A104"></span>A104</td>
+<td class="instruction">JR NC,<a href="41132.html#A124">OpportunityFireDiagonalStep</a></td>
+<td class="comment-1" rowspan="1">NC: step both axes (diagonal)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A106"></span>A106</td>
+<td class="instruction">LD A,($7D7A)</td>
+<td class="comment-1" rowspan="1">Straight step along the longest axis</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A109"></span>A109</td>
+<td class="instruction">LD HL,$7D84</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A10C"></span>A10C</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A10D"></span>A10D</td>
+<td class="instruction">LD ($7D7A),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A110"></span>A110</td>
+<td class="instruction">LD A,($7D78)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A113"></span>A113</td>
+<td class="instruction">LD HL,$7D86</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A116"></span>A116</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A117"></span>A117</td>
+<td class="instruction">LD ($7D78),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A11A"></span>A11A</td>
+<td class="instruction">LD HL,($7D90)</td>
+<td class="comment-1" rowspan="1">Straight step costs 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A11D"></span>A11D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A11E"></span>A11E</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A11F"></span>A11F</td>
+<td class="instruction">LD ($7D90),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A122"></span>A122</td>
+<td class="instruction">JR <a href="41132.html#A146">OpportunityFireRecordCell</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">OpportunityFireDiagonalStep</td>
+<td class="address-2"><span id="A124"></span>A124</td>
+<td class="instruction">LD HL,($7D90)</td>
+<td class="comment-1" rowspan="1">Diagonal step costs 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A127"></span>A127</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A128"></span>A128</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A129"></span>A129</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A12A"></span>A12A</td>
+<td class="instruction">LD ($7D90),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A12D"></span>A12D</td>
+<td class="instruction">LD A,($7D7A)</td>
+<td class="comment-1" rowspan="1">Move one row first...</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A130"></span>A130</td>
+<td class="instruction">LD HL,$7D80</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A133"></span>A133</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A134"></span>A134</td>
+<td class="instruction">LD ($7D7A),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A137"></span>A137</td>
+<td class="instruction">CALL <a href="41339.html">AddOpportunityFireCell</a></td>
+<td class="comment-1" rowspan="1">...and record that intermediate cell too (Z: no cells left)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A13A"></span>A13A</td>
+<td class="instruction">JR Z,<a href="41132.html#A154">NoMoreOpportunityFire</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A13C"></span>A13C</td>
+<td class="instruction">LD A,($7D78)</td>
+<td class="comment-1" rowspan="1">Then one column</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A13F"></span>A13F</td>
+<td class="instruction">LD HL,$7D82</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A142"></span>A142</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A143"></span>A143</td>
+<td class="instruction">LD ($7D78),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">OpportunityFireRecordCell</td>
+<td class="address-2"><span id="A146"></span>A146</td>
+<td class="instruction">CALL <a href="41339.html">AddOpportunityFireCell</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A149"></span>A149</td>
+<td class="instruction">JR Z,<a href="41132.html#A154">NoMoreOpportunityFire</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A14B"></span>A14B</td>
+<td class="instruction">CALL <a href="32498.html">HasTheWeaponBulletMaxRangeBeenHit_NC</a></td>
+<td class="comment-1" rowspan="1">Reached the target?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A14E"></span>A14E</td>
+<td class="instruction">JR C,<a href="41132.html#A101">DeclareOpportunityFireLoop</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A150"></span>A150</td>
+<td class="instruction">CALL <a href="31155.html">WaitForNoKeysToBePressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A153"></span>A153</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">NoMoreOpportunityFire</td>
+<td class="address-2"><span id="A154"></span>A154</td>
+<td class="instruction">CALL <a href="34636.html">ClearMenuArea</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A157"></span>A157</td>
+<td class="instruction">LD A,$47</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A159"></span>A159</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A15C"></span>A15C</td>
+<td class="instruction">LD HL,$1800</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A15F"></span>A15F</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A162"></span>A162</td>
+<td class="instruction">LD A,$2A</td>
+<td class="comment-1" rowspan="1">NO MORE OPPORTUNITY FIRE AVAILABLE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A164"></span>A164</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A167"></span>A167</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DeclareOpportunityFire_0</td>
+<td class="address-2"><span id="A169"></span>A169</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A16C"></span>A16C</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A16F"></span>A16F</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A172"></span>A172</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A175"></span>A175</td>
+<td class="instruction">DJNZ <a href="41132.html#A169">DeclareOpportunityFire_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A177"></span>A177</td>
+<td class="instruction">CALL <a href="33087.html">DrawFireModeMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A17A"></span>A17A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41095.html">A087</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A0AC">Map</a></td>
+<td class="next">
+Next: <a href="41339.html">A17B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

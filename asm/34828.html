@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 880C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34811.html">87FB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#880C">Map</a></td>
+<td class="next">
+Next: <a href="34847.html">881F</a>
+</td>
+</tr>
+</table>
+<div class="description">880C: GetMapCellStatsFrom_A_Into_IY</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Point IY at the 10-byte map-cell record for scenery element A (0-145): IY = $F3E8 + 10*A.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Map element id (0-145)</td>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Map-cell record (see <a href="62440.html">MapCellStats</a> for the layout)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GetMapCellStatsFrom_A_Into_IY</td>
+<td class="address-2"><span id="880C"></span>880C</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="880E"></span>880E</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">HL=Map Cell ID (0=empty space)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="880F"></span>880F</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8810"></span>8810</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8811"></span>8811</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">HL=8*MapCellID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8812"></span>8812</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8814"></span>8814</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">DE=Map Cell ID (0=empty space)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8815"></span>8815</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8816"></span>8816</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=8*MapCellID+2*MapCellID -&gt; 10*MapCellID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8817"></span>8817</td>
+<td class="instruction">LD IY,$F3E8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="881B"></span>881B</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="881C"></span>881C</td>
+<td class="instruction">ADD IY,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="881E"></span>881E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34811.html">87FB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#880C">Map</a></td>
+<td class="next">
+Next: <a href="34847.html">881F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 7532</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30000.html">7530</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7532">Map</a></td>
+<td class="next">
+Next: <a href="30102.html">7596</a>
+</td>
+</tr>
+</table>
+<div class="description">7532: Check for the end of the game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called at the end of every team's turn. The game ends (picture, jingle, key press, then JP 0 resets the Spectrum):
+</div>
+<div class="paragraph">
+Operatives win if the round counter has reached 80 or no Raider unit (team 0) is anywhere on the map.
+</div>
+<div class="paragraph">
+Raiders win if at least one Raider is on the map and the ISAAC COMP ($72) at map column 38, row 13 ($C786) has been destroyed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForGameOver</td>
+<td class="address-2"><span id="7532"></span>7532</td>
+<td class="instruction">LD A,($77B5)</td>
+<td class="comment-1" rowspan="1">Round counter</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7535"></span>7535</td>
+<td class="instruction">CP $50</td>
+<td class="comment-1" rowspan="1">Round 80 reached: Operatives win</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7537"></span>7537</td>
+<td class="instruction">JR Z,<a href="30002.html#755F">OperativesWin</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7539"></span>7539</td>
+<td class="instruction">LD HL,$C350</td>
+<td class="comment-1" rowspan="1">Scan the whole 80x50 map</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="753C"></span>753C</td>
+<td class="instruction">LD ($7530),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ScanMapForRaiders</td>
+<td class="address-2"><span id="753F"></span>753F</td>
+<td class="instruction">LD HL,($7530)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7542"></span>7542</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7543"></span>7543</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Units are $C8-$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7545"></span>7545</td>
+<td class="instruction">JR C,<a href="30002.html#7550">ScanNextCell</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7547"></span>7547</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="754A"></span>754A</td>
+<td class="instruction">LD A,(IX+$12)</td>
+<td class="comment-1" rowspan="1">Team</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="754D"></span>754D</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="754E"></span>754E</td>
+<td class="instruction">JR Z,<a href="30002.html#7577">CheckIsaacComputer</a></td>
+<td class="comment-1" rowspan="1">A Raider is still alive</td>
+</tr>
+<tr>
+<td class="asm-label">ScanNextCell</td>
+<td class="address-2"><span id="7550"></span>7550</td>
+<td class="instruction">LD HL,($7530)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7553"></span>7553</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7554"></span>7554</td>
+<td class="instruction">LD ($7530),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7557"></span>7557</td>
+<td class="instruction">LD DE,$D2F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="755A"></span>755A</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="755B"></span>755B</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Reached the end of the map ($D2F0)?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="755D"></span>755D</td>
+<td class="instruction">JR NZ,<a href="30002.html#753F">ScanMapForRaiders</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">OperativesWin</td>
+<td class="address-2"><span id="755F"></span>755F</td>
+<td class="instruction">CALL <a href="30102.html">ClearScreen</a></td>
+<td class="comment-1" rowspan="1">Clear the screen</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7562"></span>7562</td>
+<td class="instruction">LD HL,$76A8</td>
+<td class="comment-1" rowspan="1">Operatives' victory picture</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7565"></span>7565</td>
+<td class="instruction">LD ($75D5),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7568"></span>7568</td>
+<td class="instruction">CALL <a href="30167.html">DrawGameOverPicture</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="756B"></span>756B</td>
+<td class="instruction">CALL <a href="30116.html">PlayGameOverJingle</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="756E"></span>756E</td>
+<td class="instruction">CALL <a href="31155.html">WaitForNoKeysToBePressed</a></td>
+<td class="comment-1" rowspan="1">Wait for a key...</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7571"></span>7571</td>
+<td class="instruction">CALL <a href="31179.html">WaitForKeyPress</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7574"></span>7574</td>
+<td class="instruction">JP $0000</td>
+<td class="comment-1" rowspan="1">...and reset the Spectrum</td>
+</tr>
+<tr>
+<td class="asm-label">CheckIsaacComputer</td>
+<td class="address-2"><span id="7577"></span>7577</td>
+<td class="instruction">LD HL,$C786</td>
+<td class="comment-1" rowspan="1">Map column 38, row 13</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="757A"></span>757A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="757B"></span>757B</td>
+<td class="instruction">CP $72</td>
+<td class="comment-1" rowspan="1">Is the ISAAC COMP still there?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="757D"></span>757D</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Yes: the game continues</td>
+</tr>
+<tr>
+<td class="asm-label">RaidersWin</td>
+<td class="address-1"><span id="757E"></span>757E</td>
+<td class="instruction">CALL <a href="30102.html">ClearScreen</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7581"></span>7581</td>
+<td class="instruction">LD HL,$7603</td>
+<td class="comment-1" rowspan="1">Raiders' victory picture</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7584"></span>7584</td>
+<td class="instruction">LD ($75D5),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7587"></span>7587</td>
+<td class="instruction">CALL <a href="30167.html">DrawGameOverPicture</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="758A"></span>758A</td>
+<td class="instruction">CALL <a href="30116.html">PlayGameOverJingle</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="758D"></span>758D</td>
+<td class="instruction">CALL <a href="31155.html">WaitForNoKeysToBePressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7590"></span>7590</td>
+<td class="instruction">CALL <a href="31179.html">WaitForKeyPress</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7593"></span>7593</td>
+<td class="instruction">JP $0000</td>
+<td class="comment-1" rowspan="1">Reset the Spectrum</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30000.html">7530</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7532">Map</a></td>
+<td class="next">
+Next: <a href="30102.html">7596</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

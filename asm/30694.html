@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 77E6</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30646.html">77B6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#77E6">Map</a></td>
+<td class="next">
+Next: <a href="30853.html">7885</a>
+</td>
+</tr>
+</table>
+<div class="description">77E6: SelectObjectUnderCursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="30646.html">HumanPlayerTurn</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SelectObjectUnderCursor</td>
+<td class="address-2"><span id="77E6"></span>77E6</td>
+<td class="instruction">LD A,($8765)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77E9"></span>77E9</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Is the map element a unit (friendly or enemy)? C8 (200) is first unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77EB"></span>77EB</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77EC"></span>77EC</td>
+<td class="instruction">CALL <a href="36059.html">SelectUnitUnderCursor</a></td>
+<td class="comment-1" rowspan="1">Returns 0 if different team or zero aqction points, otherwise 1 if unit is current team and has action points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77EF"></span>77EF</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Ignore unit if it's a different team or has zero action points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77F0"></span>77F0</td>
+<td class="instruction">LD A,($8765)</td>
+<td class="comment-1" rowspan="1">Get the selected unit under the cursor</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77F3"></span>77F3</td>
+<td class="instruction">LD ($8BDE),A</td>
+<td class="comment-1" rowspan="1">Store current selected unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77F6"></span>77F6</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1">Load unit stats pointer into IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77F9"></span>77F9</td>
+<td class="instruction">LD ($93AA),IX</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77FD"></span>77FD</td>
+<td class="instruction">BIT 7,(IX+$27)</td>
+<td class="comment-1" rowspan="1">Unit stats 27h (39): Bit 7 = 7 ???, Bit 4 = 4 ??? (Dead or in reserve maybe?)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7801"></span>7801</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7802"></span>7802</td>
+<td class="instruction">BIT 4,(IX+$27)</td>
+<td class="comment-1" rowspan="1">unit +$27 flags</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7806"></span>7806</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7807"></span>7807</td>
+<td class="instruction">CALL <a href="36121.html">UpdateViewStartPositionXY</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="780A"></span>780A</td>
+<td class="instruction">LD HL,$A6E9</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="780D"></span>780D</td>
+<td class="instruction">CALL <a href="42767.html">PlaySoundCopiedIntoBufferFrom_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7810"></span>7810</td>
+<td class="instruction">CALL <a href="42321.html">LA551</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7813"></span>7813</td>
+<td class="instruction">CALL <a href="37888.html">UpdateBurdenedFlag</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7816"></span>7816</td>
+<td class="instruction">CALL <a href="38158.html">UpdateWoundedFlag</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7819"></span>7819</td>
+<td class="instruction">CALL <a href="36390.html">ShowSelectedUnitMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="781C"></span>781C</td>
+<td class="instruction">CALL <a href="36098.html">UpdateView</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="781F"></span>781F</td>
+<td class="instruction">CALL <a href="36259.html">StoreSelectedUnitLastXYpositionAndActionPoints</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">SelectObjectUnderCursor_0</td>
+<td class="address-2"><span id="7822"></span>7822</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7825"></span>7825</td>
+<td class="instruction">LD B,$50</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">LoopThroughUnits</td>
+<td class="address-2"><span id="7827"></span>7827</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7828"></span>7828</td>
+<td class="instruction">CALL <a href="38483.html">SelectedUnitMenuKeyboardHandler</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="782B"></span>782B</td>
+<td class="instruction">CALL <a href="36098.html">UpdateView</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="782E"></span>782E</td>
+<td class="instruction">JR NZ,<a href="30694.html#7871">CheckIfActionPointsHaveRunOut</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7830"></span>7830</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7834"></span>7834</td>
+<td class="instruction">BIT 7,(IX+$27)</td>
+<td class="comment-1" rowspan="1">Testing bit 7 of the unit stats</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7838"></span>7838</td>
+<td class="instruction">JR NZ,<a href="30694.html#7871">CheckIfActionPointsHaveRunOut</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="783A"></span>783A</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="783D"></span>783D</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="783E"></span>783E</td>
+<td class="instruction">DJNZ <a href="30694.html#7827">LoopThroughUnits</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7840"></span>7840</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">Black on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7842"></span>7842</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7845"></span>7845</td>
+<td class="instruction">LD HL,$D8EF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7848"></span>7848</td>
+<td class="instruction">LD ($5C36),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="784B"></span>784B</td>
+<td class="instruction">LD HL,($84DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="784E"></span>784E</td>
+<td class="instruction">LD ($82BA),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7851"></span>7851</td>
+<td class="instruction">CALL <a href="33782.html">Draw4x4Tile</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7854"></span>7854</td>
+<td class="instruction">LD B,$28</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">SelectObjectUnderCursor_1</td>
+<td class="address-2"><span id="7856"></span>7856</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7857"></span>7857</td>
+<td class="instruction">CALL <a href="38483.html">SelectedUnitMenuKeyboardHandler</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="785A"></span>785A</td>
+<td class="instruction">CALL <a href="36098.html">UpdateView</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="785D"></span>785D</td>
+<td class="instruction">JR NZ,<a href="30694.html#7871">CheckIfActionPointsHaveRunOut</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="785F"></span>785F</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7863"></span>7863</td>
+<td class="instruction">BIT 7,(IX+$27)</td>
+<td class="comment-1" rowspan="1">unit +$27 flags</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7867"></span>7867</td>
+<td class="instruction">JR NZ,<a href="30694.html#7871">CheckIfActionPointsHaveRunOut</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7869"></span>7869</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="786C"></span>786C</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="786D"></span>786D</td>
+<td class="instruction">DJNZ <a href="30694.html#7856">SelectObjectUnderCursor_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="786F"></span>786F</td>
+<td class="instruction">JR <a href="30694.html#7822">SelectObjectUnderCursor_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CheckIfActionPointsHaveRunOut</td>
+<td class="address-2"><span id="7871"></span>7871</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7872"></span>7872</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7876"></span>7876</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1">Get current action points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7879"></span>7879</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1">If Action Points = 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="787B"></span>787B</td>
+<td class="instruction">JR NZ,<a href="30694.html#7882">ActionPointsAtZero</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="787D"></span>787D</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="787F"></span>787F</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1">Force 1 action point to be 0 action points</td>
+</tr>
+<tr>
+<td class="asm-label">ActionPointsAtZero</td>
+<td class="address-2"><span id="7882"></span>7882</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30646.html">77B6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#77E6">Map</a></td>
+<td class="next">
+Next: <a href="30853.html">7885</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

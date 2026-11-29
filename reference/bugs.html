@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Bugs</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Bugs">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Bugs</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#BlastTorchHang">An aimed Blast Torch shot can hang the game</a></li>
+<li><a href="#SceneryScore">Destroying scenery scores the team number</a></li>
+<li><a href="#PistolDamage">The PISTOL uses the LASER PISTOL's damage</a></li>
+<li><a href="#Proximity">The AI's zone proximity table is off by one in places</a></li>
+<li><a href="#Deployment">A unit with nowhere to land leaves a value on the stack</a></li>
+<li><a href="#RoundUp">Dividing by 255 always rounds up</a></li>
+</ul>
+<div><span id="BlastTorchHang"></span></div>
+<div class="box box-1">
+<div class="box-title">An aimed Blast Torch shot can hang the game</div>
+<div class="paragraph">
+An off-target shot is scattered by <a href="../asm/33257.html">OffsetAxisRandomlyInto_HL</a>, which divides by 65 + RND(85 + P + P/2). The sum is made in 8 bits, so when the chance to hit P is 71 or more the divisor can wrap: a random 191 makes it 0 and the division loop never ends, and 192-232 make it tiny, so the shot flies wildly. Only an aimed Blast Torch shot (85%, carried by the Raiders' combat droids) gets there: about one in 700 of them hangs.
+</div>
+</div>
+<div><span id="SceneryScore"></span></div>
+<div class="box box-2">
+<div class="box-title">Destroying scenery scores the team number</div>
+<div class="paragraph">
+<a href="../asm/39711.html#9BB1">9BB1</a> (shooting) and <a href="../asm/38962.html#9891">9891</a> (melee) load the destroyed element's value from its record and then overwrite it with the team number before <a href="../asm/40294.html">AddToTeamScore</a> adds it to the score. The scores are never read, so it makes no difference to play.
+</div>
+</div>
+<div><span id="PistolDamage"></span></div>
+<div class="box box-1">
+<div class="box-title">The PISTOL uses the LASER PISTOL's damage</div>
+<div class="paragraph">
+The PISTOL (<a href="../asm/61998.html">Weapon3Stats</a>) and the LASER PISTOL (<a href="../asm/61966.html">Weapon1Stats</a>) both name damage row 3 at <a href="../asm/45388.html">WeaponTypeVsUnitTypeMaxDamageTable</a>, and row 5 is used by nothing.
+</div>
+</div>
+<div><span id="Proximity"></span></div>
+<div class="box box-2">
+<div class="box-title">The AI's zone proximity table is off by one in places</div>
+<div class="paragraph">
+In the triangular table at <a href="../asm/28874.html">AIZoneProximityMatrix</a> the pair (0,0) reads 24 instead of 6, rows 36-38 are a byte short so neighbouring zones count as the same zone, and row 39 has no terminator.
+</div>
+</div>
+<div><span id="Deployment"></span></div>
+<div class="box box-1">
+<div class="box-title">A unit with nowhere to land leaves a value on the stack</div>
+<div class="paragraph">
+<a href="../asm/40547.html">DeployArrivingUnits</a> gives up after 255 tries to find a free cell for an arriving unit and returns with a PUSH BC unbalanced.
+</div>
+</div>
+<div><span id="RoundUp"></span></div>
+<div class="box box-2">
+<div class="box-title">Dividing by 255 always rounds up</div>
+<div class="paragraph">
+<a href="../asm/36612.html">Divide_A_by_B_return_C_roundedtonearestint</a> rounds by comparing the remainder with (divisor+1)/2 computed in 8 bits, which is 0 for a divisor of 255; so most droids recover 1 stamina a turn whatever they did.
+</div>
+</div>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

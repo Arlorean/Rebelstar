@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 6AAF</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27309.html">6AAD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6AAF">Map</a></td>
+<td class="next">
+Next: <a href="27468.html">6B4C</a>
+</td>
+</tr>
+</table>
+<div class="description">6AAF: AI: list the Raiders in the unit's zone, nearest first</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Stores (Y, X, distance) at <a href="27024.html#6996">AITargetList</a> for each Raider in the same zone as the unit, then sorts the list by distance (<a href="25356.html">Distance2MaxPlusMin</a>, <a href="25539.html">SortTriplesByKey</a>), so the nearest comes first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AIListEnemiesInZone</td>
+<td class="address-2"><span id="6AAF"></span>6AAF</td>
+<td class="instruction">LD HL,$6996</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AB2"></span>6AB2</td>
+<td class="instruction">LD ($6AAD),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AB5"></span>6AB5</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AB7"></span>6AB7</td>
+<td class="instruction">LD DE,$6997</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ABA"></span>6ABA</td>
+<td class="instruction">LD BC,$004A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ABD"></span>6ABD</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ABF"></span>6ABF</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AC3"></span>6AC3</td>
+<td class="instruction">CALL <a href="25252.html">GetZoneAt_DE</a></td>
+<td class="comment-1" rowspan="1">Unit's zone</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AC6"></span>6AC6</td>
+<td class="instruction">LD ($6498),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AC9"></span>6AC9</td>
+<td class="instruction">LD HL,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ACC"></span>6ACC</td>
+<td class="instruction">LD ($68BB),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ACF"></span>6ACF</td>
+<td class="instruction">LD HL,$C350</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AD2"></span>6AD2</td>
+<td class="instruction">LD ($6992),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIListEnemiesInZone_0</td>
+<td class="address-2"><span id="6AD5"></span>6AD5</td>
+<td class="instruction">LD HL,($6992)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AD8"></span>6AD8</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AD9"></span>6AD9</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ADB"></span>6ADB</td>
+<td class="instruction">JR C,<a href="27311.html#6B20">AIListEnemiesInZone_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6ADD"></span>6ADD</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AE0"></span>6AE0</td>
+<td class="instruction">LD A,(IX+$12)</td>
+<td class="comment-1" rowspan="1">Raiders only</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AE3"></span>6AE3</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AE4"></span>6AE4</td>
+<td class="instruction">JR NZ,<a href="27311.html#6B20">AIListEnemiesInZone_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AE6"></span>6AE6</td>
+<td class="instruction">LD HL,($6992)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AE9"></span>6AE9</td>
+<td class="instruction">CALL <a href="36028.html">L8CBC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AEC"></span>6AEC</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AF0"></span>6AF0</td>
+<td class="instruction">CALL <a href="25252.html">GetZoneAt_DE</a></td>
+<td class="comment-1" rowspan="1">Raider's zone</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AF3"></span>6AF3</td>
+<td class="instruction">LD HL,$6498</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AF6"></span>6AF6</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Same zone as the unit?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AF7"></span>6AF7</td>
+<td class="instruction">JR NZ,<a href="27311.html#6B20">AIListEnemiesInZone_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AF9"></span>6AF9</td>
+<td class="instruction">LD HL,($6AAD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AFC"></span>6AFC</td>
+<td class="instruction">LD A,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6AFF"></span>6AFF</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B00"></span>6B00</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B01"></span>6B01</td>
+<td class="instruction">LD A,($8BDD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B04"></span>6B04</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B05"></span>6B05</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B06"></span>6B06</td>
+<td class="instruction">LD ($6AAD),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B09"></span>6B09</td>
+<td class="instruction">LD HL,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B0C"></span>6B0C</td>
+<td class="instruction">LD ($6307),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B0F"></span>6B0F</td>
+<td class="instruction">LD HL,($68BB)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B12"></span>6B12</td>
+<td class="instruction">LD ($6309),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B15"></span>6B15</td>
+<td class="instruction">CALL <a href="25356.html">Distance2MaxPlusMin</a></td>
+<td class="comment-1" rowspan="1">Distance from the unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B18"></span>6B18</td>
+<td class="instruction">LD HL,($6AAD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B1B"></span>6B1B</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B1C"></span>6B1C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B1D"></span>6B1D</td>
+<td class="instruction">LD ($6AAD),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIListEnemiesInZone_1</td>
+<td class="address-2"><span id="6B20"></span>6B20</td>
+<td class="instruction">LD HL,($6992)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B23"></span>6B23</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B24"></span>6B24</td>
+<td class="instruction">LD ($6992),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B27"></span>6B27</td>
+<td class="instruction">LD DE,$D2F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B2A"></span>6B2A</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B2B"></span>6B2B</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B2D"></span>6B2D</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B2E"></span>6B2E</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B2F"></span>6B2F</td>
+<td class="instruction">JP NZ,<a href="27311.html#6AD5">AIListEnemiesInZone_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B32"></span>6B32</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B33"></span>6B33</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B34"></span>6B34</td>
+<td class="instruction">JP NZ,<a href="27311.html#6AD5">AIListEnemiesInZone_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B37"></span>6B37</td>
+<td class="instruction">LD HL,$6996</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B3A"></span>6B3A</td>
+<td class="instruction">LD ($63BE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B3D"></span>6B3D</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="1">Sort 25 entries</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B3F"></span>6B3F</td>
+<td class="instruction">LD ($63C2),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B42"></span>6B42</td>
+<td class="instruction">CALL <a href="25539.html">SortTriplesByKey</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B45"></span>6B45</td>
+<td class="instruction">LD HL,($68BB)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B48"></span>6B48</td>
+<td class="instruction">LD ($8BDC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B4B"></span>6B4B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27309.html">6AAD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6AAF">Map</a></td>
+<td class="next">
+Next: <a href="27468.html">6B4C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

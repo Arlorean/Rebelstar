@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 774D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30376.html">76A8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#774D">Map</a></td>
+<td class="next">
+Next: <a href="30606.html">778E</a>
+</td>
+</tr>
+</table>
+<div class="description">774D: Release the Raiders' second wave</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called once per round from <a href="24900.html">GameStep</a>. While any of the three DEFENCE LASERs ($2A) at map row 45, columns 27, 46 and 61 still stands this does nothing.
+</div>
+<div class="paragraph">
+Once all three are destroyed, every Raider whose arrival round (+$1D) is 100 or more gets arrival round := (+$1D - 100) + current round, so units coded 100+k land k rounds later (Topper Henley and Obiwan Kenobi k=2, Zeera Camay k=4).
+</div>
+<div class="paragraph">
+Note: the test is repeated every round and $FF (a unit removed by the difficulty level) also passes it, so in theory a removed Raider can end up with a reachable arrival round if the lasers fall early (before round 13).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckSecondWaveTrigger</td>
+<td class="address-2"><span id="774D"></span>774D</td>
+<td class="instruction">LD A,($D17B)</td>
+<td class="comment-1" rowspan="1">DEFENCE LASER at column 27, row 45</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7750"></span>7750</td>
+<td class="instruction">CP $2A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7752"></span>7752</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7753"></span>7753</td>
+<td class="instruction">LD A,($D18E)</td>
+<td class="comment-1" rowspan="1">DEFENCE LASER at column 46, row 45</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7756"></span>7756</td>
+<td class="instruction">CP $2A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7758"></span>7758</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7759"></span>7759</td>
+<td class="instruction">LD A,($D19D)</td>
+<td class="comment-1" rowspan="1">DEFENCE LASER at column 61, row 45</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="775C"></span>775C</td>
+<td class="instruction">CP $2A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="775E"></span>775E</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="775F"></span>775F</td>
+<td class="instruction">LD B,$37</td>
+<td class="comment-1" rowspan="1">All 55 units</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7761"></span>7761</td>
+<td class="instruction">LD A,$C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7763"></span>7763</td>
+<td class="instruction">LD ($8BDE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">SecondWaveUnitLoop</td>
+<td class="address-2"><span id="7766"></span>7766</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7767"></span>7767</td>
+<td class="instruction">LD A,($8BDE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="776A"></span>776A</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="776D"></span>776D</td>
+<td class="instruction">LD A,(IX+$12)</td>
+<td class="comment-1" rowspan="1">Raiders only</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7770"></span>7770</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7771"></span>7771</td>
+<td class="instruction">JR NZ,<a href="30541.html#7786">SecondWaveNextUnit</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7773"></span>7773</td>
+<td class="instruction">LD A,(IX+$1D)</td>
+<td class="comment-1" rowspan="1">Arrival round</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7776"></span>7776</td>
+<td class="instruction">CP $64</td>
+<td class="comment-1" rowspan="1">Held back (100 or more)?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7778"></span>7778</td>
+<td class="instruction">JR C,<a href="30541.html#7786">SecondWaveNextUnit</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="777A"></span>777A</td>
+<td class="instruction">LD A,(IX+$1D)</td>
+<td class="comment-1" rowspan="1">Arrival := +$1D - 100 + round</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="777D"></span>777D</td>
+<td class="instruction">SUB $64</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="777F"></span>777F</td>
+<td class="instruction">LD HL,$77B5</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7782"></span>7782</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7783"></span>7783</td>
+<td class="instruction">LD (IX+$1D),A</td>
+<td class="comment-1" rowspan="1">unit +$1D arrival_turn</td>
+</tr>
+<tr>
+<td class="asm-label">SecondWaveNextUnit</td>
+<td class="address-2"><span id="7786"></span>7786</td>
+<td class="instruction">LD HL,$8BDE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7789"></span>7789</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="778A"></span>778A</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="778B"></span>778B</td>
+<td class="instruction">DJNZ <a href="30541.html#7766">SecondWaveUnitLoop</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="778D"></span>778D</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30376.html">76A8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#774D">Map</a></td>
+<td class="next">
+Next: <a href="30606.html">778E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

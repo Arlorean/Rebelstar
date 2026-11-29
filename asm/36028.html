@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8CBC</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35943.html">8C67</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8CBC">Map</a></td>
+<td class="next">
+Next: <a href="36056.html">8CD8</a>
+</td>
+</tr>
+</table>
+<div class="description">8CBC: Routine at $8CBC</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25621.html">AIPlayTurn</a>, <a href="26813.html">AIScoreZones</a>, <a href="27111.html">AIFindVisibleEnemies</a>, <a href="27311.html">AIListEnemiesInZone</a> and <a href="35943.html">MoveCursorToNextUnit</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">L8CBC</td>
+<td class="address-2"><span id="8CBC"></span>8CBC</td>
+<td class="instruction">XOR A</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CBD"></span>8CBD</td>
+<td class="instruction">LD DE,$C350</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CC0"></span>8CC0</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CC2"></span>8CC2</td>
+<td class="instruction">LD DE,$0050</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CC5"></span>8CC5</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">L8CBC_0</td>
+<td class="address-2"><span id="8CC7"></span>8CC7</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CC9"></span>8CC9</td>
+<td class="instruction">JR C,<a href="36028.html#8CCE">L8CBC_1</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CCB"></span>8CCB</td>
+<td class="instruction">INC B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CCC"></span>8CCC</td>
+<td class="instruction">JR <a href="36028.html#8CC7">L8CBC_0</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">L8CBC_1</td>
+<td class="address-2"><span id="8CCE"></span>8CCE</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CCF"></span>8CCF</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CD0"></span>8CD0</td>
+<td class="instruction">LD ($8BDC),A</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CD3"></span>8CD3</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CD4"></span>8CD4</td>
+<td class="instruction">LD ($8BDD),A</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CD7"></span>8CD7</td>
+<td class="instruction">RET</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35943.html">8C67</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8CBC">Map</a></td>
+<td class="next">
+Next: <a href="36056.html">8CD8</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at A3A5</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41813.html">A355</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A3A5">Map</a></td>
+<td class="next">
+Next: <a href="41923.html">A3C3</a>
+</td>
+</tr>
+</table>
+<div class="description">A3A5: MoveWithLawnMower</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveWithLawnMower</td>
+<td class="address-2"><span id="A3A5"></span>A3A5</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A3A8"></span>A3A8</td>
+<td class="instruction">CP $79</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A3AA"></span>A3AA</td>
+<td class="instruction">JP C,<a href="41923.html#A409">MoveWithCoffeeToken_2</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A3AD"></span>A3AD</td>
+<td class="instruction">CP $7D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A3AF"></span>A3AF</td>
+<td class="instruction">JP NC,<a href="41923.html#A409">MoveWithCoffeeToken_2</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A3B2"></span>A3B2</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A3B4"></span>A3B4</td>
+<td class="instruction">LD (IX+$14),A</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A3B7"></span>A3B7</td>
+<td class="instruction">LD HL,$A697</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A3BA"></span>A3BA</td>
+<td class="instruction">CALL <a href="42767.html">PlaySoundCopiedIntoBufferFrom_HL</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A3BD"></span>A3BD</td>
+<td class="instruction">JR <a href="41923.html#A409">MoveWithCoffeeToken_2</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="A3BF"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="41813.html">MoveWithDroidKey</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForMoveWithCoffeeToken</td>
+<td class="address-2"><span id="A3BF"></span>A3BF</td>
+<td class="instruction">CP $A1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A3C1"></span>A3C1</td>
+<td class="instruction">JR NZ,<a href="41923.html#A409">MoveWithCoffeeToken_2</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41813.html">A355</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A3A5">Map</a></td>
+<td class="next">
+Next: <a href="41923.html">A3C3</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

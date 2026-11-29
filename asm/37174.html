@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 9136</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37118.html">90FE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9136">Map</a></td>
+<td class="next">
+Next: <a href="37317.html">91C5</a>
+</td>
+</tr>
+</table>
+<div class="description">9136: DropObject</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+DROP the object in use: costs round(AP max/10); NO ROOM TO DROP OBJECT unless <a href="37429.html">IsThereRoomToDrop_NZ</a> allows it. The object joins <a href="63900.html">FloorObjects</a> and the top object of the pile becomes the unit's cell-under (+$14).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DropObject</td>
+<td class="address-2"><span id="9136"></span>9136</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9139"></span>9139</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="913D"></span>913D</td>
+<td class="instruction">BIT 1,(IX+$27)</td>
+<td class="comment-1" rowspan="1">unit +$27 flags</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9141"></span>9141</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9142"></span>9142</td>
+<td class="instruction">LD A,(IX+$13)</td>
+<td class="comment-1" rowspan="1">unit +$13 active_object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9145"></span>9145</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9146"></span>9146</td>
+<td class="instruction">JR Z,<a href="37174.html#91C2">DropObject_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9148"></span>9148</td>
+<td class="instruction">LD ($90FC),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="914B"></span>914B</td>
+<td class="instruction">LD B,$0A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="914D"></span>914D</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="1">unit +$06 ap_max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9150"></span>9150</td>
+<td class="instruction">CALL <a href="36612.html">Divide_A_by_B_return_C_roundedtonearestint</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9153"></span>9153</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9154"></span>9154</td>
+<td class="instruction">CALL <a href="37378.html">TrySpend_B_ActionPoints_NZ_success</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9157"></span>9157</td>
+<td class="instruction">JR NZ,<a href="37174.html#915E">DropObject_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9159"></span>9159</td>
+<td class="instruction">CALL <a href="36390.html">ShowSelectedUnitMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="915C"></span>915C</td>
+<td class="instruction">JR <a href="37174.html#91C2">DropObject_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DropObject_0</td>
+<td class="address-2"><span id="915E"></span>915E</td>
+<td class="instruction">CALL <a href="37429.html">IsThereRoomToDrop_NZ</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9161"></span>9161</td>
+<td class="instruction">JR NZ,<a href="37174.html#918B">DropObject_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9163"></span>9163</td>
+<td class="instruction">CALL <a href="34636.html">ClearMenuArea</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9166"></span>9166</td>
+<td class="instruction">LD A,$47</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9168"></span>9168</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="916B"></span>916B</td>
+<td class="instruction">LD HL,$1800</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="916E"></span>916E</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9171"></span>9171</td>
+<td class="instruction">LD A,$16</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9173"></span>9173</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9176"></span>9176</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DropObject_1</td>
+<td class="address-2"><span id="9178"></span>9178</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917B"></span>917B</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917E"></span>917E</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9181"></span>9181</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9184"></span>9184</td>
+<td class="instruction">DJNZ <a href="37174.html#9178">DropObject_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9186"></span>9186</td>
+<td class="instruction">CALL <a href="36390.html">ShowSelectedUnitMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9189"></span>9189</td>
+<td class="instruction">JR <a href="37174.html#91C2">DropObject_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DropObject_2</td>
+<td class="address-2"><span id="918B"></span>918B</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918F"></span>918F</td>
+<td class="instruction">LD A,(IX+$01)</td>
+<td class="comment-1" rowspan="1">unit +$01 active_ammo</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9192"></span>9192</td>
+<td class="instruction">LD ($90FD),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9195"></span>9195</td>
+<td class="instruction">CALL <a href="37004.html">L908C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9198"></span>9198</td>
+<td class="instruction">CALL <a href="37118.html">AddFloorObject</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919B"></span>919B</td>
+<td class="instruction">CALL <a href="35811.html">GatherObjectsOnSquare</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919E"></span>919E</td>
+<td class="instruction">CALL <a href="37049.html">FindTopObjectOfPile</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91A1"></span>91A1</td>
+<td class="instruction">CALL <a href="37317.html">L91C5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91A4"></span>91A4</td>
+<td class="instruction">LD A,($90B8)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91A7"></span>91A7</td>
+<td class="instruction">LD (IX+$14),A</td>
+<td class="comment-1" rowspan="1">unit +$14 cell_under</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91AA"></span>91AA</td>
+<td class="instruction">LD A,($9201)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91AD"></span>91AD</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1">unit +$07 ap</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91B0"></span>91B0</td>
+<td class="instruction">CALL <a href="36939.html">ShowEquippedItemIcon</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91B3"></span>91B3</td>
+<td class="instruction">CALL <a href="37888.html">UpdateBurdenedFlag</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91B6"></span>91B6</td>
+<td class="instruction">CALL <a href="36390.html">ShowSelectedUnitMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91B9"></span>91B9</td>
+<td class="instruction">LD HL,$A643</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91BC"></span>91BC</td>
+<td class="instruction">CALL <a href="42767.html">PlaySoundCopiedIntoBufferFrom_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91BF"></span>91BF</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91C1"></span>91C1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DropObject_3</td>
+<td class="address-2"><span id="91C2"></span>91C2</td>
+<td class="instruction">LD A,$FA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91C4"></span>91C4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37118.html">90FE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9136">Map</a></td>
+<td class="next">
+Next: <a href="37317.html">91C5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

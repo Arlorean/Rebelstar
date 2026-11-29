@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Data at A5F3</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42467.html">A5E3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A5F3">Map</a></td>
+<td class="next">
+Next: <a href="42737.html">A6F1</a>
+</td>
+</tr>
+</table>
+<div class="description">A5F3: Sound effects</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Each sound is read by <a href="42770.html">PlaySoundInBuffer</a>: repeats R, inner repeats M, delay D, a count N, then N pairs of (period, step). For each of R*M passes every tone waits period*D and toggles the speaker; after each M passes each period grows by its step (8-bit). So a sound is 4+2N bytes, and two sounds (<a href="42483.html#A677">EquipObjectSoundEffect</a> and <a href="42483.html#A67D">SoundA67D</a>) start inside the one before them.
+</div>
+<div class="paragraph">
+All of them, with the game-over jingle and the fire line, are collected on the Sound effects page.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SoundMovement</td>
+<td class="address-1"><span id="A5F3"></span>A5F3</td>
+<td class="instruction">DEFB $14,$01,$02,$02,$01,$08,$01,$08</td>
+<td class="comment-1" rowspan="1">  <audio controls="" src="../audio/soundA5F3.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA5F3.wav">link to the audio</a> instead.</p>
+</audio>  Played when a unit takes a step (<a href="31053.html">L794D</a>). R=20 M=1 D=2 N=2.</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA5FB</td>
+<td class="address-1"><span id="A5FB"></span>A5FB</td>
+<td class="instruction">DEFB $09,$01,$01,$05,$01,$02,$00,$20</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA5FB.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA5FB.wav">link to the audio</a> instead.</p>
+</audio>  The game-over jingle's drum roll, played 12 times (<a href="30116.html">PlayGameOverJingle</a>). R=9 M=1 D=1 N=5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A603"></span>A603</td>
+<td class="instruction">DEFB $32,$0F,$50,$56,$1E,$32</td>
+</tr>
+<tr>
+<td class="asm-label">SoundHitOnTarget</td>
+<td class="address-1"><span id="A609"></span>A609</td>
+<td class="instruction">DEFB $06,$01,$02,$05,$01,$0C,$00,$22</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA609.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA609.wav">link to the audio</a> instead.</p>
+</audio>  Played when a unit is hit (<a href="31806.html">ShowDamageAnimationForHitUnit</a>). R=6 M=1 D=2 N=5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A611"></span>A611</td>
+<td class="instruction">DEFB $01,$0C,$00,$DE,$01,$0C</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA617</td>
+<td class="address-1"><span id="A617"></span>A617</td>
+<td class="instruction">DEFB $FF,$01,$01,$07,$00,$03,$1E,$03</td>
+<td class="comment-1" rowspan="3">  <audio controls="" src="../audio/soundA617.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA617.wav">link to the audio</a> instead.</p>
+</audio>  Not played by any traced code. R=255 M=1 D=1 N=7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A61F"></span>A61F</td>
+<td class="instruction">DEFB $3C,$03,$5A,$03,$78,$03,$96,$03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A627"></span>A627</td>
+<td class="instruction">DEFB $B4,$03</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA629</td>
+<td class="address-1"><span id="A629"></span>A629</td>
+<td class="instruction">DEFB $0C,$01,$01,$05,$01,$04,$00,$14</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA629.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA629.wav">link to the audio</a> instead.</p>
+</audio>  Not played by any traced code. R=12 M=1 D=1 N=5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A631"></span>A631</td>
+<td class="instruction">DEFB $01,$04,$00,$32,$01,$04</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA637</td>
+<td class="address-1"><span id="A637"></span>A637</td>
+<td class="instruction">DEFB $28,$01,$01,$04,$00,$08,$00,$24</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA637.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA637.wav">link to the audio</a> instead.</p>
+</audio>  Played when a key is accepted: the difficulty level (<a href="24700.html">InitGameAndChooseDifficulty</a>), the human turn (<a href="30646.html">HumanPlayerTurn</a>), and the start of the game-over jingle (<a href="30116.html">PlayGameOverJingle</a>). R=40 M=1 D=1 N=4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A63F"></span>A63F</td>
+<td class="instruction">DEFB $00,$F8,$00,$DC</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA643</td>
+<td class="address-1"><span id="A643"></span>A643</td>
+<td class="instruction">DEFB $3F,$01,$01,$03,$01,$04,$00,$01</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA643.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA643.wav">link to the audio</a> instead.</p>
+</audio>  Played when an object is dropped (<a href="37174.html">DropObject</a>). R=63 M=1 D=1 N=3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A64B"></span>A64B</td>
+<td class="instruction">DEFB $00,$FF</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA64D</td>
+<td class="address-1"><span id="A64D"></span>A64D</td>
+<td class="instruction">DEFB $3F,$01,$01,$03,$FF,$FD,$00,$03</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA64D.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA64D.wav">link to the audio</a> instead.</p>
+</audio>  Played when an object is picked up (<a href="37965.html">PickupObject</a>). R=63 M=1 D=1 N=3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A655"></span>A655</td>
+<td class="instruction">DEFB $00,$FD</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA657</td>
+<td class="address-1"><span id="A657"></span>A657</td>
+<td class="instruction">DEFB $46,$01,$01,$08,$01,$03,$00,$14</td>
+<td class="comment-1" rowspan="3">  <audio controls="" src="../audio/soundA657.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA657.wav">link to the audio</a> instead.</p>
+</audio>  Played when a unit is killed (<a href="31394.html">ApplyWeaponDamageToHitUnit_A</a>), and the end of the game-over jingle. R=70 M=1 D=1 N=8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A65F"></span>A65F</td>
+<td class="instruction">DEFB $01,$03,$00,$28,$01,$03,$00,$50</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A667"></span>A667</td>
+<td class="instruction">DEFB $01,$03,$00,$A0</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA66B</td>
+<td class="address-1"><span id="A66B"></span>A66B</td>
+<td class="instruction">DEFB $7E,$01,$01,$05,$00,$04,$00,$14</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA66B.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA66B.wav">link to the audio</a> instead.</p>
+</audio>  Played when a weapon is loaded (<a href="40370.html">LoadWeapon</a>), and the game-over jingle. R=126 M=1 D=1 N=5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A673"></span>A673</td>
+<td class="instruction">DEFB $00,$FC,$00,$EC</td>
+</tr>
+<tr>
+<td class="asm-label">EquipObjectSoundEffect</td>
+<td class="address-1"><span id="A677"></span>A677</td>
+<td class="instruction">DEFB $7F,$01</td>
+<td class="comment-1" rowspan="1">  <audio controls="" src="../audio/soundA677.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA677.wav">link to the audio</a> instead.</p>
+</audio>  Played when an object is put in use (<a href="36806.html">UseObjectMenuHandler</a>). It starts inside the sound before it. R=127 M=1 D=5 N=1.</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA679</td>
+<td class="address-1"><span id="A679"></span>A679</td>
+<td class="instruction">DEFB $05,$01,$01,$08</td>
+<td class="comment-1" rowspan="1">  <audio controls="" src="../audio/soundA679.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA679.wav">link to the audio</a> instead.</p>
+</audio>  Not played on its own; <a href="42483.html#A67D">SoundA67D</a> starts inside it. R=5 M=1 D=1 N=8.</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA67D</td>
+<td class="address-1"><span id="A67D"></span>A67D</td>
+<td class="instruction">DEFB $FF,$01,$01,$06,$00,$04,$00,$08</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA67D.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA67D.wav">link to the audio</a> instead.</p>
+</audio>  Played when the COFFEE TOKEN is used (<a href="41923.html">MoveWithCoffeeToken</a>). It starts inside the sound before it. R=255 M=1 D=1 N=6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A685"></span>A685</td>
+<td class="instruction">DEFB $00,$10,$00,$FC,$00,$F8,$00,$F0</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA68D</td>
+<td class="address-1"><span id="A68D"></span>A68D</td>
+<td class="instruction">DEFB $FF,$01,$02,$03,$01,$06,$1E,$01</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA68D.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA68D.wav">link to the audio</a> instead.</p>
+</audio>  Played when the DROID KEY switches a droid off (<a href="41813.html">MoveWithDroidKey</a>). R=255 M=1 D=2 N=3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A695"></span>A695</td>
+<td class="instruction">DEFB $F0,$FF</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA697</td>
+<td class="address-1"><span id="A697"></span>A697</td>
+<td class="instruction">DEFB $1E,$01,$05,$04,$FF,$FD,$01,$03</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA697.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA697.wav">link to the audio</a> instead.</p>
+</audio>  Played when the LAWN MOWER is used (<a href="41893.html">MoveWithLawnMower</a>). R=30 M=1 D=5 N=4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A69F"></span>A69F</td>
+<td class="instruction">DEFB $00,$06,$00,$FA</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA6A3</td>
+<td class="address-1"><span id="A6A3"></span>A6A3</td>
+<td class="instruction">DEFB $FF,$01,$03,$04,$80,$FF,$00,$FE</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA6A3.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA6A3.wav">link to the audio</a> instead.</p>
+</audio>  Played by the routine at <a href="42321.html">LA551</a>. R=255 M=1 D=3 N=4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A6AB"></span>A6AB</td>
+<td class="instruction">DEFB $00,$1E,$00,$32</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA6AF</td>
+<td class="address-1"><span id="A6AF"></span>A6AF</td>
+<td class="instruction">DEFB $FF,$01,$01,$06,$00,$0A,$00,$F6</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA6AF.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA6AF.wav">link to the audio</a> instead.</p>
+</audio>  Played when the COFFEE TOKEN is used (<a href="41923.html">MoveWithCoffeeToken</a>). R=255 M=1 D=1 N=6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A6B7"></span>A6B7</td>
+<td class="instruction">DEFB $00,$0B,$00,$F5,$01,$FF,$00,$FF</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA6BF</td>
+<td class="address-1"><span id="A6BF"></span>A6BF</td>
+<td class="instruction">DEFB $50,$01,$02,$05,$00,$01,$00,$FF</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA6BF.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA6BF.wav">link to the audio</a> instead.</p>
+</audio>  Part of the game-over jingle (<a href="30116.html">PlayGameOverJingle</a>). R=80 M=1 D=2 N=5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A6C7"></span>A6C7</td>
+<td class="instruction">DEFB $00,$03,$00,$FD,$00,$F3</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA6CD</td>
+<td class="address-1"><span id="A6CD"></span>A6CD</td>
+<td class="instruction">DEFB $7F,$01,$02,$06,$00,$01,$00,$FF</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA6CD.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA6CD.wav">link to the audio</a> instead.</p>
+</audio>  Played when a team's turn starts (<a href="24956.html">PlayRound</a>), and the game-over jingle. R=127 M=1 D=2 N=6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A6D5"></span>A6D5</td>
+<td class="instruction">DEFB $00,$03,$00,$FC,$00,$0C,$00,$F5</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA6DD</td>
+<td class="address-1"><span id="A6DD"></span>A6DD</td>
+<td class="instruction">DEFB $FF,$01,$02,$04,$00,$03,$00,$FD</td>
+<td class="comment-1" rowspan="2">  <audio controls="" src="../audio/soundA6DD.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA6DD.wav">link to the audio</a> instead.</p>
+</audio>  Played when a weapon is loaded (<a href="40370.html">LoadWeapon</a>), and the game-over jingle. R=255 M=1 D=2 N=4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A6E5"></span>A6E5</td>
+<td class="instruction">DEFB $00,$07,$00,$F8</td>
+</tr>
+<tr>
+<td class="asm-label">SoundA6E9</td>
+<td class="address-1"><span id="A6E9"></span>A6E9</td>
+<td class="instruction">DEFB $78,$01,$01,$02,$00,$FB,$00,$FB</td>
+<td class="comment-1" rowspan="1">  <audio controls="" src="../audio/soundA6E9.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/soundA6E9.wav">link to the audio</a> instead.</p>
+</audio>  Played when a unit is selected (<a href="30694.html">SelectObjectUnderCursor</a>). R=120 M=1 D=1 N=2.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42467.html">A5E3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A5F3">Map</a></td>
+<td class="next">
+Next: <a href="42737.html">A6F1</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

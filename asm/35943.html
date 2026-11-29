@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8C67</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35941.html">8C65</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8C67">Map</a></td>
+<td class="next">
+Next: <a href="36028.html">8CBC</a>
+</td>
+</tr>
+</table>
+<div class="description">8C67: MoveCursorToNextUnit</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="30646.html">HumanPlayerTurn</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveCursorToNextUnit</td>
+<td class="address-2"><span id="8C67"></span>8C67</td>
+<td class="instruction">LD BC,$0FA0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">MoveCursorToNextUnit_0</td>
+<td class="address-2"><span id="8C6A"></span>8C6A</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C6B"></span>8C6B</td>
+<td class="instruction">LD HL,($8C65)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C6E"></span>8C6E</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C6F"></span>8C6F</td>
+<td class="instruction">LD ($8C65),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C72"></span>8C72</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C73"></span>8C73</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Count up to 200</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C75"></span>8C75</td>
+<td class="instruction">JR C,<a href="35943.html#8CA0">FoundNextUnit</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C77"></span>8C77</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C7A"></span>8C7A</td>
+<td class="instruction">LD A,(IX+$12)</td>
+<td class="comment-1" rowspan="1">unit +$12 team</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C7D"></span>8C7D</td>
+<td class="instruction">LD HL,$8C5D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C80"></span>8C80</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C81"></span>8C81</td>
+<td class="instruction">JR NZ,<a href="35943.html#8CA0">FoundNextUnit</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8C83"></span>
+<div class="comments">
+<div class="paragraph">
+Found Map element - Is it the one we're looking for (in IX+07h)?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FoundPossibleMapElement</td>
+<td class="address-1"><span id="8C83"></span>8C83</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1">unit +$07 ap</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C86"></span>8C86</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C87"></span>8C87</td>
+<td class="instruction">JR Z,<a href="35943.html#8CA0">FoundNextUnit</a></td>
+<td class="comment-1" rowspan="1">Found the element we were looking for</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C89"></span>8C89</td>
+<td class="instruction">LD HL,($8C65)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C8C"></span>8C8C</td>
+<td class="instruction">CALL <a href="36028.html">L8CBC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C8F"></span>8C8F</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C92"></span>8C92</td>
+<td class="instruction">LD ($84DE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C95"></span>8C95</td>
+<td class="instruction">CALL <a href="36124.html">L8D1C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C98"></span>8C98</td>
+<td class="instruction">CALL <a href="30853.html">DrawCursorModeMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C9B"></span>8C9B</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C9C"></span>8C9C</td>
+<td class="instruction">CALL <a href="31155.html">WaitForNoKeysToBePressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8C9F"></span>8C9F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8CA0"></span>
+<div class="comments">
+<div class="paragraph">
+Found unit type we were looking for
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FoundNextUnit</td>
+<td class="address-2"><span id="8CA0"></span>8CA0</td>
+<td class="instruction">LD HL,($8C65)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CA3"></span>8CA3</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CA4"></span>8CA4</td>
+<td class="instruction">LD DE,$D2EF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CA7"></span>8CA7</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CA9"></span>8CA9</td>
+<td class="instruction">JR NZ,<a href="35943.html#8CB1">MoveCursorToNextUnit_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CAB"></span>8CAB</td>
+<td class="instruction">LD HL,$C34F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CAE"></span>8CAE</td>
+<td class="instruction">LD ($8C65),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">MoveCursorToNextUnit_1</td>
+<td class="address-2"><span id="8CB1"></span>8CB1</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CB2"></span>8CB2</td>
+<td class="instruction">DEC BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CB3"></span>8CB3</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CB4"></span>8CB4</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CB5"></span>8CB5</td>
+<td class="instruction">JR NZ,<a href="35943.html#8C6A">MoveCursorToNextUnit_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CB7"></span>8CB7</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CB8"></span>8CB8</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CB9"></span>8CB9</td>
+<td class="instruction">JR NZ,<a href="35943.html#8C6A">MoveCursorToNextUnit_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CBB"></span>8CBB</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35941.html">8C65</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8C67">Map</a></td>
+<td class="next">
+Next: <a href="36028.html">8CBC</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

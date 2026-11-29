@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 9E63</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40370.html">9DB2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9E63">Map</a></td>
+<td class="next">
+Next: <a href="40667.html">9EDB</a>
+</td>
+</tr>
+</table>
+<div class="description">9E63: Deploy the units arriving this round</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+For every unit of the current team whose arrival round (+$1D) equals the round counter <a href="30645.html">RoundCounter</a>: up to 255 times pick a random cell row = +$1E + RND(+$25), column = +$1F + RND(+$26) (RND(n) is 0..n-1). The first cell that is not a unit and that the unit's movement type (+$05) may enter (map-cell stats byte not $FF) gets the unit; the cell's old contents are kept in +$14. If all 255 tries fail the routine gives up on this and all later units.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DeployArrivingUnits</td>
+<td class="address-2"><span id="9E63"></span>9E63</td>
+<td class="instruction">LD A,$C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E65"></span>9E65</td>
+<td class="instruction">LD ($8BDE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E68"></span>9E68</td>
+<td class="instruction">LD B,$37</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DeployUnitLoop</td>
+<td class="address-2"><span id="9E6A"></span>9E6A</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E6B"></span>9E6B</td>
+<td class="instruction">LD A,($8BDE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E6E"></span>9E6E</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E71"></span>9E71</td>
+<td class="instruction">LD A,(IX+$12)</td>
+<td class="comment-1" rowspan="1">Team</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E74"></span>9E74</td>
+<td class="instruction">LD HL,$8C5D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E77"></span>9E77</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E78"></span>9E78</td>
+<td class="instruction">JR NZ,<a href="40547.html#9ECF">DeployNextUnit</a></td>
+<td class="comment-1" rowspan="1">Not this team's unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E7A"></span>9E7A</td>
+<td class="instruction">LD A,(IX+$1D)</td>
+<td class="comment-1" rowspan="1">Arrival round</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E7D"></span>9E7D</td>
+<td class="instruction">LD HL,$77B5</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E80"></span>9E80</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E81"></span>9E81</td>
+<td class="instruction">JR NZ,<a href="40547.html#9ECF">DeployNextUnit</a></td>
+<td class="comment-1" rowspan="1">Not arriving this round</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E83"></span>9E83</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1">Up to 255 attempts</td>
+</tr>
+<tr>
+<td class="asm-label">TryDeploymentCell</td>
+<td class="address-2"><span id="9E85"></span>9E85</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E86"></span>9E86</td>
+<td class="instruction">LD A,(IX+$25)</td>
+<td class="comment-1" rowspan="1">Row = origin row + RND(row range)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E89"></span>9E89</td>
+<td class="instruction">LD ($7A47),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E8C"></span>9E8C</td>
+<td class="instruction">CALL <a href="31304.html">GetRandomNumberIn_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E8F"></span>9E8F</td>
+<td class="instruction">ADD A,(IX+$1E)</td>
+<td class="comment-1" rowspan="1">unit +$1E deploy_y</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E92"></span>9E92</td>
+<td class="instruction">LD ($82C0),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E95"></span>9E95</td>
+<td class="instruction">LD A,(IX+$26)</td>
+<td class="comment-1" rowspan="1">Column = origin column + RND(column range)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E98"></span>9E98</td>
+<td class="instruction">LD ($7A47),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E9B"></span>9E9B</td>
+<td class="instruction">CALL <a href="31304.html">GetRandomNumberIn_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9E9E"></span>9E9E</td>
+<td class="instruction">ADD A,(IX+$1F)</td>
+<td class="comment-1" rowspan="1">unit +$1F deploy_x</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EA1"></span>9EA1</td>
+<td class="instruction">LD ($82C1),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EA4"></span>9EA4</td>
+<td class="instruction">LD DE,($82C0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EA8"></span>9EA8</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1">HL=map cell address</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EAB"></span>9EAB</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EAC"></span>9EAC</td>
+<td class="instruction">LD ($8F16),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EAF"></span>9EAF</td>
+<td class="instruction">LD (IX+$14),A</td>
+<td class="comment-1" rowspan="1">Remember the cell under the unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EB2"></span>9EB2</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Occupied by a unit?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EB4"></span>9EB4</td>
+<td class="instruction">JR NC,<a href="40547.html#9ED7">DeploymentCellUnusable</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EB6"></span>9EB6</td>
+<td class="instruction">CALL <a href="34828.html">GetMapCellStatsFrom_A_Into_IY</a></td>
+<td class="comment-1" rowspan="1">Map cell stats for this element</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EB9"></span>9EB9</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EBB"></span>9EBB</td>
+<td class="instruction">LD E,(IX+$05)</td>
+<td class="comment-1" rowspan="1">+$05 = movement type: index of the AP cost byte</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EBE"></span>9EBE</td>
+<td class="instruction">ADD IY,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EC0"></span>9EC0</td>
+<td class="instruction">LD A,(IY+$00)</td>
+<td class="comment-1" rowspan="1">cell +0 ap_legs</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EC3"></span>9EC3</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1">$FF: this unit can't stand here</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EC5"></span>9EC5</td>
+<td class="instruction">JR Z,<a href="40547.html#9ED7">DeploymentCellUnusable</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EC7"></span>9EC7</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EC8"></span>9EC8</td>
+<td class="instruction">LD HL,($8F16)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ECB"></span>9ECB</td>
+<td class="instruction">LD A,($8BDE)</td>
+<td class="comment-1" rowspan="1">Put the unit on the map</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ECE"></span>9ECE</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DeployNextUnit</td>
+<td class="address-2"><span id="9ECF"></span>9ECF</td>
+<td class="instruction">LD HL,$8BDE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ED2"></span>9ED2</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ED3"></span>9ED3</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ED4"></span>9ED4</td>
+<td class="instruction">DJNZ <a href="40547.html#9E6A">DeployUnitLoop</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ED6"></span>9ED6</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DeploymentCellUnusable</td>
+<td class="address-2"><span id="9ED7"></span>9ED7</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ED8"></span>9ED8</td>
+<td class="instruction">DJNZ <a href="40547.html#9E85">TryDeploymentCell</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9EDA"></span>9EDA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40370.html">9DB2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9E63">Map</a></td>
+<td class="next">
+Next: <a href="40667.html">9EDB</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

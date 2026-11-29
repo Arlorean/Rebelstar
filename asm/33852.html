@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 843C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33828.html">8424</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#843C">Map</a></td>
+<td class="next">
+Next: <a href="33914.html">847A</a>
+</td>
+</tr>
+</table>
+<div class="description">843C: DrawView11x11Grid</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="24900.html">GameStep</a>, <a href="24956.html">PlayRound</a>, <a href="25811.html">AIUnitThink</a>, <a href="30694.html">SelectObjectUnderCursor</a>, <a href="31394.html">ApplyWeaponDamageToHitUnit_A</a>, <a href="31806.html">ShowDamageAnimationForHitUnit</a>, <a href="32578.html">ScrollViewToRight</a>, <a href="32640.html">ScrollViewToLeft</a>, <a href="32695.html">ScrollViewDown</a>, <a href="32762.html">ScrollViewUp</a>, <a href="32906.html">HandleFireModeCursorMovement</a>, <a href="34502.html">MoveKeyWasPressed</a>, <a href="36124.html">L8D1C</a>, <a href="36635.html">ChangeObject</a>, <a href="36939.html">ShowEquippedItemIcon</a>, <a href="37174.html">DropObject</a>, <a href="37517.html">ShowPickupList</a>, <a href="38483.html">SelectedUnitMenuKeyboardHandler</a>, <a href="38746.html">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B</a>, <a href="38962.html">MovementWasBlocked</a>, <a href="39196.html">FireMode</a>, <a href="39420.html">FireWithAmmoRemaining</a>, <a href="39871.html">ShotHitUnit</a>, <a href="40229.html">DrawShotExplosionAnimation</a>, <a href="41493.html">OpportunityFireShot</a>, <a href="42086.html">LA466</a> and <a href="42321.html">LA551</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawView11x11Grid</td>
+<td class="address-2"><span id="843C"></span>843C</td>
+<td class="instruction">LD DE,($82B8)</td>
+<td class="comment-1" rowspan="1">DE=XY of First character of view (top left)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8440"></span>8440</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8443"></span>8443</td>
+<td class="instruction">LD ($82C0),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8446"></span>8446</td>
+<td class="instruction">LD B,$0B</td>
+<td class="comment-1" rowspan="1">B = 11 decimal (The size of the view)</td>
+</tr>
+<tr>
+<td class="asm-label">DrawGridYLoop</td>
+<td class="address-2"><span id="8448"></span>8448</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8449"></span>8449</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="1">B = 11 decimal (The size of the view)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="844B"></span>844B</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="844C"></span>844C</td>
+<td class="instruction">LD ($82BA),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="844F"></span>844F</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8451"></span>8451</td>
+<td class="instruction">LD ($82BB),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8454"></span>8454</td>
+<td class="instruction">LD B,$0B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DrawGridXLoop</td>
+<td class="address-2"><span id="8456"></span>8456</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8457"></span>8457</td>
+<td class="instruction">LD HL,($82C0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="845A"></span>845A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=Map cell ID</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="845B"></span>845B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Advance to next cell address (in X direction)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="845C"></span>845C</td>
+<td class="instruction">LD ($82C0),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="845F"></span>845F</td>
+<td class="instruction">CALL <a href="30620.html">DrawMapElementId_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8462"></span>8462</td>
+<td class="instruction">LD HL,($82BA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8465"></span>8465</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Increment X coordinate</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8466"></span>8466</td>
+<td class="instruction">LD ($82BA),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8469"></span>8469</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="846A"></span>846A</td>
+<td class="instruction">DJNZ <a href="33852.html#8456">DrawGridXLoop</a></td>
+<td class="comment-1" rowspan="1">Draw all 11 characters of the grid row</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="846C"></span>846C</td>
+<td class="instruction">LD HL,($82C0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="846F"></span>846F</td>
+<td class="instruction">LD DE,$0045</td>
+<td class="comment-1" rowspan="1">DE = 69 decimal (width of map not including border)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8472"></span>8472</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move HL from last character of row to first character of next row down</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8473"></span>8473</td>
+<td class="instruction">LD ($82C0),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8476"></span>8476</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8477"></span>8477</td>
+<td class="instruction">DJNZ <a href="33852.html#8448">DrawGridYLoop</a></td>
+<td class="comment-1" rowspan="1">Draw all 11 rows of the grid</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8479"></span>8479</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33828.html">8424</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#843C">Map</a></td>
+<td class="next">
+Next: <a href="33914.html">847A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 64D3</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25752.html">6498</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64D3">Map</a></td>
+<td class="next">
+Next: <a href="26250.html">668A</a>
+</td>
+</tr>
+</table>
+<div class="description">64D3: AI: decide what a unit does</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The decision loop for one unit:
+</div>
+<div class="paragraph">
+1. If any Raider is visible (<a href="27111.html">AIFindVisibleEnemies</a>) go to <a href="25811.html#65A0">AIShoot</a> and shoot.
+</div>
+<div class="paragraph">
+2. Otherwise score every zone (<a href="26813.html">AIScoreZones</a>): for each zone the sum of weight[group][zone] * (unit value / 4) over the Raiders standing in it, multiplied by the proximity of that zone to the unit's own zone (<a href="26966.html">AIZoneProximity</a>). The highest score is the target zone (ties go to the lowest zone number). If every score is 0 the unit does nothing.
+</div>
+<div class="paragraph">
+3. While not in the target zone, walk to the waypoint for (current zone, target zone) from the route table (<a href="25305.html">AIGetWaypoint</a>), one cell at a time (<a href="26258.html">AIStepTowards</a>), then look up the next waypoint.
+</div>
+<div class="paragraph">
+4. In the target zone, walk towards the nearest Raider in that zone (<a href="27311.html">AIListEnemiesInZone</a>).
+</div>
+<div class="paragraph">
+After every step, if the unit is not standing on a friendly unit and a Raider is visible, it goes to <a href="25811.html#65A0">AIShoot</a>. A step that fails (blocked, or not enough action points) ends the unit's turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AIUnitThink</td>
+<td class="address-2"><span id="64D3"></span>64D3</td>
+<td class="instruction">CALL <a href="27111.html">AIFindVisibleEnemies</a></td>
+<td class="comment-1" rowspan="1">Any Raider in line of sight?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64D6"></span>64D6</td>
+<td class="instruction">LD A,($6996)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64D9"></span>64D9</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64DB"></span>64DB</td>
+<td class="instruction">JP NZ,<a href="25811.html#65A0">AIShoot</a></td>
+<td class="comment-1" rowspan="1">Yes: shoot (or take cover)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64DE"></span>64DE</td>
+<td class="instruction">CALL <a href="26813.html">AIScoreZones</a></td>
+<td class="comment-1" rowspan="1">Score zones by the Raiders in them</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64E1"></span>64E1</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64E5"></span>64E5</td>
+<td class="instruction">CALL <a href="25252.html">GetZoneAt_DE</a></td>
+<td class="comment-1" rowspan="1">Unit's own zone</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64E8"></span>64E8</td>
+<td class="instruction">LD ($6952),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64EB"></span>64EB</td>
+<td class="instruction">LD B,$28</td>
+<td class="comment-1" rowspan="1">For each of the 40 zones</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64ED"></span>64ED</td>
+<td class="instruction">LD HL,$6893</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64F0"></span>64F0</td>
+<td class="instruction">LD ($6336),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIUnitThink_0</td>
+<td class="address-2"><span id="64F3"></span>64F3</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64F4"></span>64F4</td>
+<td class="instruction">LD A,$28</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64F6"></span>64F6</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64F7"></span>64F7</td>
+<td class="instruction">LD ($6953),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64FA"></span>64FA</td>
+<td class="instruction">CALL <a href="26966.html">AIZoneProximity</a></td>
+<td class="comment-1" rowspan="1">A=proximity(own zone, zone)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64FD"></span>64FD</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="64FE"></span>64FE</td>
+<td class="instruction">LD HL,($6336)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6501"></span>6501</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">score = score * proximity (8-bit, so it can wrap)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6502"></span>6502</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIUnitThink_1</td>
+<td class="address-2"><span id="6504"></span>6504</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6505"></span>6505</td>
+<td class="instruction">DJNZ <a href="25811.html#6504">AIUnitThink_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6507"></span>6507</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6508"></span>6508</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6509"></span>6509</td>
+<td class="instruction">LD ($6336),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="650C"></span>650C</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="650D"></span>650D</td>
+<td class="instruction">DJNZ <a href="25811.html#64F3">AIUnitThink_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="650F"></span>650F</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">Find the zone with the highest score</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6511"></span>6511</td>
+<td class="instruction">LD ($62D8),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6514"></span>6514</td>
+<td class="instruction">LD ($6336),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6517"></span>6517</td>
+<td class="instruction">LD B,$28</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6519"></span>6519</td>
+<td class="instruction">LD HL,$6893</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIUnitThink_2</td>
+<td class="address-2"><span id="651C"></span>651C</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="651D"></span>651D</td>
+<td class="instruction">LD A,($6336)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6520"></span>6520</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6521"></span>6521</td>
+<td class="instruction">JR NC,<a href="25811.html#652D">AIUnitThink_3</a></td>
+<td class="comment-1" rowspan="1">Strictly higher scores only: ties keep the lowest zone</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6523"></span>6523</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6524"></span>6524</td>
+<td class="instruction">LD ($6336),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6527"></span>6527</td>
+<td class="instruction">LD A,$28</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6529"></span>6529</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="652A"></span>652A</td>
+<td class="instruction">LD ($62D8),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIUnitThink_3</td>
+<td class="address-2"><span id="652D"></span>652D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="652E"></span>652E</td>
+<td class="instruction">DJNZ <a href="25811.html#651C">AIUnitThink_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6530"></span>6530</td>
+<td class="instruction">LD A,($6336)</td>
+<td class="comment-1" rowspan="1">No Raider worth attacking: do nothing</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6533"></span>6533</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6534"></span>6534</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIUnitThink_4</td>
+<td class="address-2"><span id="6535"></span>6535</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1">Which zone is the unit in now?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6539"></span>6539</td>
+<td class="instruction">CALL <a href="25252.html">GetZoneAt_DE</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="653C"></span>653C</td>
+<td class="instruction">LD ($62D7),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="653F"></span>653F</td>
+<td class="instruction">LD HL,$62D8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6542"></span>6542</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Already in the target zone?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6543"></span>6543</td>
+<td class="instruction">JR Z,<a href="25811.html#6579">AIUnitThink_7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6545"></span>6545</td>
+<td class="instruction">CALL <a href="25305.html">AIGetWaypoint</a></td>
+<td class="comment-1" rowspan="1">Get the waypoint towards the target zone</td>
+</tr>
+<tr>
+<td class="asm-label">AIUnitThink_5</td>
+<td class="address-2"><span id="6548"></span>6548</td>
+<td class="instruction">CALL <a href="26258.html">AIStepTowards</a></td>
+<td class="comment-1" rowspan="1">Take a step towards the waypoint</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="654B"></span>654B</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Unit was killed (by opportunity fire)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="654C"></span>654C</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1">Couldn't move</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="654E"></span>654E</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="654F"></span>654F</td>
+<td class="instruction">CALL <a href="27111.html">AIFindVisibleEnemies</a></td>
+<td class="comment-1" rowspan="1">Any Raider in line of sight now?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6552"></span>6552</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6556"></span>6556</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Cell under the unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6559"></span>6559</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Standing on a friendly unit: don't shoot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="655B"></span>655B</td>
+<td class="instruction">JR NC,<a href="25811.html#6565">AIUnitThink_6</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="655D"></span>655D</td>
+<td class="instruction">LD A,($6996)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6560"></span>6560</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6562"></span>6562</td>
+<td class="instruction">JP NZ,<a href="25811.html#65A0">AIShoot</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIUnitThink_6</td>
+<td class="address-2"><span id="6565"></span>6565</td>
+<td class="instruction">LD HL,($8BDC)</td>
+<td class="comment-1" rowspan="1">Reached the waypoint?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6568"></span>6568</td>
+<td class="instruction">LD DE,($62D5)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="656C"></span>656C</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="656D"></span>656D</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="656F"></span>656F</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6570"></span>6570</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6571"></span>6571</td>
+<td class="instruction">JR NZ,<a href="25811.html#6548">AIUnitThink_5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6573"></span>6573</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6574"></span>6574</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6575"></span>6575</td>
+<td class="instruction">JR NZ,<a href="25811.html#6548">AIUnitThink_5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6577"></span>6577</td>
+<td class="instruction">JR <a href="25811.html#6535">AIUnitThink_4</a></td>
+<td class="comment-1" rowspan="1">Yes: pick the next waypoint</td>
+</tr>
+<tr>
+<td class="asm-label">AIUnitThink_7</td>
+<td class="address-2"><span id="6579"></span>6579</td>
+<td class="instruction">CALL <a href="27311.html">AIListEnemiesInZone</a></td>
+<td class="comment-1" rowspan="1">In the target zone: list Raiders in this zone, nearest first</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="657C"></span>657C</td>
+<td class="instruction">LD HL,($6996)</td>
+<td class="comment-1" rowspan="1">Walk towards the nearest one</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="657F"></span>657F</td>
+<td class="instruction">LD ($62D5),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIUnitThink_8</td>
+<td class="address-2"><span id="6582"></span>6582</td>
+<td class="instruction">CALL <a href="26258.html">AIStepTowards</a></td>
+<td class="comment-1" rowspan="1">Take a step towards it</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6585"></span>6585</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6586"></span>6586</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6588"></span>6588</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6589"></span>6589</td>
+<td class="instruction">CALL <a href="27111.html">AIFindVisibleEnemies</a></td>
+<td class="comment-1" rowspan="1">Any Raider in line of sight now?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="658C"></span>658C</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6590"></span>6590</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6593"></span>6593</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6595"></span>6595</td>
+<td class="instruction">JR NC,<a href="25811.html#6582">AIUnitThink_8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6597"></span>6597</td>
+<td class="instruction">LD A,($6996)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="659A"></span>659A</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="659C"></span>659C</td>
+<td class="instruction">JR NZ,<a href="25811.html#65A0">AIShoot</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="659E"></span>659E</td>
+<td class="instruction">JR <a href="25811.html#6582">AIUnitThink_8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="65A0"></span>
+<div class="comments">
+<div class="paragraph">
+A Raider is in line of sight. Shoot if there are enough action points for a snap shot plus 3 spare, otherwise look for cover.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AIShoot</td>
+<td class="address-2"><span id="65A0"></span>65A0</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65A4"></span>65A4</td>
+<td class="instruction">LD A,(IX+$13)</td>
+<td class="comment-1" rowspan="1">Object in use (weapon)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65A7"></span>65A7</td>
+<td class="instruction">CALL <a href="34811.html">GetStatsForWeapon_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65AA"></span>65AA</td>
+<td class="instruction">LD ($8108),IX</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65AE"></span>65AE</td>
+<td class="instruction">LD IY,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65B2"></span>65B2</td>
+<td class="instruction">LD A,(IY+$06)</td>
+<td class="comment-1" rowspan="1">Action points max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65B5"></span>65B5</td>
+<td class="instruction">LD B,(IX+$07)</td>
+<td class="comment-1" rowspan="1">Weapon snap shot factor</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65B8"></span>65B8</td>
+<td class="instruction">CALL <a href="31370.html">Calculate_Ax8_div_B_Returns_C</a></td>
+<td class="comment-1" rowspan="1">C=snap shot cost = APmax*8/factor</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65BB"></span>65BB</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65BC"></span>65BC</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Keep 3 action points in reserve</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65BD"></span>65BD</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65BE"></span>65BE</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65BF"></span>65BF</td>
+<td class="instruction">LD ($668B),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65C2"></span>65C2</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65C6"></span>65C6</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65C9"></span>65C9</td>
+<td class="instruction">LD HL,$668B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65CC"></span>65CC</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65CD"></span>65CD</td>
+<td class="instruction">JR C,<a href="25811.html#663F">AITakeCover</a></td>
+<td class="comment-1" rowspan="1">Not enough: take cover instead</td>
+</tr>
+<tr>
+<td class="asm-label">AIFireSnapShot</td>
+<td class="address-2"><span id="65CF"></span>65CF</td>
+<td class="instruction">LD HL,($84DE)</td>
+<td class="comment-1" rowspan="1">Save the view so it can be restored after the shot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65D2"></span>65D2</td>
+<td class="instruction">LD ($668C),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65D5"></span>65D5</td>
+<td class="instruction">LD HL,($82B8)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65D8"></span>65D8</td>
+<td class="instruction">LD ($668E),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65DB"></span>65DB</td>
+<td class="instruction">LD HL,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65DE"></span>65DE</td>
+<td class="instruction">LD ($6690),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65E1"></span>65E1</td>
+<td class="instruction">CALL <a href="39100.html">SetFireModeCursorCircle</a></td>
+<td class="comment-1" rowspan="1">Fire origin = the unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65E4"></span>65E4</td>
+<td class="instruction">CALL <a href="31304.html">GetRandomNumberIn_A</a></td>
+<td class="comment-1" rowspan="1">Pick one of the visible Raiders at random</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65E7"></span>65E7</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65E9"></span>65E9</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65EB"></span>65EB</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65EC"></span>65EC</td>
+<td class="instruction">LD HL,$6996</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65EF"></span>65EF</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65F0"></span>65F0</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">View top-left = target cell (Y)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65F1"></span>65F1</td>
+<td class="instruction">LD ($82B8),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65F4"></span>65F4</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65F5"></span>65F5</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">View top-left = target cell (X)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65F6"></span>65F6</td>
+<td class="instruction">LD ($82B9),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65F9"></span>65F9</td>
+<td class="instruction">LD HL,$0808</td>
+<td class="comment-1" rowspan="1">Cursor at the centre of the view's top-left cell = the target</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65FC"></span>65FC</td>
+<td class="instruction">LD ($84DE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65FF"></span>65FF</td>
+<td class="instruction">CALL <a href="33087.html">DrawFireModeMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6602"></span>6602</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6604"></span>6604</td>
+<td class="instruction">LD ($9C26),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6607"></span>6607</td>
+<td class="instruction">CALL <a href="39348.html">ExecuteSnapShot</a></td>
+<td class="comment-1" rowspan="1">The computer always fires snap shots</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="660A"></span>660A</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="660C"></span>660C</td>
+<td class="instruction">LD ($9C26),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="660F"></span>660F</td>
+<td class="instruction">LD HL,($668C)</td>
+<td class="comment-1" rowspan="1">Restore the view</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6612"></span>6612</td>
+<td class="instruction">LD ($84DE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6615"></span>6615</td>
+<td class="instruction">LD HL,($668E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6618"></span>6618</td>
+<td class="instruction">LD ($82B8),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="661B"></span>661B</td>
+<td class="instruction">LD HL,($6690)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="661E"></span>661E</td>
+<td class="instruction">LD ($8BDC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6621"></span>6621</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6623"></span>6623</td>
+<td class="instruction">LD ($80FF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6626"></span>6626</td>
+<td class="instruction">LD A,$0A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6628"></span>6628</td>
+<td class="instruction">LD ($863E),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="662B"></span>662B</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="662D"></span>662D</td>
+<td class="instruction">LD ($863F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6630"></span>6630</td>
+<td class="instruction">LD HL,$D2F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6633"></span>6633</td>
+<td class="instruction">LD ($779A),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6636"></span>6636</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6639"></span>6639</td>
+<td class="instruction">CALL <a href="36390.html">ShowSelectedUnitMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="663C"></span>663C</td>
+<td class="instruction">JP <a href="25811.html#64D3">AIUnitThink</a></td>
+<td class="comment-1" rowspan="1">Think again (shoot again while action points allow)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="663F"></span>
+<div class="comments">
+<div class="paragraph">
+Not enough action points to shoot and keep a reserve. Move to the adjacent cell that can see the fewest Raiders.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AITakeCover</td>
+<td class="address-2"><span id="663F"></span>663F</td>
+<td class="instruction">CALL <a href="27475.html">AIFindCover</a></td>
+<td class="comment-1" rowspan="1">Find the adjacent cell with the fewest Raiders in view</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6642"></span>6642</td>
+<td class="instruction">LD A,($6B52)</td>
+<td class="comment-1" rowspan="1">Already in the best cell?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6645"></span>6645</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6646"></span>6646</td>
+<td class="instruction">JR Z,<a href="25811.html#665C">AIUnitThink_9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6648"></span>6648</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1">Yes: fire anyway if there are enough action points for the shot itself</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="664C"></span>664C</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="664F"></span>664F</td>
+<td class="instruction">ADD A,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6651"></span>6651</td>
+<td class="instruction">LD HL,$668B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6654"></span>6654</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6655"></span>6655</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6656"></span>6656</td>
+<td class="instruction">CALL <a href="27111.html">AIFindVisibleEnemies</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6659"></span>6659</td>
+<td class="instruction">JP <a href="25811.html#65CF">AIFireSnapShot</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIUnitThink_9</td>
+<td class="address-2"><span id="665C"></span>665C</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1">Step to the best cell (retreat mode: never onto a unit, may revisit cells)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="665E"></span>665E</td>
+<td class="instruction">LD ($668A),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6661"></span>6661</td>
+<td class="instruction">LD HL,($634C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6664"></span>6664</td>
+<td class="instruction">LD ($62D5),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6667"></span>6667</td>
+<td class="instruction">CALL <a href="26258.html">AIStepTowards</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="666A"></span>666A</td>
+<td class="instruction">LD HL,$668A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="666D"></span>666D</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="666F"></span>666F</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6670"></span>6670</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6672"></span>6672</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6673"></span>6673</td>
+<td class="instruction">CALL <a href="27111.html">AIFindVisibleEnemies</a></td>
+<td class="comment-1" rowspan="1">Still seen by a Raider? Try again</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6676"></span>6676</td>
+<td class="instruction">LD A,($6996)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6679"></span>6679</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="667B"></span>667B</td>
+<td class="instruction">JR NZ,<a href="25811.html#663F">AITakeCover</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="667D"></span>667D</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6681"></span>6681</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Don't finish the turn standing on a friendly unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6684"></span>6684</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6686"></span>6686</td>
+<td class="instruction">CALL NC,<a href="36194.html">CancelLastMoveAsUnitUnderneathWhenExitingMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6689"></span>6689</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25752.html">6498</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64D3">Map</a></td>
+<td class="next">
+Next: <a href="26250.html">668A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

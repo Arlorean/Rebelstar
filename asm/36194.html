@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8D62</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36124.html">8D1C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8D62">Map</a></td>
+<td class="next">
+Next: <a href="36259.html">8DA3</a>
+</td>
+</tr>
+</table>
+<div class="description">8D62: CancelLastMoveAsUnitUnderneathWhenExitingMenu</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25811.html">AIUnitThink</a>, <a href="26258.html">AIStepTowards</a>, <a href="31053.html">L794D</a> and <a href="38483.html">SelectedUnitMenuKeyboardHandler</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CancelLastMoveAsUnitUnderneathWhenExitingMenu</td>
+<td class="address-2"><span id="8D62"></span>8D62</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D66"></span>8D66</td>
+<td class="instruction">CALL <a href="35921.html">UpdateSelectedUnitXYPosition</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D69"></span>8D69</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D6D"></span>8D6D</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D70"></span>8D70</td>
+<td class="instruction">LD DE,($8DB7)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D74"></span>8D74</td>
+<td class="instruction">LD ($82B8),DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D78"></span>8D78</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Get cached cell underneath selected unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D7B"></span>8D7B</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Restore cached cell to map</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D7C"></span>8D7C</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1">Get previous cell memory address in HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D7F"></span>8D7F</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Get the previous map cell</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D80"></span>8D80</td>
+<td class="instruction">LD (IX+$14),A</td>
+<td class="comment-1" rowspan="1">Cache the previous map cell on the selected unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D83"></span>8D83</td>
+<td class="instruction">LD A,($8BDE)</td>
+<td class="comment-1" rowspan="1">Get the current selected unit id</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D86"></span>8D86</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">store the current selected unit in the map cell, overwriting the existing map cell item (crater, etc.)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D87"></span>8D87</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D8A"></span>8D8A</td>
+<td class="instruction">LD ($84DE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D8D"></span>8D8D</td>
+<td class="instruction">LD A,($8DB9)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D90"></span>8D90</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1">Restore action points left from the previous move</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D93"></span>8D93</td>
+<td class="instruction">CALL <a href="36259.html">StoreSelectedUnitLastXYpositionAndActionPoints</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D96"></span>8D96</td>
+<td class="instruction">CALL <a href="36121.html">UpdateViewStartPositionXY</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D99"></span>8D99</td>
+<td class="instruction">CALL <a href="36552.html">DisplayActionPoints</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D9C"></span>8D9C</td>
+<td class="instruction">CALL <a href="31155.html">WaitForNoKeysToBePressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D9F"></span>8D9F</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8DA1"></span>8DA1</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8DA2"></span>8DA2</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36124.html">8D1C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8D62">Map</a></td>
+<td class="next">
+Next: <a href="36259.html">8DA3</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

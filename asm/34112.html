@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8540</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34024.html">84E8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8540">Map</a></td>
+<td class="next">
+Next: <a href="34183.html">8587</a>
+</td>
+</tr>
+</table>
+<div class="description">8540: UpdateMenuIfCursorMoved</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="34024.html">ScanKeyboard</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateMenuIfCursorMoved</td>
+<td class="address-2"><span id="8540"></span>8540</td>
+<td class="instruction">LD A,($858F)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8543"></span>8543</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8544"></span>8544</td>
+<td class="instruction">JR NZ,<a href="34112.html#856C">UpdateMenuIfCursorMoved_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8546"></span>8546</td>
+<td class="instruction">LD A,($84DD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8549"></span>8549</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="854A"></span>854A</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="854B"></span>854B</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1">Show Selection Cursor and hide map element</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="854D"></span>854D</td>
+<td class="instruction">LD ($84DD),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8550"></span>8550</td>
+<td class="instruction">LD A,($80FF)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8553"></span>8553</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8554"></span>8554</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8555"></span>8555</td>
+<td class="instruction">CALL <a href="34611.html">DrawCursorHighlightMenuText</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8558"></span>8558</td>
+<td class="instruction">CALL <a href="34662.html">DrawMapCellDescriptionText</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="855B"></span>855B</td>
+<td class="instruction">LD HL,$1811</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="855E"></span>855E</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8561"></span>8561</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1">Cyan on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8563"></span>8563</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8566"></span>8566</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="1">4: S=SELECT,0=END TURN, N=NEXT UNIT, I=INFO, J=CENTRE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8568"></span>8568</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="856B"></span>856B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">UpdateMenuIfCursorMoved_0</td>
+<td class="address-2"><span id="856C"></span>856C</td>
+<td class="instruction">LD A,($84DD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="856F"></span>856F</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8570"></span>8570</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8571"></span>8571</td>
+<td class="instruction">LD A,($80FF)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8574"></span>8574</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8575"></span>8575</td>
+<td class="instruction">JR NZ,<a href="34112.html#857A">HandleFireModeCursor</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8577"></span>8577</td>
+<td class="instruction">CALL <a href="34611.html">DrawCursorHighlightMenuText</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">HandleFireModeCursor</td>
+<td class="address-2"><span id="857A"></span>857A</td>
+<td class="instruction">LD B,$A0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">UpdateMenuIfCursorMoved_1</td>
+<td class="address-2"><span id="857C"></span>857C</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="857F"></span>857F</td>
+<td class="instruction">DJNZ <a href="34112.html#857C">UpdateMenuIfCursorMoved_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8581"></span>8581</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">Hide Selection Cursor and show map element</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8583"></span>8583</td>
+<td class="instruction">LD ($84DD),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8586"></span>8586</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34024.html">84E8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8540">Map</a></td>
+<td class="next">
+Next: <a href="34183.html">8587</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

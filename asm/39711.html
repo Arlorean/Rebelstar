@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 9B1F</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39420.html">99FC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9B1F">Map</a></td>
+<td class="next">
+Next: <a href="39871.html">9BBF</a>
+</td>
+</tr>
+</table>
+<div class="description">9B1F: ShotOnTarget</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="39420.html">FireWithAmmoRemaining</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShotOnTarget</td>
+<td class="address-2"><span id="9B1F"></span>9B1F</td>
+<td class="instruction">LD A,$CD</td>
+<td class="comment-1" rowspan="1">Flashing,Bright,CyanOnBlue</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B21"></span>9B21</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B24"></span>9B24</td>
+<td class="instruction">LD HL,$180A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B27"></span>9B27</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B2A"></span>9B2A</td>
+<td class="instruction">LD A,$25</td>
+<td class="comment-1" rowspan="1">Show Message 25h (37) - '***ON***/*TARGET*'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B2C"></span>9B2C</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9B2F"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="39420.html">FireWithAmmoRemaining</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ExecuteShot_2</td>
+<td class="address-2"><span id="9B2F"></span>9B2F</td>
+<td class="instruction">CALL <a href="32341.html">TraceFireLineUntilItCollidesOrHitsMaxRange</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B32"></span>9B32</td>
+<td class="instruction">LD A,($7C90)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B35"></span>9B35</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Did the fire line terminate by hitting something?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B36"></span>9B36</td>
+<td class="instruction">JP Z,<a href="39871.html#9BDB">NoDamage</a></td>
+<td class="comment-1" rowspan="1">If it didn't hit anything jump ahead to NoDamage</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B39"></span>9B39</td>
+<td class="instruction">LD HL,$D2F0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B3C"></span>9B3C</td>
+<td class="instruction">LD ($779A),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9B3F"></span>
+<div class="comments">
+<div class="paragraph">
+Range falloff: max damage is reduced by bullet AP spent div (8 * weapon +$01). Weapon +$01 is 255 (no falloff) for every weapon except the AUTO-RIFLE (6): -1 per 48 bullet AP, i.e. per 24 orthogonal or 16 diagonal pixels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B3F"></span>9B3F</td>
+<td class="instruction">LD IX,($8108)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B43"></span>9B43</td>
+<td class="instruction">LD A,(IX+$01)</td>
+<td class="comment-1" rowspan="1">BulletAPDamageReduction</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B46"></span>9B46</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B48"></span>9B48</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B49"></span>9B49</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B4A"></span>9B4A</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B4B"></span>9B4B</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B4C"></span>9B4C</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=8*BulletAPDamageReduction, e.g. 255*8 for most weapons = 2040</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B4D"></span>9B4D</td>
+<td class="instruction">LD HL,($7D90)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B50"></span>9B50</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="1">Damage Reduction</td>
+</tr>
+<tr>
+<td class="asm-label">DamageDivisionLoop</td>
+<td class="address-2"><span id="9B52"></span>9B52</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Zero carry flag for next operation</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B53"></span>9B53</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B55"></span>9B55</td>
+<td class="instruction">JR C,<a href="39711.html#9B5A">ShotOnTarget_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B57"></span>9B57</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">C=HL/DE - Only Weapon6 affects this as it's DE=6*8=48, so it's damage is reduced by 1 for every 48 Bullet Pixel AP spent or 24 pixels horizontal/vertical, 16 pixels diagonal</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B58"></span>9B58</td>
+<td class="instruction">JR <a href="39711.html#9B52">DamageDivisionLoop</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ShotOnTarget_0</td>
+<td class="address-2"><span id="9B5A"></span>9B5A</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B5B"></span>9B5B</td>
+<td class="instruction">LD ($810A),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B5E"></span>9B5E</td>
+<td class="instruction">CALL <a href="33345.html">GetMapCellHitAddressInto_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B61"></span>9B61</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Push map cell hit address onto stack</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B62"></span>9B62</td>
+<td class="instruction">CALL <a href="40229.html">DrawShotExplosionAnimation</a></td>
+<td class="comment-1" rowspan="1">Show cell hit animation</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B65"></span>9B65</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore map cell hit address from stack</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B66"></span>9B66</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Get map cell under shot explosion</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B67"></span>9B67</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Was a unit hit?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B69"></span>9B69</td>
+<td class="instruction">JP NC,<a href="39871.html">ShotHitUnit</a></td>
+<td class="comment-1" rowspan="1">Jump ahead if a unit was hit</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9B6C"></span>
+<div class="comments">
+<div class="paragraph">
+A scenery element (&lt; 146) was hit: max = table[weapon +$0C][cell +$03] - falloff; destroyed if rand(max)+rand(max) &gt;= strength (+$04), then the firer gains cell +$05 morale. (The team score was meant to rise too, but A is overwritten with the team number at $9BB4.)
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B6C"></span>9B6C</td>
+<td class="instruction">CP $92</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B6E"></span>9B6E</td>
+<td class="instruction">JR NC,<a href="39871.html#9BDB">NoDamage</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B70"></span>9B70</td>
+<td class="instruction">CALL <a href="34828.html">GetMapCellStatsFrom_A_Into_IY</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B73"></span>9B73</td>
+<td class="instruction">LD IX,($8108)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B77"></span>9B77</td>
+<td class="instruction">LD A,(IX+$0C)</td>
+<td class="comment-1" rowspan="1">object +$0C shot_row</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B7A"></span>9B7A</td>
+<td class="instruction">LD B,(IY+$03)</td>
+<td class="comment-1" rowspan="1">cell +3 body</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B7D"></span>9B7D</td>
+<td class="instruction">CALL <a href="31354.html">LookupWeaponTypeVsUnitTypeMaxDamage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B80"></span>9B80</td>
+<td class="instruction">LD HL,$810A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B83"></span>9B83</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B84"></span>9B84</td>
+<td class="instruction">JR C,<a href="39871.html#9BDB">NoDamage</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B86"></span>9B86</td>
+<td class="instruction">LD ($7A47),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B89"></span>9B89</td>
+<td class="instruction">CALL <a href="31304.html">GetRandomNumberIn_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B8C"></span>9B8C</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B8D"></span>9B8D</td>
+<td class="instruction">CALL <a href="31304.html">GetRandomNumberIn_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B90"></span>9B90</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B91"></span>9B91</td>
+<td class="instruction">CP (IY+$04)</td>
+<td class="comment-1" rowspan="1">cell +4 toughness</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B94"></span>9B94</td>
+<td class="instruction">JR C,<a href="39871.html#9BDB">NoDamage</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B96"></span>9B96</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B9A"></span>9B9A</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B9D"></span>9B9D</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B9F"></span>9B9F</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BA3"></span>9BA3</td>
+<td class="instruction">LD A,(IY+$05)</td>
+<td class="comment-1" rowspan="1">cell +5 value</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BA6"></span>9BA6</td>
+<td class="instruction">LD ($9D7F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BA9"></span>9BA9</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BAB"></span>9BAB</td>
+<td class="instruction">LD ($9D80),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BAE"></span>9BAE</td>
+<td class="instruction">CALL <a href="40321.html">AdjustUnitStat</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BB1"></span>9BB1</td>
+<td class="instruction">LD A,(IY+$05)</td>
+<td class="comment-1" rowspan="1">cell +5 value</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BB4"></span>9BB4</td>
+<td class="instruction">LD A,(IX+$12)</td>
+<td class="comment-1" rowspan="1">unit +$12 team</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BB7"></span>9BB7</td>
+<td class="instruction">LD ($9D65),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BBA"></span>9BBA</td>
+<td class="instruction">CALL <a href="40294.html">AddToTeamScore</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9BBD"></span>9BBD</td>
+<td class="instruction">JR <a href="39871.html#9BDB">NoDamage</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39420.html">99FC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9B1F">Map</a></td>
+<td class="next">
+Next: <a href="39871.html">9BBF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

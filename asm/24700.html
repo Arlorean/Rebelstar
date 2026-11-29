@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 607C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24576.html">6000</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#607C">Map</a></td>
+<td class="next">
+Next: <a href="24785.html">60D1</a>
+</td>
+</tr>
+</table>
+<div class="description">607C: Initialise and choose the difficulty level</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Entered from BASIC line 4 (RANDOMIZE USR 24700). Clears the screen, asks WHAT DIFFICULTY LEVEL DO YOU WANT? (PRESS 1 TO 8) and waits for a key 1-8.
+</div>
+<div class="paragraph">
+Level 8 leaves every unit in play. For level L the first 4*(8-L) entries of <a href="24785.html">DifficultyRemovalTable</a> are applied: each points at the arrival-round byte (+$1D) of a unit record, which is set to $FF so that unit never deploys (rounds stop at 80). Units of both sides are removed, mostly Operatives.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InitGameAndChooseDifficulty</td>
+<td class="address-2"><span id="607C"></span>607C</td>
+<td class="instruction">CALL <a href="30102.html">ClearScreen</a></td>
+<td class="comment-1" rowspan="1">Clear the screen (pixels and attributes)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="607F"></span>607F</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1">FLAGS2: caps lock on</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6081"></span>6081</td>
+<td class="instruction">LD ($5C6A),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6084"></span>6084</td>
+<td class="instruction">LD HL,$060A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6087"></span>6087</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="608A"></span>608A</td>
+<td class="instruction">LD A,$46</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="608C"></span>608C</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="608F"></span>608F</td>
+<td class="instruction">LD A,$6E</td>
+<td class="comment-1" rowspan="1">Item name 110: WHAT DIFFICULTY LEVEL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6091"></span>6091</td>
+<td class="instruction">CALL <a href="34852.html">ShowMapItemName_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6094"></span>6094</td>
+<td class="instruction">LD A,$44</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6096"></span>6096</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6099"></span>6099</td>
+<td class="instruction">LD HL,$060C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="609C"></span>609C</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="609F"></span>609F</td>
+<td class="instruction">LD A,$6F</td>
+<td class="comment-1" rowspan="1">Item name 111: DO YOU WANT? (PRESS 1 TO 8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60A1"></span>60A1</td>
+<td class="instruction">CALL <a href="34852.html">ShowMapItemName_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">WaitForDifficultyKey</td>
+<td class="address-2"><span id="60A4"></span>60A4</td>
+<td class="instruction">CALL $02BF</td>
+<td class="comment-1" rowspan="1">KEY_GET: wait for a key</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60A7"></span>60A7</td>
+<td class="instruction">CP $31</td>
+<td class="comment-1" rowspan="1">Accept only '1'..'8'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60A9"></span>60A9</td>
+<td class="instruction">JR C,<a href="24700.html#60A4">WaitForDifficultyKey</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60AB"></span>60AB</td>
+<td class="instruction">CP $39</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60AD"></span>60AD</td>
+<td class="instruction">JR NC,<a href="24700.html#60A4">WaitForDifficultyKey</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60AF"></span>60AF</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60B0"></span>60B0</td>
+<td class="instruction">LD HL,$A637</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60B3"></span>60B3</td>
+<td class="instruction">CALL <a href="42767.html">PlaySoundCopiedIntoBufferFrom_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60B6"></span>60B6</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60B7"></span>60B7</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=key ('1'..'8')</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60B8"></span>60B8</td>
+<td class="instruction">LD A,$38</td>
+<td class="comment-1" rowspan="1">A=8-level</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60BA"></span>60BA</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60BB"></span>60BB</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Level 8: nothing removed</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60BC"></span>60BC</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1">A=4*(8-level) units to remove</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60BE"></span>60BE</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60C0"></span>60C0</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60C1"></span>60C1</td>
+<td class="instruction">LD HL,$60D1</td>
+<td class="comment-1" rowspan="1">Walk the removal table</td>
+</tr>
+<tr>
+<td class="asm-label">RemoveUnitForDifficulty</td>
+<td class="address-2"><span id="60C4"></span>60C4</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60C5"></span>60C5</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60C6"></span>60C6</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60C7"></span>60C7</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60C8"></span>60C8</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60C9"></span>60C9</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1">Arrival round := $FF (never arrives)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60CB"></span>60CB</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60CC"></span>60CC</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60CD"></span>60CD</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60CE"></span>60CE</td>
+<td class="instruction">DJNZ <a href="24700.html#60C4">RemoveUnitForDifficulty</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60D0"></span>60D0</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24576.html">6000</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#607C">Map</a></td>
+<td class="next">
+Next: <a href="24785.html">60D1</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

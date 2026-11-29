@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8640</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34367.html">863F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8640">Map</a></td>
+<td class="next">
+Next: <a href="34404.html">8664</a>
+</td>
+</tr>
+</table>
+<div class="description">8640: MoveSelectedUnitCursorEast</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+'D' key pressed
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveSelectedUnitCursorEast</td>
+<td class="address-2"><span id="8640"></span>8640</td>
+<td class="instruction">LD HL,($84DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8643"></span>8643</td>
+<td class="instruction">LD A,($863E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8646"></span>8646</td>
+<td class="instruction">CP H</td>
+<td class="comment-1" rowspan="1">Are we at the right edge of the screen in X?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8647"></span>8647</td>
+<td class="instruction">JR NZ,<a href="34368.html#865F">NotAtEdgeOfScreenMaxX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AtEdgeOfScreenMaxX</td>
+<td class="address-1"><span id="8649"></span>8649</td>
+<td class="instruction">LD HL,($82B8)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="864C"></span>864C</td>
+<td class="instruction">LD A,$45</td>
+<td class="comment-1" rowspan="1">Are we at the far right of the map?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="864E"></span>864E</td>
+<td class="instruction">CP H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="864F"></span>864F</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">If we are at the far right then return, don't scroll view</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8650"></span>8650</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8651"></span>8651</td>
+<td class="instruction">LD ($82B8),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8654"></span>8654</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8656"></span>8656</td>
+<td class="instruction">LD ($863D),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8659"></span>8659</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="865B"></span>865B</td>
+<td class="instruction">LD ($858E),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="865E"></span>865E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">NotAtEdgeOfScreenMaxX</td>
+<td class="address-2"><span id="865F"></span>865F</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Add 1 to X cursor position</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8660"></span>8660</td>
+<td class="instruction">LD ($84DE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8663"></span>8663</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34367.html">863F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8640">Map</a></td>
+<td class="next">
+Next: <a href="34404.html">8664</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

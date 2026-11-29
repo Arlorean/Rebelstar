@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Data at B04C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44876.html">AF4C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#B04C">Map</a></td>
+<td class="next">
+Next: <a href="45388.html">B14C</a>
+</td>
+</tr>
+</table>
+<div class="description">B04C: UnitHeldObjectSprites</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Tile addresses for a unit's map sprite: 32 words per unit class (+$00), indexed by (object in use - 145), 0 = empty hands. Classes 0-3 only (human, sentry, android, master droid); droids cannot change object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UnitHeldObjectSprites</td>
+<td class="address-1"><span id="B04C"></span>B04C</td>
+<td class="instruction">DEFW <a href="55535.html#EB2F">$EB2F</a>,$EB8F,$EBAF,<a href="55535.html#EB2F">$EB2F</a>,$EC8F,$ECAF,<a href="55535.html#EB2F">$EB2F</a>,<a href="55535.html#EB2F">$EB2F</a></td>
+<td class="comment-1" rowspan="4">Class 0 (human)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B05C"></span>B05C</td>
+<td class="instruction">DEFW <a href="55535.html#EB6F">$EB6F</a>,$ECCF,$EBCF,$EB2F,$EB2F,$EB2F,$EB2F,$EB2F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B06C"></span>B06C</td>
+<td class="instruction">DEFW <a href="55535.html#EB4F">$EB4F</a>,$EB2F,$ECEF,$ECEF,<a href="55535.html#EB4F">$EB4F</a>,$ED0F,<a href="55535.html#EB4F">$EB4F</a>,<a href="55535.html#EB4F">$EB4F</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B07C"></span>B07C</td>
+<td class="instruction">DEFW <a href="55535.html#EB4F">$EB4F</a>,<a href="55535.html#EB4F">$EB4F</a>,<a href="55535.html#EB4F">$EB4F</a>,<a href="55535.html#EB4F">$EB4F</a>,$ED2F,$EBCF,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B08C"></span>B08C</td>
+<td class="instruction">DEFW <a href="55535.html#F04F">$F04F</a>,$0000,$0000,$0000,$0000,$0000,$0000,$0000</td>
+<td class="comment-1" rowspan="4">Class 1 (sentry droid)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B09C"></span>B09C</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B0AC"></span>B0AC</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B0BC"></span>B0BC</td>
+<td class="instruction">DEFW $0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B0CC"></span>B0CC</td>
+<td class="instruction">DEFW <a href="55535.html#F06F">$F06F</a>,$F0EF,$F0EF,$F0EF,$F0EF,$F0EF,$F0EF,$F0EF</td>
+<td class="comment-1" rowspan="4">Class 2 (android)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B0DC"></span>B0DC</td>
+<td class="instruction">DEFW <a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B0EC"></span>B0EC</td>
+<td class="instruction">DEFW <a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B0FC"></span>B0FC</td>
+<td class="instruction">DEFW <a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a>,<a href="55535.html#F0EF">$F0EF</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B10C"></span>B10C</td>
+<td class="instruction">DEFW <a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a></td>
+<td class="comment-1" rowspan="4">Class 3 (master droid)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B11C"></span>B11C</td>
+<td class="instruction">DEFW <a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B12C"></span>B12C</td>
+<td class="instruction">DEFW <a href="55535.html#F08F">$F08F</a>,$F10F,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B13C"></span>B13C</td>
+<td class="instruction">DEFW <a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,<a href="55535.html#F08F">$F08F</a>,$0000,$0000</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44876.html">AF4C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#B04C">Map</a></td>
+<td class="next">
+Next: <a href="45388.html">B14C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

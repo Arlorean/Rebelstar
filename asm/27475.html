@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 6B53</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27468.html">6B4C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6B53">Map</a></td>
+<td class="next">
+Next: <a href="27638.html">6BF6</a>
+</td>
+</tr>
+</table>
+<div class="description">6B53: AI: find the adjacent cell that can see the fewest Raiders</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+For the unit's own cell and its 8 neighbours, counts the Raiders visible from there (<a href="27111.html">AIFindVisibleEnemies</a>); an opaque cell counts 255. The unit's own cell is emptied while doing this so it doesn't block its own view. The 9 (Y, X, count) entries at <a href="25396.html#634C">AICandidates</a> are sorted, so the first is the best cover; the own cell comes first in the offsets, so it wins ties. <a href="27468.html#6B52">AIStayInCover</a> is set to 1 if the best cell is the unit's own.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AIFindCover</td>
+<td class="address-2"><span id="6B53"></span>6B53</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B55"></span>6B55</td>
+<td class="instruction">LD ($6B52),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B58"></span>6B58</td>
+<td class="instruction">LD HL,$634C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B5B"></span>6B5B</td>
+<td class="instruction">LD ($6B4C),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B5E"></span>6B5E</td>
+<td class="instruction">LD HL,$633A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B61"></span>6B61</td>
+<td class="instruction">LD ($6B4E),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B64"></span>6B64</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B68"></span>6B68</td>
+<td class="instruction">LD ($6B50),DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B6C"></span>6B6C</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1">Empty the unit's cell while looking</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B6F"></span>6B6F</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B70"></span>6B70</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B72"></span>6B72</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B73"></span>6B73</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B74"></span>6B74</td>
+<td class="instruction">LD B,$09</td>
+<td class="comment-1" rowspan="1">Own cell and 8 neighbours</td>
+</tr>
+<tr>
+<td class="asm-label">AIFindCover_0</td>
+<td class="address-2"><span id="6B76"></span>6B76</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B77"></span>6B77</td>
+<td class="instruction">LD HL,($6B4E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B7A"></span>6B7A</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B7B"></span>6B7B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B7C"></span>6B7C</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B7D"></span>6B7D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B7E"></span>6B7E</td>
+<td class="instruction">LD ($6B4E),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B81"></span>6B81</td>
+<td class="instruction">LD HL,($6B4C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B84"></span>6B84</td>
+<td class="instruction">LD A,($6B50)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B87"></span>6B87</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B88"></span>6B88</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B89"></span>6B89</td>
+<td class="instruction">LD ($8BDC),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B8C"></span>6B8C</td>
+<td class="instruction">LD A,($6B51)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B8F"></span>6B8F</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B90"></span>6B90</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B91"></span>6B91</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B92"></span>6B92</td>
+<td class="instruction">LD ($8BDD),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B95"></span>6B95</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B96"></span>6B96</td>
+<td class="instruction">LD ($6B4C),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B99"></span>6B99</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6B9D"></span>6B9D</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BA0"></span>6BA0</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BA1"></span>6BA1</td>
+<td class="instruction">CALL <a href="34828.html">GetMapCellStatsFrom_A_Into_IY</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BA4"></span>6BA4</td>
+<td class="instruction">LD A,(IY+$06)</td>
+<td class="comment-1" rowspan="1">Map cell stats +6: 0 = opaque</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BA7"></span>6BA7</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BA8"></span>6BA8</td>
+<td class="instruction">JR NZ,<a href="27475.html#6BAE">AIFindCover_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BAA"></span>6BAA</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1">Can't stand there: worst possible</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BAC"></span>6BAC</td>
+<td class="instruction">JR <a href="27475.html#6BBE">AIFindCover_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIFindCover_1</td>
+<td class="address-2"><span id="6BAE"></span>6BAE</td>
+<td class="instruction">CALL <a href="27111.html">AIFindVisibleEnemies</a></td>
+<td class="comment-1" rowspan="1">Count Raiders visible from this cell</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BB1"></span>6BB1</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BB3"></span>6BB3</td>
+<td class="instruction">LD HL,$6994</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIFindCover_2</td>
+<td class="address-2"><span id="6BB6"></span>6BB6</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BB7"></span>6BB7</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BB8"></span>6BB8</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BB9"></span>6BB9</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BBA"></span>6BBA</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BBC"></span>6BBC</td>
+<td class="instruction">JR NZ,<a href="27475.html#6BB6">AIFindCover_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIFindCover_3</td>
+<td class="address-2"><span id="6BBE"></span>6BBE</td>
+<td class="instruction">LD HL,($6B4C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BC1"></span>6BC1</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BC2"></span>6BC2</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BC3"></span>6BC3</td>
+<td class="instruction">LD ($6B4C),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BC6"></span>6BC6</td>
+<td class="instruction">LD HL,($6B50)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BC9"></span>6BC9</td>
+<td class="instruction">LD ($8BDC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BCC"></span>6BCC</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BCD"></span>6BCD</td>
+<td class="instruction">DJNZ <a href="27475.html#6B76">AIFindCover_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BCF"></span>6BCF</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Put the unit back</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BD0"></span>6BD0</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BD1"></span>6BD1</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BD2"></span>6BD2</td>
+<td class="instruction">LD HL,$634C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BD5"></span>6BD5</td>
+<td class="instruction">LD ($63BE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BD8"></span>6BD8</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="1">Sort the 9 entries (8 passes)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BDA"></span>6BDA</td>
+<td class="instruction">LD ($63C2),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BDD"></span>6BDD</td>
+<td class="instruction">CALL <a href="25539.html">SortTriplesByKey</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BE0"></span>6BE0</td>
+<td class="instruction">LD A,($8BDC)</td>
+<td class="comment-1" rowspan="1">Is the best cell the unit's own?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BE3"></span>6BE3</td>
+<td class="instruction">LD HL,$634C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BE6"></span>6BE6</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BE7"></span>6BE7</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BE8"></span>6BE8</td>
+<td class="instruction">LD A,($8BDD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BEB"></span>6BEB</td>
+<td class="instruction">LD HL,$634D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BEE"></span>6BEE</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BEF"></span>6BEF</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BF0"></span>6BF0</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BF2"></span>6BF2</td>
+<td class="instruction">LD ($6B52),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6BF5"></span>6BF5</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27468.html">6B4C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6B53">Map</a></td>
+<td class="next">
+Next: <a href="27638.html">6BF6</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

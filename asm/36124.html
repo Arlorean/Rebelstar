@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8D1C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36121.html">8D19</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8D1C">Map</a></td>
+<td class="next">
+Next: <a href="36194.html">8D62</a>
+</td>
+</tr>
+</table>
+<div class="description">8D1C: Routine at $8D1C</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25621.html">AIPlayTurn</a>, <a href="26258.html">AIStepTowards</a> and <a href="35943.html">MoveCursorToNextUnit</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">L8D1C</td>
+<td class="address-2"><span id="8D1C"></span>8D1C</td>
+<td class="instruction">LD HL,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D1F"></span>8D1F</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">Get the world X coordinate</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D20"></span>8D20</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="1">Are we in the left 5 cells of the map</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D22"></span>8D22</td>
+<td class="instruction">JP P,<a href="36124.html#8D27">XNotOnBorderLeft</a></td>
+<td class="comment-1" rowspan="1">We aren't so do normal map rendering</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D25"></span>8D25</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1">Fix the map center X to be 5 so we don't draw offscreen</td>
+</tr>
+<tr>
+<td class="asm-label">XNotOnBorderLeft</td>
+<td class="address-2"><span id="8D27"></span>8D27</td>
+<td class="instruction">CP $4A</td>
+<td class="comment-1" rowspan="1">Are we in the right 5 cells of the map</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D29"></span>8D29</td>
+<td class="instruction">JP M,<a href="36124.html#8D2E">XNotOnBorderRight</a></td>
+<td class="comment-1" rowspan="1">We aren't so do normal map rendering</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D2C"></span>8D2C</td>
+<td class="instruction">LD A,$4A</td>
+<td class="comment-1" rowspan="1">Fix the map center X to be 74 so we don't draw offscreen</td>
+</tr>
+<tr>
+<td class="asm-label">XNotOnBorderRight</td>
+<td class="address-2"><span id="8D2E"></span>8D2E</td>
+<td class="instruction">SUB $05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D30"></span>8D30</td>
+<td class="instruction">LD ($82B9),A</td>
+<td class="comment-1" rowspan="1">Store View Left X</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D33"></span>8D33</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B = View left X</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D34"></span>8D34</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D35"></span>8D35</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D36"></span>8D36</td>
+<td class="instruction">LD ($84DF),A</td>
+<td class="comment-1" rowspan="1">Store Map X position</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D39"></span>8D39</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Get the world Y coordinate</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D3A"></span>8D3A</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="1">Are we in the top 5 cells of the map</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D3C"></span>8D3C</td>
+<td class="instruction">JP P,<a href="36124.html#8D41">YNotOnBorderTop</a></td>
+<td class="comment-1" rowspan="1">We aren't so do normal map rendering</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D3F"></span>8D3F</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1">Fix the map center Y to be 5 so we don't draw offscreen</td>
+</tr>
+<tr>
+<td class="asm-label">YNotOnBorderTop</td>
+<td class="address-2"><span id="8D41"></span>8D41</td>
+<td class="instruction">CP $2C</td>
+<td class="comment-1" rowspan="1">Are we in the bottom 5 cells of the map</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D43"></span>8D43</td>
+<td class="instruction">JP M,<a href="36124.html#8D48">YNotOnBorderBottom</a></td>
+<td class="comment-1" rowspan="1">We aren't so do normal map rendering</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D46"></span>8D46</td>
+<td class="instruction">LD A,$2C</td>
+<td class="comment-1" rowspan="1">Fix the map center Y to be 44 so we don't draw offscreen</td>
+</tr>
+<tr>
+<td class="asm-label">YNotOnBorderBottom</td>
+<td class="address-2"><span id="8D48"></span>8D48</td>
+<td class="instruction">SUB $05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D4A"></span>8D4A</td>
+<td class="instruction">LD ($82B8),A</td>
+<td class="comment-1" rowspan="1">Store View Top Y</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D4D"></span>8D4D</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B = View top Y</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D4E"></span>8D4E</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D4F"></span>8D4F</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D50"></span>8D50</td>
+<td class="instruction">LD ($84DE),A</td>
+<td class="comment-1" rowspan="1">Store Map Y position</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D53"></span>8D53</td>
+<td class="instruction">LD HL,$0001</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D56"></span>8D56</td>
+<td class="instruction">LD ($84E5),HL</td>
+<td class="comment-1" rowspan="1">Store 0001 in memory</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D59"></span>8D59</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D5B"></span>8D5B</td>
+<td class="instruction">LD ($84E7),A</td>
+<td class="comment-1" rowspan="1">Store 00 in memory</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D5E"></span>8D5E</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8D61"></span>8D61</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36121.html">8D19</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8D1C">Map</a></td>
+<td class="next">
+Next: <a href="36194.html">8D62</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

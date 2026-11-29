@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 99FC</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39382.html">99D6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#99FC">Map</a></td>
+<td class="next">
+Next: <a href="39711.html">9B1F</a>
+</td>
+</tr>
+</table>
+<div class="description">99FC: FireWithAmmoRemaining</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="39348.html">ExecuteSnapShot</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FireWithAmmoRemaining</td>
+<td class="address-2"><span id="99FC"></span>99FC</td>
+<td class="instruction">LD HL,($84DE)</td>
+<td class="comment-1" rowspan="1">HL=XY cursor position in pixel space</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99FF"></span>99FF</td>
+<td class="instruction">LD ($810D),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A02"></span>9A02</td>
+<td class="instruction">LD HL,($82B8)</td>
+<td class="comment-1" rowspan="1">HL=XY top left of view in character space</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A05"></span>9A05</td>
+<td class="instruction">LD ($810B),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A08"></span>9A08</td>
+<td class="instruction">LD HL,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A0B"></span>9A0B</td>
+<td class="instruction">LD DE,$0013</td>
+<td class="comment-1" rowspan="1">Object in use offset</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A0E"></span>9A0E</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=Current Object in use address</td>
+</tr>
+<tr>
+<td class="asm-label">FindSelectedObjectSlot</td>
+<td class="address-2"><span id="9A0F"></span>9A0F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">HL=Cell underneath unit address</td>
+</tr>
+<tr>
+<td class="asm-label">FindObjectInUseSlotLoop</td>
+<td class="address-2"><span id="9A10"></span>9A10</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">HL=ObjectSlot address</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A11"></span>9A11</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=Object 1 (e.g. Photon)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A12"></span>9A12</td>
+<td class="instruction">CP (IX+$13)</td>
+<td class="comment-1" rowspan="1">Is Object Selected?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A15"></span>9A15</td>
+<td class="instruction">JR NZ,<a href="39420.html#9A0F">FindSelectedObjectSlot</a></td>
+<td class="comment-1" rowspan="1">If object slot is not selected loop back until we find the seclected object slot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A17"></span>9A17</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A18"></span>9A18</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=Ammo count for selected object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A19"></span>9A19</td>
+<td class="instruction">CP (IX+$01)</td>
+<td class="comment-1" rowspan="1">Is A==Selected object ammo count?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A1C"></span>9A1C</td>
+<td class="instruction">JR NZ,<a href="39420.html#9A10">FindObjectInUseSlotLoop</a></td>
+<td class="comment-1" rowspan="1">If it's not then this isn't the right object, look for another one</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A1E"></span>9A1E</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1">Reduce the object slot ammo count by 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A1F"></span>9A1F</td>
+<td class="instruction">DEC (IX+$01)</td>
+<td class="comment-1" rowspan="1">Reduce the selected ammo count by 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A22"></span>9A22</td>
+<td class="instruction">LD IX,($8108)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A26"></span>9A26</td>
+<td class="instruction">LD A,(IX+$02)</td>
+<td class="comment-1" rowspan="1">Weapon Bullet Action Points (in map cells)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A29"></span>9A29</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A2B"></span>9A2B</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">HL=WeaponBulletActionPoints</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A2C"></span>9A2C</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A2D"></span>9A2D</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A2E"></span>9A2E</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A2F"></span>9A2F</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">HL=16*WeaponBulletActionPoints (convert to pixel space)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A30"></span>9A30</td>
+<td class="instruction">LD ($7D8E),HL</td>
+<td class="comment-1" rowspan="1">Store the BulletPixelActionPoints in memory</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A33"></span>9A33</td>
+<td class="instruction">CALL <a href="33039.html">CalculateUnitGlobalPositionInPixels</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A36"></span>9A36</td>
+<td class="instruction">LD HL,($8138)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A39"></span>9A39</td>
+<td class="instruction">LD ($7D74),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A3C"></span>9A3C</td>
+<td class="instruction">LD HL,($813A)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A3F"></span>9A3F</td>
+<td class="instruction">LD ($7D76),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A42"></span>9A42</td>
+<td class="instruction">LD HL,($8102)</td>
+<td class="comment-1" rowspan="1">View start in global character coords</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A45"></span>9A45</td>
+<td class="instruction">LD ($82B8),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A48"></span>9A48</td>
+<td class="instruction">LD A,($8104)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A4B"></span>9A4B</td>
+<td class="instruction">LD ($7D78),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A4E"></span>9A4E</td>
+<td class="instruction">LD A,($8105)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A51"></span>9A51</td>
+<td class="instruction">LD ($7D7A),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A54"></span>9A54</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A57"></span>9A57</td>
+<td class="instruction">LD A,$47</td>
+<td class="comment-1" rowspan="1">White on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A59"></span>9A59</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A5C"></span>9A5C</td>
+<td class="instruction">LD HL,($8106)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A5F"></span>9A5F</td>
+<td class="instruction">LD ($82BA),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A62"></span>9A62</td>
+<td class="instruction">LD HL,$D8EF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A65"></span>9A65</td>
+<td class="instruction">LD ($5C36),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A68"></span>9A68</td>
+<td class="instruction">CALL <a href="33782.html">Draw4x4Tile</a></td>
+<td class="comment-1" rowspan="1">Draw firing unit in white on black</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9A6B"></span>
+<div class="comments">
+<div class="paragraph">
+Roll rand(100): below PercentageChanceToHit is ON TARGET (fire straight at the cursor); otherwise the miss margin m = roll-P+1 scatters the target point on each axis (see <a href="33257.html">OffsetAxisRandomlyInto_HL</a>) with MultipleOfLengthOfFireLine = (m/2+1) * (2*max(|dx|,|dy|) + min(|dx|,|dy|)).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A6B"></span>9A6B</td>
+<td class="instruction">LD A,$64</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A6D"></span>9A6D</td>
+<td class="instruction">LD ($7A47),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A70"></span>9A70</td>
+<td class="instruction">CALL <a href="31304.html">GetRandomNumberIn_A</a></td>
+<td class="comment-1" rowspan="1">Get random number from [0-100)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A73"></span>9A73</td>
+<td class="instruction">LD HL,$813C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A76"></span>9A76</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is random number 'A' less than the percentage change to hit (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A77"></span>9A77</td>
+<td class="instruction">JP C,<a href="39711.html">ShotOnTarget</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ShotOffTarget</td>
+<td class="address-1"><span id="9A7A"></span>9A7A</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">A=RNG-%ChanceOnTarget (Subtract chance to hit from random number), e.g. RND=83 , LaserGun 20% snap (40% aim) ChanceOnTarget = 63 snap</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A7B"></span>9A7B</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">A=RNG-%ChanceOnTarget+1, e.g. RNG=83, LaserGun 20% snap (40% aim) OnTarget = 64 snap</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A7C"></span>9A7C</td>
+<td class="instruction">LD ($8240),A</td>
+<td class="comment-1" rowspan="1">Store how close we were to hitting the random number in memory</td>
+</tr>
+<tr>
+<td class="asm-label">CalculateFireTargetOffsetX</td>
+<td class="address-1"><span id="9A7F"></span>9A7F</td>
+<td class="instruction">LD HL,($7D70)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A82"></span>9A82</td>
+<td class="instruction">LD DE,($7D74)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A86"></span>9A86</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A87"></span>9A87</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">HL=TargetPixelOffsetX, C=(TargetX&gt;SourceX)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A89"></span>9A89</td>
+<td class="instruction">JR C,<a href="39420.html#9A90">TargetIsEast</a></td>
+<td class="comment-1" rowspan="1">If TargetX &gt; SourceX (i.e. target is East), jump ahead</td>
+</tr>
+<tr>
+<td class="asm-label">TargetIsWest</td>
+<td class="address-1"><span id="9A8B"></span>9A8B</td>
+<td class="instruction">LD ($7D7C),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A8E"></span>9A8E</td>
+<td class="instruction">JR <a href="39420.html#9A9D">CalculateFireTargetOffsetY</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">TargetIsEast</td>
+<td class="address-2"><span id="9A90"></span>9A90</td>
+<td class="instruction">LD HL,($7D74)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A93"></span>9A93</td>
+<td class="instruction">LD DE,($7D70)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A97"></span>9A97</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A98"></span>9A98</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9A9A"></span>9A9A</td>
+<td class="instruction">LD ($7D7C),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CalculateFireTargetOffsetY</td>
+<td class="address-2"><span id="9A9D"></span>9A9D</td>
+<td class="instruction">LD HL,($7D72)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AA0"></span>9AA0</td>
+<td class="instruction">LD DE,($7D76)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AA4"></span>9AA4</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AA5"></span>9AA5</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">HL=TargetPixelOffsetY, C=(TargetY&gt;SourceY)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AA7"></span>9AA7</td>
+<td class="instruction">JR C,<a href="39420.html#9AAE">TargetIsSouth</a></td>
+<td class="comment-1" rowspan="1">If TargetY &gt; SourceY (i.e. target is South), jump ahead</td>
+</tr>
+<tr>
+<td class="asm-label">TargetIsNorth</td>
+<td class="address-1"><span id="9AA9"></span>9AA9</td>
+<td class="instruction">LD ($7D7E),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AAC"></span>9AAC</td>
+<td class="instruction">JR <a href="39420.html#9ABB">CalculateLengthOfFireLine</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">TargetIsSouth</td>
+<td class="address-2"><span id="9AAE"></span>9AAE</td>
+<td class="instruction">LD HL,($7D76)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AB1"></span>9AB1</td>
+<td class="instruction">LD DE,($7D72)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AB5"></span>9AB5</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AB6"></span>9AB6</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AB8"></span>9AB8</td>
+<td class="instruction">LD ($7D7E),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CalculateLengthOfFireLine</td>
+<td class="address-2"><span id="9ABB"></span>9ABB</td>
+<td class="instruction">LD HL,($7D7E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ABE"></span>9ABE</td>
+<td class="instruction">LD DE,($7D7C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AC2"></span>9AC2</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AC3"></span>9AC3</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">C=(TargetOffsetX &gt; TargetOffsetY)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AC5"></span>9AC5</td>
+<td class="instruction">JR C,<a href="39420.html#9AD5">TargetOffsetXGreaterThanY</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9AC7"></span>
+<div class="comments">
+<div class="paragraph">
+Could be equal to as well as greater than
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TargetOffsetYGreaterThanX</td>
+<td class="address-1"><span id="9AC7"></span>9AC7</td>
+<td class="instruction">LD HL,($7D7E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ACA"></span>9ACA</td>
+<td class="instruction">LD DE,($7D7C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ACE"></span>9ACE</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ACF"></span>9ACF</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=TargetOffsetY*2+TargetOffsetX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AD0"></span>9AD0</td>
+<td class="instruction">LD ($823A),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AD3"></span>9AD3</td>
+<td class="instruction">JR <a href="39420.html#9AE1">FireWithAmmoRemaining_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">TargetOffsetXGreaterThanY</td>
+<td class="address-2"><span id="9AD5"></span>9AD5</td>
+<td class="instruction">LD HL,($7D7C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AD8"></span>9AD8</td>
+<td class="instruction">LD DE,($7D7E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ADC"></span>9ADC</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ADD"></span>9ADD</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=TargetOffsetX*2+TargetOffsetY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ADE"></span>9ADE</td>
+<td class="instruction">LD ($823A),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FireWithAmmoRemaining_0</td>
+<td class="address-2"><span id="9AE1"></span>9AE1</td>
+<td class="instruction">LD A,($8240)</td>
+<td class="comment-1" rowspan="1">e.g. 64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AE4"></span>9AE4</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1">A=%OffTarget / 2 - e.g. 32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AE6"></span>9AE6</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">A=A+1 - e.g. 33</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AE7"></span>9AE7</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=A - e.g. 33</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AE8"></span>9AE8</td>
+<td class="instruction">LD DE,($823A)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AEC"></span>9AEC</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FireWithAmmoRemaining_1</td>
+<td class="address-2"><span id="9AEF"></span>9AEF</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AF0"></span>9AF0</td>
+<td class="instruction">DJNZ <a href="39420.html#9AEF">FireWithAmmoRemaining_1</a></td>
+<td class="comment-1" rowspan="1">HL=B*LengthOfFireLine - e.g.33*51=1683 (XOffset=17,YOffset=17)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AF2"></span>9AF2</td>
+<td class="instruction">LD ($823C),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AF5"></span>9AF5</td>
+<td class="instruction">LD HL,($7D74)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AF8"></span>9AF8</td>
+<td class="instruction">LD ($823E),HL</td>
+<td class="comment-1" rowspan="1">Used in the OffsetAxisRandomlyInto_HL function</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AFB"></span>9AFB</td>
+<td class="instruction">CALL <a href="33257.html">OffsetAxisRandomlyInto_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9AFE"></span>9AFE</td>
+<td class="instruction">LD ($7D74),HL</td>
+<td class="comment-1" rowspan="1">Store new target pixel X with random offset</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B01"></span>9B01</td>
+<td class="instruction">LD HL,($7D76)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B04"></span>9B04</td>
+<td class="instruction">LD ($823E),HL</td>
+<td class="comment-1" rowspan="1">Used in the OffsetAxisRandomlyInto_HL function</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B07"></span>9B07</td>
+<td class="instruction">CALL <a href="33257.html">OffsetAxisRandomlyInto_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B0A"></span>9B0A</td>
+<td class="instruction">LD ($7D76),HL</td>
+<td class="comment-1" rowspan="1">Store new target pixel Y with random offset</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B0D"></span>9B0D</td>
+<td class="instruction">LD A,$D6</td>
+<td class="comment-1" rowspan="1">Flashing,Bright,Yellow On Red</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B0F"></span>9B0F</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B12"></span>9B12</td>
+<td class="instruction">LD HL,$180A</td>
+<td class="comment-1" rowspan="1">X=24,Y=10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B15"></span>9B15</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B18"></span>9B18</td>
+<td class="instruction">LD A,$26</td>
+<td class="comment-1" rowspan="1">Show Message 26h (38) - '**OFF***/*TARGET*'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B1A"></span>9B1A</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9B1D"></span>9B1D</td>
+<td class="instruction">JR <a href="39711.html#9B2F">ExecuteShot_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39382.html">99D6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#99FC">Map</a></td>
+<td class="next">
+Next: <a href="39711.html">9B1F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8FC6</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36635.html">8F1B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8FC6">Map</a></td>
+<td class="next">
+Next: <a href="36939.html">904B</a>
+</td>
+</tr>
+</table>
+<div class="description">8FC6: UseObjectMenuHandler</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UseObjectMenuHandler</td>
+<td class="address-2"><span id="8FC6"></span>8FC6</td>
+<td class="instruction">CALL $02BF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FC9"></span>8FC9</td>
+<td class="instruction">CP $4B</td>
+<td class="comment-1" rowspan="1">Key 'K' pressed - Exit Object in Use Menu</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FCB"></span>8FCB</td>
+<td class="instruction">JP Z,<a href="36806.html#9042">ExitObjectInUseMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FCE"></span>8FCE</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FCF"></span>8FCF</td>
+<td class="instruction">JR Z,<a href="36806.html#8FC6">UseObjectMenuHandler</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FD1"></span>8FD1</td>
+<td class="instruction">LD ($84E4),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FD4"></span>8FD4</td>
+<td class="instruction">CP $30</td>
+<td class="comment-1" rowspan="1">Key '0' pressed - Unequip item</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FD6"></span>8FD6</td>
+<td class="instruction">JR NZ,<a href="36806.html#8FF2">Key_1_4_Pressed</a></td>
+<td class="comment-1" rowspan="1">If Key '0' not pressed jump ahead</td>
+</tr>
+<tr>
+<td class="asm-label">Key_0_Pressed</td>
+<td class="address-1"><span id="8FD8"></span>8FD8</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="1">A = Action Points Max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FDB"></span>8FDB</td>
+<td class="instruction">LD B,$0A</td>
+<td class="comment-1" rowspan="1">B = 10 decimal</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FDD"></span>8FDD</td>
+<td class="instruction">CALL <a href="36612.html">Divide_A_by_B_return_C_roundedtonearestint</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FE0"></span>8FE0</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1">Copy quotient from C to B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FE1"></span>8FE1</td>
+<td class="instruction">CALL <a href="37378.html">TrySpend_B_ActionPoints_NZ_success</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FE4"></span>8FE4</td>
+<td class="instruction">JP Z,<a href="36806.html#9042">ExitObjectInUseMenu</a></td>
+<td class="comment-1" rowspan="1">Exit menu if not enough action points remain</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FE7"></span>8FE7</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FE9"></span>8FE9</td>
+<td class="instruction">LD (IX+$01),A</td>
+<td class="comment-1" rowspan="1">Clear current item in use</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FEC"></span>8FEC</td>
+<td class="instruction">LD (IX+$13),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FEF"></span>8FEF</td>
+<td class="instruction">JP <a href="36806.html#9039">ProcessActionsPoints</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Key_1_4_Pressed</td>
+<td class="address-2"><span id="8FF2"></span>8FF2</td>
+<td class="instruction">CP $35</td>
+<td class="comment-1" rowspan="1">Key '5' (below) pressed</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FF4"></span>8FF4</td>
+<td class="instruction">JR NC,<a href="36806.html#8FC6">UseObjectMenuHandler</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FF6"></span>8FF6</td>
+<td class="instruction">CP $31</td>
+<td class="comment-1" rowspan="1">Key '1' or above pressed</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FF8"></span>8FF8</td>
+<td class="instruction">JR C,<a href="36806.html#8FC6">UseObjectMenuHandler</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FFA"></span>8FFA</td>
+<td class="instruction">LD ($84E4),A</td>
+<td class="comment-1" rowspan="1">A=ascii for 1-4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FFD"></span>8FFD</td>
+<td class="instruction">LD B,$0A</td>
+<td class="comment-1" rowspan="1">B=10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8FFF"></span>8FFF</td>
+<td class="instruction">LD A,(IX+$13)</td>
+<td class="comment-1" rowspan="1">Current object in use</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9002"></span>9002</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is any object equipped?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9003"></span>9003</td>
+<td class="instruction">JR Z,<a href="36806.html#9007">NoObjectEquipped</a></td>
+<td class="comment-1" rowspan="1">If no object equiped jump to NoObjectEquipped</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9005"></span>9005</td>
+<td class="instruction">LD B,$05</td>
+<td class="comment-1" rowspan="1">B=5</td>
+</tr>
+<tr>
+<td class="asm-label">NoObjectEquipped</td>
+<td class="address-2"><span id="9007"></span>9007</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Get Action Points Max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900A"></span>900A</td>
+<td class="instruction">CALL <a href="36612.html">Divide_A_by_B_return_C_roundedtonearestint</a></td>
+<td class="comment-1" rowspan="1">C=ActionPointsMax/10 (or 5 if object already equipped)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900D"></span>900D</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1">B=C ROUND(ActionPointsMax/10)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900E"></span>900E</td>
+<td class="instruction">CALL <a href="37378.html">TrySpend_B_ActionPoints_NZ_success</a></td>
+<td class="comment-1" rowspan="1">Try to spend that number of action points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9011"></span>9011</td>
+<td class="instruction">JP Z,<a href="36806.html#9042">ExitObjectInUseMenu</a></td>
+<td class="comment-1" rowspan="1">Exit use object menu if not enough action points remain</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9014"></span>9014</td>
+<td class="instruction">JR C,<a href="36806.html#8FC6">UseObjectMenuHandler</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9016"></span>9016</td>
+<td class="instruction">LD A,($84E4)</td>
+<td class="comment-1" rowspan="1">A=ascii 1-4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9019"></span>9019</td>
+<td class="instruction">SUB $31</td>
+<td class="comment-1" rowspan="1">Subtract Ascii '1' so A is the range 0-3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="901B"></span>901B</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1">A=A*2 - A is one of 0,2,4,6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="901D"></span>901D</td>
+<td class="instruction">ADD A,$15</td>
+<td class="comment-1" rowspan="1">Add 15h (21) to A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="901F"></span>901F</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1">D=0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9021"></span>9021</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=One of 15h,17h,19h,1Bh (21,23,25,27)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9022"></span>9022</td>
+<td class="instruction">LD ($82C0),IX</td>
+<td class="comment-1" rowspan="1">Store Current Unit Stats Address (IX) in memory</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9026"></span>9026</td>
+<td class="instruction">LD HL,($82C0)</td>
+<td class="comment-1" rowspan="1">Read Current Unit Stats Address from memory into HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9029"></span>9029</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add DE offset into character stats to get object address bytes</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902A"></span>902A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=(IX+DE) - IX+15h,17h,19h,1Bh (21,23,25,27) - object from slots 1-4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902B"></span>902B</td>
+<td class="instruction">LD (IX+$13),A</td>
+<td class="comment-1" rowspan="1">Store object from selected slot into (IX+13h) - Active object slot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902E"></span>902E</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Get address of ammo count for selected object slot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902F"></span>902F</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Read ammo count into A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9030"></span>9030</td>
+<td class="instruction">LD (IX+$01),A</td>
+<td class="comment-1" rowspan="1">Store selected object ammo count in (IX+01h)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9033"></span>9033</td>
+<td class="instruction">LD HL,$A677</td>
+<td class="comment-1" rowspan="1">HL=A677h (42615)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9036"></span>9036</td>
+<td class="instruction">CALL <a href="42767.html">PlaySoundCopiedIntoBufferFrom_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ProcessActionsPoints</td>
+<td class="address-2"><span id="9039"></span>9039</td>
+<td class="instruction">LD A,($9201)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="903C"></span>903C</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1">Store new action points left after equip/unequip action</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="903F"></span>903F</td>
+<td class="instruction">CALL <a href="36939.html">ShowEquippedItemIcon</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ExitObjectInUseMenu</td>
+<td class="address-2"><span id="9042"></span>9042</td>
+<td class="instruction">CALL <a href="36390.html">ShowSelectedUnitMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9045"></span>9045</td>
+<td class="instruction">CALL <a href="31155.html">WaitForNoKeysToBePressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9048"></span>9048</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904A"></span>904A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36635.html">8F1B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8FC6">Map</a></td>
+<td class="next">
+Next: <a href="36939.html">904B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

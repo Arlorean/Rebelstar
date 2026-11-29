@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 9653</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38183.html">9527</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9653">Map</a></td>
+<td class="next">
+Next: <a href="38746.html">975A</a>
+</td>
+</tr>
+</table>
+<div class="description">9653: SelectedUnitMenuKeyboardHandler</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="30694.html">SelectObjectUnderCursor</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SelectedUnitMenuKeyboardHandler</td>
+<td class="address-2"><span id="9653"></span>9653</td>
+<td class="instruction">CALL $028E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9656"></span>9656</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9657"></span>9657</td>
+<td class="instruction">LD ($84E4),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="965A"></span>965A</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="965E"></span>965E</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Selected unit cached map cell underneath</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9661"></span>9661</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Make sure the map cell is not another unit (units start at 200)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9663"></span>9663</td>
+<td class="instruction">LD A,($84E4)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9666"></span>9666</td>
+<td class="instruction">JR NC,<a href="38483.html#9686">CheckForExitSelectedUnitMenu</a></td>
+<td class="comment-1" rowspan="1">If cell underneath is another unit, don't allow any of the follow actions, only exit/cancel the menu</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9668"></span>9668</td>
+<td class="instruction">CP $1A</td>
+<td class="comment-1" rowspan="1">Key 'O' Pressed - Change Object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="966A"></span>966A</td>
+<td class="instruction">CALL Z,<a href="36635.html">ChangeObject</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="966D"></span>966D</td>
+<td class="instruction">CP $10</td>
+<td class="comment-1" rowspan="1">Key 'M' Pressed - Drop Object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="966F"></span>966F</td>
+<td class="instruction">CALL Z,<a href="37174.html">DropObject</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9672"></span>9672</td>
+<td class="instruction">CP $22</td>
+<td class="comment-1" rowspan="1">Key 'P' Pressed - Pickup Object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9674"></span>9674</td>
+<td class="instruction">CALL Z,<a href="37965.html">PickupObject</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9677"></span>9677</td>
+<td class="instruction">CP $0E</td>
+<td class="comment-1" rowspan="1">Key 'F' Pressed - Fire Mode</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9679"></span>9679</td>
+<td class="instruction">CALL Z,<a href="39196.html">FireMode</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="967C"></span>967C</td>
+<td class="instruction">CP $19</td>
+<td class="comment-1" rowspan="1">Key 'L' Pressed - Load (Weapon)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="967E"></span>967E</td>
+<td class="instruction">CALL Z,<a href="40370.html">LoadWeapon</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9681"></span>9681</td>
+<td class="instruction">CP $12</td>
+<td class="comment-1" rowspan="1">Key 'I' Pressed - Info</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9683"></span>9683</td>
+<td class="instruction">CALL Z,<a href="42076.html">ShowUnitInfo</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CheckForExitSelectedUnitMenu</td>
+<td class="address-2"><span id="9686"></span>9686</td>
+<td class="instruction">CP $11</td>
+<td class="comment-1" rowspan="1">Key 'K' Pressed - Exit Menu</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9688"></span>9688</td>
+<td class="instruction">JR NZ,<a href="38483.html#969A">CheckForMovementKeys</a></td>
+<td class="comment-1" rowspan="1">If 'K' not pressed them jump ahead</td>
+</tr>
+<tr>
+<td class="asm-label">ExitSelectedUnitMenu</td>
+<td class="address-1"><span id="968A"></span>968A</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="968E"></span>968E</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Get the cached map cell under the unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9691"></span>9691</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Is it another unit?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9693"></span>9693</td>
+<td class="instruction">JP NC,<a href="36194.html">CancelLastMoveAsUnitUnderneathWhenExitingMenu</a></td>
+<td class="comment-1" rowspan="1">Cancel move if another unit is underneath</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9696"></span>9696</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9698"></span>9698</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9699"></span>9699</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CheckForMovementKeys</td>
+<td class="address-2"><span id="969A"></span>969A</td>
+<td class="instruction">LD A,($84E4)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="969D"></span>969D</td>
+<td class="instruction">CALL <a href="34209.html">CheckForUnitMovementKeyPress</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96A0"></span>96A0</td>
+<td class="instruction">LD A,($858F)</td>
+<td class="comment-1" rowspan="1">Did a movement happen?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96A3"></span>96A3</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96A4"></span>96A4</td>
+<td class="instruction">JP Z,<a href="38483.html#974A">MoveKeyNotPressed</a></td>
+<td class="comment-1" rowspan="1">Jump ahead if no move key was pressed</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96A7"></span>96A7</td>
+<td class="instruction">CALL <a href="35921.html">UpdateSelectedUnitXYPosition</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96AA"></span>96AA</td>
+<td class="instruction">LD DE,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96AE"></span>96AE</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96B1"></span>96B1</td>
+<td class="instruction">LD ($82C0),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96B4"></span>96B4</td>
+<td class="instruction">JP <a href="41744.html">CheckForMovingWithObectInUse</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="96B7"></span>
+<div class="comments">
+<div class="paragraph">
+Keys and doors: moving into scenery whose cell +8 equals the object in use costs round(AP max/4) and turns the square into cell +9 (KEY: SECURITY DOOR 66/67 &lt;-&gt; OPEN DOOR 141/140).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SelectedUnitMenuKeyboardHandler_0</td>
+<td class="address-2"><span id="96B7"></span>96B7</td>
+<td class="instruction">LD HL,($82C0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96BA"></span>96BA</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96BB"></span>96BB</td>
+<td class="instruction">CP $92</td>
+<td class="comment-1" rowspan="1">Is there an item on the cell? (146=first weapon)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96BD"></span>96BD</td>
+<td class="instruction">JR NC,<a href="38483.html#96F4">MoveOntoAUnitOrPickup</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96BF"></span>96BF</td>
+<td class="instruction">CALL <a href="34828.html">GetMapCellStatsFrom_A_Into_IY</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96C2"></span>96C2</td>
+<td class="instruction">LD A,(IY+$08)</td>
+<td class="comment-1" rowspan="1">cell +8 key</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96C5"></span>96C5</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96C6"></span>96C6</td>
+<td class="instruction">JR Z,<a href="38483.html#96F4">MoveOntoAUnitOrPickup</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96C8"></span>96C8</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96CC"></span>96CC</td>
+<td class="instruction">CP (IX+$13)</td>
+<td class="comment-1" rowspan="1">unit +$13 active_object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96CF"></span>96CF</td>
+<td class="instruction">JR NZ,<a href="38483.html#96F4">MoveOntoAUnitOrPickup</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96D1"></span>96D1</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="1">unit +$06 ap_max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96D4"></span>96D4</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96D6"></span>96D6</td>
+<td class="instruction">CALL <a href="36612.html">Divide_A_by_B_return_C_roundedtonearestint</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96D9"></span>96D9</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96DA"></span>96DA</td>
+<td class="instruction">CALL <a href="37378.html">TrySpend_B_ActionPoints_NZ_success</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96DD"></span>96DD</td>
+<td class="instruction">JR Z,<a href="38483.html#9735">SelectedUnitMenuKeyboardHandler_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96DF"></span>96DF</td>
+<td class="instruction">LD A,(IY+$09)</td>
+<td class="comment-1" rowspan="1">cell +9 becomes</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96E2"></span>96E2</td>
+<td class="instruction">LD HL,($82C0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96E5"></span>96E5</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96E6"></span>96E6</td>
+<td class="instruction">LD A,($9201)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96E9"></span>96E9</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1">unit +$07 ap</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96EC"></span>96EC</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96EF"></span>96EF</td>
+<td class="instruction">CALL <a href="31155.html">WaitForNoKeysToBePressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96F2"></span>96F2</td>
+<td class="instruction">JR <a href="38483.html#9735">SelectedUnitMenuKeyboardHandler_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">MoveOntoAUnitOrPickup</td>
+<td class="address-2"><span id="96F4"></span>96F4</td>
+<td class="instruction">CALL <a href="30876.html">TestForMovingOntoAnotherUnit</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96F7"></span>96F7</td>
+<td class="instruction">LD A,($8BE1)</td>
+<td class="comment-1" rowspan="1">0-5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96FA"></span>96FA</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Was the movement result 0?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96FB"></span>96FB</td>
+<td class="instruction">JP Z,<a href="38746.html#9797">MovementResultWas0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96FE"></span>96FE</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="1">Was the move successful?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9700"></span>9700</td>
+<td class="instruction">JR Z,<a href="38483.html#973E">MoveWasSuccessful</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9702"></span>9702</td>
+<td class="instruction">CP $01</td>
+<td class="comment-1" rowspan="1">Was movement onto that map cell blocked?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9704"></span>9704</td>
+<td class="instruction">JP Z,<a href="38962.html">MovementWasBlocked</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9707"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="38962.html">MovementWasBlocked</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DisplayReasonWhyUnitCantMoveOntoCell</td>
+<td class="address-2"><span id="9707"></span>9707</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">4-&gt;3 if we can't move past another unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9708"></span>9708</td>
+<td class="instruction">LD ($84E4),A</td>
+<td class="comment-1" rowspan="1">3 is stored here is we can't move past another unit(!?)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="970B"></span>970B</td>
+<td class="instruction">CALL <a href="34636.html">ClearMenuArea</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="970E"></span>970E</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9711"></span>9711</td>
+<td class="instruction">LD HL,$1800</td>
+<td class="comment-1" rowspan="1">X=24,Y=0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9714"></span>9714</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9717"></span>9717</td>
+<td class="instruction">LD A,$47</td>
+<td class="comment-1" rowspan="1">Bright White on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9719"></span>9719</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="971C"></span>971C</td>
+<td class="instruction">LD A,($84E4)</td>
+<td class="comment-1" rowspan="1">3 is retrieved here if we can't move past another unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="971F"></span>971F</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1">3: YOU ARE TOO LARGE TO SQUEEZE PAST</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9722"></span>9722</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">PauseToDisplayMoveErrorLoop</td>
+<td class="address-2"><span id="9724"></span>9724</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9727"></span>9727</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="972A"></span>972A</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="972D"></span>972D</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9730"></span>9730</td>
+<td class="instruction">DJNZ <a href="38483.html#9724">PauseToDisplayMoveErrorLoop</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9732"></span>9732</td>
+<td class="instruction">CALL <a href="31155.html">WaitForNoKeysToBePressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9735"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="38962.html">MovementWasBlocked</a> and <a href="41923.html">MoveWithCoffeeToken</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SelectedUnitMenuKeyboardHandler_1</td>
+<td class="address-2"><span id="9735"></span>9735</td>
+<td class="instruction">CALL <a href="36390.html">ShowSelectedUnitMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9738"></span>9738</td>
+<td class="instruction">CALL <a href="36085.html">RestoreView</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="973B"></span>973B</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="973C"></span>973C</td>
+<td class="instruction">JR <a href="38483.html#974A">MoveKeyNotPressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">MoveWasSuccessful</td>
+<td class="address-2"><span id="973E"></span>973E</td>
+<td class="instruction">CALL <a href="31053.html">L794D</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9741"></span>9741</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9742"></span>9742</td>
+<td class="instruction">CALL <a href="36552.html">DisplayActionPoints</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9745"></span>9745</td>
+<td class="instruction">CALL <a href="31155.html">WaitForNoKeysToBePressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9748"></span>9748</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9749"></span>9749</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">MoveKeyNotPressed</td>
+<td class="address-2"><span id="974A"></span>974A</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="974E"></span>974E</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Get the cached cell underneath the unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9751"></span>9751</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Was it another unit (less than 200)?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9753"></span>9753</td>
+<td class="instruction">CALL C,<a href="36259.html">StoreSelectedUnitLastXYpositionAndActionPoints</a></td>
+<td class="comment-1" rowspan="1">Move unit back if it finished on another unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9756"></span>9756</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9758"></span>9758</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Force the 'Z' flag to be set on return</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9759"></span>9759</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38183.html">9527</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9653">Map</a></td>
+<td class="next">
+Next: <a href="38746.html">975A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

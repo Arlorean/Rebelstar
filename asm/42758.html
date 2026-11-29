@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at A706</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42757.html">A705</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A706">Map</a></td>
+<td class="next">
+Next: <a href="42767.html">A70F</a>
+</td>
+</tr>
+</table>
+<div class="description">A706: Copy20Bytes</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="33384.html">L8268</a>, <a href="40229.html">DrawShotExplosionAnimation</a> and <a href="42767.html">PlaySoundCopiedIntoBufferFrom_HL</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy20Bytes</td>
+<td class="address-2"><span id="A706"></span>A706</td>
+<td class="instruction">LD DE,$A6F1</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A709"></span>A709</td>
+<td class="instruction">LD BC,$0014</td>
+<td class="comment-1" rowspan="1">BC=14h (20 bytes to copy)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A70C"></span>A70C</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy bytes</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A70E"></span>A70E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42757.html">A705</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A706">Map</a></td>
+<td class="next">
+Next: <a href="42767.html">A70F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

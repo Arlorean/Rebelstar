@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 617C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24900.html">6144</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#617C">Map</a></td>
+<td class="next">
+Next: <a href="25250.html">62A2</a>
+</td>
+</tr>
+</table>
+<div class="description">617C: Play one round (each team's turn)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Increments the round counter <a href="30645.html">RoundCounter</a>, then for each of the <a href="35940.html">NumberOfTeams</a> (2) teams in turn: shows THE RAIDERS / THE OPERATIVES, does the start-of-turn recovery for every unit of that team (AP, stamina, opportunity fire flag), deploys units arriving this round (<a href="40547.html">DeployArrivingUnits</a>), runs the turn (human player <a href="30646.html">HumanPlayerTurn</a> for team 0, computer AI <a href="25621.html">AIPlayTurn</a> for team 1) and finally checks for the end of the game (<a href="30002.html">CheckForGameOver</a>).
+</div>
+<div class="paragraph">
+Recovery, per unit with AP max (+$06) not 0. T=2*APmax, halved if wounded. S=MIN(2*AP spent last turn (+$22), T). Stamina (+$21, max +$20) changes by ROUND((T-S)/(+$24)) - ROUND(S/(+$23)), clamped to 0..max. Then T is halved again if stamina is below 32, and AP (+$07) := T/2. AP spent := 0; bits 6 and 7 (opportunity fire) of +$27 are cleared.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayRound</td>
+<td class="address-2"><span id="617C"></span>617C</td>
+<td class="instruction">LD A,($8C64)</td>
+<td class="comment-1" rowspan="1">B=number of teams (2)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="617F"></span>617F</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6180"></span>6180</td>
+<td class="instruction">LD HL,$8C5D</td>
+<td class="comment-1" rowspan="1">Team 0 (Raiders) first</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6183"></span>6183</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6185"></span>6185</td>
+<td class="instruction">LD HL,$77B5</td>
+<td class="comment-1" rowspan="1">Next round</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6188"></span>6188</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">PlayTeamTurn</td>
+<td class="address-2"><span id="6189"></span>6189</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="618A"></span>618A</td>
+<td class="instruction">LD A,($8C5D)</td>
+<td class="comment-1" rowspan="1">Only the Raiders have an opportunity fire buffer</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="618D"></span>618D</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="618E"></span>618E</td>
+<td class="instruction">JR NZ,<a href="24956.html#61AF">PlayRound_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6190"></span>6190</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">B=team+1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6191"></span>6191</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6192"></span>6192</td>
+<td class="instruction">LD HL,$B220</td>
+<td class="comment-1" rowspan="1">HL=$B220+$1F4*(team+1) = <a href="46100.html">OpportunityFireBuffer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6195"></span>6195</td>
+<td class="instruction">LD DE,$01F4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">PlayRound_0</td>
+<td class="address-2"><span id="6198"></span>6198</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6199"></span>6199</td>
+<td class="instruction">DJNZ <a href="24956.html#6198">PlayRound_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="619B"></span>619B</td>
+<td class="instruction">LD ($A082),HL</td>
+<td class="comment-1" rowspan="1">Opportunity fire buffer pointer</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="619E"></span>619E</td>
+<td class="instruction">LD DE,($A082)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61A2"></span>61A2</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61A3"></span>61A3</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1">Fill the 500-byte buffer with $FF (empty)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61A5"></span>61A5</td>
+<td class="instruction">LD BC,$01F3</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61A8"></span>61A8</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61AA"></span>61AA</td>
+<td class="instruction">LD A,$A6</td>
+<td class="comment-1" rowspan="1">166 cells (3 bytes each) may be watched this turn</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61AC"></span>61AC</td>
+<td class="instruction">LD ($A084),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">PlayRound_1</td>
+<td class="address-2"><span id="61AF"></span>61AF</td>
+<td class="instruction">CALL <a href="34636.html">ClearMenuArea</a></td>
+<td class="comment-1" rowspan="1">Announce THE RAIDERS / THE OPERATIVES</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61B2"></span>61B2</td>
+<td class="instruction">LD A,$47</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61B4"></span>61B4</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61B7"></span>61B7</td>
+<td class="instruction">LD A,($8C5D)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61BA"></span>61BA</td>
+<td class="instruction">ADD A,$1D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61BC"></span>61BC</td>
+<td class="instruction">LD HL,$1800</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61BF"></span>61BF</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61C2"></span>61C2</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61C5"></span>61C5</td>
+<td class="instruction">LD B,$37</td>
+<td class="comment-1" rowspan="1">All 55 units</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61C7"></span>61C7</td>
+<td class="instruction">LD A,$C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61C9"></span>61C9</td>
+<td class="instruction">LD ($8BDE),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">RecoverUnitLoop</td>
+<td class="address-2"><span id="61CC"></span>61CC</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61CD"></span>61CD</td>
+<td class="instruction">LD A,($8BDE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61D0"></span>61D0</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61D3"></span>61D3</td>
+<td class="instruction">LD A,(IX+$12)</td>
+<td class="comment-1" rowspan="1">Team</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61D6"></span>61D6</td>
+<td class="instruction">LD HL,$8C5D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61D9"></span>61D9</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61DA"></span>61DA</td>
+<td class="instruction">JP NZ,<a href="24956.html#625C">RecoverNextUnit</a></td>
+<td class="comment-1" rowspan="1">Not this team's unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61DD"></span>61DD</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">Stamina delta := 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61DF"></span>61DF</td>
+<td class="instruction">LD ($9D7F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61E2"></span>61E2</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="1">AP max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61E5"></span>61E5</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61E6"></span>61E6</td>
+<td class="instruction">JP Z,<a href="24956.html#625C">RecoverNextUnit</a></td>
+<td class="comment-1" rowspan="1">Units with no AP max are skipped</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61E9"></span>61E9</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1">T=2*APmax</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61EB"></span>61EB</td>
+<td class="instruction">LD ($8CD8),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61EE"></span>61EE</td>
+<td class="instruction">LD ($93AA),IX</td>
+<td class="comment-1" rowspan="1">Wounded flag needs the current unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61F2"></span>61F2</td>
+<td class="instruction">SLA (IX+$22)</td>
+<td class="comment-1" rowspan="1">S=2*AP spent last turn</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61F6"></span>61F6</td>
+<td class="instruction">CALL <a href="38158.html">UpdateWoundedFlag</a></td>
+<td class="comment-1" rowspan="1">Is the unit wounded?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61F9"></span>61F9</td>
+<td class="instruction">LD A,($9526)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61FC"></span>61FC</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61FD"></span>61FD</td>
+<td class="instruction">JR Z,<a href="24956.html#6204">ClampSpentToBudget</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="61FF"></span>61FF</td>
+<td class="instruction">LD HL,$8CD8</td>
+<td class="comment-1" rowspan="1">Wounded: T=T/2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6202"></span>6202</td>
+<td class="instruction">SRL (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ClampSpentToBudget</td>
+<td class="address-2"><span id="6204"></span>6204</td>
+<td class="instruction">LD A,(IX+$22)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6207"></span>6207</td>
+<td class="instruction">LD HL,$8CD8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="620A"></span>620A</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="620B"></span>620B</td>
+<td class="instruction">JR C,<a href="24956.html#6211">CalculateStaminaChange</a></td>
+<td class="comment-1" rowspan="1">S=MIN(S,T)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="620D"></span>620D</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="620E"></span>620E</td>
+<td class="instruction">LD (IX+$22),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CalculateStaminaChange</td>
+<td class="address-2"><span id="6211"></span>6211</td>
+<td class="instruction">LD A,(IX+$22)</td>
+<td class="comment-1" rowspan="1">C=ROUND(S/stamina cost divisor (+$23))</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6214"></span>6214</td>
+<td class="instruction">LD B,(IX+$23)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6217"></span>6217</td>
+<td class="instruction">CALL <a href="36612.html">Divide_A_by_B_return_C_roundedtonearestint</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="621A"></span>621A</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="621B"></span>621B</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1">Stamina delta = -C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="621D"></span>621D</td>
+<td class="instruction">LD ($9D7F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6220"></span>6220</td>
+<td class="instruction">LD A,($8CD8)</td>
+<td class="comment-1" rowspan="1">A=T-S (unspent)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6223"></span>6223</td>
+<td class="instruction">LD B,(IX+$22)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6226"></span>6226</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6227"></span>6227</td>
+<td class="instruction">LD B,(IX+$24)</td>
+<td class="comment-1" rowspan="1">C=ROUND((T-S)/stamina recovery divisor (+$24))</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="622A"></span>622A</td>
+<td class="instruction">CALL <a href="36612.html">Divide_A_by_B_return_C_roundedtonearestint</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="622D"></span>622D</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="622E"></span>622E</td>
+<td class="instruction">LD HL,$9D7F</td>
+<td class="comment-1" rowspan="1">Stamina delta += C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6231"></span>6231</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6232"></span>6232</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6233"></span>6233</td>
+<td class="instruction">LD A,$20</td>
+<td class="comment-1" rowspan="1">Adjust stamina (+$20 max, +$21 current)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6235"></span>6235</td>
+<td class="instruction">LD ($9D80),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6238"></span>6238</td>
+<td class="instruction">CALL <a href="40321.html">AdjustUnitStat</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="623B"></span>623B</td>
+<td class="instruction">LD A,(IX+$21)</td>
+<td class="comment-1" rowspan="1">Stamina below 32 (FEEBLE)?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="623E"></span>623E</td>
+<td class="instruction">CP $20</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6240"></span>6240</td>
+<td class="instruction">JR NC,<a href="24956.html#6247">SetNewActionPoints</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6242"></span>6242</td>
+<td class="instruction">LD HL,$8CD8</td>
+<td class="comment-1" rowspan="1">Yes: T=T/2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6245"></span>6245</td>
+<td class="instruction">SRL (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">SetNewActionPoints</td>
+<td class="address-2"><span id="6247"></span>6247</td>
+<td class="instruction">LD A,($8CD8)</td>
+<td class="comment-1" rowspan="1">AP := T/2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="624A"></span>624A</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="624C"></span>624C</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="624F"></span>624F</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">AP spent := 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6251"></span>6251</td>
+<td class="instruction">LD (IX+$22),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6254"></span>6254</td>
+<td class="instruction">RES 6,(IX+$27)</td>
+<td class="comment-1" rowspan="1">Clear bit 6 of the status flags</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6258"></span>6258</td>
+<td class="instruction">RES 7,(IX+$27)</td>
+<td class="comment-1" rowspan="1">Clear the opportunity fire flag</td>
+</tr>
+<tr>
+<td class="asm-label">RecoverNextUnit</td>
+<td class="address-2"><span id="625C"></span>625C</td>
+<td class="instruction">LD HL,$8BDE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="625F"></span>625F</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6260"></span>6260</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6261"></span>6261</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6262"></span>6262</td>
+<td class="instruction">JP NZ,<a href="24956.html#61CC">RecoverUnitLoop</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6265"></span>6265</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1">Pause before the turn starts</td>
+</tr>
+<tr>
+<td class="asm-label">PlayRound_2</td>
+<td class="address-2"><span id="6267"></span>6267</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="626A"></span>626A</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="626D"></span>626D</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6270"></span>6270</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6273"></span>6273</td>
+<td class="instruction">DJNZ <a href="24956.html#6267">PlayRound_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6275"></span>6275</td>
+<td class="instruction">LD HL,$A6CD</td>
+<td class="comment-1" rowspan="1">Start-of-turn sound</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6278"></span>6278</td>
+<td class="instruction">CALL <a href="42767.html">PlaySoundCopiedIntoBufferFrom_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="627B"></span>627B</td>
+<td class="instruction">CALL <a href="30853.html">DrawCursorModeMenu</a></td>
+<td class="comment-1" rowspan="1">Cursor mode menu</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="627E"></span>627E</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6281"></span>6281</td>
+<td class="instruction">CALL <a href="40547.html">DeployArrivingUnits</a></td>
+<td class="comment-1" rowspan="1">Deploy this team's units arriving this round</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6284"></span>6284</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6287"></span>6287</td>
+<td class="instruction">LD A,($8C5D)</td>
+<td class="comment-1" rowspan="1">Whose turn?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="628A"></span>628A</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="628B"></span>628B</td>
+<td class="instruction">JR Z,<a href="24956.html#6292">HumanTurn</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="628D"></span>628D</td>
+<td class="instruction">CALL <a href="25621.html">AIPlayTurn</a></td>
+<td class="comment-1" rowspan="1">Team 1: the computer (Operatives)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6290"></span>6290</td>
+<td class="instruction">JR <a href="24956.html#6295">EndTeamTurn</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">HumanTurn</td>
+<td class="address-2"><span id="6292"></span>6292</td>
+<td class="instruction">CALL <a href="30646.html">HumanPlayerTurn</a></td>
+<td class="comment-1" rowspan="1">Team 0: the human player (Raiders)</td>
+</tr>
+<tr>
+<td class="asm-label">EndTeamTurn</td>
+<td class="address-2"><span id="6295"></span>6295</td>
+<td class="instruction">CALL <a href="30002.html">CheckForGameOver</a></td>
+<td class="comment-1" rowspan="1">Game over? (does not return if so)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6298"></span>6298</td>
+<td class="instruction">LD HL,$8C5D</td>
+<td class="comment-1" rowspan="1">Next team</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="629B"></span>629B</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="629C"></span>629C</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="629D"></span>629D</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="629E"></span>629E</td>
+<td class="instruction">JP NZ,<a href="24956.html#6189">PlayTeamTurn</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62A1"></span>62A1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24900.html">6144</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#617C">Map</a></td>
+<td class="next">
+Next: <a href="25250.html">62A2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

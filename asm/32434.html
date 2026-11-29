@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 7EB2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32341.html">7E55</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7EB2">Map</a></td>
+<td class="next">
+Next: <a href="32498.html">7EF2</a>
+</td>
+</tr>
+</table>
+<div class="description">7EB2: AdvanceFireLineToNextPixel</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="27111.html">AIFindVisibleEnemies</a> and <a href="32341.html">TraceFireLineUntilItCollidesOrHitsMaxRange</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AdvanceFireLineToNextPixel</td>
+<td class="address-2"><span id="7EB2"></span>7EB2</td>
+<td class="instruction">CALL <a href="32146.html">ShouldFireLineAdvanceOnBothAxis_CF</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EB5"></span>7EB5</td>
+<td class="instruction">JR NC,<a href="32434.html#7ED4">AdvanceFireLineOnBothAxis</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AdvanceFireLineOnLongestAxisOnly</td>
+<td class="address-1"><span id="7EB7"></span>7EB7</td>
+<td class="instruction">LD A,($7D7A)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EBA"></span>7EBA</td>
+<td class="instruction">LD HL,$7D84</td>
+<td class="comment-1" rowspan="1">0 if shortest length, else +1 or -1 if longest length</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EBD"></span>7EBD</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Advance Pixel X IF it's the longest length</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EBE"></span>7EBE</td>
+<td class="instruction">LD ($7D7A),A</td>
+<td class="comment-1" rowspan="1">Possibly update Pixel Y</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EC1"></span>7EC1</td>
+<td class="instruction">LD A,($7D78)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EC4"></span>7EC4</td>
+<td class="instruction">LD HL,$7D86</td>
+<td class="comment-1" rowspan="1">0 if shortest length, else +1 or -1 if longest length</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EC7"></span>7EC7</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Advance Pixel X IF it's the longest length</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EC8"></span>7EC8</td>
+<td class="instruction">LD ($7D78),A</td>
+<td class="comment-1" rowspan="1">Possibly update Pixel X</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ECB"></span>7ECB</td>
+<td class="instruction">LD HL,($7D90)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ECE"></span>7ECE</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ECF"></span>7ECF</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ED0"></span>7ED0</td>
+<td class="instruction">LD ($7D90),HL</td>
+<td class="comment-1" rowspan="1">Add 2 for a horizontal or vertical bullet move</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ED3"></span>7ED3</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AdvanceFireLineOnBothAxis</td>
+<td class="address-2"><span id="7ED4"></span>7ED4</td>
+<td class="instruction">LD A,($7D7A)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ED7"></span>7ED7</td>
+<td class="instruction">LD HL,$7D80</td>
+<td class="comment-1" rowspan="1">+1 or -1 (65535)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EDA"></span>7EDA</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Advance Pixel Y</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EDB"></span>7EDB</td>
+<td class="instruction">LD ($7D7A),A</td>
+<td class="comment-1" rowspan="1">Update Pixel Y</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EDE"></span>7EDE</td>
+<td class="instruction">LD A,($7D78)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EE1"></span>7EE1</td>
+<td class="instruction">LD HL,$7D82</td>
+<td class="comment-1" rowspan="1">+1 or -1 (65535)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EE4"></span>7EE4</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Advance Pixel X</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EE5"></span>7EE5</td>
+<td class="instruction">LD ($7D78),A</td>
+<td class="comment-1" rowspan="1">Update Pixel X</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EE8"></span>7EE8</td>
+<td class="instruction">LD HL,($7D90)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EEB"></span>7EEB</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EEC"></span>7EEC</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EED"></span>7EED</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EEE"></span>7EEE</td>
+<td class="instruction">LD ($7D90),HL</td>
+<td class="comment-1" rowspan="1">Add 3 for a diagonal bullet move</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EF1"></span>7EF1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32341.html">7E55</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7EB2">Map</a></td>
+<td class="next">
+Next: <a href="32498.html">7EF2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

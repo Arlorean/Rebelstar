@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Data at 6334</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25356.html">630C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6334">Map</a></td>
+<td class="next">
+Next: <a href="25450.html">636A</a>
+</td>
+</tr>
+</table>
+<div class="description">6334: AI: step and cover workspace</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AIStepCentreYX</td>
+<td class="address-1"><span id="6334"></span>6334</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Cell (Y,X) the 8 neighbours are built around</td>
+</tr>
+<tr>
+<td class="asm-label">AIListPointer</td>
+<td class="address-1"><span id="6336"></span>6336</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">List pointer; also used as a byte for the best zone score in <a href="25811.html">AIUnitThink</a></td>
+</tr>
+<tr>
+<td class="asm-label">AIOffsetPointer</td>
+<td class="address-1"><span id="6338"></span>6338</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Pointer into the offset table below</td>
+</tr>
+<tr>
+<td class="asm-label">AIOffsets9</td>
+<td class="address-1"><span id="633A"></span>633A</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">(0,0) - the cell itself; first, so it wins ties in <a href="27475.html">AIFindCover</a></td>
+</tr>
+<tr>
+<td class="asm-label">AINeighbourOffsets</td>
+<td class="address-1"><span id="633C"></span>633C</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="8">(dY,dX) for NW, N, NE, W, E, SW, S, SE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="633E"></span>633E</td>
+<td class="instruction">DEFB $FF,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6340"></span>6340</td>
+<td class="instruction">DEFB $FF,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6342"></span>6342</td>
+<td class="instruction">DEFB $00,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6344"></span>6344</td>
+<td class="instruction">DEFB $00,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6346"></span>6346</td>
+<td class="instruction">DEFB $01,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6348"></span>6348</td>
+<td class="instruction">DEFB $01,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="634A"></span>634A</td>
+<td class="instruction">DEFB $01,$01</td>
+</tr>
+<tr>
+<td class="asm-label">AICandidates</td>
+<td class="address-1"><span id="634C"></span>634C</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-1" rowspan="10">9 x (Y, X, key) candidate cells; key is a distance (<a href="25450.html">AIBuildNeighbourList</a>) or a visible-enemy count (<a href="27475.html">AIFindCover</a>)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="634F"></span>634F</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6352"></span>6352</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6355"></span>6355</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6358"></span>6358</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="635B"></span>635B</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="635E"></span>635E</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6361"></span>6361</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6364"></span>6364</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6367"></span>6367</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25356.html">630C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6334">Map</a></td>
+<td class="next">
+Next: <a href="25450.html">636A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

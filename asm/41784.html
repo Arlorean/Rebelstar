@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at A338</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41755.html">A31B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A338">Map</a></td>
+<td class="next">
+Next: <a href="41813.html">A355</a>
+</td>
+</tr>
+</table>
+<div class="description">A338: MoveWithDriodProbe</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveWithDriodProbe</td>
+<td class="address-2"><span id="A338"></span>A338</td>
+<td class="instruction">LD HL,($82C0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A33B"></span>A33B</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A33C"></span>A33C</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Is there a unit on the target map square?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A33E"></span>A33E</td>
+<td class="instruction">JP C,<a href="41923.html#A409">MoveWithCoffeeToken_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A341"></span>A341</td>
+<td class="instruction">LD ($7A9C),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A344"></span>A344</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A347"></span>A347</td>
+<td class="instruction">BIT 0,(IX+$27)</td>
+<td class="comment-1" rowspan="1">unit +$27 flags</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A34B"></span>A34B</td>
+<td class="instruction">JP Z,<a href="41923.html#A409">MoveWithCoffeeToken_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A34E"></span>A34E</td>
+<td class="instruction">JP <a href="41923.html#A410">MoveWithCoffeeToken_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="A351"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="41755.html">MoveWithMediProbe</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForMoveWithDroidKey</td>
+<td class="address-2"><span id="A351"></span>A351</td>
+<td class="instruction">CP $A5</td>
+<td class="comment-1" rowspan="1">Is it a DROID KEY?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A353"></span>A353</td>
+<td class="instruction">JR NZ,<a href="41813.html#A3A1">CheckForMoveWithLawnMower</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41755.html">A31B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A338">Map</a></td>
+<td class="next">
+Next: <a href="41813.html">A355</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

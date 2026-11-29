@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8292</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33384.html">8268</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8292">Map</a></td>
+<td class="next">
+Next: <a href="33464.html">82B8</a>
+</td>
+</tr>
+</table>
+<div class="description">8292: IfFiringAtSelfSet_Z</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="39196.html">FireMode</a>, <a href="39330.html">ExecuteAimedShot</a> and <a href="39348.html">ExecuteSnapShot</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">IfFiringAtSelfSet_Z</td>
+<td class="address-2"><span id="8292"></span>8292</td>
+<td class="instruction">LD A,($84DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8295"></span>8295</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8297"></span>8297</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8299"></span>8299</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="829B"></span>829B</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="829D"></span>829D</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=Y in character space (pixels/16)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="829E"></span>829E</td>
+<td class="instruction">LD A,($84DF)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82A1"></span>82A1</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82A3"></span>82A3</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82A5"></span>82A5</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82A7"></span>82A7</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82A9"></span>82A9</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">E=X in character space (pixels/16)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82AA"></span>82AA</td>
+<td class="instruction">LD HL,($82B8)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82AD"></span>82AD</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82AE"></span>82AE</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82AF"></span>82AF</td>
+<td class="instruction">CALL <a href="33828.html">GetMapElementAddressFrom_DE_Into_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82B2"></span>82B2</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Get map element at cursor character position (probably another unit)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82B3"></span>82B3</td>
+<td class="instruction">LD HL,$8BDE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82B6"></span>82B6</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is it the current unit, then set Z flag</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82B7"></span>82B7</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Z flag is true if firing at self</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33384.html">8268</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8292">Map</a></td>
+<td class="next">
+Next: <a href="33464.html">82B8</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

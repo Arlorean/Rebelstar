@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8829</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34852.html">8824</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8829">Map</a></td>
+<td class="next">
+Next: <a href="34930.html">8872</a>
+</td>
+</tr>
+</table>
+<div class="description">8829: ShowMessage_A</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="24956.html">PlayRound</a>, <a href="30853.html">DrawCursorModeMenu</a>, <a href="33087.html">DrawFireModeMenu</a>, <a href="34112.html">UpdateMenuIfCursorMoved</a>, <a href="36390.html">ShowSelectedUnitMenu</a>, <a href="36635.html">ChangeObject</a>, <a href="37174.html">DropObject</a>, <a href="37378.html">TrySpend_B_ActionPoints_NZ_success</a>, <a href="37517.html">ShowPickupList</a>, <a href="37740.html">HasFreeSlot_NZ</a>, <a href="37965.html">PickupObject</a>, <a href="38483.html">SelectedUnitMenuKeyboardHandler</a>, <a href="38746.html">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B</a>, <a href="39382.html">NoAmmoLeft</a>, <a href="39420.html">FireWithAmmoRemaining</a>, <a href="39711.html">ShotOnTarget</a>, <a href="40370.html">LoadWeapon</a>, <a href="41132.html">DeclareOpportunityFire</a>, <a href="42086.html">LA466</a> and <a href="42321.html">LA551</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShowMessage_A</td>
+<td class="address-2"><span id="8829"></span>8829</td>
+<td class="instruction">LD DE,$9EDB</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="882C"></span>
+<div class="comments">
+<div class="paragraph">
+A*4 is an offset into the String Table (string pointer+length(W)) in DE
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DisplayText_A_FromStringTable_DE</td>
+<td class="address-2"><span id="882C"></span>882C</td>
+<td class="instruction">LD HL,$BF30</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="882F"></span>882F</td>
+<td class="instruction">LD ($5C36),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8832"></span>8832</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8834"></span>8834</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">HL=Message Number to display</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8835"></span>8835</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8836"></span>8836</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">HL=MessageNumber(A)*4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8837"></span>8837</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=StringTable+4*MessageNumber</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8838"></span>8838</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8839"></span>8839</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="883A"></span>883A</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">DE=Pointer to message ASCII text</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="883B"></span>883B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="883C"></span>883C</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=Length of message text in bytes</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="883D"></span>883D</td>
+<td class="instruction">LD ($881F),DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8841"></span>8841</td>
+<td class="instruction">LD ($8821),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8844"></span>8844</td>
+<td class="instruction">LD HL,($8822)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8847"></span>8847</td>
+<td class="instruction">LD ($82BC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="884A"></span>884A</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">HandleNextOrNewLineCharacter</td>
+<td class="address-2"><span id="884B"></span>884B</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="884C"></span>884C</td>
+<td class="instruction">LD HL,($881F)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="884F"></span>884F</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8850"></span>8850</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8851"></span>8851</td>
+<td class="instruction">LD ($881F),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8854"></span>8854</td>
+<td class="instruction">CP $2F</td>
+<td class="comment-1" rowspan="1">Is the character to display a '/'?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8856"></span>8856</td>
+<td class="instruction">JR NZ,<a href="34857.html#8864">DisplayNextCharacterInMessage</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">MoveToNextLine</td>
+<td class="address-1"><span id="8858"></span>8858</td>
+<td class="instruction">LD HL,($8822)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="885B"></span>885B</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Increment 'Y' to move down to next line</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="885C"></span>885C</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="885F"></span>885F</td>
+<td class="instruction">LD ($82BC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8862"></span>8862</td>
+<td class="instruction">JR <a href="34857.html#886E">ShowMessage_A_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DisplayNextCharacterInMessage</td>
+<td class="address-2"><span id="8864"></span>8864</td>
+<td class="instruction">CALL <a href="33522.html">DrawCharacterIn_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8867"></span>8867</td>
+<td class="instruction">LD HL,($82BC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="886A"></span>886A</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Increment 'X' to move along to next column</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="886B"></span>886B</td>
+<td class="instruction">LD ($82BC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ShowMessage_A_0</td>
+<td class="address-2"><span id="886E"></span>886E</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="886F"></span>886F</td>
+<td class="instruction">DJNZ <a href="34857.html#884B">HandleNextOrNewLineCharacter</a></td>
+<td class="comment-1" rowspan="1">Continue until all characters from message are written</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8871"></span>8871</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34852.html">8824</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8829">Map</a></td>
+<td class="next">
+Next: <a href="34930.html">8872</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

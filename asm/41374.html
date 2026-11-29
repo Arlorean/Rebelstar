@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at A19E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41372.html">A19C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A19E">Map</a></td>
+<td class="next">
+Next: <a href="41493.html">A215</a>
+</td>
+</tr>
+</table>
+<div class="description">A19E: Check for opportunity fire at a moving unit</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called from the computer's movement code (<a href="26258.html#677F">677F</a>) each time an Operative moves. For every other team (in practice the Raiders, who alone have a buffer) each watched cell in its buffer that matches the mover's cell triggers <a href="41493.html">OpportunityFireShot</a> for the watching unit. Only the human side can use opportunity fire.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckOpportunityFire</td>
+<td class="address-2"><span id="A19E"></span>A19E</td>
+<td class="instruction">CALL <a href="35921.html">UpdateSelectedUnitXYPosition</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1A1"></span>A1A1</td>
+<td class="instruction">LD A,($8BDE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1A4"></span>A1A4</td>
+<td class="instruction">LD ($A195),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1A7"></span>A1A7</td>
+<td class="instruction">LD HL,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1AA"></span>A1AA</td>
+<td class="instruction">LD ($A196),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1AD"></span>A1AD</td>
+<td class="instruction">LD HL,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1B0"></span>A1B0</td>
+<td class="instruction">LD ($A198),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1B3"></span>A1B3</td>
+<td class="instruction">LD HL,($82B8)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1B6"></span>A1B6</td>
+<td class="instruction">LD ($A19A),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1B9"></span>A1B9</td>
+<td class="instruction">LD HL,($84DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1BC"></span>A1BC</td>
+<td class="instruction">LD ($A19C),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1BF"></span>A1BF</td>
+<td class="instruction">LD A,($8C64)</td>
+<td class="comment-1" rowspan="1">For each team...</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1C2"></span>A1C2</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1C3"></span>A1C3</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1C5"></span>A1C5</td>
+<td class="instruction">LD ($A30D),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CheckOpportunityFireTeam</td>
+<td class="address-2"><span id="A1C8"></span>A1C8</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1C9"></span>A1C9</td>
+<td class="instruction">LD A,($A30D)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1CC"></span>A1CC</td>
+<td class="instruction">LD HL,$8C5D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1CF"></span>A1CF</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1D0"></span>A1D0</td>
+<td class="instruction">JR Z,<a href="41374.html#A20A">CheckOpportunityFireNextTeam</a></td>
+<td class="comment-1" rowspan="1">...except the one moving</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1D2"></span>A1D2</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1D3"></span>A1D3</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1D4"></span>A1D4</td>
+<td class="instruction">LD DE,$01F4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1D7"></span>A1D7</td>
+<td class="instruction">LD HL,$B220</td>
+<td class="comment-1" rowspan="1">Its buffer: $B220+$1F4*(team+1)</td>
+</tr>
+<tr>
+<td class="asm-label">CheckOpportunityFire_0</td>
+<td class="address-2"><span id="A1DA"></span>A1DA</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1DB"></span>A1DB</td>
+<td class="instruction">DJNZ <a href="41374.html#A1DA">CheckOpportunityFire_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1DD"></span>A1DD</td>
+<td class="instruction">LD ($A30E),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1E0"></span>A1E0</td>
+<td class="instruction">LD B,$A6</td>
+<td class="comment-1" rowspan="1">Up to 166 entries</td>
+</tr>
+<tr>
+<td class="asm-label">CheckOpportunityFire_1</td>
+<td class="address-2"><span id="A1E2"></span>A1E2</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1E3"></span>A1E3</td>
+<td class="instruction">LD HL,($A30E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1E6"></span>A1E6</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1E7"></span>A1E7</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1">$FF: end of the entries</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1E9"></span>A1E9</td>
+<td class="instruction">JR Z,<a href="41374.html#A212">CheckOpportunityFire_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1EB"></span>A1EB</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1EC"></span>A1EC</td>
+<td class="instruction">LD A,($8BDC)</td>
+<td class="comment-1" rowspan="1">Row matches the mover?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1EF"></span>A1EF</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1F0"></span>A1F0</td>
+<td class="instruction">JR NZ,<a href="41374.html#A1FD">CheckOpportunityFire_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1F2"></span>A1F2</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1F3"></span>A1F3</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1F4"></span>A1F4</td>
+<td class="instruction">LD A,($8BDD)</td>
+<td class="comment-1" rowspan="1">Column matches?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1F7"></span>A1F7</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1F8"></span>A1F8</td>
+<td class="instruction">JR NZ,<a href="41374.html#A1FD">CheckOpportunityFire_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A1FA"></span>A1FA</td>
+<td class="instruction">CALL <a href="41493.html">OpportunityFireShot</a></td>
+<td class="comment-1" rowspan="1">Yes: the watcher shoots</td>
+</tr>
+<tr>
+<td class="asm-label">CheckOpportunityFire_2</td>
+<td class="address-2"><span id="A1FD"></span>A1FD</td>
+<td class="instruction">LD HL,($A30E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A200"></span>A200</td>
+<td class="instruction">LD DE,$0003</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A203"></span>A203</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A204"></span>A204</td>
+<td class="instruction">LD ($A30E),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A207"></span>A207</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A208"></span>A208</td>
+<td class="instruction">DJNZ <a href="41374.html#A1E2">CheckOpportunityFire_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CheckOpportunityFireNextTeam</td>
+<td class="address-2"><span id="A20A"></span>A20A</td>
+<td class="instruction">LD HL,$A30D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A20D"></span>A20D</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A20E"></span>A20E</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A20F"></span>A20F</td>
+<td class="instruction">DJNZ <a href="41374.html#A1C8">CheckOpportunityFireTeam</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A211"></span>A211</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CheckOpportunityFire_3</td>
+<td class="address-2"><span id="A212"></span>A212</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A213"></span>A213</td>
+<td class="instruction">JR <a href="41374.html#A20A">CheckOpportunityFireNextTeam</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41372.html">A19C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A19E">Map</a></td>
+<td class="next">
+Next: <a href="41493.html">A215</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

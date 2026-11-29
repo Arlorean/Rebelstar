@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8E26</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36357.html">8E05</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8E26">Map</a></td>
+<td class="next">
+Next: <a href="36552.html">8EC8</a>
+</td>
+</tr>
+</table>
+<div class="description">8E26: ShowSelectedUnitMenu</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25621.html">AIPlayTurn</a>, <a href="25811.html">AIUnitThink</a>, <a href="30694.html">SelectObjectUnderCursor</a>, <a href="36806.html">UseObjectMenuHandler</a>, <a href="37174.html">DropObject</a>, <a href="37965.html">PickupObject</a>, <a href="38483.html">SelectedUnitMenuKeyboardHandler</a>, <a href="38746.html">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B</a>, <a href="39196.html">FireMode</a>, <a href="40370.html">LoadWeapon</a>, <a href="41493.html">OpportunityFireShot</a>, <a href="42076.html">ShowUnitInfo</a> and <a href="42321.html">LA551</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShowSelectedUnitMenu</td>
+<td class="address-2"><span id="8E26"></span>8E26</td>
+<td class="instruction">LD A,$44</td>
+<td class="comment-1" rowspan="1">Green on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E28"></span>8E28</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E2B"></span>8E2B</td>
+<td class="instruction">LD HL,$1800</td>
+<td class="comment-1" rowspan="1">X=24,Y=0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E2E"></span>8E2E</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E31"></span>8E31</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1">MORALE:,,STAMINA:,,ACTION POINTS,,PROTEC:</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E33"></span>8E33</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E36"></span>8E36</td>
+<td class="instruction">LD A,$47</td>
+<td class="comment-1" rowspan="1">White on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E38"></span>8E38</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E3B"></span>8E3B</td>
+<td class="instruction">LD A,($8BDE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E3E"></span>8E3E</td>
+<td class="instruction">LD HL,$1800</td>
+<td class="comment-1" rowspan="1">X=24,Y=0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E41"></span>8E41</td>
+<td class="instruction">CALL <a href="34767.html">DisplayMapElementName_A_Pos_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E44"></span>8E44</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1">Cyan on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E46"></span>8E46</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E49"></span>8E49</td>
+<td class="instruction">LD HL,$180B</td>
+<td class="comment-1" rowspan="1">X=24,Y=11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E4C"></span>8E4C</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E4F"></span>8E4F</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="1">K=CANCEL,I=INFO,F=FIRE MODE,M=DROP OBJECT,P=PICKUP OBJECT, L=LOAD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E51"></span>8E51</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E54"></span>8E54</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E58"></span>8E58</td>
+<td class="instruction">LD A,$46</td>
+<td class="comment-1" rowspan="1">Yellow on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E5A"></span>8E5A</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E5D"></span>8E5D</td>
+<td class="instruction">LD HL,$1803</td>
+<td class="comment-1" rowspan="1">X=24,Y=3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E60"></span>8E60</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E63"></span>8E63</td>
+<td class="instruction">LD A,(IX+$0C)</td>
+<td class="comment-1" rowspan="1">Morale</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E66"></span>8E66</td>
+<td class="instruction">CP $A0</td>
+<td class="comment-1" rowspan="1">Is Morale less than 160?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E68"></span>8E68</td>
+<td class="instruction">JR C,<a href="36390.html#8E6C">MoraleLessThan160</a></td>
+<td class="comment-1" rowspan="1">Jump ahead if Morale &lt; 160</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E6A"></span>8E6A</td>
+<td class="instruction">LD A,$A0</td>
+<td class="comment-1" rowspan="1">Clamp Morale (A) to 160 if 160 or above</td>
+</tr>
+<tr>
+<td class="asm-label">MoraleLessThan160</td>
+<td class="address-2"><span id="8E6C"></span>8E6C</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E6E"></span>8E6E</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E70"></span>8E70</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E72"></span>8E72</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E74"></span>8E74</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1">A=INT(MIN(160,MORALE)/32) (remained discarded)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E76"></span>8E76</td>
+<td class="instruction">ADD A,$07</td>
+<td class="comment-1" rowspan="1">A=INT(MIN(160,MORALE)/32)+7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E78"></span>8E78</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1">Show Morale Description: (&lt;32)PANICKED,(&lt;64)SCARED,(&lt;96)AFRAID,(&lt;128)NERVOUS,(&lt;160)OK,(160+)GREAT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E7B"></span>8E7B</td>
+<td class="instruction">LD HL,$1805</td>
+<td class="comment-1" rowspan="1">X=24,Y=5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E7E"></span>8E7E</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E81"></span>8E81</td>
+<td class="instruction">LD A,(IX+$21)</td>
+<td class="comment-1" rowspan="1">Stamina</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E84"></span>8E84</td>
+<td class="instruction">CP $A0</td>
+<td class="comment-1" rowspan="1">Is Stamina less than 160?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E86"></span>8E86</td>
+<td class="instruction">JR C,<a href="36390.html#8E8A">StaminaLessThan160</a></td>
+<td class="comment-1" rowspan="1">Jump ahead if Stamina &lt; 160</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E88"></span>8E88</td>
+<td class="instruction">LD A,$A0</td>
+<td class="comment-1" rowspan="1">Clamp Stamina (A) to 160 if 160 or above</td>
+</tr>
+<tr>
+<td class="asm-label">StaminaLessThan160</td>
+<td class="address-2"><span id="8E8A"></span>8E8A</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E8C"></span>8E8C</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E8E"></span>8E8E</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E90"></span>8E90</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E92"></span>8E92</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1">A=INT(MIN(160,STAMINA)/32) (remained discarded)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E94"></span>8E94</td>
+<td class="instruction">ADD A,$0D</td>
+<td class="comment-1" rowspan="1">A=INT(MIN(160,MORALE)/32)+13</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E96"></span>8E96</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1">Show Stamina Description: (&lt;32)FEEBLE,(&lt;64)WEAK,(&lt;96)TIRED,(&lt;128)TIRING,(&lt;160)OK,(160+)GREAT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E99"></span>8E99</td>
+<td class="instruction">CALL <a href="36552.html">DisplayActionPoints</a></td>
+<td class="comment-1" rowspan="1">Show action points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E9C"></span>8E9C</td>
+<td class="instruction">LD A,$D6</td>
+<td class="comment-1" rowspan="1">Yellow On Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8E9E"></span>8E9E</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EA1"></span>8EA1</td>
+<td class="instruction">LD A,($9526)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EA4"></span>8EA4</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is Unit Wounded?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EA5"></span>8EA5</td>
+<td class="instruction">JR Z,<a href="36390.html#8EB2">ShowSelectedUnitMenu_0</a></td>
+<td class="comment-1" rowspan="1">Jump ahead if it isn't WOUNDED</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EA7"></span>8EA7</td>
+<td class="instruction">LD HL,$180B</td>
+<td class="comment-1" rowspan="1">X=24,Y=11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EAA"></span>8EAA</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EAD"></span>8EAD</td>
+<td class="instruction">LD A,$1B</td>
+<td class="comment-1" rowspan="1">WOUNDED!</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EAF"></span>8EAF</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1">Show 'WOUNDED!' message</td>
+</tr>
+<tr>
+<td class="asm-label">ShowSelectedUnitMenu_0</td>
+<td class="address-2"><span id="8EB2"></span>8EB2</td>
+<td class="instruction">LD A,$CD</td>
+<td class="comment-1" rowspan="1">Cyan on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EB4"></span>8EB4</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EB7"></span>8EB7</td>
+<td class="instruction">LD A,($93FF)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EBA"></span>8EBA</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the unit BURDENED?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EBB"></span>8EBB</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if it isn't BURDENED</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EBC"></span>8EBC</td>
+<td class="instruction">LD HL,$180C</td>
+<td class="comment-1" rowspan="1">X=18,Y=12</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EBF"></span>8EBF</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EC2"></span>8EC2</td>
+<td class="instruction">LD A,$1C</td>
+<td class="comment-1" rowspan="1">BURDENED</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EC4"></span>8EC4</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1">Show 'BURDENED' Message</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8EC7"></span>8EC7</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36357.html">8E05</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8E26">Map</a></td>
+<td class="next">
+Next: <a href="36552.html">8EC8</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

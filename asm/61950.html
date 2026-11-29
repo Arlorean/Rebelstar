@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Data at F1FE</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55535.html">D8EF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#F1FE">Map</a></td>
+<td class="next">
+Next: <a href="61966.html">F20E</a>
+</td>
+</tr>
+</table>
+<div class="description">F1FE: Object 146: LASER GUN</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Object records: 16 bytes each for object ids 146-175 (weapons, ammunition, bodies and wrecks, items).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LaserGunStats</td>
+<td class="address-1"><span id="F1FE"></span>F1FE</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">+$00 flags: b0 usable in combat, b1 ranged weapon (can fire / be loaded)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F1FF"></span>F1FF</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">+$01 ammo: Weapons: damage falls by 1 per (8*this) bullet AP ($FF = never). Ammo packs/clips: rounds supplied</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F200"></span>F200</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">+$02 range: Bullet range in map squares (x16 pixels, 2 AP per orthogonal pixel, 3 per diagonal); $FF = unlimited</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F201"></span>F201</td>
+<td class="instruction">DEFB $18</td>
+<td class="comment-1" rowspan="1">+$03 to_hit: Base % chance to hit (melee: plus skill)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F202"></span>F202</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">+$04 to_hit_per_skill: Ranged % chance to hit added per point of weapon skill</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F203"></span>F203</td>
+<td class="instruction">DEFB $A7</td>
+<td class="comment-1" rowspan="1">+$05 ammo_type: Object id of the ammunition that loads it</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F204"></span>F204</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">+$06 aimed_factor: Aimed shot AP cost = int(ap_max*8/this)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F205"></span>F205</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">+$07 snap_factor: Snap shot AP cost = int(ap_max*8/this)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F206"></span>F206</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">+$08 weight: Weight (counts toward BURDENED / too heavy)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F207"></span>F207</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">+$09 bulk: Floor space: a square holds &lt; 10 objects with total bulk &lt; 21</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F208"></span>F208</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">+$0A priority: Display priority: the object with the highest value is drawn on top of a pile</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F209"></span>F209</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$0B melee_row: Damage-table row when used in melee (0 = clubbing, 1 = light sabre)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F20A"></span>F20A</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">+$0C shot_row: Damage-table row for a shot from this weapon</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F20B"></span>F20B</td>
+<td class="instruction">DEFB $30</td>
+<td class="comment-1" rowspan="1">+$0D melee_power: Melee AP cost = ap_max*8/this</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F20C"></span>F20C</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$0E unused_0e: Unused (0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="F20D"></span>F20D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$0F unused_0f: Unused (0)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55535.html">D8EF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#F1FE">Map</a></td>
+<td class="next">
+Next: <a href="61966.html">F20E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

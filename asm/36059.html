@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8CDB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36056.html">8CD8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8CDB">Map</a></td>
+<td class="next">
+Next: <a href="36085.html">8CF5</a>
+</td>
+</tr>
+</table>
+<div class="description">8CDB: SelectUnitUnderCursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+We know there is a unit under the cursor but is it friendly?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SelectUnitUnderCursor</td>
+<td class="address-2"><span id="8CDB"></span>8CDB</td>
+<td class="instruction">LD A,($8765)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CDE"></span>8CDE</td>
+<td class="instruction">CALL <a href="34782.html">GetUnitStatsFrom_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CE1"></span>8CE1</td>
+<td class="instruction">LD A,(IX+$12)</td>
+<td class="comment-1" rowspan="1">Get unit team (0=Raiders, 1=Operatives)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CE4"></span>8CE4</td>
+<td class="instruction">LD HL,$8C5D</td>
+<td class="comment-1" rowspan="1">Get the current team whose turn it is</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CE7"></span>8CE7</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is the unit under the cursor the current team's unit?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CE8"></span>8CE8</td>
+<td class="instruction">JR Z,<a href="36059.html#8CEC">CurrentTeamUnitUnderCursor</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CEA"></span>8CEA</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">This is not the current team.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CEB"></span>8CEB</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CurrentTeamUnitUnderCursor</td>
+<td class="address-2"><span id="8CEC"></span>8CEC</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1">Get unit under cursor's action points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CEF"></span>8CEF</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Are the action points zero</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CF0"></span>8CF0</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Ignore units with 0 action points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CF1"></span>8CF1</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CF3"></span>8CF3</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">This unit is the current team and has action points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8CF4"></span>8CF4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36056.html">8CD8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8CDB">Map</a></td>
+<td class="next">
+Next: <a href="36085.html">8CF5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

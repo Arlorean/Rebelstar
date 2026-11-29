@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Data at B14C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45132.html">B04C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#B14C">Map</a></td>
+<td class="next">
+Next: <a href="45396.html">B154</a>
+</td>
+</tr>
+</table>
+<div class="description">B14C: WeaponTypeVsUnitTypeMaxDamageTable</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Maximum damage per hit, 8 bytes per row (3 used): column 0 vs flesh (unit +$0E = 0), 1 vs metal (unit +$0E = 1), 2 vs scenery (cell +3 = 2). A hit does rand(0..max)+rand(0..max) before armour and protection. Rows 2-10 are shots (object +$0C), rows 0-1 melee (object +$0B), row 11 unarmed (unit +$0F); rows 12-13 are never used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">WeaponTypeVsUnitTypeMaxDamageTable</td>
+<td class="address-1"><span id="B14C"></span>B14C</td>
+<td class="instruction">DEFB $05,$04,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">Row 0 melee with a firearm: flesh 5, metal 4, scenery 0</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45132.html">B04C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#B14C">Map</a></td>
+<td class="next">
+Next: <a href="45396.html">B154</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

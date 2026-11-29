@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 6144</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24785.html">60D1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6144">Map</a></td>
+<td class="next">
+Next: <a href="24956.html">617C</a>
+</td>
+</tr>
+</table>
+<div class="description">6144: Game step: play one round</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Entered from BASIC line 5 (RANDOMIZE USR 24900: GO TO 5), so this runs once per round, forever, until <a href="30002.html">CheckForGameOver</a> ends the game with JP 0.
+</div>
+<div class="paragraph">
+On the very first call (round counter <a href="30645.html">RoundCounter</a> = 0) the units of both teams with arrival round 0 are deployed. Then the view is drawn, <a href="30541.html">CheckSecondWaveTrigger</a> checks for the Raiders' second wave and <a href="24956.html">PlayRound</a> plays the round.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GameStep</td>
+<td class="address-2"><span id="6144"></span>6144</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6145"></span>6145</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6147"></span>6147</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6149"></span>6149</td>
+<td class="instruction">LD A,($77B5)</td>
+<td class="comment-1" rowspan="1">Round counter</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="614C"></span>614C</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="614D"></span>614D</td>
+<td class="instruction">JR NZ,<a href="24900.html#6164">GameStepDraw</a></td>
+<td class="comment-1" rowspan="1">Not the first call</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="614F"></span>614F</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">Deploy round-0 Raiders...</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6151"></span>6151</td>
+<td class="instruction">LD ($8C5D),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6154"></span>6154</td>
+<td class="instruction">CALL <a href="40547.html">DeployArrivingUnits</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6157"></span>6157</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1">...and round-0 Operatives</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6159"></span>6159</td>
+<td class="instruction">LD ($8C5D),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="615C"></span>615C</td>
+<td class="instruction">CALL <a href="40547.html">DeployArrivingUnits</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="615F"></span>615F</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6161"></span>6161</td>
+<td class="instruction">LD ($8C5D),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">GameStepDraw</td>
+<td class="address-2"><span id="6164"></span>6164</td>
+<td class="instruction">CALL <a href="33648.html">DrawViewBorder</a></td>
+<td class="comment-1" rowspan="1">Draw the border round the view</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6167"></span>6167</td>
+<td class="instruction">CALL <a href="33852.html">DrawView11x11Grid</a></td>
+<td class="comment-1" rowspan="1">Draw the 11x11 map view</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="616A"></span>616A</td>
+<td class="instruction">CALL <a href="30541.html">CheckSecondWaveTrigger</a></td>
+<td class="comment-1" rowspan="1">Second wave triggered?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="616D"></span>616D</td>
+<td class="instruction">CALL <a href="24956.html">PlayRound</a></td>
+<td class="comment-1" rowspan="1">Play the round (both teams)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6170"></span>6170</td>
+<td class="instruction">LD HL,$3C00</td>
+<td class="comment-1" rowspan="1">Restore CHARS for BASIC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6173"></span>6173</td>
+<td class="instruction">LD ($5C36),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6176"></span>6176</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6178"></span>6178</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="617A"></span>617A</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="617B"></span>617B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24785.html">60D1</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6144">Map</a></td>
+<td class="next">
+Next: <a href="24956.html">617C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

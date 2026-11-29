@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 794D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30911.html">78BF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#794D">Map</a></td>
+<td class="next">
+Next: <a href="31155.html">79B3</a>
+</td>
+</tr>
+</table>
+<div class="description">794D: Routine at $794D</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="38483.html">SelectedUnitMenuKeyboardHandler</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">L794D</td>
+<td class="address-2"><span id="794D"></span>794D</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7951"></span>7951</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1">Read current unit Action Points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7954"></span>7954</td>
+<td class="instruction">LD HL,$8BE0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7957"></span>7957</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7958"></span>7958</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1">Update current unit Action Points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="795B"></span>795B</td>
+<td class="instruction">LD A,(IX+$22)</td>
+<td class="comment-1" rowspan="1">Read action points spent</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="795E"></span>795E</td>
+<td class="instruction">LD HL,$8BE0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7961"></span>7961</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7962"></span>7962</td>
+<td class="instruction">LD (IX+$22),A</td>
+<td class="comment-1" rowspan="1">Update action points spent</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7965"></span>7965</td>
+<td class="instruction">LD HL,($8C62)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7968"></span>7968</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Read cell value under unit (stored when moving onto cell)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="796B"></span>796B</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Restore the original cell value back where the unit currently is</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="796C"></span>796C</td>
+<td class="instruction">LD HL,($82C0)</td>
+<td class="comment-1" rowspan="1">Read the value of the cell where the unit will move to</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="796F"></span>796F</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7970"></span>7970</td>
+<td class="instruction">LD (IX+$14),A</td>
+<td class="comment-1" rowspan="1">Store the next cell value away</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7973"></span>7973</td>
+<td class="instruction">LD A,($8BDE)</td>
+<td class="comment-1" rowspan="1">Get the current unitvalue to store in the target cell</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7976"></span>7976</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the selected unit value into the cell on the map</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7977"></span>7977</td>
+<td class="instruction">CALL <a href="36121.html">UpdateViewStartPositionXY</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="797A"></span>797A</td>
+<td class="instruction">LD HL,$A5F3</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="797D"></span>797D</td>
+<td class="instruction">CALL <a href="42767.html">PlaySoundCopiedIntoBufferFrom_HL</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7980"></span>7980</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1">Action Points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7983"></span>7983</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1">Do we have less than 2 action points left (0 or 1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7985"></span>7985</td>
+<td class="instruction">JR NC,<a href="31053.html#799B">ActionPointsRemain</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">NoActionPointsLeft</td>
+<td class="address-1"><span id="7987"></span>7987</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7989"></span>7989</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1">Store 0 in action points if less than 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="798C"></span>798C</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Map cell under unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="798F"></span>798F</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Is the map cell under the unit another unit?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7991"></span>7991</td>
+<td class="instruction">JP NC,<a href="36194.html">CancelLastMoveAsUnitUnderneathWhenExitingMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7994"></span>7994</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7995"></span>7995</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7996"></span>7996</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">UnitIsDead</td>
+<td class="address-2"><span id="7997"></span>7997</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7999"></span>7999</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="799A"></span>799A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ActionPointsRemain</td>
+<td class="address-2"><span id="799B"></span>799B</td>
+<td class="instruction">CALL <a href="36098.html">UpdateView</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="799E"></span>799E</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Map cell under unit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79A1"></span>79A1</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1">Is the map cell under the unit another unit?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79A3"></span>79A3</td>
+<td class="instruction">JR NC,<a href="31053.html#79A8">MovedOnAnotherUnit</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79A5"></span>79A5</td>
+<td class="instruction">CALL <a href="36259.html">StoreSelectedUnitLastXYpositionAndActionPoints</a></td>
+<td class="comment-1" rowspan="1">Don't do this if there is a unit underneath as we may have to cancel the move</td>
+</tr>
+<tr>
+<td class="asm-label">MovedOnAnotherUnit</td>
+<td class="address-2"><span id="79A8"></span>79A8</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79A9"></span>79A9</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79AA"></span>79AA</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79AB"></span>79AB</td>
+<td class="instruction">LD A,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Consitution</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79AE"></span>79AE</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79AF"></span>79AF</td>
+<td class="instruction">JR Z,<a href="31053.html#7997">UnitIsDead</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79B1"></span>79B1</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="79B2"></span>79B2</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30911.html">78BF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#794D">Map</a></td>
+<td class="next">
+Next: <a href="31155.html">79B3</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

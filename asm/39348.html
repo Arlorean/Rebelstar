@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 99B4</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39330.html">99A2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#99B4">Map</a></td>
+<td class="next">
+Next: <a href="39382.html">99D6</a>
+</td>
+</tr>
+</table>
+<div class="description">99B4: ExecuteSnapShot</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Snap shot: costs ActionPointsForSnapShot; PercentageChanceToHit is halved.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ExecuteSnapShot</td>
+<td class="address-2"><span id="99B4"></span>99B4</td>
+<td class="instruction">CALL <a href="33426.html">IfFiringAtSelfSet_Z</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99B7"></span>99B7</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99B8"></span>99B8</td>
+<td class="instruction">LD A,($813E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99BB"></span>99BB</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99BC"></span>99BC</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99C0"></span>99C0</td>
+<td class="instruction">CALL <a href="37378.html">TrySpend_B_ActionPoints_NZ_success</a></td>
+<td class="comment-1" rowspan="1">Report 'NOT ENOUGH ACTION POINTS' if needed</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99C3"></span>99C3</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99C4"></span>99C4</td>
+<td class="instruction">LD A,($813C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99C7"></span>99C7</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1">A=%ChanceOnTarget/2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99C9"></span>99C9</td>
+<td class="instruction">LD ($813C),A</td>
+<td class="comment-1" rowspan="1">Percentage chance to hit is /2 for snapshot</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="99CC"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="39330.html">ExecuteAimedShot</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ExecuteShot</td>
+<td class="address-2"><span id="99CC"></span>99CC</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99D0"></span>99D0</td>
+<td class="instruction">LD A,(IX+$01)</td>
+<td class="comment-1" rowspan="1">Get current item ammo count</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99D3"></span>99D3</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the ammo count Zero?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99D4"></span>99D4</td>
+<td class="instruction">JR NZ,<a href="39420.html">FireWithAmmoRemaining</a></td>
+<td class="comment-1" rowspan="1">If has ammo, jump ahead</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39330.html">99A2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#99B4">Map</a></td>
+<td class="next">
+Next: <a href="39382.html">99D6</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

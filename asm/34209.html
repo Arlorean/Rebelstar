@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 85A1</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34193.html">8591</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#85A1">Map</a></td>
+<td class="next">
+Next: <a href="34365.html">863D</a>
+</td>
+</tr>
+</table>
+<div class="description">85A1: CheckForUnitMovementKeyPress</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="34193.html">HandleMoveKeysBeingPressed</a> and <a href="38483.html">SelectedUnitMenuKeyboardHandler</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForUnitMovementKeyPress</td>
+<td class="address-2"><span id="85A1"></span>85A1</td>
+<td class="instruction">LD HL,$858E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85A4"></span>85A4</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85A6"></span>85A6</td>
+<td class="instruction">LD HL,$858F</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85A9"></span>85A9</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85AB"></span>85AB</td>
+<td class="instruction">LD HL,$8590</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85AE"></span>85AE</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85B0"></span>85B0</td>
+<td class="instruction">LD HL,($84DE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85B3"></span>85B3</td>
+<td class="instruction">LD ($84E2),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85B6"></span>85B6</td>
+<td class="instruction">CP $16</td>
+<td class="comment-1" rowspan="1">Was 'D' pressed? (Move cursor E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85B8"></span>85B8</td>
+<td class="instruction">JR NZ,<a href="34209.html#85C3">D_NotPressed</a></td>
+<td class="comment-1" rowspan="1">If 'D' not pressed jump ahead</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85BA"></span>85BA</td>
+<td class="instruction">CALL <a href="34368.html">MoveSelectedUnitCursorEast</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85BD"></span>85BD</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85BF"></span>85BF</td>
+<td class="instruction">LD ($858F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85C2"></span>85C2</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">D_NotPressed</td>
+<td class="address-2"><span id="85C3"></span>85C3</td>
+<td class="instruction">CP $26</td>
+<td class="comment-1" rowspan="1">Was 'A' pressed? (Move cursor W)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85C5"></span>85C5</td>
+<td class="instruction">JR NZ,<a href="34209.html#85D0">A_NotPressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85C7"></span>85C7</td>
+<td class="instruction">CALL <a href="34404.html">MoveSelectedUnitCursorWest</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85CA"></span>85CA</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85CC"></span>85CC</td>
+<td class="instruction">LD ($858F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85CF"></span>85CF</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">A_NotPressed</td>
+<td class="address-2"><span id="85D0"></span>85D0</td>
+<td class="instruction">CP $1D</td>
+<td class="comment-1" rowspan="1">Was 'W' pressed? (Move cursor N)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85D2"></span>85D2</td>
+<td class="instruction">JR NZ,<a href="34209.html#85DD">W_NotPressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85D4"></span>85D4</td>
+<td class="instruction">CALL <a href="34440.html">MoveSelectedUnitCursorNorth</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85D7"></span>85D7</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85D9"></span>85D9</td>
+<td class="instruction">LD ($858F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85DC"></span>85DC</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">W_NotPressed</td>
+<td class="address-2"><span id="85DD"></span>85DD</td>
+<td class="instruction">CP $17</td>
+<td class="comment-1" rowspan="1">Was 'X' pressed? (Move cursor S)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85DF"></span>85DF</td>
+<td class="instruction">JR NZ,<a href="34209.html#85EA">X_NotPressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85E1"></span>85E1</td>
+<td class="instruction">CALL <a href="34471.html">MoveSelectedUnitCursorSouth</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85E4"></span>85E4</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85E6"></span>85E6</td>
+<td class="instruction">LD ($858F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85E9"></span>85E9</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">X_NotPressed</td>
+<td class="address-2"><span id="85EA"></span>85EA</td>
+<td class="instruction">CP $15</td>
+<td class="comment-1" rowspan="1">Was 'E' pressed? (Move cursor NE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85EC"></span>85EC</td>
+<td class="instruction">JR NZ,<a href="34209.html#85FF">E_NotPressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85EE"></span>85EE</td>
+<td class="instruction">CALL <a href="34440.html">MoveSelectedUnitCursorNorth</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85F1"></span>85F1</td>
+<td class="instruction">CALL <a href="34368.html">MoveSelectedUnitCursorEast</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85F4"></span>85F4</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85F6"></span>85F6</td>
+<td class="instruction">LD ($858F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85F9"></span>85F9</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85FB"></span>85FB</td>
+<td class="instruction">LD ($8590),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85FE"></span>85FE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">E_NotPressed</td>
+<td class="address-2"><span id="85FF"></span>85FF</td>
+<td class="instruction">CP $25</td>
+<td class="comment-1" rowspan="1">Was 'Q' pressed? (Move cursor NW)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8601"></span>8601</td>
+<td class="instruction">JR NZ,<a href="34209.html#8614">Q_NotPressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8603"></span>8603</td>
+<td class="instruction">CALL <a href="34440.html">MoveSelectedUnitCursorNorth</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8606"></span>8606</td>
+<td class="instruction">CALL <a href="34404.html">MoveSelectedUnitCursorWest</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8609"></span>8609</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="860B"></span>860B</td>
+<td class="instruction">LD ($858F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="860E"></span>860E</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8610"></span>8610</td>
+<td class="instruction">LD ($8590),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8613"></span>8613</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Q_NotPressed</td>
+<td class="address-2"><span id="8614"></span>8614</td>
+<td class="instruction">CP $1F</td>
+<td class="comment-1" rowspan="1">Was 'Z' pressed? (Move cursor SW)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8616"></span>8616</td>
+<td class="instruction">JR NZ,<a href="34209.html#8629">Z_NotPressed</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8618"></span>8618</td>
+<td class="instruction">CALL <a href="34471.html">MoveSelectedUnitCursorSouth</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="861B"></span>861B</td>
+<td class="instruction">CALL <a href="34404.html">MoveSelectedUnitCursorWest</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="861E"></span>861E</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8620"></span>8620</td>
+<td class="instruction">LD ($858F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8623"></span>8623</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8625"></span>8625</td>
+<td class="instruction">LD ($8590),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8628"></span>8628</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Z_NotPressed</td>
+<td class="address-2"><span id="8629"></span>8629</td>
+<td class="instruction">CP $0F</td>
+<td class="comment-1" rowspan="1">Was 'C' pressed? (Move cursor SE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="862B"></span>862B</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="862C"></span>862C</td>
+<td class="instruction">CALL <a href="34471.html">MoveSelectedUnitCursorSouth</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="862F"></span>862F</td>
+<td class="instruction">CALL <a href="34368.html">MoveSelectedUnitCursorEast</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8632"></span>8632</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8634"></span>8634</td>
+<td class="instruction">LD ($858F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8637"></span>8637</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8639"></span>8639</td>
+<td class="instruction">LD ($8590),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="863C"></span>863C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34193.html">8591</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#85A1">Map</a></td>
+<td class="next">
+Next: <a href="34365.html">863D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

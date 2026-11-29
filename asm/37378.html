@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 9202</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37377.html">9201</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9202">Map</a></td>
+<td class="next">
+Next: <a href="37429.html">9235</a>
+</td>
+</tr>
+</table>
+<div class="description">9202: TrySpend_B_ActionPoints_NZ_success</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="36806.html">UseObjectMenuHandler</a>, <a href="37174.html">DropObject</a>, <a href="37965.html">PickupObject</a>, <a href="38483.html">SelectedUnitMenuKeyboardHandler</a>, <a href="39330.html">ExecuteAimedShot</a>, <a href="39348.html">ExecuteSnapShot</a>, <a href="40370.html">LoadWeapon</a>, <a href="41813.html">MoveWithDroidKey</a> and <a href="41923.html">MoveWithCoffeeToken</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TrySpend_B_ActionPoints_NZ_success</td>
+<td class="address-2"><span id="9202"></span>9202</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1">Current Unit Action Points</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9205"></span>9205</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1">Action Point Cost for current action</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9206"></span>9206</td>
+<td class="instruction">JR NC,<a href="37378.html#922D">RecordActionPointsRemaining</a></td>
+<td class="comment-1" rowspan="1">Enough action points remain for action</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9208"></span>9208</td>
+<td class="instruction">CALL <a href="34636.html">ClearMenuArea</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="920B"></span>920B</td>
+<td class="instruction">LD HL,$1800</td>
+<td class="comment-1" rowspan="1">X=24,Y=0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="920E"></span>920E</td>
+<td class="instruction">LD ($8822),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9211"></span>9211</td>
+<td class="instruction">LD A,$47</td>
+<td class="comment-1" rowspan="1">Yellow on Black</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9213"></span>9213</td>
+<td class="instruction">LD ($82BF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9216"></span>9216</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1">NOT ENOUGH ACTION POINTS</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9218"></span>9218</td>
+<td class="instruction">CALL <a href="34857.html">ShowMessage_A</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="921B"></span>921B</td>
+<td class="instruction">LD B,$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">TrySpend_B_ActionPoints_NZ_success_0</td>
+<td class="address-2"><span id="921D"></span>921D</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9220"></span>9220</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9223"></span>9223</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9226"></span>9226</td>
+<td class="instruction">CALL <a href="34183.html">PauseExecutionBriefly</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9229"></span>9229</td>
+<td class="instruction">DJNZ <a href="37378.html#921D">TrySpend_B_ActionPoints_NZ_success_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922B"></span>922B</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922C"></span>922C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">RecordActionPointsRemaining</td>
+<td class="address-2"><span id="922D"></span>922D</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">Subtract B from A (current action points)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922E"></span>922E</td>
+<td class="instruction">LD ($9201),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9231"></span>9231</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9233"></span>9233</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Set NZ flag to indicate success</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9234"></span>9234</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37377.html">9201</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9202">Map</a></td>
+<td class="next">
+Next: <a href="37429.html">9235</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

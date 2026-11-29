@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 81E9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33087.html">813F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#81E9">Map</a></td>
+<td class="next">
+Next: <a href="33338.html">823A</a>
+</td>
+</tr>
+</table>
+<div class="description">81E9: OffsetAxisRandomlyInto_HL</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Scatter one axis of an off-target shot. D = 65 + rand(85 + P + P/2) (8-bit!); offset = (MultipleOfLengthOfFireLine/8) div D, plus 1 if the remainder is less than D/2; added or subtracted on a coin toss. BUG: with P &gt;= 71 the 8-bit sum can wrap: rand=191 makes D=0 and the division loop at <a href="33257.html#820F">CalculateRandomPixelOffsetDivisionLoop</a> never ends (the game hangs); rand=192..232 makes D tiny and the shot flies wildly. Only an aimed Blast Torch shot (85%) reaches P &gt;= 71, so roughly 1 missed aimed Blast Torch shot in 106 hangs the game.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Axis coordinate with random offset</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">OffsetAxisRandomlyInto_HL</td>
+<td class="address-2"><span id="81E9"></span>81E9</td>
+<td class="instruction">LD HL,$813C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81EC"></span>81EC</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=%CHanceToHit - e.g. 20% for Elane F (WS=4) Laser Gun snap shot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81ED"></span>81ED</td>
+<td class="instruction">LD A,$55</td>
+<td class="comment-1" rowspan="1">A=85</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81EF"></span>81EF</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">A=85+%ChanceToHit - e.g. 105%</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81F0"></span>81F0</td>
+<td class="instruction">SRL B</td>
+<td class="comment-1" rowspan="1">B=%ChanceToHit / 2 - e.g. 10%</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81F2"></span>81F2</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">A=85+3*(%ChanceToHit)/2 - e.g. 115%</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81F3"></span>81F3</td>
+<td class="instruction">LD ($7A47),A</td>
+<td class="comment-1" rowspan="1">e.g. 115%</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81F6"></span>81F6</td>
+<td class="instruction">CALL <a href="31304.html">GetRandomNumberIn_A</a></td>
+<td class="comment-1" rowspan="1">Get Random number from [0,(85+3*(%ChanceToHit)/2) - e.g. [0,115) in an example A=30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81F9"></span>81F9</td>
+<td class="instruction">ADD A,$41</td>
+<td class="comment-1" rowspan="1">8-bit add: wraps to 0..41 when rand &gt;= 191 (see BUG above)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81FB"></span>81FB</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81FD"></span>81FD</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">e.g. DE=RAND[65,180) in an example 95</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81FE"></span>81FE</td>
+<td class="instruction">LD HL,($823C)</td>
+<td class="comment-1" rowspan="1">e.g. 1683</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8201"></span>8201</td>
+<td class="instruction">SRL H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8203"></span>8203</td>
+<td class="instruction">RR L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8205"></span>8205</td>
+<td class="instruction">SRL H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8207"></span>8207</td>
+<td class="instruction">RR L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8209"></span>8209</td>
+<td class="instruction">SRL H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="820B"></span>820B</td>
+<td class="instruction">RR L</td>
+<td class="comment-1" rowspan="1">Divide HL by 8 - e.g. 210</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="820D"></span>820D</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CalculateRandomPixelOffsetDivisionLoop</td>
+<td class="address-2"><span id="820F"></span>820F</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8210"></span>8210</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">e.g. HL=210 - RAND[65,180) in an example 210-95=115</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8212"></span>8212</td>
+<td class="instruction">JR C,<a href="33257.html#8217">RandomPixelOffsetCalculated</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8214"></span>8214</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8215"></span>8215</td>
+<td class="instruction">JR <a href="33257.html#820F">CalculateRandomPixelOffsetDivisionLoop</a></td>
+<td class="comment-1" rowspan="1">C=INT(HL/DE) - e.g. 2</td>
+</tr>
+<tr>
+<td class="asm-label">RandomPixelOffsetCalculated</td>
+<td class="address-2"><span id="8217"></span>8217</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=Remainder of DIV(HL/DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8218"></span>8218</td>
+<td class="instruction">SRL D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="821A"></span>821A</td>
+<td class="instruction">RR E</td>
+<td class="comment-1" rowspan="1">DE=DE/2 e.g. DE= RAND[65,180]/2 is an example 95/2 = 47</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="821C"></span>821C</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="821D"></span>821D</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Subtract half to see if we should round up or not</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="821F"></span>821F</td>
+<td class="instruction">JR NC,<a href="33257.html#8222">OffsetAxisRandomlyInto_HL_0</a></td>
+<td class="comment-1" rowspan="1">Remainder &gt;= D/2: no adjustment (note: rounds UP when the remainder is small)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8221"></span>8221</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Round up to next character - e.g. C=3</td>
+</tr>
+<tr>
+<td class="asm-label">OffsetAxisRandomlyInto_HL_0</td>
+<td class="address-2"><span id="8222"></span>8222</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8224"></span>8224</td>
+<td class="instruction">LD E,C</td>
+<td class="comment-1" rowspan="1">DE=C - e.g. DE=3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8225"></span>8225</td>
+<td class="instruction">LD HL,($823E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8228"></span>8228</td>
+<td class="instruction">LD A,$64</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="822A"></span>822A</td>
+<td class="instruction">LD ($7A47),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="822D"></span>822D</td>
+<td class="instruction">CALL <a href="31304.html">GetRandomNumberIn_A</a></td>
+<td class="comment-1" rowspan="1">Get random number from 0 to 100 in A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8230"></span>8230</td>
+<td class="instruction">CP $32</td>
+<td class="comment-1" rowspan="1">Is the random number less than 50 (i.e. coin toss)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8232"></span>8232</td>
+<td class="instruction">JR C,<a href="33257.html#8236">Tails</a></td>
+<td class="comment-1" rowspan="1">Head or Tails?</td>
+</tr>
+<tr>
+<td class="asm-label">Heads</td>
+<td class="address-1"><span id="8234"></span>8234</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add Random Pixel Offset</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8235"></span>8235</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Tails</td>
+<td class="address-2"><span id="8236"></span>8236</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8237"></span>8237</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Subtract Random Pixel Offset</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8239"></span>8239</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33087.html">813F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#81E9">Map</a></td>
+<td class="next">
+Next: <a href="33338.html">823A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

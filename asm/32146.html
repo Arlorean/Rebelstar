@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 7D92</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32144.html">7D90</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7D92">Map</a></td>
+<td class="next">
+Next: <a href="32169.html">7DA9</a>
+</td>
+</tr>
+</table>
+<div class="description">7D92: ShouldFireLineAdvanceOnBothAxis_CF</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Bresenham step: accumulator += shortest; if accumulator &gt;= longest then subtract longest and step both axes (NC), else step the longest axis only (C).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ShouldFireLineAdvanceOnBothAxis_CF</td>
+<td class="address-2"><span id="7D92"></span>7D92</td>
+<td class="instruction">LD HL,($7D88)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D95"></span>7D95</td>
+<td class="instruction">LD DE,($7D8C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D99"></span>7D99</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D9A"></span>7D9A</td>
+<td class="instruction">LD ($7D88),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D9D"></span>7D9D</td>
+<td class="instruction">LD DE,($7D8A)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DA1"></span>7DA1</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DA2"></span>7DA2</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DA4"></span>7DA4</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Carry: accumulator &lt; longest, so advance on the longest axis only</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DA5"></span>7DA5</td>
+<td class="instruction">LD ($7D88),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DA8"></span>7DA8</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">No carry: accumulator wrapped, so advance on both axes (diagonal)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32144.html">7D90</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7D92">Map</a></td>
+<td class="next">
+Next: <a href="32169.html">7DA9</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

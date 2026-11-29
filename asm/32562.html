@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 7F32</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32498.html">7EF2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7F32">Map</a></td>
+<td class="next">
+Next: <a href="32576.html">7F40</a>
+</td>
+</tr>
+</table>
+<div class="description">7F32: ClearFireLineBuffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="32169.html">CalculateFireLineDirection</a>, <a href="32578.html">ScrollViewToRight</a>, <a href="32640.html">ScrollViewToLeft</a>, <a href="32695.html">ScrollViewDown</a> and <a href="32762.html">ScrollViewUp</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ClearFireLineBuffer</td>
+<td class="address-2"><span id="7F32"></span>7F32</td>
+<td class="instruction">LD HL,$7CD9</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F35"></span>7F35</td>
+<td class="instruction">LD DE,$7CDA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F38"></span>7F38</td>
+<td class="instruction">LD BC,$0057</td>
+<td class="comment-1" rowspan="1">View is a max of 88x88 pixels in size</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F3B"></span>7F3B</td>
+<td class="instruction">LD (HL),$FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F3D"></span>7F3D</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F3F"></span>7F3F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32498.html">7EF2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7F32">Map</a></td>
+<td class="next">
+Next: <a href="32576.html">7F40</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 99A2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39196.html">991C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#99A2">Map</a></td>
+<td class="next">
+Next: <a href="39348.html">99B4</a>
+</td>
+</tr>
+</table>
+<div class="description">99A2: ExecuteAimedShot</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Aimed shot: costs ActionPointsForAimedShot; uses the full PercentageChanceToHit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ExecuteAimedShot</td>
+<td class="address-2"><span id="99A2"></span>99A2</td>
+<td class="instruction">CALL <a href="33426.html">IfFiringAtSelfSet_Z</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99A5"></span>99A5</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if fire cursor is aimed at self</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99A6"></span>99A6</td>
+<td class="instruction">LD A,($813D)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99A9"></span>99A9</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=Action Points for Aimed Shot</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99AA"></span>99AA</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99AE"></span>99AE</td>
+<td class="instruction">CALL <a href="37378.html">TrySpend_B_ActionPoints_NZ_success</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99B1"></span>99B1</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="99B2"></span>99B2</td>
+<td class="instruction">JR <a href="39348.html#99CC">ExecuteShot</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39196.html">991C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#99A2">Map</a></td>
+<td class="next">
+Next: <a href="39348.html">99B4</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

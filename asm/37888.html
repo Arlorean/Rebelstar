@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 9400</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37887.html">93FF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9400">Map</a></td>
+<td class="next">
+Next: <a href="37910.html">9416</a>
+</td>
+</tr>
+</table>
+<div class="description">9400: Update the burdened flag</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+BURDENED (<a href="37887.html">SelectedUnitBurdenedFlag</a> = 1) when carried weight &gt;= strength (unit +$11). Burdened units pay double AP to move.
+</div>
+<div class="paragraph">
+A unit is BURDENED when its carried weight is at least its strength (+$11). Burdened units pay double AP for movement.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateBurdenedFlag</td>
+<td class="address-2"><span id="9400"></span>9400</td>
+<td class="instruction">CALL <a href="37804.html">SumCarriedWeight</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9403"></span>9403</td>
+<td class="instruction">LD A,($936B)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9406"></span>9406</td>
+<td class="instruction">CP (IX+$11)</td>
+<td class="comment-1" rowspan="1">unit +$11 strength</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9409"></span>9409</td>
+<td class="instruction">JR NC,<a href="37888.html#9410">UpdateBurdenedFlag_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="940B"></span>940B</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="940C"></span>940C</td>
+<td class="instruction">LD ($93FF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="940F"></span>940F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">UpdateBurdenedFlag_0</td>
+<td class="address-2"><span id="9410"></span>9410</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9412"></span>9412</td>
+<td class="instruction">LD ($93FF),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9415"></span>9415</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37887.html">93FF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9400">Map</a></td>
+<td class="next">
+Next: <a href="37910.html">9416</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

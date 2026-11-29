@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 8F04</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36552.html">8EC8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8F04">Map</a></td>
+<td class="next">
+Next: <a href="36628.html">8F14</a>
+</td>
+</tr>
+</table>
+<div class="description">8F04: Divide_A_by_B_return_C_roundedtonearestint</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+A/B =&gt; C - e.g. 18/10 = 2, 15/10 = 2, 14/10 = 1
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Divide_A_by_B_return_C_roundedtonearestint</td>
+<td class="address-2"><span id="8F04"></span>8F04</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Divide_A_by_B_return_C_roundedtonearestint_0</td>
+<td class="address-2"><span id="8F06"></span>8F06</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8F07"></span>8F07</td>
+<td class="instruction">JR C,<a href="36612.html#8F0D">Divide_A_by_B_return_C_roundedtonearestint_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8F09"></span>8F09</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8F0A"></span>8F0A</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8F0B"></span>8F0B</td>
+<td class="instruction">JR <a href="36612.html#8F06">Divide_A_by_B_return_C_roundedtonearestint_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Divide_A_by_B_return_C_roundedtonearestint_1</td>
+<td class="address-2"><span id="8F0D"></span>8F0D</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">C=quotient, A=remainder, B=divisor - e.g. 18/10-&gt; C=1,A=8,B=10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8F0E"></span>8F0E</td>
+<td class="instruction">SRL B</td>
+<td class="comment-1" rowspan="1">Divide B by 2 - e.g. B=5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8F10"></span>8F10</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8F11"></span>8F11</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Return if A &lt; B - e.g. 8&lt;5 - Should we round C up to the next integer?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8F12"></span>8F12</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Round qoutient up to next integer since remainder is half or more of divisor</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8F13"></span>8F13</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36552.html">8EC8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8F04">Map</a></td>
+<td class="next">
+Next: <a href="36628.html">8F14</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

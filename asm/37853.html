@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 93DD</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37804.html">93AC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#93DD">Map</a></td>
+<td class="next">
+Next: <a href="37887.html">93FF</a>
+</td>
+</tr>
+</table>
+<div class="description">93DD: Is a new object too heavy to carry?</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+NZ (too heavy) if carried weight + weight of object $90FC &gt;= 2*strength (unit +$11).
+</div>
+<div class="paragraph">
+Returns NZ (too heavy) if carried weight + weight of object <a href="37116.html">L90FC</a> is at least 2*strength (+$11).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">IsObjectTooHeavy_NZ</td>
+<td class="address-2"><span id="93DD"></span>93DD</td>
+<td class="instruction">CALL <a href="37804.html">SumCarriedWeight</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93E0"></span>93E0</td>
+<td class="instruction">LD A,($90FC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93E3"></span>93E3</td>
+<td class="instruction">CALL <a href="34811.html">GetStatsForWeapon_A_Into_IX</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93E6"></span>93E6</td>
+<td class="instruction">LD A,(IX+$08)</td>
+<td class="comment-1" rowspan="1">object +$08 weight</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93E9"></span>93E9</td>
+<td class="instruction">LD HL,$936B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93EC"></span>93EC</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ED"></span>93ED</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93F1"></span>93F1</td>
+<td class="instruction">LD B,(IX+$11)</td>
+<td class="comment-1" rowspan="1">unit +$11 strength</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93F4"></span>93F4</td>
+<td class="instruction">SLA B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93F6"></span>93F6</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93F7"></span>93F7</td>
+<td class="instruction">JR C,<a href="37853.html#93FD">IsObjectTooHeavy_NZ_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93F9"></span>93F9</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93FB"></span>93FB</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93FC"></span>93FC</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">IsObjectTooHeavy_NZ_0</td>
+<td class="address-2"><span id="93FD"></span>93FD</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93FE"></span>93FE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37804.html">93AC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#93DD">Map</a></td>
+<td class="next">
+Next: <a href="37887.html">93FF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

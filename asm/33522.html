@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 82F2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33472.html">82C0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#82F2">Map</a></td>
+<td class="next">
+Next: <a href="33584.html">8330</a>
+</td>
+</tr>
+</table>
+<div class="description">82F2: DrawCharacterIn_A</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="33648.html">DrawViewBorder</a>, <a href="33782.html">Draw4x4Tile</a>, <a href="34857.html">ShowMessage_A</a>, <a href="36282.html">DrawNumberStoredIn_A</a>, <a href="36357.html">L8E05</a> and <a href="37517.html">ShowPickupList</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawCharacterIn_A</td>
+<td class="address-2"><span id="82F2"></span>82F2</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82F3"></span>82F3</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82F4"></span>82F4</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Store character to draw (A) on stack</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82F5"></span>82F5</td>
+<td class="instruction">LD DE,($82BC)</td>
+<td class="comment-1" rowspan="1">DE=1808h</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82F9"></span>82F9</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=18h</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82FA"></span>82FA</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1">D=00h</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82FC"></span>82FC</td>
+<td class="instruction">LD HL,$82C2</td>
+<td class="comment-1" rowspan="1">HL=82C2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82FF"></span>82FF</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=82C8h</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8300"></span>8300</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=82D2h</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8301"></span>8301</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=00h</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8302"></span>8302</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">HL=82D3h</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8303"></span>8303</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=48h (DE=4800h)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8304"></span>8304</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">L=18h(A)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8305"></span>8305</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1">H=00h (HL=0018h - 24 decimal)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8307"></span>8307</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=4818h</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8308"></span>8308</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore character to draw from stack into A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8309"></span>8309</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Push 4818h</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="830A"></span>830A</td>
+<td class="instruction">LD DE,($5C36)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="830E"></span>830E</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8310"></span>8310</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8311"></span>8311</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8312"></span>8312</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8313"></span>8313</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8314"></span>8314</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8315"></span>8315</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8316"></span>8316</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8318"></span>
+<div class="comments">
+<div class="paragraph">
+HL contains address of character first byte
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Character_To_Screen</td>
+<td class="address-2"><span id="8318"></span>8318</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Get the first row of 8 pixels from (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8319"></span>8319</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">DE is the address on screen to put the character</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="831A"></span>831A</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="1">Advance one screen line (256)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="831B"></span>831B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Get the next pixel line</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="831C"></span>831C</td>
+<td class="instruction">DJNZ <a href="33522.html#8318">Draw_Character_To_Screen</a></td>
+<td class="comment-1" rowspan="1">Repeat until all 8 pixels rows are drawn to the screen</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="831E"></span>831E</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="831F"></span>831F</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8320"></span>8320</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8321"></span>8321</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8322"></span>8322</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8323"></span>8323</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8324"></span>8324</td>
+<td class="instruction">AND $03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8326"></span>8326</td>
+<td class="instruction">OR $58</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8328"></span>8328</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8329"></span>8329</td>
+<td class="instruction">LD A,($82BF)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="832C"></span>832C</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="832D"></span>832D</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="832E"></span>832E</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="832F"></span>832F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33472.html">82C0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#82F2">Map</a></td>
+<td class="next">
+Next: <a href="33584.html">8330</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 62A4</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25250.html">62A2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62A4">Map</a></td>
+<td class="next">
+Next: <a href="25301.html">62D5</a>
+</td>
+</tr>
+</table>
+<div class="description">62A4: AI: find the zone containing a map cell</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Scans the 52 zone rectangles at <a href="28614.html">AIZoneRectangles</a> and returns the zone of the first one that contains the cell.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">Y (row)</td>
+</tr>
+<tr>
+<td class="register">D</td>
+<td class="register-desc">X (column)</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Zone (0-39), or 255 if the cell is in no zone</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GetZoneAt_DE</td>
+<td class="address-2"><span id="62A4"></span>62A4</td>
+<td class="instruction">LD B,$34</td>
+<td class="comment-1" rowspan="1">52 rectangles</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62A6"></span>62A6</td>
+<td class="instruction">LD HL,$6FC6</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62A9"></span>62A9</td>
+<td class="instruction">LD ($62A2),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">GetZoneAt_DE_0</td>
+<td class="address-2"><span id="62AC"></span>62AC</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62AD"></span>62AD</td>
+<td class="instruction">LD HL,($62A2)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62B0"></span>62B0</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">Y &lt; y1?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62B1"></span>62B1</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62B2"></span>62B2</td>
+<td class="instruction">JR C,<a href="25252.html#62C5">GetZoneAt_DE_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62B4"></span>62B4</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62B5"></span>62B5</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Y &gt;= y2?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62B6"></span>62B6</td>
+<td class="instruction">JR NC,<a href="25252.html#62C5">GetZoneAt_DE_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62B8"></span>62B8</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62B9"></span>62B9</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62BA"></span>62BA</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">X &lt; x1?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62BB"></span>62BB</td>
+<td class="instruction">JR C,<a href="25252.html#62C5">GetZoneAt_DE_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62BD"></span>62BD</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62BE"></span>62BE</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">X &gt;= x2?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62BF"></span>62BF</td>
+<td class="instruction">JR NC,<a href="25252.html#62C5">GetZoneAt_DE_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62C1"></span>62C1</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62C2"></span>62C2</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=zone number</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62C3"></span>62C3</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62C4"></span>62C4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">GetZoneAt_DE_1</td>
+<td class="address-2"><span id="62C5"></span>62C5</td>
+<td class="instruction">LD HL,($62A2)</td>
+<td class="comment-1" rowspan="1">Next rectangle (5 bytes)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62C8"></span>62C8</td>
+<td class="instruction">LD BC,$0005</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62CB"></span>62CB</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62CC"></span>62CC</td>
+<td class="instruction">LD ($62A2),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62CF"></span>62CF</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62D0"></span>62D0</td>
+<td class="instruction">DJNZ <a href="25252.html#62AC">GetZoneAt_DE_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62D2"></span>62D2</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1">Not in any zone</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62D4"></span>62D4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25250.html">62A2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62A4">Map</a></td>
+<td class="next">
+Next: <a href="25301.html">62D5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

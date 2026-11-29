@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Data at B608</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46100.html">B414</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#B608">Map</a></td>
+<td class="next">
+Next: <a href="46640.html">B630</a>
+</td>
+</tr>
+</table>
+<div class="description">B608: Unit 200: LEEDER KRENON (Raiders)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Unit records: 40 bytes each for unit ids 200-254 (the 56th record, id 255, is junk). Map squares holding ids &gt;= 200 are units; positions exist only on the map.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LeederKrenonStatsB608</td>
+<td class="address-1"><span id="B608"></span>B608</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$00 class: Unit class: 0=human 1=sentry 2=android 3=master 4=patrol 5=combat droid (selects held-object sprites at $B04C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B609"></span>B609</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$01 active_ammo: Ammo of the object in use (copy of the slot ammo); $FF = unlimited</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B60A"></span>B60A</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1">+$02 value: Kill value: added to the killer team score and the killer's morale; value/4 to every other unit's morale (+ enemies of the victim, - its friends)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B60B"></span>B60B</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">+$03 size: Bulk: two friendly units may swap squares only if their sizes sum to &lt; 21</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B60C"></span>B60C</td>
+<td class="instruction">DEFB $9B</td>
+<td class="comment-1" rowspan="1">+$04 remains: Object id left on the map when killed (155 dead body, 156-160 droid wrecks); 0 = nothing</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B60D"></span>B60D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$05 move_class: Movement class: column of map-cell AP costs (0=legs 1=tracks 2=hover)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B60E"></span>B60E</td>
+<td class="instruction">DEFB $16</td>
+<td class="comment-1" rowspan="1">+$06 ap_max: Action points max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B60F"></span>B60F</td>
+<td class="instruction">DEFB $16</td>
+<td class="comment-1" rowspan="1">+$07 ap: Action points current</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B610"></span>B610</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">+$08 con_max: Constitution max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B611"></span>B611</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">+$09 con: Constitution current (0 = dead)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B612"></span>B612</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1">+$0A wound_level: WOUNDED! when constitution &lt; this</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B613"></span>B613</td>
+<td class="instruction">DEFB $FA</td>
+<td class="comment-1" rowspan="1">+$0B morale_max: Morale max ($FF for droids)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B614"></span>B614</td>
+<td class="instruction">DEFB $FA</td>
+<td class="comment-1" rowspan="1">+$0C morale: Morale current</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B615"></span>B615</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$0D armour: Armour: subtracted from every hit</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B616"></span>B616</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$0E body: Body type: damage-table column (0=flesh 1=metal)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B617"></span>B617</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1">+$0F unarmed_row: Damage-table row used when fighting unarmed (11 for humans)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B618"></span>B618</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">+$10 skill: Weapon skill</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B619"></span>B619</td>
+<td class="instruction">DEFB $16</td>
+<td class="comment-1" rowspan="1">+$11 strength: Strength: BURDENED when carried weight &gt;= strength; cannot pick up if weight would reach 2*strength (enemy values $C9-$CD may also serve the AI)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B61A"></span>B61A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$12 team: Team: 0=Raiders 1=Operatives</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B61B"></span>B61B</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$13 active_object: Object in use (copy of one slot object), 0 = none</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B61C"></span>B61C</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$14 cell_under: Map element the unit is standing on (restored when it moves)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B61D"></span>B61D</td>
+<td class="instruction">DEFB $9A</td>
+<td class="comment-1" rowspan="1">+$15 slot1: Slot 1 object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B61E"></span>B61E</td>
+<td class="instruction">DEFB $12</td>
+<td class="comment-1" rowspan="1">+$16 slot1_ammo: Slot 1 ammo</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B61F"></span>B61F</td>
+<td class="instruction">DEFB $99</td>
+<td class="comment-1" rowspan="1">+$17 slot2: Slot 2 object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B620"></span>B620</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$18 slot2_ammo: Slot 2 ammo</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B621"></span>B621</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$19 slot3: Slot 3 object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B622"></span>B622</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$1A slot3_ammo: Slot 3 ammo</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B623"></span>B623</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$1B slot4: Slot 4 object</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B624"></span>B624</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$1C slot4_ammo: Slot 4 ammo</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B625"></span>B625</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$1D arrival_turn: Turn on which the unit is deployed; &gt;=100 = reinforcement (arrives value-100 turns after all three DEFENCE LASERs are gone); $FF = removed by difficulty level</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B626"></span>B626</td>
+<td class="instruction">DEFB $19</td>
+<td class="comment-1" rowspan="1">+$1E deploy_y: Deployment area top (Y)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B627"></span>B627</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$1F deploy_x: Deployment area left (X)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B628"></span>B628</td>
+<td class="instruction">DEFB $FA</td>
+<td class="comment-1" rowspan="1">+$20 stamina_max: Stamina max</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B629"></span>B629</td>
+<td class="instruction">DEFB $FA</td>
+<td class="comment-1" rowspan="1">+$21 stamina: Stamina current (&lt; 32 halves AP at turn start)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B62A"></span>B62A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$22 ap_spent: AP spent this turn (doubled at the start of the next turn to drive stamina)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B62B"></span>B62B</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">+$23 stamina_cost_div: Stamina lost at turn start = round(2*ap_spent / this)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B62C"></span>B62C</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">+$24 stamina_rest_div: Stamina regained = round((2*ap_budget - 2*ap_spent) / this); $FF = none</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B62D"></span>B62D</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1">+$25 deploy_h: Deployment area height (random 0..h-1 added to deploy_y)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B62E"></span>B62E</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">+$26 deploy_w: Deployment area width (random 0..w-1 added to deploy_x)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="B62F"></span>B62F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">+$27 flags: b0 droid, b1 cannot pick up/drop, b2 cannot change object, b3 objects are built in (not dropped on death), b4 switched off (DROID KEY), b6 cleared each turn, b7 on opportunity fire</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46100.html">B414</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#B608">Map</a></td>
+<td class="next">
+Next: <a href="46640.html">B630</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

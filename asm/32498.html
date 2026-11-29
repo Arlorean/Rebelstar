@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 7EF2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32434.html">7EB2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7EF2">Map</a></td>
+<td class="next">
+Next: <a href="32562.html">7F32</a>
+</td>
+</tr>
+</table>
+<div class="description">7EF2: HasTheWeaponBulletMaxRangeBeenHit_NC</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="32341.html">TraceFireLineUntilItCollidesOrHitsMaxRange</a> and <a href="41132.html">DeclareOpportunityFire</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HasTheWeaponBulletMaxRangeBeenHit_NC</td>
+<td class="address-2"><span id="7EF2"></span>7EF2</td>
+<td class="instruction">LD HL,($7D90)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EF5"></span>7EF5</td>
+<td class="instruction">LD DE,($7D8E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EF9"></span>7EF9</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EFA"></span>7EFA</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EFC"></span>7EFC</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">NC if range action points run out, C flag set if weapon bullet action points remain</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7EFD"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="32341.html">TraceFireLineUntilItCollidesOrHitsMaxRange</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FireLinePixelHitSomething</td>
+<td class="address-2"><span id="7EFD"></span>7EFD</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EFF"></span>7EFF</td>
+<td class="instruction">LD ($7C91),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F02"></span>7F02</td>
+<td class="instruction">LD B,$2C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">HitSomethingSoundLoop</td>
+<td class="address-2"><span id="7F04"></span>7F04</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F05"></span>7F05</td>
+<td class="instruction">LD HL,($7D33)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F08"></span>7F08</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F09"></span>7F09</td>
+<td class="instruction">CP $FE</td>
+<td class="comment-1" rowspan="1">Did we reach the end of the fire line buffer?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F0B"></span>7F0B</td>
+<td class="instruction">JR NZ,<a href="32498.html#7F13">FireLineBufferEndNotReached</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FireLineBufferEndReached</td>
+<td class="address-1"><span id="7F0D"></span>7F0D</td>
+<td class="instruction">LD HL,$7CD9</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F10"></span>7F10</td>
+<td class="instruction">LD ($7D33),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FireLineBufferEndNotReached</td>
+<td class="address-2"><span id="7F13"></span>7F13</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F14"></span>7F14</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F16"></span>7F16</td>
+<td class="instruction">JR Z,<a href="32498.html#7F26">SlotsStillLeftInFireBuffer</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7F18"></span>
+<div class="comments">
+<div class="paragraph">
+This might just advance one more pixel for the blast torch?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">NotExactlySureWhenThisFires</td>
+<td class="address-1"><span id="7F18"></span>7F18</td>
+<td class="instruction">LD ($7C8E),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F1B"></span>7F1B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F1C"></span>7F1C</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F1D"></span>7F1D</td>
+<td class="instruction">LD ($7C8F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F20"></span>7F20</td>
+<td class="instruction">CALL <a href="31890.html">DrawNextFireLinePixelToScreen</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F23"></span>7F23</td>
+<td class="instruction">CALL <a href="42843.html">PlaySoundForFireLinePixel</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7F26"></span>
+<div class="comments">
+<div class="paragraph">
+Unwritten slots have values of 255
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SlotsStillLeftInFireBuffer</td>
+<td class="address-2"><span id="7F26"></span>7F26</td>
+<td class="instruction">LD HL,($7D33)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F29"></span>7F29</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F2A"></span>7F2A</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F2B"></span>7F2B</td>
+<td class="instruction">LD ($7D33),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F2E"></span>7F2E</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F2F"></span>7F2F</td>
+<td class="instruction">DJNZ <a href="32498.html#7F04">HitSomethingSoundLoop</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7F31"></span>7F31</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32434.html">7EB2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7EF2">Map</a></td>
+<td class="next">
+Next: <a href="32562.html">7F32</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

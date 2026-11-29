@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Data at 60D1</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24700.html">607C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#60D1">Map</a></td>
+<td class="next">
+Next: <a href="24900.html">6144</a>
+</td>
+</tr>
+</table>
+<div class="description">60D1: Difficulty removal table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+28 pointers to the arrival-round byte (+$1D) of unit records, in removal order. Four entries are used per difficulty level below 8, so level 7 removes the first 4 (Master droid 250, Patrol droid 241, Sentry droid 224, Raider Nelson Smith 213) and level 1 removes all 28 (7 Raiders and 21 Operatives).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DifficultyRemovalTable</td>
+<td class="address-1"><span id="60D1"></span>60D1</td>
+<td class="instruction">DEFW <a href="48600.html#BDF5">$BDF5</a>,$BC8D,$B9E5,$B82D</td>
+<td class="comment-1" rowspan="7">Pointers to unit+$1D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60D9"></span>60D9</td>
+<td class="instruction">DEFW <a href="47400.html#B945">$B945</a>,$BB25,$BDCD,$B64D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60E1"></span>60E1</td>
+<td class="instruction">DEFW <a href="48760.html#BE95">$BE95</a>,$BB4D,$BD05,$B6C5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60E9"></span>60E9</td>
+<td class="instruction">DEFW <a href="48440.html#BD55">$BD55</a>,$BBED,$BA5D,$B8A5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60F1"></span>60F1</td>
+<td class="instruction">DEFW <a href="48680.html#BE45">$BE45</a>,$BAD5,$BA85,$B675</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60F9"></span>60F9</td>
+<td class="instruction">DEFW <a href="48200.html#BC65">$BC65</a>,$BB9D,$BA0D,$B8F5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6101"></span>6101</td>
+<td class="instruction">DEFW <a href="48720.html#BE6D">$BE6D</a>,$BD7D,$BC15,$B7DD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6109"></span>6109</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="8">Unused</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6111"></span>6111</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6119"></span>6119</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6121"></span>6121</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6129"></span>6129</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6131"></span>6131</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6139"></span>6139</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6141"></span>6141</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24700.html">607C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#60D1">Map</a></td>
+<td class="next">
+Next: <a href="24900.html">6144</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

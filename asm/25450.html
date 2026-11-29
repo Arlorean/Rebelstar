@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 636A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25396.html">6334</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#636A">Map</a></td>
+<td class="next">
+Next: <a href="25534.html">63BE</a>
+</td>
+</tr>
+</table>
+<div class="description">636A: AI: list the 8 neighbours of a cell sorted by distance to the waypoint</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+For each of the 8 neighbours of <a href="25396.html">AIStepCentreYX</a> stores (Y, X, distance to <a href="25301.html">AIWaypointY</a>) at <a href="25396.html#634C">AICandidates</a>, then sorts the list by distance (ties keep the NW, N, NE, W, E, SW, S, SE order).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AIBuildNeighbourList</td>
+<td class="address-2"><span id="636A"></span>636A</td>
+<td class="instruction">LD HL,$634C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="636D"></span>636D</td>
+<td class="instruction">LD ($6336),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6370"></span>6370</td>
+<td class="instruction">LD HL,$633C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6373"></span>6373</td>
+<td class="instruction">LD ($6338),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6376"></span>6376</td>
+<td class="instruction">LD HL,($62D5)</td>
+<td class="comment-1" rowspan="1">Distance is measured to the waypoint</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6379"></span>6379</td>
+<td class="instruction">LD ($6307),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="637C"></span>637C</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIBuildNeighbourList_0</td>
+<td class="address-2"><span id="637E"></span>637E</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="637F"></span>637F</td>
+<td class="instruction">LD HL,($6338)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6382"></span>6382</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6383"></span>6383</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6384"></span>6384</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6385"></span>6385</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6386"></span>6386</td>
+<td class="instruction">LD ($6338),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6389"></span>6389</td>
+<td class="instruction">LD HL,($6336)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="638C"></span>638C</td>
+<td class="instruction">LD A,($6334)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="638F"></span>638F</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6390"></span>6390</td>
+<td class="instruction">LD ($6309),A</td>
+<td class="comment-1" rowspan="1">Neighbour Y</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6393"></span>6393</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6394"></span>6394</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6395"></span>6395</td>
+<td class="instruction">LD A,($6335)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6398"></span>6398</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6399"></span>6399</td>
+<td class="instruction">LD ($630A),A</td>
+<td class="comment-1" rowspan="1">Neighbour X</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="639C"></span>639C</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="639D"></span>639D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="639E"></span>639E</td>
+<td class="instruction">LD ($6336),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63A1"></span>63A1</td>
+<td class="instruction">CALL <a href="25356.html">Distance2MaxPlusMin</a></td>
+<td class="comment-1" rowspan="1">Distance to waypoint</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63A4"></span>63A4</td>
+<td class="instruction">LD HL,($6336)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63A7"></span>63A7</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63A8"></span>63A8</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63A9"></span>63A9</td>
+<td class="instruction">LD ($6336),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63AC"></span>63AC</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63AD"></span>63AD</td>
+<td class="instruction">DJNZ <a href="25450.html#637E">AIBuildNeighbourList_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63AF"></span>63AF</td>
+<td class="instruction">LD HL,$634C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63B2"></span>63B2</td>
+<td class="instruction">LD ($63BE),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63B5"></span>63B5</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="1">Sort 8 entries (7 passes)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63B7"></span>63B7</td>
+<td class="instruction">LD ($63C2),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63BA"></span>63BA</td>
+<td class="instruction">CALL <a href="25539.html">SortTriplesByKey</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63BD"></span>63BD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25396.html">6334</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#636A">Map</a></td>
+<td class="next">
+Next: <a href="25534.html">63BE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 6692</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="26250.html">668A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6692">Map</a></td>
+<td class="next">
+Next: <a href="26527.html">679F</a>
+</td>
+</tr>
+</table>
+<div class="description">6692: AI: take one step towards <a href="25301.html">AIWaypointY</a></div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Tries the 8 neighbours in order of distance to the waypoint, using the same movement rules as the player (<a href="30876.html">TestForMovingOntoAnotherUnit</a>). The first legal one is moved onto; cells already on the trail <a href="25752.html#649B">AITrail</a> are skipped (except in retreat mode, which instead skips cells holding a unit). Opportunity fire is resolved after the move (<a href="41374.html">CheckOpportunityFire</a>).
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Z if the unit was killed</td>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">1 if it could not move (blocked or not enough action points), 2 if it moved</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AIStepTowards</td>
+<td class="address-2"><span id="6692"></span>6692</td>
+<td class="instruction">LD HL,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6695"></span>6695</td>
+<td class="instruction">LD ($6334),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6698"></span>6698</td>
+<td class="instruction">CALL <a href="25450.html">AIBuildNeighbourList</a></td>
+<td class="comment-1" rowspan="1">8 neighbours sorted by distance to the waypoint</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="669B"></span>669B</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="669D"></span>669D</td>
+<td class="instruction">LD HL,$634C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66A0"></span>66A0</td>
+<td class="instruction">LD ($6336),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIStepTowards_0</td>
+<td class="address-2"><span id="66A3"></span>66A3</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66A4"></span>66A4</td>
+<td class="instruction">LD HL,($6336)</td>
+<td class="comment-1" rowspan="1">Candidate cell</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66A7"></span>66A7</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66A8"></span>66A8</td>
+<td class="instruction">LD ($8BDC),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66AB"></span>66AB</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66AC"></span>66AC</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66AD"></span>66AD</td>
+<td class="instruction">LD ($8BDD),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66B0"></span>66B0</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66B1"></span>66B1</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66B2"></span>66B2</td>
+<td class="instruction">LD ($6336),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66B5"></span>66B5</td>
+<td class="instruction">LD HL,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66B8"></span>66B8</td>
+<td class="instruction">LD ($679F),HL</td>
+<td class="comment-1" rowspan="1">Diagonal move? (both Y and X differ)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66BB"></span>66BB</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66BD"></span>66BD</td>
+<td class="instruction">LD ($8590),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66C0"></span>66C0</td>
+<td class="instruction">LD A,($6334)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66C3"></span>66C3</td>
+<td class="instruction">LD HL,$8BDC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66C6"></span>66C6</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66C7"></span>66C7</td>
+<td class="instruction">JR Z,<a href="26258.html#66D5">AIStepTowards_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66C9"></span>66C9</td>
+<td class="instruction">LD A,($6335)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66CC"></span>66CC</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66CD"></span>66CD</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66CE"></span>66CE</td>
+<td class="instruction">JR Z,<a href="26258.html#66D5">AIStepTowards_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66D0"></span>66D0</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66D2"></span>66D2</td>
+<td class="instruction">LD ($8590),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIStepTowards_1</td>
+<td class="address-2"><span id="66D5"></span>66D5</td>
+<td class="instruction">CALL <a href="30876.html">TestForMovingOntoAnotherUnit</a></td>
+<td class="comment-1" rowspan="1">Check the move as if the player had made it</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66D8"></span>66D8</td>
+<td class="instruction">LD HL,($679F)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66DB"></span>66DB</td>
+<td class="instruction">LD ($8BDC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66DE"></span>66DE</td>
+<td class="instruction">LD A,($668A)</td>
+<td class="comment-1" rowspan="1">Retreat mode?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66E1"></span>66E1</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66E2"></span>66E2</td>
+<td class="instruction">JR Z,<a href="26258.html#66EC">AIStepTowards_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66E4"></span>66E4</td>
+<td class="instruction">LD HL,($82C0)</td>
+<td class="comment-1" rowspan="1">Cell holds a unit: try the next candidate</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66E7"></span>66E7</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66E8"></span>66E8</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66EA"></span>66EA</td>
+<td class="instruction">JR NC,<a href="26258.html#6728">AIStepTowards_6</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIStepTowards_2</td>
+<td class="address-2"><span id="66EC"></span>66EC</td>
+<td class="instruction">LD A,($8BE1)</td>
+<td class="comment-1" rowspan="1">Result 2 = not enough action points: stop</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66EF"></span>66EF</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66F1"></span>66F1</td>
+<td class="instruction">JR Z,<a href="26258.html#672F">AIStepTowards_7</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66F3"></span>66F3</td>
+<td class="instruction">LD A,($668A)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66F6"></span>66F6</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66F7"></span>66F7</td>
+<td class="instruction">JR NZ,<a href="26258.html#6721">AIStepTowards_5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66F9"></span>66F9</td>
+<td class="instruction">LD B,$18</td>
+<td class="comment-1" rowspan="1">Has the unit already been here this turn?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66FB"></span>66FB</td>
+<td class="instruction">LD HL,$649B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="66FE"></span>66FE</td>
+<td class="instruction">LD ($6338),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIStepTowards_3</td>
+<td class="address-2"><span id="6701"></span>6701</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6702"></span>6702</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6704"></span>6704</td>
+<td class="instruction">JR Z,<a href="26258.html#6721">AIStepTowards_5</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6706"></span>6706</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6707"></span>6707</td>
+<td class="instruction">LD A,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="670A"></span>670A</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="670B"></span>670B</td>
+<td class="instruction">JR NZ,<a href="26258.html#6717">AIStepTowards_4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="670D"></span>670D</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="670E"></span>670E</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="670F"></span>670F</td>
+<td class="instruction">LD A,($8BDD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6712"></span>6712</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6713"></span>6713</td>
+<td class="instruction">JR NZ,<a href="26258.html#6717">AIStepTowards_4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6715"></span>6715</td>
+<td class="instruction">JR <a href="26258.html#6728">AIStepTowards_6</a></td>
+<td class="comment-1" rowspan="1">Yes: try the next candidate</td>
+</tr>
+<tr>
+<td class="asm-label">AIStepTowards_4</td>
+<td class="address-2"><span id="6717"></span>6717</td>
+<td class="instruction">LD HL,($6338)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="671A"></span>671A</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="671B"></span>671B</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="671C"></span>671C</td>
+<td class="instruction">LD ($6338),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="671F"></span>671F</td>
+<td class="instruction">DJNZ <a href="26258.html#6701">AIStepTowards_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIStepTowards_5</td>
+<td class="address-2"><span id="6721"></span>6721</td>
+<td class="instruction">LD A,($8BE1)</td>
+<td class="comment-1" rowspan="1">Result 5 = move is legal</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6724"></span>6724</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6726"></span>6726</td>
+<td class="instruction">JR Z,<a href="26258.html#673C">AIStepTowards_9</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIStepTowards_6</td>
+<td class="address-2"><span id="6728"></span>6728</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6729"></span>6729</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="672A"></span>672A</td>
+<td class="instruction">JP NZ,<a href="26258.html#66A3">AIStepTowards_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="672D"></span>672D</td>
+<td class="instruction">JR <a href="26258.html#6730">AIStepTowards_8</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIStepTowards_7</td>
+<td class="address-2"><span id="672F"></span>672F</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIStepTowards_8</td>
+<td class="address-2"><span id="6730"></span>6730</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1">No neighbour could be moved onto</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6733"></span>6733</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6735"></span>6735</td>
+<td class="instruction">CALL NC,<a href="36194.html">CancelLastMoveAsUnitUnderneathWhenExitingMenu</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6738"></span>6738</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="673A"></span>673A</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="673B"></span>673B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIStepTowards_9</td>
+<td class="address-2"><span id="673C"></span>673C</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Make the move</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="673D"></span>673D</td>
+<td class="instruction">LD HL,($679F)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6740"></span>6740</td>
+<td class="instruction">LD ($8BDC),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6743"></span>6743</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6747"></span>6747</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="674A"></span>674A</td>
+<td class="instruction">LD HL,$8BE0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="674D"></span>674D</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">Spend the action point cost</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="674E"></span>674E</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6751"></span>6751</td>
+<td class="instruction">LD HL,$8BE0</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6754"></span>6754</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Sets +$22 to the action points before the move (the player's move adds the cost to +$22 instead)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6755"></span>6755</td>
+<td class="instruction">LD (IX+$22),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6758"></span>6758</td>
+<td class="instruction">LD HL,($6499)</td>
+<td class="comment-1" rowspan="1">Put back what was under the unit in its old cell</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="675B"></span>675B</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="675E"></span>675E</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="675F"></span>675F</td>
+<td class="instruction">LD HL,($82C0)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6762"></span>6762</td>
+<td class="instruction">LD ($6499),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6765"></span>6765</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Remember what is under the unit in its new cell</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6766"></span>6766</td>
+<td class="instruction">LD (IX+$14),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6769"></span>6769</td>
+<td class="instruction">LD A,($8BDE)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="676C"></span>676C</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Put the unit in the new cell</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="676D"></span>676D</td>
+<td class="instruction">CALL <a href="36124.html">L8D1C</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6770"></span>6770</td>
+<td class="instruction">CALL <a href="36552.html">DisplayActionPoints</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6773"></span>6773</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6777"></span>6777</td>
+<td class="instruction">LD A,(IX+$14)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="677A"></span>677A</td>
+<td class="instruction">CP $C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="677C"></span>677C</td>
+<td class="instruction">CALL C,<a href="36259.html">StoreSelectedUnitLastXYpositionAndActionPoints</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="677F"></span>677F</td>
+<td class="instruction">CALL <a href="41374.html">CheckOpportunityFire</a></td>
+<td class="comment-1" rowspan="1">Opportunity fire from Raiders watching this cell</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6782"></span>6782</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6786"></span>6786</td>
+<td class="instruction">LD A,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Constitution</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6789"></span>6789</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="678A"></span>678A</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Killed: return with Z set</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="678B"></span>678B</td>
+<td class="instruction">LD HL,($64D1)</td>
+<td class="comment-1" rowspan="1">Add the cell to the trail</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="678E"></span>678E</td>
+<td class="instruction">LD A,($8BDC)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6791"></span>6791</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6792"></span>6792</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6793"></span>6793</td>
+<td class="instruction">LD A,($8BDD)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6796"></span>6796</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6797"></span>6797</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6798"></span>6798</td>
+<td class="instruction">LD ($64D1),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="679B"></span>679B</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Moved</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="679D"></span>679D</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="679E"></span>679E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="26250.html">668A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6692">Map</a></td>
+<td class="next">
+Next: <a href="26527.html">679F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

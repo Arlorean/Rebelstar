@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routines</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="RoutinesMap">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-c"><span id="607C"></span><a href="../asm/24700.html">607C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/24700.html">Initialise and choose the difficulty level</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="6144"></span><a href="../asm/24900.html">6144</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/24900.html">Game step: play one round</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="617C"></span><a href="../asm/24956.html">617C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/24956.html">Play one round (each team's turn)</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62A4"></span><a href="../asm/25252.html">62A4</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/25252.html">AI: find the zone containing a map cell</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62D9"></span><a href="../asm/25305.html">62D9</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/25305.html">AI: look up the waypoint from the current zone towards the target zone</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="630C"></span><a href="../asm/25356.html">630C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/25356.html">AI: distance between two cells (2*max + min)</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="636A"></span><a href="../asm/25450.html">636A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/25450.html">AI: list the 8 neighbours of a cell sorted by distance to the waypoint</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63C3"></span><a href="../asm/25539.html">63C3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/25539.html">AI: bubble sort a list of 3-byte entries by their third byte</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="6415"></span><a href="../asm/25621.html">6415</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/25621.html">AI: play the computer's (Operatives') turn</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64D3"></span><a href="../asm/25811.html">64D3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/25811.html">AI: decide what a unit does</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="6692"></span><a href="../asm/26258.html">6692</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/26258.html">AI: take one step towards <a href="../asm/25301.html">AIWaypointY</a></a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="68BD"></span><a href="../asm/26813.html">68BD</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/26813.html">AI: score the zones by the Raiders in them</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="6956"></span><a href="../asm/26966.html">6956</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/26966.html">AI: proximity factor between two zones</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="69E7"></span><a href="../asm/27111.html">69E7</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/27111.html">AI: list the Raiders the unit can see</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="6AAF"></span><a href="../asm/27311.html">6AAF</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/27311.html">AI: list the Raiders in the unit's zone, nearest first</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="6B53"></span><a href="../asm/27475.html">6B53</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/27475.html">AI: find the adjacent cell that can see the fewest Raiders</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7532"></span><a href="../asm/30002.html">7532</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/30002.html">Check for the end of the game</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7596"></span><a href="../asm/30102.html">7596</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/30102.html">Clear the screen</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="75A4"></span><a href="../asm/30116.html">75A4</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/30116.html">Play the game-over jingle</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="75D7"></span><a href="../asm/30167.html">75D7</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/30167.html">Draw a game-over picture</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="774D"></span><a href="../asm/30541.html">774D</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/30541.html">Release the Raiders' second wave</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="779C"></span><a href="../asm/30620.html">779C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/30620.html">DrawMapElementId_A</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="77B6"></span><a href="../asm/30646.html">77B6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/30646.html">Human player's turn</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="77E6"></span><a href="../asm/30694.html">77E6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/30694.html">SelectObjectUnderCursor</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7885"></span><a href="../asm/30853.html">7885</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/30853.html">Draw the cursor-mode menu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="789C"></span><a href="../asm/30876.html">789C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/30876.html">TestForMovingOntoAnotherUnit</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="78BF"></span><a href="../asm/30911.html">78BF</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/30911.html">MoveOntoEnemyUnit</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="794D"></span><a href="../asm/31053.html">794D</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/31053.html">Routine at $794D</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="79B3"></span><a href="../asm/31155.html">79B3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/31155.html">WaitForNoKeysToBePressed</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="79CB"></span><a href="../asm/31179.html">79CB</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/31179.html">Wait for a key press</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7A1B"></span><a href="../asm/31259.html">7A1B</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/31259.html">UpdateRandomNumberTable</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7A32"></span><a href="../asm/31282.html">7A32</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/31282.html">UpdateRandomNumberSeed</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7A48"></span><a href="../asm/31304.html">7A48</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/31304.html">GetRandomNumberIn_A</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7A7A"></span><a href="../asm/31354.html">7A7A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/31354.html">LookupWeaponTypeVsUnitTypeMaxDamage_A</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7A8A"></span><a href="../asm/31370.html">7A8A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/31370.html">Calculate_Ax8_div_B_Returns_C</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7AA2"></span><a href="../asm/31394.html">7AA2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/31394.html">ApplyWeaponDamageToHitUnit_A</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7C3E"></span><a href="../asm/31806.html">7C3E</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/31806.html">ShowDamageAnimationForHitUnit</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7C92"></span><a href="../asm/31890.html">7C92</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/31890.html">DrawNextFireLinePixelToScreen</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7D35"></span><a href="../asm/32053.html">7D35</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32053.html">StorePixelXYInFireLineViewBuffer</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7D92"></span><a href="../asm/32146.html">7D92</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32146.html">ShouldFireLineAdvanceOnBothAxis_CF</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7DA9"></span><a href="../asm/32169.html">7DA9</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32169.html">CalculateFireLineDirection</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7E55"></span><a href="../asm/32341.html">7E55</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32341.html">TraceFireLineUntilItCollidesOrHitsMaxRange</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7EB2"></span><a href="../asm/32434.html">7EB2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32434.html">AdvanceFireLineToNextPixel</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7EF2"></span><a href="../asm/32498.html">7EF2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32498.html">HasTheWeaponBulletMaxRangeBeenHit_NC</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7F32"></span><a href="../asm/32562.html">7F32</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32562.html">ClearFireLineBuffer</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7F42"></span><a href="../asm/32578.html">7F42</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32578.html">ScrollViewToRight</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7F80"></span><a href="../asm/32640.html">7F80</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32640.html">ScrollViewToLeft</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7FB7"></span><a href="../asm/32695.html">7FB7</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32695.html">ScrollViewDown</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="7FFA"></span><a href="../asm/32762.html">7FFA</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32762.html">ScrollViewUp</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="808A"></span><a href="../asm/32906.html">808A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32906.html">HandleFireModeCursorMovement</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="80D2"></span><a href="../asm/32978.html">80D2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/32978.html">Routine at $80D2</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="810F"></span><a href="../asm/33039.html">810F</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/33039.html">CalculateUnitGlobalPositionInPixels</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="813F"></span><a href="../asm/33087.html">813F</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/33087.html">DrawFireModeMenu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="81E9"></span><a href="../asm/33257.html">81E9</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/33257.html">OffsetAxisRandomlyInto_HL</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8241"></span><a href="../asm/33345.html">8241</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/33345.html">GetMapCellHitAddressInto_HL</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8268"></span><a href="../asm/33384.html">8268</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/33384.html">Routine at $8268</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8292"></span><a href="../asm/33426.html">8292</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/33426.html">IfFiringAtSelfSet_Z</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="82F2"></span><a href="../asm/33522.html">82F2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/33522.html">DrawCharacterIn_A</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8370"></span><a href="../asm/33648.html">8370</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/33648.html">Draw the border round the map view</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="83F6"></span><a href="../asm/33782.html">83F6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/33782.html">Draw4x4Tile</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8424"></span><a href="../asm/33828.html">8424</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/33828.html">GetMapElementAddressFrom_DE_Into_HL</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="843C"></span><a href="../asm/33852.html">843C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/33852.html">DrawView11x11Grid</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="847A"></span><a href="../asm/33914.html">847A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/33914.html">Routine at $847A</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="84E8"></span><a href="../asm/34024.html">84E8</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34024.html">ScanKeyboard</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8540"></span><a href="../asm/34112.html">8540</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34112.html">UpdateMenuIfCursorMoved</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8587"></span><a href="../asm/34183.html">8587</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34183.html">PauseExecutionBriefly</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8591"></span><a href="../asm/34193.html">8591</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34193.html">HandleMoveKeysBeingPressed</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="85A1"></span><a href="../asm/34209.html">85A1</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34209.html">CheckForUnitMovementKeyPress</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8640"></span><a href="../asm/34368.html">8640</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34368.html">MoveSelectedUnitCursorEast</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8664"></span><a href="../asm/34404.html">8664</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34404.html">MoveSelectedUnitCursorWest</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8688"></span><a href="../asm/34440.html">8688</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34440.html">MoveSelectedUnitCursorNorth</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="86A7"></span><a href="../asm/34471.html">86A7</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34471.html">MoveSelectedUnitCursorSouth</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="86C6"></span><a href="../asm/34502.html">86C6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34502.html">MoveKeyWasPressed</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="86FC"></span><a href="../asm/34556.html">86FC</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34556.html">DrawSelectionCursor</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8718"></span><a href="../asm/34584.html">8718</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34584.html">Routine at $8718</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8726"></span><a href="../asm/34598.html">8726</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34598.html">DrawMapElementAtCursor</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8733"></span><a href="../asm/34611.html">8733</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34611.html">DrawCursorHighlightMenuText</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="874C"></span><a href="../asm/34636.html">874C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34636.html">ClearMenuArea</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8766"></span><a href="../asm/34662.html">8766</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34662.html">DrawMapCellDescriptionText</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="87CF"></span><a href="../asm/34767.html">87CF</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34767.html">DisplayMapElementName_A_Pos_HL</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="87DE"></span><a href="../asm/34782.html">87DE</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34782.html">GetUnitStatsFrom_A_Into_IX</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="87FB"></span><a href="../asm/34811.html">87FB</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34811.html">GetStatsForWeapon_A_Into_IX</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="880C"></span><a href="../asm/34828.html">880C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34828.html">GetMapCellStatsFrom_A_Into_IY</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8824"></span><a href="../asm/34852.html">8824</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34852.html">ShowMapItemName_A</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8829"></span><a href="../asm/34857.html">8829</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/34857.html">ShowMessage_A</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8BE3"></span><a href="../asm/35811.html">8BE3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/35811.html">GatherObjectsOnSquare</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8C51"></span><a href="../asm/35921.html">8C51</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/35921.html">UpdateSelectedUnitXYPosition</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8C67"></span><a href="../asm/35943.html">8C67</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/35943.html">MoveCursorToNextUnit</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8CBC"></span><a href="../asm/36028.html">8CBC</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36028.html">Routine at $8CBC</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8CDB"></span><a href="../asm/36059.html">8CDB</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36059.html">SelectUnitUnderCursor</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8CF5"></span><a href="../asm/36085.html">8CF5</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36085.html">RestoreView</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8D02"></span><a href="../asm/36098.html">8D02</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36098.html">UpdateView</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8D19"></span><a href="../asm/36121.html">8D19</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36121.html">UpdateViewStartPositionXY</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8D1C"></span><a href="../asm/36124.html">8D1C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36124.html">Routine at $8D1C</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8D62"></span><a href="../asm/36194.html">8D62</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36194.html">CancelLastMoveAsUnitUnderneathWhenExitingMenu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8DA3"></span><a href="../asm/36259.html">8DA3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36259.html">StoreSelectedUnitLastXYpositionAndActionPoints</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8DBA"></span><a href="../asm/36282.html">8DBA</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36282.html">DrawNumberStoredIn_A</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8E05"></span><a href="../asm/36357.html">8E05</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36357.html">Routine at $8E05</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8E26"></span><a href="../asm/36390.html">8E26</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36390.html">ShowSelectedUnitMenu</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8EC8"></span><a href="../asm/36552.html">8EC8</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36552.html">DisplayActionPoints</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8F04"></span><a href="../asm/36612.html">8F04</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36612.html">Divide_A_by_B_return_C_roundedtonearestint</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8F1B"></span><a href="../asm/36635.html">8F1B</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36635.html">ChangeObject</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="8FC6"></span><a href="../asm/36806.html">8FC6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36806.html">UseObjectMenuHandler</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="904B"></span><a href="../asm/36939.html">904B</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/36939.html">ShowEquippedItemIcon</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="908C"></span><a href="../asm/37004.html">908C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37004.html">Routine at $908C</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="90B9"></span><a href="../asm/37049.html">90B9</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37049.html">FindTopObjectOfPile</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="90FE"></span><a href="../asm/37118.html">90FE</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37118.html">AddFloorObject</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9136"></span><a href="../asm/37174.html">9136</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37174.html">DropObject</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="91C5"></span><a href="../asm/37317.html">91C5</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37317.html">Routine at $91C5</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9202"></span><a href="../asm/37378.html">9202</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37378.html">TrySpend_B_ActionPoints_NZ_success</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9235"></span><a href="../asm/37429.html">9235</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37429.html">IsThereRoomToDrop_NZ</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="928D"></span><a href="../asm/37517.html">928D</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37517.html">ShowPickupList</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="932E"></span><a href="../asm/37678.html">932E</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37678.html">RemoveFloorObject</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="936C"></span><a href="../asm/37740.html">936C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37740.html">HasFreeSlot_NZ</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="93AC"></span><a href="../asm/37804.html">93AC</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37804.html">Sum the weight of the objects carried</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="93DD"></span><a href="../asm/37853.html">93DD</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37853.html">Is a new object too heavy to carry?</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9400"></span><a href="../asm/37888.html">9400</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37888.html">Update the burdened flag</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9416"></span><a href="../asm/37910.html">9416</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37910.html">PutObjectInFreeSlot</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="944D"></span><a href="../asm/37965.html">944D</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/37965.html">PickupObject</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="950E"></span><a href="../asm/38158.html">950E</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/38158.html">Update the wounded flag</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9653"></span><a href="../asm/38483.html">9653</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/38483.html">SelectedUnitMenuKeyboardHandler</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="975A"></span><a href="../asm/38746.html">975A</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/38746.html">SetChanceToHitPlusWeaponSkill_IsLightSabre_A_WeaponPower_B</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9832"></span><a href="../asm/38962.html">9832</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/38962.html">MovementWasBlocked</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="98BC"></span><a href="../asm/39100.html">98BC</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/39100.html">SetFireModeCursorCircle</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="991C"></span><a href="../asm/39196.html">991C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/39196.html">FireMode</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="99A2"></span><a href="../asm/39330.html">99A2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/39330.html">ExecuteAimedShot</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="99B4"></span><a href="../asm/39348.html">99B4</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/39348.html">ExecuteSnapShot</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="99D6"></span><a href="../asm/39382.html">99D6</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/39382.html">NoAmmoLeft</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="99FC"></span><a href="../asm/39420.html">99FC</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/39420.html">FireWithAmmoRemaining</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9B1F"></span><a href="../asm/39711.html">9B1F</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/39711.html">ShotOnTarget</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9BBF"></span><a href="../asm/39871.html">9BBF</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/39871.html">ShotHitUnit</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9D25"></span><a href="../asm/40229.html">9D25</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/40229.html">DrawShotExplosionAnimation</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9D66"></span><a href="../asm/40294.html">9D66</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/40294.html">Add A to a team's score</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9D81"></span><a href="../asm/40321.html">9D81</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/40321.html">Adjust a unit stat</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9DB2"></span><a href="../asm/40370.html">9DB2</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/40370.html">LoadWeapon</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="9E63"></span><a href="../asm/40547.html">9E63</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/40547.html">Deploy the units arriving this round</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A087"></span><a href="../asm/41095.html">A087</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/41095.html">Get the map cell under the fire mode cursor</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A0AC"></span><a href="../asm/41132.html">A0AC</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/41132.html">Declare opportunity fire</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A17B"></span><a href="../asm/41339.html">A17B</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/41339.html">AddOpportunityFireCell</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A19E"></span><a href="../asm/41374.html">A19E</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/41374.html">Check for opportunity fire at a moving unit</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A215"></span><a href="../asm/41493.html">A215</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/41493.html">Opportunity fire snap shot</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A310"></span><a href="../asm/41744.html">A310</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/41744.html">CheckForMovingWithObectInUse</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A31B"></span><a href="../asm/41755.html">A31B</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/41755.html">MoveWithMediProbe</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A338"></span><a href="../asm/41784.html">A338</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/41784.html">MoveWithDriodProbe</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A355"></span><a href="../asm/41813.html">A355</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/41813.html">MoveWithDroidKey</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A3A5"></span><a href="../asm/41893.html">A3A5</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/41893.html">MoveWithLawnMower</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A3C3"></span><a href="../asm/41923.html">A3C3</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/41923.html">MoveWithCoffeeToken</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A442"></span><a href="../asm/42050.html">A442</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/42050.html">FireModeUnitInfo</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A452"></span><a href="../asm/42066.html">A452</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/42066.html">Routine at $A452</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A45C"></span><a href="../asm/42076.html">A45C</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/42076.html">ShowUnitInfo</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A466"></span><a href="../asm/42086.html">A466</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/42086.html">Routine at $A466</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A551"></span><a href="../asm/42321.html">A551</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/42321.html">Routine at $A551</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A706"></span><a href="../asm/42758.html">A706</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/42758.html">Copy20Bytes</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A70F"></span><a href="../asm/42767.html">A70F</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/42767.html">PlaySoundCopiedIntoBufferFrom_HL</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A712"></span><a href="../asm/42770.html">A712</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/42770.html">PlaySoundInBuffer</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="A75B"></span><a href="../asm/42843.html">A75B</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/42843.html">PlaySoundForFireLinePixel</a></div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

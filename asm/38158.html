@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 950E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37965.html">944D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#950E">Map</a></td>
+<td class="next">
+Next: <a href="38182.html">9526</a>
+</td>
+</tr>
+</table>
+<div class="description">950E: Update the wounded flag</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+WOUNDED (<a href="38182.html">SelectedUnitWoundedFlag</a> = 1) when constitution (unit +$09) &lt; wound level (unit +$0A).
+</div>
+<div class="paragraph">
+A unit is WOUNDED when constitution (+$09) is below its wound threshold (+$0A). Wounded units get half AP at the start of their turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateWoundedFlag</td>
+<td class="address-2"><span id="950E"></span>950E</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9512"></span>9512</td>
+<td class="instruction">LD A,(IX+$09)</td>
+<td class="comment-1" rowspan="1">unit +$09 con</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9515"></span>9515</td>
+<td class="instruction">CP (IX+$0A)</td>
+<td class="comment-1" rowspan="1">unit +$0A wound_level</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9518"></span>9518</td>
+<td class="instruction">JR C,<a href="38158.html#9520">UpdateWoundedFlag_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="951A"></span>951A</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="951C"></span>951C</td>
+<td class="instruction">LD ($9526),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="951F"></span>951F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">UpdateWoundedFlag_0</td>
+<td class="address-2"><span id="9520"></span>9520</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9522"></span>9522</td>
+<td class="instruction">LD ($9526),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9525"></span>9525</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37965.html">944D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#950E">Map</a></td>
+<td class="next">
+Next: <a href="38182.html">9526</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

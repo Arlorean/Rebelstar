@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 810F</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33037.html">810D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#810F">Map</a></td>
+<td class="next">
+Next: <a href="33080.html">8138</a>
+</td>
+</tr>
+</table>
+<div class="description">810F: CalculateUnitGlobalPositionInPixels</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="39100.html">SetFireModeCursorCircle</a> and <a href="39420.html">FireWithAmmoRemaining</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CalculateUnitGlobalPositionInPixels</td>
+<td class="address-2"><span id="810F"></span>810F</td>
+<td class="instruction">LD A,($82B9)</td>
+<td class="comment-1" rowspan="1">ViewX in character space</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8112"></span>8112</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8114"></span>8114</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">HL=X of view left in character space</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8115"></span>8115</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8116"></span>8116</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8117"></span>8117</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8118"></span>8118</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">HL=X of view left in pixel space (*16)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8119"></span>8119</td>
+<td class="instruction">LD A,($84DF)</td>
+<td class="comment-1" rowspan="1">View cursor X in pixel space</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="811C"></span>811C</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="811E"></span>811E</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">DE=X view cursor position in pixel space</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="811F"></span>811F</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=X unit cursor position in global pixel space</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8120"></span>8120</td>
+<td class="instruction">LD ($8138),HL</td>
+<td class="comment-1" rowspan="1">X origin of firing unit in as a global pixel coordinate</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8123"></span>8123</td>
+<td class="instruction">LD A,($82B8)</td>
+<td class="comment-1" rowspan="1">ViewY in character space</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8126"></span>8126</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8128"></span>8128</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8129"></span>8129</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="812A"></span>812A</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="812B"></span>812B</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="812C"></span>812C</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="812D"></span>812D</td>
+<td class="instruction">LD A,($84DE)</td>
+<td class="comment-1" rowspan="1">MapCursorY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8130"></span>8130</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8132"></span>8132</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8133"></span>8133</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8134"></span>8134</td>
+<td class="instruction">LD ($813A),HL</td>
+<td class="comment-1" rowspan="1">View+CursorXY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8137"></span>8137</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33037.html">810D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#810F">Map</a></td>
+<td class="next">
+Next: <a href="33080.html">8138</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

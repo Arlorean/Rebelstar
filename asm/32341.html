@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 7E55</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32169.html">7DA9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7E55">Map</a></td>
+<td class="next">
+Next: <a href="32434.html">7EB2</a>
+</td>
+</tr>
+</table>
+<div class="description">7E55: TraceFireLineUntilItCollidesOrHitsMaxRange</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draw the fire line pixel by pixel from the firer's cell centre towards (and beyond) the target point until a pixel already set in the fire-mode view is touched (a hit), the weapon's range is used up (2 bullet AP per orthogonal pixel, 3 per diagonal; range = weapon +$02 * 16), or the map edge is reached. The view scrolls when the line leaves it. Line of fire is therefore pixel-exact against the fire-mode graphics (<a href="54768.html">FireModeElementGraphics</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TraceFireLineUntilItCollidesOrHitsMaxRange</td>
+<td class="address-2"><span id="7E55"></span>7E55</td>
+<td class="instruction">CALL <a href="32169.html">CalculateFireLineDirection</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E58"></span>7E58</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E5A"></span>7E5A</td>
+<td class="instruction">LD ($A758),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DrawAndCollideFireLineLoop</td>
+<td class="address-2"><span id="7E5D"></span>7E5D</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E5F"></span>7E5F</td>
+<td class="instruction">LD ($7F40),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E62"></span>7E62</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E64"></span>7E64</td>
+<td class="instruction">LD ($7F41),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E67"></span>7E67</td>
+<td class="instruction">LD A,($7D78)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E6A"></span>7E6A</td>
+<td class="instruction">CP $B0</td>
+<td class="comment-1" rowspan="1">Is the X view pixel at the right edge of the grid</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E6C"></span>7E6C</td>
+<td class="instruction">CALL Z,<a href="32578.html">ScrollViewToRight</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E6F"></span>7E6F</td>
+<td class="instruction">LD A,($7D78)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E72"></span>7E72</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1">Is the X view pixel at the left edge of the grid</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E74"></span>7E74</td>
+<td class="instruction">CALL Z,<a href="32640.html">ScrollViewToLeft</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E77"></span>7E77</td>
+<td class="instruction">LD A,($7D7A)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E7A"></span>7E7A</td>
+<td class="instruction">CP $B0</td>
+<td class="comment-1" rowspan="1">Is the Y view pixel at the bottom edge of the grid</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E7C"></span>7E7C</td>
+<td class="instruction">CALL Z,<a href="32695.html">ScrollViewDown</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E7F"></span>7E7F</td>
+<td class="instruction">LD A,($7D7A)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E82"></span>7E82</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1">Is the Y view pixel at the top edge of the grid</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E84"></span>7E84</td>
+<td class="instruction">CALL Z,<a href="32762.html">ScrollViewUp</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E87"></span>7E87</td>
+<td class="instruction">LD A,($7F41)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E8A"></span>7E8A</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E8B"></span>7E8B</td>
+<td class="instruction">JP NZ,<a href="32498.html#7EFD">FireLinePixelHitSomething</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E8E"></span>7E8E</td>
+<td class="instruction">LD A,($7D78)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E91"></span>7E91</td>
+<td class="instruction">LD ($7C8E),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E94"></span>7E94</td>
+<td class="instruction">LD A,($7D7A)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E97"></span>7E97</td>
+<td class="instruction">LD ($7C8F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E9A"></span>7E9A</td>
+<td class="instruction">CALL <a href="32053.html">StorePixelXYInFireLineViewBuffer</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E9D"></span>7E9D</td>
+<td class="instruction">LD A,($7C90)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EA0"></span>7EA0</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Did we hit an existing pixel when drawing the last one?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EA1"></span>7EA1</td>
+<td class="instruction">JP NZ,<a href="32498.html#7EFD">FireLinePixelHitSomething</a></td>
+<td class="comment-1" rowspan="1">If we didn't hit a pixel, jump forward</td>
+</tr>
+<tr>
+<td class="asm-label">FireLinePixelHitNothing</td>
+<td class="address-1"><span id="7EA4"></span>7EA4</td>
+<td class="instruction">CALL <a href="42843.html">PlaySoundForFireLinePixel</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EA7"></span>7EA7</td>
+<td class="instruction">CALL <a href="32434.html">AdvanceFireLineToNextPixel</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EAA"></span>7EAA</td>
+<td class="instruction">CALL <a href="32498.html">HasTheWeaponBulletMaxRangeBeenHit_NC</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EAD"></span>7EAD</td>
+<td class="instruction">JR NC,<a href="32498.html#7EFD">FireLinePixelHitSomething</a></td>
+<td class="comment-1" rowspan="1">Explode bullet early if max range hit (Effectively only Blast Torch)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7EAF"></span>7EAF</td>
+<td class="instruction">JP <a href="32341.html#7E5D">DrawAndCollideFireLineLoop</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32169.html">7DA9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7E55">Map</a></td>
+<td class="next">
+Next: <a href="32434.html">7EB2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

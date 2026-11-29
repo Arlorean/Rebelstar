@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 7DA9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32146.html">7D92</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7DA9">Map</a></td>
+<td class="next">
+Next: <a href="32341.html">7E55</a>
+</td>
+</tr>
+</table>
+<div class="description">7DA9: CalculateFireLineDirection</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="27111.html">AIFindVisibleEnemies</a>, <a href="32341.html">TraceFireLineUntilItCollidesOrHitsMaxRange</a> and <a href="41132.html">DeclareOpportunityFire</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CalculateFireLineDirection</td>
+<td class="address-2"><span id="7DA9"></span>7DA9</td>
+<td class="instruction">LD HL,($7D74)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DAC"></span>7DAC</td>
+<td class="instruction">LD DE,($7D70)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DB0"></span>7DB0</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DB1"></span>7DB1</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DB3"></span>7DB3</td>
+<td class="instruction">JR C,<a href="32169.html#7DC0">CalculateFireLineDirection_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DB5"></span>7DB5</td>
+<td class="instruction">LD ($7D7C),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DB8"></span>7DB8</td>
+<td class="instruction">LD HL,$0001</td>
+<td class="comment-1" rowspan="1">+1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DBB"></span>7DBB</td>
+<td class="instruction">LD ($7D82),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DBE"></span>7DBE</td>
+<td class="instruction">JR <a href="32169.html#7DD3">CalculateFireLineDirection_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CalculateFireLineDirection_0</td>
+<td class="address-2"><span id="7DC0"></span>7DC0</td>
+<td class="instruction">LD HL,($7D70)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DC3"></span>7DC3</td>
+<td class="instruction">LD DE,($7D74)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DC7"></span>7DC7</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DC8"></span>7DC8</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DCA"></span>7DCA</td>
+<td class="instruction">LD ($7D7C),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DCD"></span>7DCD</td>
+<td class="instruction">LD HL,$FFFF</td>
+<td class="comment-1" rowspan="1">-1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DD0"></span>7DD0</td>
+<td class="instruction">LD ($7D82),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CalculateFireLineDirection_1</td>
+<td class="address-2"><span id="7DD3"></span>7DD3</td>
+<td class="instruction">LD HL,($7D76)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DD6"></span>7DD6</td>
+<td class="instruction">LD DE,($7D72)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DDA"></span>7DDA</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DDB"></span>7DDB</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DDD"></span>7DDD</td>
+<td class="instruction">JR C,<a href="32169.html#7DEA">CalculateFireLineDirection_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DDF"></span>7DDF</td>
+<td class="instruction">LD ($7D7E),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DE2"></span>7DE2</td>
+<td class="instruction">LD HL,$0001</td>
+<td class="comment-1" rowspan="1">+1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DE5"></span>7DE5</td>
+<td class="instruction">LD ($7D80),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DE8"></span>7DE8</td>
+<td class="instruction">JR <a href="32169.html#7DFD">CalculateFireLineDirection_3</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CalculateFireLineDirection_2</td>
+<td class="address-2"><span id="7DEA"></span>7DEA</td>
+<td class="instruction">LD HL,($7D72)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DED"></span>7DED</td>
+<td class="instruction">LD DE,($7D76)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DF1"></span>7DF1</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DF2"></span>7DF2</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DF4"></span>7DF4</td>
+<td class="instruction">LD ($7D7E),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DF7"></span>7DF7</td>
+<td class="instruction">LD HL,$FFFF</td>
+<td class="comment-1" rowspan="1">-1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7DFA"></span>7DFA</td>
+<td class="instruction">LD ($7D80),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CalculateFireLineDirection_3</td>
+<td class="address-2"><span id="7DFD"></span>7DFD</td>
+<td class="instruction">LD HL,($7D7C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E00"></span>7E00</td>
+<td class="instruction">LD DE,($7D7E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E04"></span>7E04</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E05"></span>7E05</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E07"></span>7E07</td>
+<td class="instruction">JR C,<a href="32169.html#7E23">FireLineLengthYIsLongest</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FireLineLengthXIsLongest</td>
+<td class="address-1"><span id="7E09"></span>7E09</td>
+<td class="instruction">LD HL,($7D7E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E0C"></span>7E0C</td>
+<td class="instruction">LD ($7D8C),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E0F"></span>7E0F</td>
+<td class="instruction">LD HL,($7D7C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E12"></span>7E12</td>
+<td class="instruction">LD ($7D8A),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E15"></span>7E15</td>
+<td class="instruction">LD HL,($7D82)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E18"></span>7E18</td>
+<td class="instruction">LD ($7D86),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E1B"></span>7E1B</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E1E"></span>7E1E</td>
+<td class="instruction">LD ($7D84),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E21"></span>7E21</td>
+<td class="instruction">JR <a href="32169.html#7E3B">CalculateFireLineDirection_4</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">FireLineLengthYIsLongest</td>
+<td class="address-2"><span id="7E23"></span>7E23</td>
+<td class="instruction">LD HL,($7D7C)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E26"></span>7E26</td>
+<td class="instruction">LD ($7D8C),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E29"></span>7E29</td>
+<td class="instruction">LD HL,($7D7E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E2C"></span>7E2C</td>
+<td class="instruction">LD ($7D8A),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E2F"></span>7E2F</td>
+<td class="instruction">LD HL,($7D80)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E32"></span>7E32</td>
+<td class="instruction">LD ($7D84),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E35"></span>7E35</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E38"></span>7E38</td>
+<td class="instruction">LD ($7D86),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">CalculateFireLineDirection_4</td>
+<td class="address-2"><span id="7E3B"></span>7E3B</td>
+<td class="instruction">LD HL,($7D8A)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E3E"></span>7E3E</td>
+<td class="instruction">SRL H</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E40"></span>7E40</td>
+<td class="instruction">RR L</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E42"></span>7E42</td>
+<td class="instruction">LD ($7D88),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E45"></span>7E45</td>
+<td class="instruction">CALL <a href="32562.html">ClearFireLineBuffer</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E48"></span>7E48</td>
+<td class="instruction">LD HL,$7CD9</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E4B"></span>7E4B</td>
+<td class="instruction">LD ($7D33),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E4E"></span>7E4E</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E51"></span>7E51</td>
+<td class="instruction">LD ($7D90),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7E54"></span>7E54</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32146.html">7D92</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7DA9">Map</a></td>
+<td class="next">
+Next: <a href="32341.html">7E55</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

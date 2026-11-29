@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 87FB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34782.html">87DE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#87FB">Map</a></td>
+<td class="next">
+Next: <a href="34828.html">880C</a>
+</td>
+</tr>
+</table>
+<div class="description">87FB: GetStatsForWeapon_A_Into_IX</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Point IX at the 16-byte object record for object id A (146-175): IX = $F1FE + 16*(A-146). Used for every object, not just weapons.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Object id (146-175)</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Object record (see <a href="61950.html">LaserGunStats</a> for the layout)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GetStatsForWeapon_A_Into_IX</td>
+<td class="address-2"><span id="87FB"></span>87FB</td>
+<td class="instruction">SUB $92</td>
+<td class="comment-1" rowspan="1">Get weapon stat table index - 146=?, 153=Light Sabre, 154=Photon</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87FD"></span>87FD</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1">H=0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="87FF"></span>87FF</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">L=Weapon Index, 7=Light Sabre, 8=Photon</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8800"></span>8800</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8801"></span>8801</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8802"></span>8802</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8803"></span>8803</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">Mutiply weapon index by 16 (16 stats to each weapon?)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8804"></span>8804</td>
+<td class="instruction">LD IX,$F1FE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8808"></span>8808</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8809"></span>8809</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">Add weapon table offset for selected weapon</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="880B"></span>880B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">IX is the weapon table entry address</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34782.html">87DE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#87FB">Map</a></td>
+<td class="next">
+Next: <a href="34828.html">880C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

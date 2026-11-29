@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 62D9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25301.html">62D5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62D9">Map</a></td>
+<td class="next">
+Next: <a href="25351.html">6307</a>
+</td>
+</tr>
+</table>
+<div class="description">62D9: AI: look up the waypoint from the current zone towards the target zone</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Searches the route table at <a href="27638.html">AIRouteTable</a> for the record of <a href="25301.html#62D7">AICurrentZone</a>, then reads its legs (FE y x zone...). The waypoint of the last leg read is left in <a href="25301.html">AIWaypointY</a>; reading stops at the first zone equal to <a href="25301.html#62D8">AITargetZone</a>, or at the end of the record (so the last leg is the default route).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AIGetWaypoint</td>
+<td class="address-2"><span id="62D9"></span>62D9</td>
+<td class="instruction">LD HL,$6BF6</td>
+<td class="comment-1" rowspan="1">Route table</td>
+</tr>
+<tr>
+<td class="asm-label">AIGetWaypoint_0</td>
+<td class="address-2"><span id="62DC"></span>62DC</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Find the next $FF record marker</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62DD"></span>62DD</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62DF"></span>62DF</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62E0"></span>62E0</td>
+<td class="instruction">JR NZ,<a href="25305.html#62DC">AIGetWaypoint_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62E2"></span>62E2</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=record's 'from' zone</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62E3"></span>62E3</td>
+<td class="instruction">LD A,($62D7)</td>
+<td class="comment-1" rowspan="1">Is it the current zone?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62E6"></span>62E6</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62E7"></span>62E7</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62E8"></span>62E8</td>
+<td class="instruction">JR NZ,<a href="25305.html#62DC">AIGetWaypoint_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIGetWaypoint_1</td>
+<td class="address-2"><span id="62EA"></span>62EA</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">$FE starts a leg: FE waypointY waypointX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62EB"></span>62EB</td>
+<td class="instruction">CP $FE</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62ED"></span>62ED</td>
+<td class="instruction">JR NZ,<a href="25305.html#62FA">AIGetWaypoint_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62EF"></span>62EF</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62F0"></span>62F0</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Waypoint Y</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62F1"></span>62F1</td>
+<td class="instruction">LD ($62D5),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62F4"></span>62F4</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62F5"></span>62F5</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Waypoint X</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62F6"></span>62F6</td>
+<td class="instruction">LD ($62D6),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62F9"></span>62F9</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIGetWaypoint_2</td>
+<td class="address-2"><span id="62FA"></span>62FA</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">Is this the target zone?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62FB"></span>62FB</td>
+<td class="instruction">LD A,($62D8)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62FE"></span>62FE</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62FF"></span>62FF</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Yes: use this leg's waypoint</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6300"></span>6300</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">End of record: use the last (default) leg</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6301"></span>6301</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6303"></span>6303</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6304"></span>6304</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6305"></span>6305</td>
+<td class="instruction">JR <a href="25305.html#62EA">AIGetWaypoint_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25301.html">62D5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62D9">Map</a></td>
+<td class="next">
+Next: <a href="25351.html">6307</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 7D35</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32051.html">7D33</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7D35">Map</a></td>
+<td class="next">
+Next: <a href="32112.html">7D70</a>
+</td>
+</tr>
+</table>
+<div class="description">7D35: StorePixelXYInFireLineViewBuffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="32341.html">TraceFireLineUntilItCollidesOrHitsMaxRange</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StorePixelXYInFireLineViewBuffer</td>
+<td class="address-2"><span id="7D35"></span>7D35</td>
+<td class="instruction">LD HL,($7D33)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D38"></span>7D38</td>
+<td class="instruction">LD A,($7C8E)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D3B"></span>7D3B</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store View Pixel X in buffer</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D3C"></span>7D3C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move HL to point to the Y value</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D3D"></span>7D3D</td>
+<td class="instruction">LD A,($7C8F)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D40"></span>7D40</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store View Pixel Y in buffer</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D41"></span>7D41</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move HL to point to next pixel</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D42"></span>7D42</td>
+<td class="instruction">LD ($7D33),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D45"></span>7D45</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Get Next buffer X value (checking for end of buffer being 254)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D46"></span>7D46</td>
+<td class="instruction">CP $FE</td>
+<td class="comment-1" rowspan="1">Are we at the end of the buffer (FireLineViewBufferTerminator)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D48"></span>7D48</td>
+<td class="instruction">JR NZ,<a href="32053.html#7D50">NotAtEndOfFireLineBuffer</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AtEndOfFireLineBuffer</td>
+<td class="address-1"><span id="7D4A"></span>7D4A</td>
+<td class="instruction">LD HL,$7CD9</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D4D"></span>7D4D</td>
+<td class="instruction">LD ($7D33),HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">NotAtEndOfFireLineBuffer</td>
+<td class="address-2"><span id="7D50"></span>7D50</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D52"></span>7D52</td>
+<td class="instruction">LD ($7C91),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D55"></span>7D55</td>
+<td class="instruction">CALL <a href="31890.html">DrawNextFireLinePixelToScreen</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D58"></span>7D58</td>
+<td class="instruction">LD HL,($7D33)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D5B"></span>7D5B</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D5C"></span>7D5C</td>
+<td class="instruction">LD ($7C8E),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D5F"></span>7D5F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D60"></span>7D60</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D61"></span>7D61</td>
+<td class="instruction">LD ($7C8F),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D64"></span>7D64</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D66"></span>7D66</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D67"></span>7D67</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D69"></span>7D69</td>
+<td class="instruction">LD ($7C91),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D6C"></span>7D6C</td>
+<td class="instruction">CALL <a href="31890.html">DrawNextFireLinePixelToScreen</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7D6F"></span>7D6F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32051.html">7D33</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7D35">Map</a></td>
+<td class="next">
+Next: <a href="32112.html">7D70</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

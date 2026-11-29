@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at A310</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41742.html">A30E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A310">Map</a></td>
+<td class="next">
+Next: <a href="41755.html">A31B</a>
+</td>
+</tr>
+</table>
+<div class="description">A310: CheckForMovingWithObectInUse</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moving into a square while using a special object: MEDI PROBE into a non-droid or DROID PROBE into a droid costs all of AP max (must be untouched) and restores rand(0..8) constitution; DROID KEY into a droid costs round(AP max/5) and toggles its switched-off flag (+$27 bit 4); LAWN MOWER turns grass/flowers (121-124) under the unit into floor; COFFEE TOKEN into a COFFEE MACHINE (77) costs round(AP max/3) and becomes COFFEE (173). Otherwise falls through to <a href="38483.html#96B7">SelectedUnitMenuKeyboardHandler_0</a> (keys and doors).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForMovingWithObectInUse</td>
+<td class="address-2"><span id="A310"></span>A310</td>
+<td class="instruction">LD IX,($93AA)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A314"></span>A314</td>
+<td class="instruction">LD A,(IX+$13)</td>
+<td class="comment-1" rowspan="1">Get current object in use</td>
+</tr>
+<tr>
+<td class="asm-label">CheckForMoveWithMediProbe</td>
+<td class="address-1"><span id="A317"></span>A317</td>
+<td class="instruction">CP $A4</td>
+<td class="comment-1" rowspan="1">Is it a MEDI PROBE?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="A319"></span>A319</td>
+<td class="instruction">JR NZ,<a href="41755.html#A334">CheckForMoveWithDroidProbe</a></td>
+<td class="comment-1" rowspan="1">If it's not a medi probe jump forward</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41742.html">A30E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#A310">Map</a></td>
+<td class="next">
+Next: <a href="41755.html">A31B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rebelstar (single player): Routine at 6956</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html">Rebelstar (single player)</a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="26962.html">6952</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6956">Map</a></td>
+<td class="next">
+Next: <a href="27024.html">6990</a>
+</td>
+</tr>
+</table>
+<div class="description">6956: AI: proximity factor between two zones</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Looks up proximity(<a href="26962.html">AIUnitZone</a>, <a href="26962.html#6953">AIZoneIndex</a>) in the triangular matrix at <a href="28874.html">AIZoneProximityMatrix</a>: row max(a,b) (found by counting $FF markers) at column min(a,b). The diagonal reads the row's $FF terminator and returns 6. See Docs/ai.md for the data quirks (zone 0, rows 36-39).
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Factor (1-4 between zones, 6 within a zone)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">AIZoneProximity</td>
+<td class="address-2"><span id="6956"></span>6956</td>
+<td class="instruction">LD A,($6952)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6959"></span>6959</td>
+<td class="instruction">LD HL,$6953</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="695C"></span>695C</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="695D"></span>695D</td>
+<td class="instruction">JR C,<a href="26966.html#6968">AIZoneProximity_0</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="695F"></span>695F</td>
+<td class="instruction">LD ($6954),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6962"></span>6962</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6963"></span>6963</td>
+<td class="instruction">LD ($6955),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6966"></span>6966</td>
+<td class="instruction">JR <a href="26966.html#696F">AIZoneProximity_1</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIZoneProximity_0</td>
+<td class="address-2"><span id="6968"></span>6968</td>
+<td class="instruction">LD ($6955),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="696B"></span>696B</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="696C"></span>696C</td>
+<td class="instruction">LD ($6954),A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">AIZoneProximity_1</td>
+<td class="address-2"><span id="696F"></span>696F</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6971"></span>6971</td>
+<td class="instruction">LD HL,$70C9</td>
+<td class="comment-1" rowspan="1">Matrix, one byte before its first $FF</td>
+</tr>
+<tr>
+<td class="asm-label">AIZoneProximity_2</td>
+<td class="address-2"><span id="6974"></span>6974</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Count $FF row markers until row max(a,b)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6975"></span>6975</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6976"></span>6976</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6978"></span>6978</td>
+<td class="instruction">JR NZ,<a href="26966.html#6974">AIZoneProximity_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="697A"></span>697A</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="697B"></span>697B</td>
+<td class="instruction">LD A,($6954)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="697E"></span>697E</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="697F"></span>697F</td>
+<td class="instruction">JR NZ,<a href="26966.html#6974">AIZoneProximity_2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6981"></span>6981</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6983"></span>6983</td>
+<td class="instruction">LD A,($6955)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6986"></span>6986</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6987"></span>6987</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6988"></span>6988</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Column min(a,b)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6989"></span>6989</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="698A"></span>698A</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="698C"></span>698C</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="698D"></span>698D</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="1">Diagonal: same zone</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="698F"></span>698F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="26962.html">6952</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6956">Map</a></td>
+<td class="next">
+Next: <a href="27024.html">6990</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Work in progress</div>
+<div class="copyright">&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>
