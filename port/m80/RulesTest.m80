@@ -1,0 +1,19 @@
+import Rules.*
+import Math.*
+
+// A checksum over many inputs; tools/m80_rules_check.py computes the same
+// sum with the Python reference (tools/rules.py) and compares.
+
+fun main () : u16 =
+    var acc : u16 = 0
+    for a in 0..255 do
+        for b in 1..255 do
+            acc = acc + div8 (a, b) + divRound (a, b)
+    for s in 0..7 do
+        for w in 0..9 do
+            acc = acc + chanceToHit (u8 (w * 9), u8 (w), s)
+    for p in 0..99 do
+        acc = acc + snapChance (p)
+    for rd in 0..232 do
+        acc = acc + scatterAxis (1683, 1000, rd, 30) + scatterAxis (u16 (rd) << 7, 500, rd, 70)
+    acc

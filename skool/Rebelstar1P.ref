@@ -1,0 +1,91 @@
+[Config]
+GameDir=Rebelstar1P
+
+[Game]
+Game=Rebelstar (single player)
+Copyright=&copy; 1986 Julian Gollop / Firebird. Disassembly annotations by Adam Davidson.
+Release=Work in progress
+LinkInternalOperands=1
+AddressAnchor={address:04X}
+
+[Index]
+MemoryMaps
+Graphics
+Sound
+DataTables
+OtherCode
+Reference
+
+[Index:Graphics:Graphics]
+Map
+Elements
+Tiles
+Endings
+
+[Index:Sound:Sound]
+SoundEffects
+
+[Index:Reference:Reference]
+Overview
+Bugs
+
+[Paths]
+Overview=overview.html
+
+[Page:Overview]
+SectionPrefix=Overview
+
+[Overview:Loader:The BASIC loader]
+The game is loaded and run by a BASIC program, disassembled at #R$5CCB and saved beside the .asm as Rebelstar1P.bas:
+
+#LIST
+{ 1 BORDER 0: PAPER 0: CLS }
+{ 2 CLEAR 24699: LOAD ""SCREEN$ }
+{ 3 PRINT AT 5,0 }
+{ 4 LOAD ""CODE : RANDOMIZE USR 24700 - #R$607C (initialise, choose the difficulty) }
+{ 5 RANDOMIZE USR 24900: GO TO 5 - #R$6144 (play a round, forever) }
+LIST#
+
+[Overview:Documents:Documents]
+The data structures and the rules (combat, turns, the computer's play) are written up in the repository's Docs folder.
+
+[Page:Map]
+PageContent=<p>The whole map, 80 x 50 cells of 16 x 16 pixels, drawn from the map at #R$C350 with the game's own tiles. The game shows 11 x 11 cells of it at a time. Below it is the same map as fire mode sees it (#R$D5F0): a shot stops at the first pixel set there.</p><p><img alt="The map" src="images/udgs/map.png"></p><p><img alt="The map in fire mode" src="images/udgs/map_fire_mode.png"></p>
+
+[Page:Elements]
+PageContent=<p>Every map element (scenery 1-145, objects 146-199, units 200-255) is drawn with the tile and colour its entry gives: #R$D2F0 for the normal view and #R$D5F0 for fire mode. Each entry shows its picture.</p>
+
+[Page:Tiles]
+PageContent=<p>The 16 x 16 tiles themselves are at #R$D8EF, 32 bytes each.</p>
+
+[Page:Endings]
+PageContent=<p>The game ends with one of two pictures, each 15 x 11 map elements (#R$7603, #R$76A8), drawn by #R$75D7.</p><p><img alt="RAIDERS WIN" src="images/udgs/raiders_win.png"> <img alt="RAIDERS LOSE" src="images/udgs/raiders_lose.png"></p>
+
+[Page:SoundEffects]
+PageContent=<p>Every sound is the game's own player (#R$A70F) running one of the definitions at #R$A5F3 in a simulator, so these are the sounds the code makes, beeper and all.</p><h3>Game over</h3><p>The jingle played by #R$75A4 at the end of the game: seven of the sounds below in turn.</p><audio controls src="audio/game_over.wav"></audio><h3>Fire line</h3><p>A shot as it travels: #R$A75B is called for every pixel of the line.</p><audio controls src="audio/fire_line.wav"></audio><h3>#R$A5F3($A5F3)</h3><p>Played when a unit takes a step (#R$794D).</p><audio controls src="audio/soundA5F3.wav"></audio><h3>#R$A5FB($A5FB)</h3><p>The game-over jingle's drum roll, played 12 times (#R$75A4).</p><audio controls src="audio/soundA5FB.wav"></audio><h3>#R$A609($A609)</h3><p>Played when a unit is hit (#R$7C3E).</p><audio controls src="audio/soundA609.wav"></audio><h3>#R$A617($A617)</h3><p>Not played by any traced code.</p><audio controls src="audio/soundA617.wav"></audio><h3>#R$A629($A629)</h3><p>Not played by any traced code.</p><audio controls src="audio/soundA629.wav"></audio><h3>#R$A637($A637)</h3><p>Played when a key is accepted: the difficulty level (#R$607C), the human turn (#R$77B6), and the start of the game-over jingle (#R$75A4).</p><audio controls src="audio/soundA637.wav"></audio><h3>#R$A643($A643)</h3><p>Played when an object is dropped (#R$9136).</p><audio controls src="audio/soundA643.wav"></audio><h3>#R$A64D($A64D)</h3><p>Played when an object is picked up (#R$944D).</p><audio controls src="audio/soundA64D.wav"></audio><h3>#R$A657($A657)</h3><p>Played when a unit is killed (#R$7AA2), and the end of the game-over jingle.</p><audio controls src="audio/soundA657.wav"></audio><h3>#R$A66B($A66B)</h3><p>Played when a weapon is loaded (#R$9DB2), and the game-over jingle.</p><audio controls src="audio/soundA66B.wav"></audio><h3>#R$A677($A677)</h3><p>Played when an object is put in use (#R$8FC6). It starts inside the sound before it.</p><audio controls src="audio/soundA677.wav"></audio><h3>#R$A679($A679)</h3><p>Not played on its own; #R$A67D starts inside it.</p><audio controls src="audio/soundA679.wav"></audio><h3>#R$A67D($A67D)</h3><p>Played when the COFFEE TOKEN is used (#R$A3C3). It starts inside the sound before it.</p><audio controls src="audio/soundA67D.wav"></audio><h3>#R$A68D($A68D)</h3><p>Played when the DROID KEY switches a droid off (#R$A355).</p><audio controls src="audio/soundA68D.wav"></audio><h3>#R$A697($A697)</h3><p>Played when the LAWN MOWER is used (#R$A3A5).</p><audio controls src="audio/soundA697.wav"></audio><h3>#R$A6A3($A6A3)</h3><p>Played by the routine at #R$A551.</p><audio controls src="audio/soundA6A3.wav"></audio><h3>#R$A6AF($A6AF)</h3><p>Played when the COFFEE TOKEN is used (#R$A3C3).</p><audio controls src="audio/soundA6AF.wav"></audio><h3>#R$A6BF($A6BF)</h3><p>Part of the game-over jingle (#R$75A4).</p><audio controls src="audio/soundA6BF.wav"></audio><h3>#R$A6CD($A6CD)</h3><p>Played when a team's turn starts (#R$617C), and the game-over jingle.</p><audio controls src="audio/soundA6CD.wav"></audio><h3>#R$A6DD($A6DD)</h3><p>Played when a weapon is loaded (#R$9DB2), and the game-over jingle.</p><audio controls src="audio/soundA6DD.wav"></audio><h3>#R$A6E9($A6E9)</h3><p>Played when a unit is selected (#R$77E6).</p><audio controls src="audio/soundA6E9.wav"></audio>
+
+[Titles]
+Map=The map
+Elements=Map elements
+Tiles=Tiles
+Endings=The two endings
+SoundEffects=Sound effects
+Overview=Overview
+
+[Bug:BlastTorchHang:An aimed Blast Torch shot can hang the game]
+An off-target shot is scattered by #R$81E9, which divides by 65 + RND(85 + P + P/2). The sum is made in 8 bits, so when the chance to hit P is 71 or more the divisor can wrap: a random 191 makes it 0 and the division loop never ends, and 192-232 make it tiny, so the shot flies wildly. Only an aimed Blast Torch shot (85%, carried by the Raiders' combat droids) gets there: about one in 700 of them hangs.
+
+[Bug:SceneryScore:Destroying scenery scores the team number]
+#R$9BB1 (shooting) and #R$9891 (melee) load the destroyed element's value from its record and then overwrite it with the team number before #R$9D66 adds it to the score. The scores are never read, so it makes no difference to play.
+
+[Bug:PistolDamage:The PISTOL uses the LASER PISTOL's damage]
+The PISTOL (#R$F22E) and the LASER PISTOL (#R$F20E) both name damage row 3 at #R$B14C, and row 5 is used by nothing.
+
+[Bug:Proximity:The AI's zone proximity table is off by one in places]
+In the triangular table at #R$70CA the pair (0,0) reads 24 instead of 6, rows 36-38 are a byte short so neighbouring zones count as the same zone, and row 39 has no terminator.
+
+[Bug:Deployment:A unit with nowhere to land leaves a value on the stack]
+#R$9E63 gives up after 255 tries to find a free cell for an arriving unit and returns with a PUSH BC unbalanced.
+
+[Bug:RoundUp:Dividing by 255 always rounds up]
+#R$8F04 rounds by comparing the remainder with (divisor+1)/2 computed in 8 bits, which is 0 for a divisor of 255; so most droids recover 1 stamina a turn whatever they did.

@@ -1,0 +1,49 @@
+module Rules
+
+// Rebelstar combat arithmetic, ported from the original Z80 code.
+// Each function names the routine it replaces; Docs/combat.md explains them
+// and tools/rules.py is the bit-exact Python reference.
+
+import Math.*
+
+// $7A8A: (a*8)/b, truncated. The original loops forever when b is 0;
+// here that is a type error at the call site.
+fun div8 (a: u8, b: u8{1..255}) : u8 =
+    var n : u16 = a
+    n = n << 3
+    let d : u16{1..255} = b
+    u8 (div (n, d))
+
+// $8F04: a/b rounded to nearest, halves rounded up.
+fun divRound (a: u8, b: u8{1..255}) : u8 =
+    let q = div (a, b)
+    let r = rem (a, b)
+    var h : u9 = b
+    h = (h + 1) >> 1
+    if r >= h then u8 (q + 1) else q
+
+// $813F: %Chance OnTarget for an aimed shot (8-bit, as the original).
+fun chanceToHit (base: u8, perSkill: u8, skill: u8) : u8 =
+    base + skill * perSkill
+
+// $99C4: a snap shot halves the chance.
+fun snapChance (p: u8) : u8 = p >> 1
+
+// $81E9: scatter one axis of an off-target shot.
+// randDivisor is rand(85 + p + p/2), coin is rand(100).
+// The original adds 65 in 8 bits, so randDivisor 191 gives a divisor of 0
+// and hangs the game. Here the divisor is computed in 16 bits (65..297, as
+// intended), so this version cannot hang.
+fun scatterAxis (multiple: u16, axis: u16, randDivisor: u8{0..232}, coin: u8) : u16 =
+    var d : u16 = randDivisor
+    d = d + 65
+    let h : u16 = multiple >> 3
+    // the original's repeated-subtraction division, which terminates since d >= 65
+    var q : u16 = 0
+    var r : u16 = h
+    while r >= d do
+        r -= d
+        q += 1
+    if r < (d >> 1) then q += 1      // sic: rounds up when the remainder is small
+    let off : u16 = q & $FF          // the original keeps an 8-bit quotient
+    if coin >= 50 then axis + off else axis - off
