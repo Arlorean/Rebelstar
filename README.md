@@ -4,8 +4,21 @@ A disassembly of the ZX Spectrum single player **Rebelstar** game, its data
 structures and rules, and groundwork for a port to
 [M80](https://arlorean.github.io/M80/).
 
-Place a copy of the single player z80 snapshot file named `Rebelstar1P.Z80`
-in the `Games` folder (it is not in the repository).
+**The disassembly is published at <https://arlorean.github.io/Rebelstar/>.**
+It is rebuilt on every push to `main` by `.github/workflows/pages.yml`, which
+downloads the tape from
+[Spectrum Computing](https://spectrumcomputing.co.uk/pub/sinclair/games/r/Rebelstar(1Player).tap.zip),
+loads it into a snapshot with SkoolKit's `tap2sna.py` (stopping at the
+difficulty prompt, `$60A4`), and runs `m80 skool` with this repository's
+annotations. Nothing of the game itself is stored here.
+
+To work locally, place a copy of the single player z80 snapshot file named
+`Rebelstar1P.Z80` in the `Games` folder (it is not in the repository), or make
+one from the tape:
+
+```
+tap2sna.py --start 24740 -d Games "https://spectrumcomputing.co.uk/pub/sinclair/games/r/Rebelstar(1Player).tap.zip" Rebelstar1P.Z80
+```
 
 The whole map, drawn by SkoolKit from the snapshot with the game's own tiles
 (the game shows 11 x 11 cells of it at a time):

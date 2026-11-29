@@ -1,0 +1,77 @@
+# Builds the SkoolKit disassembly from the published tape and publishes it to
+# GitHub Pages. Nothing of the game is stored in the repository: the tape is
+# downloaded, loaded into a snapshot by SkoolKit's simulated LOAD, and
+# disassembled with this repository's annotations by M80's `m80 skool`.
+#
+# M80 is a private repository: the secret M80_TOKEN must hold a token that can
+# read Arlorean/M80 (a fine-grained token with read-only Contents access).
+
+name: SkoolKit pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  TAPE: https://spectrumcomputing.co.uk/pub/sinclair/games/r/Rebelstar(1Player).tap.zip
+  DIFFICULTY_PROMPT: 24740 # $60A4: the game is waiting for the difficulty key, as in Games/Rebelstar1P.Z80
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out M80
+        uses: actions/checkout@v4
+        with:
+          repository: Arlorean/M80
+          path: .m80
+          token: ${{ secrets.M80_TOKEN }}
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install SkoolKit
+        run: python -m pip install skoolkit==10.2
+
+      - name: Build M80
+        run: dotnet build .m80/src/M80.Cli/M80.Cli.fsproj -c Release
+
+      - name: Load the tape into a snapshot
+        run: tap2sna.py --start "$DIFFICULTY_PROMPT" -d build "$TAPE" Rebelstar1P.z80
+
+      - name: Disassemble
+        run: >-
+          dotnet .m80/src/M80.Cli/bin/Release/net10.0/m80.dll skool build/Rebelstar1P.z80
+          -o build/skool --ctl skool/annotations --analysis AnalysisJson/Rebelstar1P.json
+          --ref skool/Rebelstar1P.ref --html build/html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/html/Rebelstar1P
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
