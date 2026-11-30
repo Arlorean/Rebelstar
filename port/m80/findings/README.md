@@ -84,8 +84,8 @@ saved 640 bytes in the AI alone), so this is after source-level effort.
 
 On top of the code, **805 static slots for locals take 1,052 bytes**, and the
 tables the original keeps below $A7AB take about 5 KB. Code and that data
-need 27 KB where the original had 18.3 KB, so the port is built for a 64K
-all-RAM machine and run in SkoolKit's simulator (see ../README.md).
+need 27 KB where the original had 18.3 KB, so the port was built for a 64K
+all-RAM machine and run in SkoolKit's simulator, until it fitted (above).
 
 ## The improvements that would matter, in order
 

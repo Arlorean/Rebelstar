@@ -14,8 +14,7 @@ the 54-byte stack the compiler computes is reserved at `$FFCA`, where
 ROM stay where they were; the compiler places every table, and the generator leaves out what the port
 never reads ([findings/README.md](findings/README.md), *Since then*). The
 build makes a tape, `RebelstarM80.tap`, and a snapshot, `Rebelstar.sna`;
-the harness runs the snapshot in SkoolKit's Z80 simulator with key
-presses and screenshots.
+`m80 run` plays it headless with key presses and screenshots.
 
 ## Layout
 
@@ -32,22 +31,27 @@ presses and screenshots.
 ## Build and run
 
 Needs `Games/Rebelstar1P.Z80`, the installed `m80`, the M80 sources beside
-this repository (for `lib/math`), .NET 10 and `pip install skoolkit`.
+this repository (for `lib/math`) and .NET 10.
 
 ```
 m80 skool Games/Rebelstar1P.Z80 -o skool --ctl skool/annotations --analysis AnalysisJson/Rebelstar1P.json
 dotnet run tools/gen_m80_data.cs
 dotnet run tools/build_m80_port.cs
-python tools/run_m80_port.py run:2000000 shot:prompt key:8:200000 run:30000000 shot:round
+m80 run build/port/RebelstarM80.tap until:$5B00 run:100 shot:prompt key:8:5 run:1500 shot:round -o build/port
 ```
 
-Screenshots go to `build/port/`. `python tools/run_m80_port.py --original ...`
-runs the same script on the original game (with its ROM and interrupts),
-for comparison. The tape's BASIC loader holds a short machine-code stub in
-a REM line: it copies itself to `$5B00` and loads the program over BASIC
-with the ROM's LD-BYTES, returning with interrupts still off.
-`gen_m80_data.cs --all-ram` builds for a 64K all-RAM machine instead, as
-the port was run before it fitted.
+`m80 run` plays the tape headless in M80's emulator, through the ROM:
+`until:$5B00` waits for the loader to start the program, `run:N` runs N
+frames, `key:K:N` holds a key for N frames, and `shot:NAME` writes
+`build/port/NAME.png`. Each step prints PC and SP, and the run ends with
+the lowest SP it saw. `m80 run Games/Rebelstar1P.Z80 ...` runs the same
+steps on the original, and `m80 --window build/port/RebelstarM80.tap`
+plays it.
+
+The tape's BASIC loader holds a short machine-code stub in a REM line: it
+copies itself into the screen and loads the program over the system
+variables and BASIC with the ROM's LD-BYTES, returning with interrupts
+still off.
 
 ## Differences from the original
 

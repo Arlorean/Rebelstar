@@ -1,11 +1,9 @@
-// Compiles the M80 port of Rebelstar for a 48K Spectrum, or, with the
-// `all-ram` layout (gen_m80_data.cs --all-ram), into a 64K memory image for
-// tools/run_m80_port.py.
+// Compiles the M80 port of Rebelstar for a 48K Spectrum.
 //
 //   dotnet run tools/build_m80_port.cs [--m80 <m80>] [--lib <M80's lib directory>] [--out <directory>] [-- <more m80 options>]
 //
 // Needs port/m80/game/generated/ from tools/gen_m80_data.cs. Writes, in
-// build/port/, m80's Rebelstar.tap and .lst, and for 48K:
+// build/port/, m80's Rebelstar.tap and .lst, and:
 //   - Rebelstar.sna, a snapshot: the program and its tables from $5B00, where
 //     the compiler placed them, and the stack the compiler computed, reserved
 //     at the top of memory, where main sets SP (M80's ADR 0219); nothing of the
@@ -30,17 +28,13 @@ for (var i = 0; i < args.Length; i++)
     else extra.Add(args[i]);
 }
 
-const int PinnedFrom = 0xA7AB;
 const int StubAt = 0x4000;                         // the top pixel rows, until the game clears the screen
 const int StubStack = 0x4100;
 var game = Path.Combine("port", "m80", "game");
 var generated = Path.Combine(game, "generated");
-if (!File.Exists(Path.Combine(generated, "layout.txt")))
+if (!File.Exists(Path.Combine(generated, "Data.m80")))
     return Fail("build: run `dotnet run tools/gen_m80_data.cs` first");
-var layout = File.ReadAllLines(Path.Combine(generated, "layout.txt"));
-var allRam = layout[0].Trim() == "all-ram";
-var Org = allRam ? 0x8600 : 0x5B00;
-var limit = 0x10000;
+const int Org = 0x5B00;
 
 Directory.CreateDirectory(output);
 var up = Path.GetRelativePath(output, ".");
@@ -52,23 +46,6 @@ if (exit != 0) return Fail($"build: m80 failed (exit {exit})");
 var (org, code) = CodeBlock(File.ReadAllBytes(Path.Combine(output, "Rebelstar.tap")));
 var end = org + code.Length;
 Console.WriteLine($"build: code and placed data ${org:X4}-${end - 1:X4}, {code.Length} bytes");
-if (end > limit) return Fail($"build: the code runs {end - limit} bytes past ${limit:X4}");
-
-if (allRam)
-{
-    var memory = new byte[0x10000];
-    var tables = File.ReadAllBytes(Path.Combine(generated, "high.bin"));
-    foreach (var line in layout.Skip(1))
-    {
-        var f = line.Split(' ');
-        int from = Convert.ToInt32(f[0], 16) - PinnedFrom, to = Convert.ToInt32(f[1], 16), n = int.Parse(f[2]);
-        tables[from..(from + n)].CopyTo(memory, to);
-    }
-    code.CopyTo(memory, org);
-    File.WriteAllBytes(Path.Combine(output, "RebelstarAllRam.bin"), memory);
-    Console.WriteLine($"build: {Path.Combine(output, "RebelstarAllRam.bin")}: 64K, start at ${org:X4} (python tools/run_m80_port.py)");
-    return 0;
-}
 
 var listing = File.ReadAllLines(Path.Combine(output, "Rebelstar.lst"));
 int? Find(string pattern, int radix) => listing.Select(l => System.Text.RegularExpressions.Regex.Match(l, pattern))
