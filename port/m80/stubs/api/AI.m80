@@ -1,0 +1,4 @@
+// AI area exports (port/m80/game/AI.m80).
+
+fun aiPlayTurn () =                             // $6415
+    ()                                          // the computer moves every Operative with 2 AP or more, in map order

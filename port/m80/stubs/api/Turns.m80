@@ -1,0 +1,13 @@
+// Turns: what the other areas call. Final signatures; trivial bodies.
+
+fun addToTeamScore (team: u8, points: u8) =                 // $9D66: TeamScores[team] += points (16-bit)
+    ()
+
+fun adjustUnitStat (unit: &u8, maxField: u8, delta: i8) =   // $9D81: unit[maxField+1] += delta, clamped to 0..unit[maxField]
+    ()
+
+fun declareOpportunityFire (unit: &u8) =                    // $A0AC: U in fire mode: watch the cells from the unit to the cursor
+    ()
+
+fun checkOpportunityFire () =                               // $A19E: every watcher of the moving unit's cell takes a snap shot
+    ()

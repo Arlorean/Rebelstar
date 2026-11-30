@@ -1,0 +1,29 @@
+// FireLine's exports: random numbers, weapon damage, and the fire line.
+// A line is set up by startFireLine, which also sets FireSourceViewPixelPositionX/Y
+// only through its callers: they set those two (the view-relative start) themselves.
+
+fun stirRandom () =                                                    // $7A1B: advance the rolling pointer into RandomNumberTable
+    ()
+
+fun random (max: u8) : u8 = 0                                          // $7A48: uniform in [0, max); also sets RandomNumberMax
+
+fun maxDamage (row: u8, column: u8) : u8 = 0                           // $7A7A: DamageTable[8*row + column]
+
+fun div8 (a: u8, b: u8) : u8 = 0                                       // $7A8A: (a*8) div b, truncated (AP costs, morale)
+
+fun applyHit (victim: u8, most: u8) =                                  // $7AA2: hit unit victim for up to 2*most damage; armour, protection, morale, death
+    ()
+
+fun plotFireLinePixel (x: u8, y: u8, mode: u8) : bit = false           // $7C92: view pixel; mode 0 sets it (true if it was already set), 1 clears, 2 inverts
+
+fun fireLineStepsBothAxes () : bit = false                             // $7D92: Bresenham step; true = step diagonally (both axes)
+
+fun startFireLine (fromX: u16, fromY: u16, toX: u16, toY: u16) =       // $7DA9: directions, lengths, accumulator; clears the pixel buffer and AP spent
+    ()
+
+fun traceFireLine () : bit = false                                     // $7E55: draw from the start until a set pixel (true), range out or the map edge
+
+fun advanceFireLine () =                                               // $7EB2: move FireSourceViewPixelPositionX/Y one step, charging 2 or 3 bullet AP
+    ()
+
+fun bulletInRange () : bit = false                                     // $7EF2: true while FireLineBulletPixelActionPointsSpent < WeaponBulletPixelActionPoints

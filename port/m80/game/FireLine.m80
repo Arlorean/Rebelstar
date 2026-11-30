@@ -1,0 +1,257 @@
+// Random numbers, weapon damage, and the fire line: a shot drawn pixel by
+// pixel across the fire-mode view until it touches something. Docs/combat.md.
+
+const Rom       : u8[$4000] @ $0000
+var   RomFrames : u8 @ $5C78                     // FRAMES' low byte; still while interrupts are off
+
+const RandomTableLength = 32
+const ViewPixels        = $B0                    // 176: the view is 11 cells of 16 pixels
+const LastViewStart     = 69                     // the map is 80 x 50 cells and the view 11 x 11
+const LastViewStartY    = 39
+const ViewCells         = 11
+const TrailBytes        = 88                     // 44 (x, y) pixels stay drawn behind the head of the line
+const PlotSet           = 0
+const PlotClear         = 1
+const PlotInvert        = 2
+
+var FireLineBufferIndex : u8 = 0                 // the next (x, y) of FireLineViewBuffer to write
+
+fun stirRandom () =                                                    // $7A1B
+    FrameCounterForRNG = FrameCounterForRNG + 1
+    if FrameCounterForRNG == (RandomNumberTable + RandomTableLength) then FrameCounterForRNG = RandomNumberTable
+
+fun nextRandomSeed () =                                                // $7A32
+    RandomNumberSeed = RandomNumberSeed + 1
+    if RandomNumberSeed == (RandomNumberTable + RandomTableLength) then RandomNumberSeed = RandomNumberTable
+
+fun random (max: u8) : u8 =                                            // $7A48
+    RandomNumberMax = max
+    var tries : u8 = 255
+    var r : u8 = max >> 1                                              // what 255 failed tries give
+    while tries != 0 do
+        let first = refresh ()
+        let a = refresh () + Rom[$0600 + u16 (first)] + RandomNumberSeed[0] + RomFrames
+        RandomNumberSeed[0] = RandomNumberSeed[0] + 1
+        if a < max then
+            r = a
+            break
+        tries -= 1
+    nextRandomSeed ()
+    r
+
+fun maxDamage (row: u8, column: u8) : u8 =                             // $7A7A
+    let table : &u8 = DamageTable
+    table[(row << 3) + column]
+
+fun div8 (a: u8, b: u8) : u8 =                                         // $7A8A: never returns when b is 0
+    var n : u16 = a
+    n = n << 3
+    let d : u16 = b
+    var q : u8 = 0
+    while n >= d do
+        n -= d
+        q += 1
+    q
+
+fun applyHit (victim: u8, most: u8) =                                  // $7AA2
+    if most != 0 then
+        UnitHitByShot = victim
+        var damage : u8 = random (most + 1) + random (most + 1)
+        let u = unitRecord (victim)
+        UnitHitByShotStatsAddress = u
+        if damage > u[UnitArmour] then
+            damage -= u[UnitArmour]
+            DamageToApplyToHitUnit = damage
+            targetCellUnder ()
+            let cell = cellRecord (FireTargetMapCell)
+            if damage > cell[CellProtection] then
+                damage -= cell[CellProtection]
+                if damage >= u[UnitCon] then damage = u[UnitCon]
+                DamageToApplyToHitUnit = damage
+                showDamageAnimation ()
+                u[UnitCon] = u[UnitCon] - damage
+                if u[UnitCon] == 0 then killUnit (u)
+                else loseMorale (u, damage)
+
+fun loseMorale (u: &u8, damage: u8) =                                  // $7AFB: 16 per eighth of constitution lost
+    var loss : u8 = div8 (damage, u[UnitConMax]) << 4
+    if loss >= u[UnitMorale] then loss = u[UnitMorale]
+    u[UnitMorale] = u[UnitMorale] - loss
+
+fun killUnit (victim: &u8) =                                           // $7B1E
+    targetCellUnder ()
+    let square = mapSquare (Data8BDD, SelectedUnitXYPosition)
+    UnitHitByShotMapAddress = square
+    square[0] = FireTargetMapCell
+    var dropCarried : bit = true
+    if victim[UnitRemains] != 0 then
+        addFloorObject (victim[UnitRemains], 0)
+        dropCarried = (victim[UnitFlags] & 8) == 0                     // built-in objects go with the body
+    if dropCarried then
+        for k in 0..3 do
+            let index : u8 = k
+            let slot = UnitSlot1 + index + index
+            if victim[slot] != 0 then addFloorObject (victim[slot], victim[slot + 1])
+    gatherObjectsOnSquare ()
+    if Data8BAD[1] != 0 then square[0] = topObjectOfPile ()
+    let points = victim[UnitValue]
+    let killer = CurrentSelectedUnitStats
+    addToTeamScore (killer[UnitTeam], points)
+    adjustUnitStat (killer, UnitMoraleMax, i8 (points))
+    let share = i8 (points >> 2)
+    for id in FirstUnit..254 do
+        let u = unitRecord (id)
+        adjustUnitStat (u, UnitMoraleMax, if u[UnitTeam] == victim[UnitTeam] then - share else share)
+    drawView ()
+    playSound (SoundA657)
+
+fun showDamageAnimation () =                                           // $7C3E
+    drawView ()
+    let square = mapSquare (Data82B9 + Data84DF, ViewStartCharacterPositionXY + ViewCursorPositionXY)
+    UnitDamagedByFiredShot = square[0]
+    var flashes : u8 = (DamageToApplyToHitUnit + 1) >> 1
+    while flashes != 0 do
+        DrawGridViewCursorPositionXY = ViewCursorPositionXY
+        Data82BB = Data84DF
+        DrawBitmapPointer = ExplosionBitmaps
+        DrawColorAttribute = $46
+        drawTile ()
+        playSound (SoundHitOnTarget)
+        DrawBitmapPointer = ExplosionBitmaps + 32
+        drawTile ()
+        playLoadedSound ()
+        drawElement (UnitDamagedByFiredShot)
+        playLoadedSound ()
+        flashes -= 1
+
+fun plotFireLinePixel (x: u8, y: u8, mode: u8) : bit =                 // $7C92
+    let rows = ScreenRowAddresses + (u16 (y) << 1)                     // runs on into Font: the table is 176 words
+    let row : u16 = rows[0] + (u16 (rows[1]) << 8)
+    let screen = Pixels + (row - $4000) + (x >> 3)
+    let pixel = $80 >> (x & 7)
+    var hit : bit = false
+    if mode == PlotClear then screen[0] = screen[0] & ~pixel
+    else if mode == PlotInvert then screen[0] = screen[0] ^ pixel
+    else
+        FireLineBitANDScreenBit = screen[0] & pixel
+        hit = FireLineBitANDScreenBit != 0
+        screen[0] = screen[0] | pixel
+    hit
+
+fun storeFireLinePixel (x: u8, y: u8) : bit =                          // $7D35: draw the head, rub out the tail
+    let trail : &u8 = FireLineViewBuffer
+    let at = FireLineBufferIndex
+    trail[at] = x
+    trail[at + 1] = y
+    FireLineBufferIndex = nextTrailPixel (at)
+    let hit = plotFireLinePixel (x, y, PlotSet)
+    let tail = FireLineBufferIndex
+    if trail[tail + 1] != $FF then plotFireLinePixel (trail[tail], trail[tail + 1], PlotClear)
+    hit
+
+fun nextTrailPixel (at: u8) : u8 = if (at + 2) >= TrailBytes then 0 else at + 2
+
+fun fireLineStepsBothAxes () : bit =                                   // $7D92
+    FireLineLengthLongestAccumulator = FireLineLengthLongestAccumulator + FireLineLengthShortest
+    if FireLineLengthLongestAccumulator < FireLineLengthLongest then false
+    else
+        FireLineLengthLongestAccumulator = FireLineLengthLongestAccumulator - FireLineLengthLongest
+        true
+
+fun startFireLine (fromX: u16, fromY: u16, toX: u16, toY: u16) =       // $7DA9, its callers' half
+    FireSourcePixelPositionX = fromX
+    FireSourcePixelPositionY = fromY
+    FireTargetPixelPositionX = toX
+    FireTargetPixelPositionY = toY
+    setUpFireLine ()
+
+fun distance (a: u16, b: u16) : u16 = if a >= b then a - b else b - a
+
+fun setUpFireLine () =                                                 // $7DA9
+    FireLineXDirection = if FireTargetPixelPositionX >= FireSourcePixelPositionX then 1 else $FF
+    FireLineYDirection = if FireTargetPixelPositionY >= FireSourcePixelPositionY then 1 else $FF
+    FireLineLengthX = distance (FireSourcePixelPositionX, FireTargetPixelPositionX)
+    FireLineLengthY = distance (FireSourcePixelPositionY, FireTargetPixelPositionY)
+    if FireLineLengthX >= FireLineLengthY then
+        FireLineLengthShortest = FireLineLengthY
+        FireLineLengthLongest = FireLineLengthX
+        FireLineStepX = FireLineXDirection
+        FireLineStepY = 0
+    else
+        FireLineLengthShortest = FireLineLengthX
+        FireLineLengthLongest = FireLineLengthY
+        FireLineStepY = FireLineYDirection
+        FireLineStepX = 0
+    FireLineLengthLongestAccumulator = FireLineLengthLongest >> 1
+    clearFireLineBuffer ()
+    FireLineBufferIndex = 0
+    FireLineBulletPixelActionPointsSpent = 0
+
+fun traceFireLine () : bit =                                           // $7E55
+    setUpFireLine ()
+    FireLinePauseCounter = 1
+    while !scrollWithFireLine () && !storeFireLinePixel (FireSourceViewPixelPositionX, FireSourceViewPixelPositionY) do
+        playFireLinePixelSound ()
+        advanceFireLine ()
+        if !bulletInRange () then break
+    eraseFireLine ()
+    FireLineBitANDScreenBit != 0
+
+fun advanceFireLine () =                                               // $7EB2
+    if fireLineStepsBothAxes () then
+        FireSourceViewPixelPositionY = FireSourceViewPixelPositionY + FireLineYDirection
+        FireSourceViewPixelPositionX = FireSourceViewPixelPositionX + FireLineXDirection
+        FireLineBulletPixelActionPointsSpent = FireLineBulletPixelActionPointsSpent + 3
+    else
+        FireSourceViewPixelPositionY = FireSourceViewPixelPositionY + FireLineStepY
+        FireSourceViewPixelPositionX = FireSourceViewPixelPositionX + FireLineStepX
+        FireLineBulletPixelActionPointsSpent = FireLineBulletPixelActionPointsSpent + 2
+
+fun bulletInRange () : bit =                                           // $7EF2
+    FireLineBulletPixelActionPointsSpent < WeaponBulletPixelActionPoints
+
+fun eraseFireLine () =                                                 // $7EFD: rub out the trail left behind the head
+    FireLineDrawCount = PlotClear
+    let trail : &u8 = FireLineViewBuffer
+    repeat TrailBytes >> 1 do
+        let at = FireLineBufferIndex
+        if trail[at] != $FF then
+            plotFireLinePixel (trail[at], trail[at + 1], PlotClear)
+            playFireLinePixelSound ()
+        FireLineBufferIndex = nextTrailPixel (at)
+
+fun clearFireLineBuffer () =                                           // $7F32
+    for i in 0..TrailBytes - 1 do FireLineViewBuffer[i] = $FF
+
+fun viewShift (pixel: u8, start: u8, last: u8) : u8 =                 // the view's new start on one axis; FireCharactersLengthY = 1 at the map's edge
+    if pixel == ViewPixels then
+        if start == last then
+            FireCharactersLengthY = 1
+            start
+        else if (start + ViewCells) >= last then last
+        else start + ViewCells
+    else if pixel == $FF then
+        if start == 0 then
+            FireCharactersLengthY = 1
+            start
+        else if start < ViewCells then 0
+        else start - ViewCells
+    else start
+
+fun scrollWithFireLine () : bit =                                      // $7F42-$8030: true when the line leaves the map
+    FireCharactersLengthY = 0
+    let x = viewShift (FireSourceViewPixelPositionX, Data82B9, LastViewStart)
+    if x != Data82B9 then
+        FireSourceViewPixelPositionX = FireSourceViewPixelPositionX - ((x - Data82B9) << 4)
+        Data82B9 = x
+        redrawFireView ()
+    let y = viewShift (FireSourceViewPixelPositionY, ViewStartCharacterPositionXY, LastViewStartY)
+    if y != ViewStartCharacterPositionXY then
+        FireSourceViewPixelPositionY = FireSourceViewPixelPositionY - ((y - ViewStartCharacterPositionXY) << 4)
+        ViewStartCharacterPositionXY = y
+        redrawFireView ()
+    FireCharactersLengthY != 0
+
+fun redrawFireView () =
+    clearFireLineBuffer ()
+    drawView ()

@@ -1,4 +1,4 @@
-"""Run port/m80/RulesTest.m80 in the M80 interpreter and compare its checksum
+"""Run port/m80/rules/RulesTest.m80 in the M80 interpreter and compare its checksum
 with the same sum computed from the Python reference (tools/rules.py).
 
     python tools/m80_rules_check.py [path/to/M80/lib/math/Math.m80]
@@ -47,7 +47,7 @@ def expected():
 
 def main():
     want = expected()
-    out = subprocess.run(['m80', '--interpret', os.path.join(ROOT, 'port', 'm80'), MATH],
+    out = subprocess.run(['m80', '--interpret', os.path.join(ROOT, "port", "m80", "rules"), MATH],
                          capture_output=True, text=True)
     m = re.search(r'main returned (\d+)', out.stdout + out.stderr)
     if not m:

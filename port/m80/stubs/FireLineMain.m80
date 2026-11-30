@@ -1,0 +1,7 @@
+fun main () =
+    asm di
+    stirRandom ()
+    let most = maxDamage (2, 0) + div8 (20, 8)
+    applyHit (203, random (most))
+    startFireLine (1, 2, 30, 40)
+    if traceFireLine () && fireLineStepsBothAxes () && bulletInRange () && plotFireLinePixel (1, 2, 0) then advanceFireLine ()

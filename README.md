@@ -34,6 +34,7 @@ The whole map, drawn by SkoolKit from the snapshot with the game's own tiles
 | [Docs/turns.md](Docs/turns.md) | Turn sequence, recovery, opportunity fire, deployment, difficulty, victory |
 | [Docs/ai.md](Docs/ai.md) | How the computer plays the Operatives |
 | [Docs/porting-m80.md](Docs/porting-m80.md) | The M80 port: what exists, plan, findings |
+| [port/m80/README.md](port/m80/README.md) | **The whole game in M80**: how to build and run it, and [what it says about the compiler](port/m80/findings/README.md) |
 
 ## The disassembly (SkoolKit)
 
@@ -81,6 +82,8 @@ the released installer yet): `dotnet build` in the M80 repository and run
 | `tools/dump_tables.py` | Decoded tables as Markdown / JSON |
 | `tools/dump_ai.py` | Decoded AI zone, route and weight tables |
 | `tools/gen_data_ctl.py` | Regenerates `skool/annotations/data.ctl` from the table layouts |
+| `tools/gen_m80_data.cs`, `tools/build_m80_port.cs` | Generate the port's tables from the snapshot, and build the port |
+| `tools/run_m80_port.py` | Run the port (or the original) in a simulator with key presses and screenshots |
 | `tools/publish.cs` | Builds the HTML with `m80 skool` and publishes it to GitHub Pages |
 | `tools/render_endings.py` | Renders the game-over pictures by running the game's own code |
 | `tools/z80call.py` | Call any routine of the original in a Z80 simulator |

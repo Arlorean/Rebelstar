@@ -1,0 +1,26 @@
+// Player area exports: $779C-$7A1A, $8BE3-$8F1A, $9653-$9759, $A442-$A5F2.
+// Signatures are final; the bodies are stubs for compiling other areas alone.
+
+fun drawElement (id: u8) = ()                       // $779C  draw element id's tile at DrawGridViewCursorPositionXY, through MapElementGraphicsTablePointer
+fun humanTurn () = ()                               // $77B6  the Raiders' cursor-mode key loop; returns when 0 (end turn) is pressed
+fun drawCursorModeMenu () = ()                      // $7885  "S=SELECT, 0=END TURN ..." and the description of the square under the cursor
+fun analyseMove () : u8 = 0                         // $789C  test a move of the selected unit onto SelectedUnitXYPosition; returns and stores MovementAnalysisResult (0 enemy unit, 1 blocked, 2 no AP, 3 past a friend, 4 too large, 5 moved)
+fun waitForNoKey () = ()                            // $79B3  until no key is down, stirring the random numbers
+fun waitForKey () = ()                              // $79CB  until a key is down, stirring the random numbers
+fun gatherObjectsOnSquare () = ()                   // $8BE3  the floor objects on SelectedUnitXYPosition into Data8BAD: [0] the scenery under the pile, then (object, ammo) pairs
+fun updateSelectedPosition () = ()                  // $8C51  SelectedUnitXYPosition = view start + view cursor
+fun setSelectedPositionFromSquare (square: &u8) = () // $8CBC  SelectedUnitXYPosition = the (Y, X) of a square of Map
+fun isSelectable () : bit = false                   // $8CDB  the unit MapElementUnderCursor is on CurrentTeam and has action points
+fun restoreView () = ()                             // $8CF5  the view and cursor saved by UpdateView ($8D02)
+fun centreViewOnCursor () = ()                      // $8D19  updateSelectedPosition, then centreViewOnSelected
+fun centreViewOnSelected () = ()                    // $8D1C  centre the view on SelectedUnitXYPosition (kept 5 squares from the edges) and redraw it
+fun cancelMoveOntoUnit () = ()                      // $8D62  put the selected unit back where it was before it moved onto a friend, with its action points
+fun rememberPositionAndAp () = ()                   // $8DA3  remember the selected unit's position and action points, for cancelMoveOntoUnit
+fun drawNumber (n: u8) = ()                         // $8DBA  n in decimal at ScreenCharacterPositionToWriteToXY, padded with spaces to three characters
+fun showSelectedUnitMenu () = ()                    // $8E26  the selected unit's morale, stamina, AP, protection, flags and the menu keys
+fun displayActionPoints () = ()                     // $8EC8  the selected unit's action points and the protection of its square
+fun divRound (a: u8, b: u8) : u8 = 0                // $8F04  a / b rounded to nearest, halves up; (b + 1) / 2 is 8-bit, so b = 255 always rounds up
+fun moveOntoSquare () : bit = false                 // $96B7  move the selected unit into CurrentMapElementAddress (doors, attacks, moves); true closes the unit menu
+fun cannotMove (result: u8) : bit = false           // $9707  show why a move failed (message result - 1), pause, then resumeUnitMenu
+fun resumeUnitMenu () : bit = false                 // $9735  redraw the unit menu and view after an action; false: the menu stays open
+fun fireModeUnitInfo () = ()                        // $A442  info about the unit under the fire-mode cursor, then the fire-mode menu again

@@ -1,0 +1,14 @@
+fun main () =
+    asm di
+    drawViewBorder ()
+    drawView ()
+    drawCursorMenuHeadings ()
+    describeCellUnderCursor ()
+    ScreenPositionToStartNextLineAt = $1811
+    showMessage (4)
+    let k = scanKeyboard ()
+    if checkMovementKey (k) then clearMenuArea ()
+    showElementName (3, $1801)
+    drawTile ()
+    drawCharacter (65)
+    pause ()

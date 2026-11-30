@@ -1,0 +1,97 @@
+// The game's records and how to find one. The tables themselves are in
+// generated/Data.m80; Docs/data-structures.md describes every field.
+
+const FirstObject = 146
+const FirstUnit   = 200
+const NoUnit      = $FF
+const Raiders     = 0
+const Operatives  = 1
+const MapWidth    = 80
+const MapHeight   = 50
+
+// A unit: 40 bytes at Units + 40 * (id - 200), ids 200..254.
+const UnitClass          = 0
+const UnitActiveAmmo     = 1
+const UnitValue          = 2
+const UnitSize           = 3
+const UnitRemains        = 4
+const UnitMoveClass      = 5
+const UnitApMax          = 6
+const UnitAp             = 7
+const UnitConMax         = 8
+const UnitCon            = 9
+const UnitWoundLevel     = 10
+const UnitMoraleMax      = 11
+const UnitMorale         = 12
+const UnitArmour         = 13
+const UnitBody           = 14
+const UnitUnarmedRow     = 15
+const UnitSkill          = 16
+const UnitStrength       = 17
+const UnitTeam           = 18
+const UnitActiveObject   = 19
+const UnitCellUnder      = 20
+const UnitSlot1          = 21                // object, then its ammo, for slots 1..4
+const UnitSlot1Ammo      = 22
+const UnitArrivalRound   = 29
+const UnitDeployY        = 30
+const UnitDeployX        = 31
+const UnitStaminaMax     = 32
+const UnitStamina        = 33
+const UnitApSpent        = 34
+const UnitStaminaCostDiv = 35
+const UnitStaminaRestDiv = 36
+const UnitDeployH        = 37
+const UnitDeployW        = 38
+const UnitFlags          = 39
+
+// An object (weapons, ammunition, items): 16 bytes at Objects + 16 * (id - 146).
+const ObjectFlags          = 0
+const ObjectAmmo           = 1
+const ObjectRange          = 2
+const ObjectToHit          = 3
+const ObjectToHitPerSkill  = 4
+const ObjectAmmoType       = 5
+const ObjectAimedFactor    = 6
+const ObjectSnapFactor     = 7
+const ObjectWeight         = 8
+const ObjectBulk           = 9
+const ObjectPriority       = 10
+const ObjectMeleeRow       = 11
+const ObjectShotRow        = 12
+const ObjectMeleePower     = 13
+
+// A map element below 146 (scenery): 10 bytes at MapCells + 10 * id.
+const CellApLegs      = 0
+const CellApTracks    = 1
+const CellApHover     = 2
+const CellBody        = 3
+const CellToughness   = 4
+const CellValue       = 5
+const CellSeeThrough  = 6
+const CellProtection  = 7
+const CellKey         = 8
+const CellBecomes     = 9
+
+// An object lying on the map: 5 bytes at FloorObjects + 5 * k, k 0..199.
+const FloorObject  = 0
+const FloorY       = 1
+const FloorX       = 2
+const FloorUnder   = 3
+const FloorAmmo    = 4
+
+fun unitRecord (id: u8) : &u8 =                 // $87DE
+    let k : u16 = id - FirstUnit
+    Units + (k << 5) + (k << 3)
+
+fun objectRecord (id: u8) : &u8 =               // $87FB
+    let k : u16 = id - FirstObject
+    Objects + (k << 4)
+
+fun cellRecord (id: u8) : &u8 =                 // $880C
+    let k : u16 = id
+    MapCells + (k << 3) + (k << 1)
+
+fun mapSquare (x: u8, y: u8) : &u8 =            // $8424
+    let r : u16 = y
+    Map + (r << 6) + (r << 4) + x

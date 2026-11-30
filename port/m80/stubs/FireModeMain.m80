@@ -1,0 +1,9 @@
+fun main () =
+    asm di
+    updateFireModeCursor ()
+    drawFireModeMenu ()
+    startFireModeView ()
+    fireMode ()
+    snapShot ()
+    fireCursorCell ()
+    if meleeAttackUnit () then Map[0] = meleeAttackScenery ()

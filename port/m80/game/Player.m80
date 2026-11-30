@@ -1,0 +1,471 @@
+// The human player: the cursor-mode keys, selecting a unit, its menu and
+// moving it, the view that follows it, numbers, and the unit information screen.
+
+const KeyZero = $23                             // KEY-SCAN codes
+const KeyJ    = $09
+const KeyN    = $08
+const KeyI    = $12
+const KeyS    = $1E
+const KeyO    = $1A
+const KeyM    = $10
+const KeyP    = $22
+const KeyF    = $0E
+const KeyL    = $19
+const KeyK    = $11
+const KeyYes  = $02
+const KeyNo   = $08
+const Digit0  = $30                             // '0': character literals are not accepted in expressions yet
+const Space   = $20
+
+const MoveAttackUnit = 0
+const MoveBlocked    = 1
+const MoveNoAp       = 2
+const MovePastFriend = 3
+const MoveTooLarge   = 4
+const MoveOk         = 5
+const OnOpportunityFire = $80
+const SwitchedOff       = $10
+
+var CurrentMapElementPointer : &u8 = Map       // the square a move enters, where the original kept $82C0
+var NextUnitScanIndex : u16 = 0                // the map square N last looked at
+
+fun pair (low: u8, high: u8) : u16 = u16 (low) | (u16 (high) << 8)
+
+fun say (colour: u8, at: u16, n: u8) =
+    DrawColorAttribute = colour
+    ScreenPositionToStartNextLineAt = at
+    showMessage (n)
+
+fun numberAt (at: u16, n: u8) =
+    ScreenCharacterPositionToWriteToXY = at
+    drawNumber (n)
+
+fun tileAt (address: u16) : &u8 = Tiles + (address - $D8EF)   // every element's tile is in Tiles
+
+fun drawElement (id: u8) =                      // $779C
+    let k : u16 = id
+    let entry = MapElementGraphicsTablePointer + k + k + k
+    DrawBitmapPointer = tileAt (pair (entry[0], entry[1]))
+    DrawColorAttribute = entry[2]
+    drawTile ()
+
+fun humanTurn () =                              // $77B6
+    while true do
+        let key = scanKeyboard ()
+        if key == KeyZero then
+            playSound (SoundA637)
+            return
+        if key == KeyJ then centreViewOnCursor ()
+        else if key == KeyN then moveCursorToNextUnit ()
+        else if key == KeyI then infoInCursorMode ()
+        else if key == KeyS then selectUnitUnderCursor ()
+
+fun selectUnitUnderCursor () =                  // $77E6
+    if MapElementUnderCursor < FirstUnit then return
+    if !isSelectable () then return
+    CurrentSelectedUnit = MapElementUnderCursor
+    let u = unitRecord (CurrentSelectedUnit)
+    CurrentSelectedUnitStats = u
+    if (u[UnitFlags] & (OnOpportunityFire | SwitchedOff)) != 0 then return
+    centreViewOnCursor ()
+    playSound (SoundA6E9)
+    offerCoffee (u)
+    let burdened = updateBurdened (u)
+    let wounded = updateWounded ()
+    showSelectedUnitMenu ()
+    updateView ()
+    rememberPositionAndAp ()
+    while true do
+        drawView ()
+        if menuFor (80) then break
+        DrawColorAttribute = 0
+        DrawBitmapPointer = Tiles
+        DrawGridViewCursorPositionXY = ViewCursorPositionXY
+        Data82BB = Data84DF
+        drawTile ()                             // the unit blinks out for the next 40 steps
+        if menuFor (40) then break
+    if u[UnitAp] == 1 then u[UnitAp] = 0
+    drawView ()
+    drawCursorModeMenu ()
+
+fun menuFor (steps: u8{1..255}) : bit =         // $7827: true once the unit's menu is finished
+    let u = CurrentSelectedUnitStats
+    repeat steps do
+        let done = unitMenuStep ()
+        updateView ()
+        if done || ((u[UnitFlags] & OnOpportunityFire) != 0) then return true
+        pause ()
+    false
+
+fun drawCursorModeMenu () =                     // $7885
+    drawCursorMenuHeadings ()
+    say ($05, $1811, 4)
+    describeCellUnderCursor ()
+
+fun analyseMove () : u8 =                       // $789C
+    let result = moveResult ()
+    MovementAnalysisResult = result
+    result
+
+fun moveResult () : u8 =
+    CurrentActionPointCost = 0
+    let square = mapSquare (Data8BDD, SelectedUnitXYPosition)
+    CurrentMapElementPointer = square
+    let me = CurrentSelectedUnitStats
+    var element : u8 = square[0]
+    FireTargetMapCell = element
+    if element >= FirstUnit then
+        let other = unitRecord (element)
+        if other[UnitTeam] != CurrentTeam then
+            return if me[UnitCellUnder] >= FirstUnit then MovePastFriend else MoveAttackUnit
+        element = other[UnitCellUnder]
+        FireTargetMapCell = element
+        if (me[UnitSize] + other[UnitSize]) >= 21 then return MoveTooLarge
+    if element >= FirstObject then
+        CurrentActionPointCost = objectRecord (element)[ObjectPriority]
+        gatherObjectsOnSquare ()
+        element = Data8BAD[0]
+        FireTargetMapCell = element
+    let cost = cellRecord (element)[me[UnitMoveClass]]
+    if cost == $FF then return MoveBlocked
+    var total : u8 = CurrentActionPointCost + cost
+    if WasDiagonalMoveKeyPressed != 0 then total += 1
+    if SelectedUnitBurdenedFlag != 0 then total = total << 1
+    CurrentActionPointCost = total
+    if me[UnitAp] >= total then MoveOk else MoveNoAp
+
+fun moveSelectedUnit () : bit =                 // $794D: true when the unit can do no more
+    let u = CurrentSelectedUnitStats
+    u[UnitAp] = u[UnitAp] - CurrentActionPointCost
+    u[UnitApSpent] = u[UnitApSpent] + CurrentActionPointCost
+    SelectedUnitMapAddress[0] = u[UnitCellUnder]
+    u[UnitCellUnder] = CurrentMapElementPointer[0]
+    CurrentMapElementPointer[0] = CurrentSelectedUnit
+    centreViewOnCursor ()
+    playSound (SoundMovement)
+    if u[UnitAp] < 2 then
+        u[UnitAp] = 0
+        if u[UnitCellUnder] >= FirstUnit then
+            cancelMoveOntoUnit ()
+            return false
+        return true
+    updateView ()
+    if u[UnitCellUnder] < FirstUnit then rememberPositionAndAp ()
+    u[UnitCon] == 0
+
+fun waitForNoKey () =                           // $79B3
+    var key : u8 = 0
+    while key != NoKey do
+        FrameCounterForRNG[0] += 1
+        key = keyScan ()
+    stirRandom ()
+
+fun waitForKey () =                             // $79CB
+    var key : u8 = NoKey
+    while key == NoKey do
+        FrameCounterForRNG[0] += 1
+        key = keyScan ()
+    stirRandom ()
+
+fun gatherObjectsOnSquare () =                  // $8BE3
+    for i in 1..20 do Data8BAD[i] = 0
+    Data8BE2 = 0
+    updateSelectedPosition ()
+    var into : &u8 = Data8BAD + 1
+    var floor : &u8 = FloorObjects
+    repeat 200 do
+        if (floor[FloorObject] != 0) && (floor[FloorY] == SelectedUnitXYPosition) && (floor[FloorX] == Data8BDD) then
+            Data8BAD[0] = floor[FloorUnder]
+            into[0] = floor[FloorObject]
+            into[1] = floor[FloorAmmo]
+            into = into + 2
+            Data8BE2 += 1
+            if Data8BE2 == 20 then return
+        floor = floor + 5
+
+fun updateSelectedPosition () =                 // $8C51
+    SelectedUnitXYPosition = ViewStartCharacterPositionXY + ViewCursorPositionXY
+    Data8BDD = Data82B9 + Data84DF
+
+fun moveCursorToNextUnit () =                   // $8C67
+    var left : u16 = 4000
+    while left != 0 do
+        NextUnitScanIndex = if NextUnitScanIndex >= 3999 then 0 else NextUnitScanIndex + 1
+        let square = Map + NextUnitScanIndex
+        let id = square[0]
+        if id >= FirstUnit then
+            let u = unitRecord (id)
+            if (u[UnitTeam] == CurrentTeam) && (u[UnitAp] != 0) then
+                setSelectedPositionFromSquare (square)
+                ViewCursorPositionXY = 0
+                Data84DF = 0
+                centreViewOnSelected ()
+                drawCursorModeMenu ()
+                waitForNoKey ()
+                return
+        left -= 1
+
+fun setSelectedPositionFromSquare (square: &u8) =   // $8CBC
+    var k : u16 = square - Map
+    var y : u8 = 0
+    while k >= MapWidth do
+        k -= MapWidth
+        y += 1
+    SelectedUnitXYPosition = y
+    Data8BDD = u8 (k)
+
+fun isSelectable () : bit =                     // $8CDB
+    let u = unitRecord (MapElementUnderCursor)
+    (u[UnitTeam] == CurrentTeam) && (u[UnitAp] != 0)
+
+fun restoreView () =                            // $8CF5
+    ViewCursorPositionXY = u8 (SelectedUnitWorldXYOutsideMap)
+    Data84DF = u8 (SelectedUnitWorldXYOutsideMap >> 8)
+    ViewStartCharacterPositionXY = u8 (SelectedUnitWorldXYCoordinate)
+    Data82B9 = u8 (SelectedUnitWorldXYCoordinate >> 8)
+
+fun updateView () =                             // $8D02
+    SelectedUnitWorldXYOutsideMap = pair (ViewCursorPositionXY, Data84DF)
+    SelectedUnitWorldXYCoordinate = pair (ViewStartCharacterPositionXY, Data82B9)
+    SelectedUnitMapAddress = mapSquare (Data82B9 + Data84DF, ViewStartCharacterPositionXY + ViewCursorPositionXY)
+
+fun centreViewOnCursor () =                     // $8D19
+    updateSelectedPosition ()
+    centreViewOnSelected ()
+
+fun viewStart (at: u8, last: u8) : u8 =         // the view's first square, keeping 5 squares either side on the map
+    if at < 5 then 0 else if at >= last then last - 5 else at - 5
+
+fun centreViewOnSelected () =                   // $8D1C
+    Data82B9 = viewStart (Data8BDD, 74)
+    Data84DF = Data8BDD - Data82B9
+    ViewStartCharacterPositionXY = viewStart (SelectedUnitXYPosition, 44)
+    ViewCursorPositionXY = SelectedUnitXYPosition - ViewStartCharacterPositionXY
+    FlashSelectionCursorCounter = 1
+    FlashSelectionCursor = 0
+    drawView ()
+
+fun cancelMoveOntoUnit () =                     // $8D62
+    let u = CurrentSelectedUnitStats
+    updateSelectedPosition ()
+    let here = mapSquare (Data8BDD, SelectedUnitXYPosition)
+    let y = u8 (SelectedUnitLastXYPosition)
+    let x = u8 (SelectedUnitLastXYPosition >> 8)
+    ViewStartCharacterPositionXY = y
+    Data82B9 = x
+    here[0] = u[UnitCellUnder]
+    let back = mapSquare (x, y)
+    u[UnitCellUnder] = back[0]
+    back[0] = CurrentSelectedUnit
+    ViewCursorPositionXY = 0
+    Data84DF = 0
+    u[UnitAp] = SelectedUnitLastActionPoints
+    rememberPositionAndAp ()
+    centreViewOnCursor ()
+    displayActionPoints ()
+    waitForNoKey ()
+
+fun rememberPositionAndAp () =                  // $8DA3
+    updateSelectedPosition ()
+    SelectedUnitLastXYPosition = pair (SelectedUnitXYPosition, Data8BDD)
+    SelectedUnitLastActionPoints = CurrentSelectedUnitStats[UnitAp]
+
+fun nextColumn () = ScreenCharacterPositionToWriteToXY = ScreenCharacterPositionToWriteToXY + $100
+
+fun drawNumber (n: u8) =                        // $8DBA
+    if n < 10 then
+        drawCharacter (Digit0 + n)
+        nextColumn ()
+        drawCharacter (Space)
+        nextColumn ()
+        drawCharacter (Space)
+    else if n < 100 then
+        drawTwoDigits (n)
+        nextColumn ()
+        drawCharacter (Space)
+    else
+        let hundreds = if n >= 200 then 2 else 1
+        drawCharacter (Digit0 + hundreds)
+        nextColumn ()
+        drawTwoDigits (if n >= 200 then n - 200 else n - 100)
+
+fun drawTwoDigits (n: u8) =                     // $8E05
+    var tens : u8 = 0
+    var ones : u8 = n
+    while ones >= 10 do
+        ones -= 10
+        tens += 1
+    drawCharacter (Digit0 + tens)
+    nextColumn ()
+    drawCharacter (Digit0 + ones)
+
+fun band (v: u8) : u8 = (if v < 160 then v else 160) >> 5
+
+fun showSelectedUnitMenu () =                   // $8E26
+    say ($44, $1800, 5)
+    DrawColorAttribute = $47
+    showElementName (CurrentSelectedUnit, $1800)
+    say ($05, $180B, 6)
+    let u = CurrentSelectedUnitStats
+    say ($46, $1803, 7 + band (u[UnitMorale]))
+    ScreenPositionToStartNextLineAt = $1805
+    showMessage (13 + band (u[UnitStamina]))
+    displayActionPoints ()
+    DrawColorAttribute = $D6
+    if SelectedUnitWoundedFlag != 0 then
+        ScreenPositionToStartNextLineAt = $180B
+        showMessage (27)
+    DrawColorAttribute = $CD
+    if SelectedUnitBurdenedFlag != 0 then
+        ScreenPositionToStartNextLineAt = $180C
+        showMessage (28)
+
+fun displayActionPoints () =                    // $8EC8
+    DrawBitmapPointer = CharacterBase
+    let u = CurrentSelectedUnitStats
+    DrawColorAttribute = $47
+    numberAt ($1808, u[UnitAp])
+    var under : u8 = u[UnitCellUnder]
+    if under >= FirstObject then
+        gatherObjectsOnSquare ()
+        under = Data8BAD[0]
+    numberAt ($180A, cellRecord (under)[CellProtection])
+
+fun divRound (a: u8, b: u8) : u8 =              // $8F04
+    var q : u8 = 0
+    var r : u8 = a
+    while r >= b do
+        r -= b
+        q += 1
+    if r >= ((b + 1) >> 1) then q + 1 else q    // (b + 1) wraps: a divisor of 255 always rounds up
+
+fun unitMenuStep () : bit =                     // $9653: true when the unit's menu closes
+    let key = keyScan ()
+    KeyPressedStorage = key
+    let u = CurrentSelectedUnitStats
+    if u[UnitCellUnder] < FirstUnit then
+        if key == KeyO then changeObject ()
+        else if key == KeyM then dropObject ()
+        else if key == KeyP then pickupObject ()
+        else if key == KeyF then fireMode ()
+        else if key == KeyL then loadWeapon ()
+        else if key == KeyI then infoInUnitMenu ()
+    if key == KeyK then
+        if u[UnitCellUnder] >= FirstUnit then
+            cancelMoveOntoUnit ()
+            return false
+        return true
+    if !checkMovementKey (KeyPressedStorage) then return stayInMenu ()
+    updateSelectedPosition ()
+    CurrentMapElementPointer = mapSquare (Data8BDD, SelectedUnitXYPosition)
+    if useObjectWhenMoving () then resumeUnitMenu () else moveOntoSquare ()
+
+fun moveOntoSquare () : bit =                   // $96B7
+    let square = CurrentMapElementPointer
+    let element = square[0]
+    if element < FirstObject then
+        let cell = cellRecord (element)
+        let key = cell[CellKey]
+        let u = CurrentSelectedUnitStats
+        if (key != 0) && (key == u[UnitActiveObject]) then
+            if trySpendAp (u, divRound (u[UnitApMax], 4)) then
+                square[0] = cell[CellBecomes]   // the key opens or closes the door
+                u[UnitAp] = ActionPointsRemainingAfterActionDone
+                drawView ()
+                waitForNoKey ()
+            return resumeUnitMenu ()
+    let result = analyseMove ()
+    if result == MoveAttackUnit then return meleeAttackUnit ()
+    if result == MoveOk then
+        let finished = moveSelectedUnit ()
+        displayActionPoints ()
+        waitForNoKey ()
+        return finished
+    if result == MoveBlocked then
+        let blocked = meleeAttackScenery ()
+        return if blocked == 0 then resumeUnitMenu () else cannotMove (blocked)
+    cannotMove (result)
+
+fun cannotMove (result: u8) : bit =             // $9707
+    KeyPressedStorage = result - 1
+    clearMenuArea ()
+    drawView ()
+    say ($47, $1800, result - 1)
+    repeat 255 do
+        pause ()
+        pause ()
+        pause ()
+        pause ()
+    waitForNoKey ()
+    resumeUnitMenu ()
+
+fun resumeUnitMenu () : bit =                   // $9735
+    showSelectedUnitMenu ()
+    restoreView ()
+    stayInMenu ()
+
+fun stayInMenu () : bit =                       // $974A
+    if CurrentSelectedUnitStats[UnitCellUnder] < FirstUnit then rememberPositionAndAp ()
+    false
+
+fun fireModeUnitInfo () =                       // $A442
+    fireCursorCell ()
+    SelectedUnitXYPosition = OpportunityFireTargetRow
+    Data8BDD = OpportunityFireTargetColumn
+    showUnitInfo ()
+    drawFireModeMenu ()
+
+fun infoInCursorMode () =                       // $A452
+    updateSelectedPosition ()
+    showUnitInfo ()
+    drawCursorModeMenu ()
+
+fun infoInUnitMenu () =                         // $A45C
+    updateSelectedPosition ()
+    showUnitInfo ()
+    showSelectedUnitMenu ()
+
+let InfoAt    : u16[10] = [ $1807; $1C07; $1809; $1C09; $180C; $1C0C; $180E; $1811; $1C11; $1814 ]
+let InfoField : u8[10]  = [ UnitMorale; UnitMoraleMax; UnitStamina; UnitStaminaMax; UnitCon; UnitConMax; UnitArmour; UnitAp; UnitApMax; UnitSkill ]
+
+fun showUnitInfo () =                           // $A466
+    drawView ()
+    let square = mapSquare (Data8BDD, SelectedUnitXYPosition)
+    CurrentMapElementPointer = square
+    let id = square[0]
+    if id < FirstUnit then return
+    let u = unitRecord (id)
+    clearMenuArea ()
+    say ($44, $1806, 43)
+    say ($43, $1816, 44)
+    DrawColorAttribute = $45
+    showElementName (id, $1800)
+    say ($06, $1802, 29 + u[UnitTeam])
+    DrawColorAttribute = $46
+    for i in 0..9 do numberAt (InfoAt[i], u[InfoField[i]])
+    waitForNoKey ()
+    waitForKey ()
+    waitForNoKey ()
+    FlashFireModeCursor = 0
+
+fun offerCoffee (u: &u8) =                      // $A551: a unit with all its AP and coffee in hand may drink it
+    drawView ()
+    if u[UnitAp] != u[UnitApMax] then return
+    if u[UnitActiveObject] != Coffee then return
+    clearMenuArea ()
+    say ($45, $1800, 46)
+    var key : u8 = keyScan ()
+    while (key != KeyNo) && (key != KeyYes) do key = keyScan ()
+    if key == KeyYes then
+        clearMenuArea ()
+        say ($47, $1800, 45)
+        adjustUnitStat (u, UnitMoraleMax, i8 (random (20)))
+        adjustUnitStat (u, UnitStaminaMax, i8 (random (10)))
+        u[UnitActiveObject] = 0
+        var slot : &u8 = u + UnitSlot1
+        while slot[0] != Coffee do slot = slot + 2
+        slot[0] = 0
+        u[UnitAp] = 0
+        playSound (SoundA6A3)
+        showHeldObject ()
+    showSelectedUnitMenu ()

@@ -1,0 +1,32 @@
+// Display's exports. Text and drawing take their position and colour from
+// the original's variables, which callers set: ScreenCharacterPositionToWriteToXY
+// and ScreenPositionToStartNextLineAt are $XXYY (column in the high byte),
+// DrawColorAttribute is the attribute, DrawBitmapPointer the 8x8 characters.
+
+var DrawBitmapPointer : &u8 = Font                    // the original kept it in CHARS, $5C36
+
+fun drawCharacter (c: u8) = ()                        // $82F2 character c of DrawBitmapPointer at ScreenCharacterPositionToWriteToXY
+
+fun drawViewBorder () = ()                            // $8370 the frame round the 11x11 map view, in colour Data82BE
+
+fun drawTile () = ()                                  // $83F6 the 16x16 tile at DrawBitmapPointer in view cell (Data82BB, DrawGridViewCursorPositionXY)
+
+fun drawView () = ()                                  // $843C the 11x11 cells from (Data82B9, ViewStartCharacterPositionXY)
+
+fun scanKeyboard () : u8 = $FF                        // $84E8 flash the cursor, move it on a move key; the key's code, $FF for none
+
+fun pause () = ()                                     // $8587 a short delay
+
+fun checkMovementKey (key: u8) : bit = false          // $85A1 move the cursor if key is a move key; true if it was
+
+fun drawCursorMenuHeadings () = ()                    // $8733 "MAP: OBJECT: OBJECT IN USE:"
+
+fun clearMenuArea () = ()                             // $874C blank the menu on the right
+
+fun describeCellUnderCursor () = ()                   // $8766 name what is under the cursor in the menu
+
+fun showElementName (id: u8, at: u16) = ()            // $87CF name of map element id at $XXYY, in DrawColorAttribute
+
+fun showMapItemName (n: u8) = ()                      // $8824 string n of the map-item names at ScreenPositionToStartNextLineAt
+
+fun showMessage (n: u8) = ()                          // $8829 message n at ScreenPositionToStartNextLineAt

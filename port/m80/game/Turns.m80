@@ -1,0 +1,331 @@
+import Math.*
+
+// The game's flow: choosing the difficulty, the rounds and each team's turn,
+// recovery at the start of a turn, deployment, the second wave, the end of
+// the game, team scores, unit stats and opportunity fire. Docs/turns.md.
+
+
+const RoundLimit      = 80
+const IsaacComputer   = $72
+const DefenceLaser    = $2A
+const OpportunityCells = 166
+const BufferSize      = 500
+
+fun main () =
+    asm di
+    chooseDifficulty ()
+    while true do playRoundStep ()
+
+fun chooseDifficulty () =                       // $607C
+    wipeScreen ()
+    DrawColorAttribute = $46
+    ScreenPositionToStartNextLineAt = $060A
+    showMapItemName (110)                       // WHAT DIFFICULTY LEVEL
+    DrawColorAttribute = $44
+    ScreenPositionToStartNextLineAt = $060C
+    showMapItemName (111)                       // DO YOU WANT? (PRESS 1 TO 8)
+    var key : u8 = keyboard ()
+    while true do                               // until '1'..'8' (a character literal is refused here)
+        if key >= $31 then
+            if key < $39 then break
+        key = keyboard ()
+    playSound (SoundA637)
+    var removed : u8 = ($38 - key) << 2         // four units per level below 8
+    var entry : &u8 = DifficultyRemovalTable
+    while removed != 0 do
+        let arrival = pointerTo (u16 (entry[0]) | (u16 (entry[1]) << 8))
+        arrival[0] = $FF                        // never arrives
+        entry = entry + 2
+        removed -= 1
+
+fun playRoundStep () =                          // $6144
+    if RoundCounter == 0 then
+        CurrentTeam = Raiders
+        deployArrivingUnits ()
+        CurrentTeam = Operatives
+        deployArrivingUnits ()
+        CurrentTeam = Raiders
+    drawViewBorder ()
+    drawView ()
+    releaseSecondWave ()
+    playRound ()
+
+fun playRound () =                              // $617C
+    CurrentTeam = Raiders
+    RoundCounter += 1
+    var teams : u8 = NumberOfTeams
+    while teams != 0 do
+        if CurrentTeam == Raiders then clearOpportunityFire ()
+        announce (29 + CurrentTeam)             // THE RAIDERS, THE OPERATIVES
+        CurrentSelectedUnit = FirstUnit
+        repeat 55 do
+            recoverUnit (CurrentSelectedUnit)
+            CurrentSelectedUnit += 1
+        longPause ()
+        playSound (SoundA6CD)
+        drawCursorModeMenu ()
+        drawView ()
+        deployArrivingUnits ()
+        drawView ()
+        if CurrentTeam == Raiders then humanTurn () else aiPlayTurn ()
+        checkGameOver ()
+        CurrentTeam += 1
+        teams -= 1
+
+fun clearOpportunityFire () =                   // $618A: the Raiders' buffer, $B220 + 500*(team+1)
+    let buffer = OpportunityFireBuffers + BufferSize
+    for i in 0..BufferSize - 1 do buffer[i] = $FF
+    OpportunityFireBufferPointer = buffer
+    OpportunityFireCellsLeft = OpportunityCells
+
+fun recoverUnit (id: u8) =                      // $61CC
+    let u = unitRecord (id)
+    if u[UnitTeam] != CurrentTeam then return
+    let apMax = u[UnitApMax]
+    if apMax != 0 then
+        var apBudget : u8 = apMax << 1
+        CurrentSelectedUnitStats = u
+        u[UnitApSpent] = u[UnitApSpent] << 1
+        if updateWounded () then apBudget = apBudget >> 1
+        if u[UnitApSpent] >= apBudget then u[UnitApSpent] = apBudget
+        let spent = u[UnitApSpent]
+        let tired = divRound (spent, u[UnitStaminaCostDiv])
+        let rested = divRound (apBudget - spent, u[UnitStaminaRestDiv])
+        adjustUnitStat (u, UnitStaminaMax, i8 (rested - tired))
+        if u[UnitStamina] < 32 then apBudget = apBudget >> 1
+        u[UnitAp] = apBudget >> 1
+        u[UnitApSpent] = 0
+        u[UnitFlags] = u[UnitFlags] & $3F       // opportunity fire is over
+
+fun deployArrivingUnits () =                    // $9E63
+    CurrentSelectedUnit = FirstUnit
+    repeat 55 do
+        let u = unitRecord (CurrentSelectedUnit)
+        if u[UnitTeam] == CurrentTeam then
+            if u[UnitArrivalRound] == RoundCounter then
+                if !placeUnit (CurrentSelectedUnit, u) then return
+        CurrentSelectedUnit += 1
+
+fun placeUnit (id: u8, u: &u8) : bit =          // $9E85: up to 255 random squares of its area
+    var tries : u8 = 255
+    while tries != 0 do
+        let y = random (u[UnitDeployH]) + u[UnitDeployY]
+        let x = random (u[UnitDeployW]) + u[UnitDeployX]
+        let square = mapSquare (x, y)
+        let under = square[0]
+        u[UnitCellUnder] = under
+        if under < FirstUnit then
+            if cellRecord (under)[u[UnitMoveClass]] != $FF then
+                square[0] = id
+                return true
+        tries -= 1
+    false
+
+fun releaseSecondWave () =                      // $774D: once the three DEFENCE LASERs on row 45 are gone
+    if Map[45 * MapWidth + 27] == DefenceLaser then return
+    if Map[45 * MapWidth + 46] == DefenceLaser then return
+    if Map[45 * MapWidth + 61] == DefenceLaser then return
+    CurrentSelectedUnit = FirstUnit
+    repeat 55 do
+        let u = unitRecord (CurrentSelectedUnit)
+        if u[UnitTeam] == Raiders then
+            let arrival = u[UnitArrivalRound]
+            if arrival >= 100 then u[UnitArrivalRound] = arrival - 100 + RoundCounter
+        CurrentSelectedUnit += 1
+
+fun checkGameOver () =                          // $7532
+    if RoundCounter == RoundLimit then endGame (OperativesVictoryPicture)
+    for i in 0..MapWidth * MapHeight - 1 do
+        let e = Map[i]
+        if e >= FirstUnit then
+            if unitRecord (e)[UnitTeam] == Raiders then
+                if Map[13 * MapWidth + 38] == IsaacComputer then return
+                endGame (RaidersVictoryPicture)
+    endGame (OperativesVictoryPicture)
+
+fun endGame (picture: &u8) =                    // $755F, $757E
+    wipeScreen ()
+    GameOverPicturePointer = picture
+    drawGameOverPicture ()
+    playGameOverJingle ()
+    waitForNoKey ()
+    waitForKey ()
+    asm jp 0                                    // the original resets the Spectrum
+
+fun announce (message: u8) =                    // the message at the top of the menu, in white
+    clearMenuArea ()
+    DrawColorAttribute = $47
+    ScreenPositionToStartNextLineAt = $1800
+    showMessage (message)
+
+fun longPause () =                              // about a second
+    repeat 255 do
+        pause ()
+        pause ()
+        pause ()
+        pause ()
+
+fun wipeScreen () =                             // $7596
+    for p in Pixels do p[0] = 0
+    for p in Attributes do p[0] = 0
+
+fun playGameOverJingle () =                     // $75A4
+    playSound (SoundA637)
+    playSound (SoundA66B)
+    playSound (SoundA6BF)
+    playSound (SoundA6DD)
+    playSound (SoundA6CD)
+    repeat 12 do playSound (SoundA5FB)
+    playSound (SoundA657)
+
+fun drawGameOverPicture () =                    // $75D7: 15 x 11 map elements
+    DrawGridViewCursorPositionXY = 0
+    Data82BB = 0
+    repeat 165 do
+        drawElement (GameOverPicturePointer[0])
+        GameOverPicturePointer = GameOverPicturePointer + 1
+        Data82BB += 1
+        if Data82BB == 15 then
+            Data82BB = 0
+            DrawGridViewCursorPositionXY += 1
+
+fun addToTeamScore (team: u8, points: u8) =     // $9D66
+    let score = TeamScores + (u16 (team) << 1)
+    let total : u16 = (u16 (score[0]) | (u16 (score[1]) << 8)) + points
+    score[0] = u8 (total)
+    score[1] = u8 (total >> 8)
+
+fun adjustUnitStat (unit: &u8, maxField: u8, delta: i8) =   // $9D81
+    let stat = unit + maxField
+    let most = stat[0]
+    let now = stat[1]
+    let d = u8 (delta)
+    if d >= $80 then
+        let down = 0 - d
+        stat[1] = if now < down then 0 else now - down
+    else
+        var up : u8 = now + d
+        if up < now then up = most                  // the add carried out of the byte
+        stat[1] = if up >= most then most else up
+
+fun declareOpportunityFire (unit: &u8) =        // $A0AC
+    if OpportunityFireCellsLeft == 0 then
+        noMoreOpportunityFire ()
+        return
+    unit[UnitFlags] = unit[UnitFlags] | $80
+    fireCursorCell ()
+    let row = u8 (FireCachedViewStartCharacterPositionXY) + u8 (FireCachedCursorCharacterPositionXY)
+    let column = u8 (FireCachedViewStartCharacterPositionXY >> 8) + u8 (FireCachedCursorCharacterPositionXY >> 8)
+    SelectedUnitXYPosition = row
+    Data8BDD = column
+    FireSourceViewPixelPositionY = row
+    FireSourceViewPixelPositionX = column
+    startFireLine (column, row, OpportunityFireTargetColumn, OpportunityFireTargetRow)
+    WeaponBulletPixelActionPoints = (FireLineLengthLongest << 1) + FireLineLengthShortest
+    while true do
+        if fireLineStepsBothAxes () then
+            FireLineBulletPixelActionPointsSpent += 3
+            FireSourceViewPixelPositionY += FireLineYDirection
+            if !addOpportunityFireCell () then
+                noMoreOpportunityFire ()
+                return
+            FireSourceViewPixelPositionX += FireLineXDirection
+        else
+            FireSourceViewPixelPositionY += FireLineStepY
+            FireSourceViewPixelPositionX += FireLineStepX
+            FireLineBulletPixelActionPointsSpent += 2
+        if !addOpportunityFireCell () then
+            noMoreOpportunityFire ()
+            return
+        if !bulletInRange () then
+            waitForNoKey ()
+            return
+
+fun addOpportunityFireCell () : bit =           // $A17B: (row, column, watcher); false when none are left
+    let cell = OpportunityFireBufferPointer
+    cell[0] = FireSourceViewPixelPositionY
+    cell[1] = FireSourceViewPixelPositionX
+    cell[2] = CurrentSelectedUnit
+    OpportunityFireBufferPointer = cell + 3
+    OpportunityFireCellsLeft -= 1
+    OpportunityFireCellsLeft != 0
+
+fun noMoreOpportunityFire () =                  // $A154
+    announce (42)                               // NO MORE OPPORTUNITY FIRE AVAILABLE
+    longPause ()
+    drawFireModeMenu ()
+
+fun checkOpportunityFire () =                   // $A19E
+    updateSelectedPosition ()
+    OpportunityFireSavedUnit = CurrentSelectedUnit
+    OpportunityFireSavedUnitStats = CurrentSelectedUnitStats
+    OpportunityFireSavedUnitXY = u16 (SelectedUnitXYPosition) | (u16 (Data8BDD) << 8)
+    OpportunityFireSavedViewStart = u16 (ViewStartCharacterPositionXY) | (u16 (Data82B9) << 8)
+    OpportunityFireSavedCursor = u16 (ViewCursorPositionXY) | (u16 (Data84DF) << 8)
+    var team : u8 = 0
+    while team != NumberOfTeams do
+        if team != CurrentTeam then
+            var watch : &u8 = OpportunityFireBuffers + BufferSize + (u16 (team) * BufferSize)
+            var left : u8 = OpportunityCells
+            while left != 0 do
+                let row = watch[0]
+                if row == $FF then break
+                if row == SelectedUnitXYPosition then
+                    if watch[1] == Data8BDD then opportunityFireShot (watch[2])
+                watch = watch + 3
+                left -= 1
+        team += 1
+
+fun opportunityFireShot (watcher: u8) =         // $A215
+    CurrentSelectedUnit = watcher
+    let u = unitRecord (watcher)
+    CurrentSelectedUnitStats = u
+    if u[UnitCon] != 0 then
+        if u[UnitActiveAmmo] != 0 then
+            let weapon = objectRecord (u[UnitActiveObject])
+            SelectedWeaponStatsForFireMode = weapon
+            if u[UnitAp] >= div8 (u[UnitApMax], weapon[ObjectSnapFactor]) then
+                aimAtMover (watcher)
+                snapShot ()
+                restoreAfterOpportunityFire ()
+                return
+    u[UnitAp] = 0                               // a watcher that cannot shoot loses its turn's AP
+    CurrentSelectedUnit = OpportunityFireSavedUnit
+    CurrentSelectedUnitStats = OpportunityFireSavedUnitStats
+
+fun aimAtMover (watcher: u8) =                  // $A268: view on the watcher, fire cursor on the mover
+    var at : u16 = 0
+    while at < (MapWidth * MapHeight - 1) do
+        if Map[at] == watcher then break
+        at += 1
+    var row : u8 = 0
+    while at >= MapWidth do
+        at -= MapWidth
+        row += 1
+    ViewStartCharacterPositionXY = row
+    Data82B9 = u8 (at)
+    ViewCursorPositionXY = 0
+    Data84DF = 0
+    centreViewOnCursor ()
+    startFireModeView ()
+    ViewStartCharacterPositionXY = u8 (OpportunityFireSavedViewStart)
+    Data82B9 = u8 (OpportunityFireSavedViewStart >> 8)
+    ViewCursorPositionXY = (u8 (OpportunityFireSavedCursor) << 4) + 8
+    Data84DF = (u8 (OpportunityFireSavedCursor >> 8) << 4) + 8
+    drawFireModeMenu ()
+
+fun restoreAfterOpportunityFire () =            // $A2D3
+    CurrentSelectedUnit = OpportunityFireSavedUnit
+    CurrentSelectedUnitStats = OpportunityFireSavedUnitStats
+    SelectedUnitXYPosition = u8 (OpportunityFireSavedUnitXY)
+    Data8BDD = u8 (OpportunityFireSavedUnitXY >> 8)
+    ViewStartCharacterPositionXY = u8 (OpportunityFireSavedViewStart)
+    Data82B9 = u8 (OpportunityFireSavedViewStart >> 8)
+    ViewCursorPositionXY = u8 (OpportunityFireSavedCursor)
+    Data84DF = u8 (OpportunityFireSavedCursor >> 8)
+    IsFireModeEnabled[0] = 0
+    ScreenMaxCoord = 10
+    ScreenMinCoord = 0
+    MapElementGraphicsTablePointer = ElementGraphics
+    drawView ()
+    showSelectedUnitMenu ()

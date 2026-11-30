@@ -1,0 +1,409 @@
+// The computer's turn: Docs/ai.md describes the algorithm.
+// Conditions are nested `if`s rather than `&&`, which compiles to twice the
+// code (findings/AI.md).
+
+import Math.*
+
+const Killed = 0                                // stepTowards: the unit died to opportunity fire
+const Stuck  = 1                                //   no neighbour could be moved onto
+const Moved  = 2                                //   it took a step
+
+const WalkStop  = 0                             // stepAndLook: stop thinking
+const WalkShoot = 1                             //   a Raider is in sight
+const WalkOn    = 2                             //   keep walking
+
+const ScanVisible = 0                           // scanRaiders: the Raiders the position can see
+const ScanZone    = 1                           //   the Raiders in AIChaseZone, with their distances
+const ScanScore   = 2                           //   score the zones by the Raiders in them
+
+var AIVisibleCount : u8 = 0                     // Raiders in AITargetList after findVisibleEnemies
+
+fun zoneAt (y: u8, x: u8) : u8 =                // $62A4
+    var r : &u8 = AIZoneRectangles
+    repeat 52 do
+        if y >= r[0] then
+            if y < r[1] then
+                if x >= r[2] then
+                    if x < r[3] then return r[4]
+        r = r + 5
+    $FF
+
+fun findWaypoint () =                           // $62D9
+    var p : &u8 = AIRouteTable
+    while true do
+        while p[0] != $FF do p = p + 1
+        let from = p[1]
+        p = p + 2
+        if from == AICurrentZone then break
+    while true do
+        if p[0] == $FE then
+            AIWaypointY = p[1]
+            AIWaypointX = p[2]
+            p = p + 3
+        if p[0] == AITargetZone then return
+        if p[0] == $FF then return
+        p = p + 1
+
+fun spread (a: u8, b: u8) : u8 =                // |a - b| read as a signed byte, as the original's JP P
+    let d = a - b
+    if d >= $80 then 0 - d else d
+
+fun cellDistance (ay: u8, ax: u8, by: u8, bx: u8) : u8 =     // $630C: 2*max + min
+    let dy = spread (ay, by)
+    let dx = spread (ax, bx)
+    if dx < dy then dx + dy + dy else dx + dx + dy
+
+fun sortTriples (list: &u8, last: u8) =         // $63C3: stable bubble sort of (Y, X, key) by key
+    var pass : u8 = last
+    while pass != 0 do
+        let o : u16 = last
+        var p : &u8 = list + o + o + o + 2
+        var k : u8 = last
+        while k != 0 do
+            let q = p - 3
+            if p[0] < q[0] then
+                let a = p - 2
+                let b = q - 2
+                for i in 0..2 do
+                    let t = a[i]
+                    a[i] = b[i]
+                    b[i] = t
+            p = q
+            k -= 1
+        pass -= 1
+
+fun listNeighbours (cy: u8, cx: u8) =           // $636A: the 8 neighbours, nearest the waypoint first
+    var c : &u8 = AICandidates
+    var d : &u8 = AINeighbourOffsets
+    repeat 8 do
+        let y = cy + d[0]
+        let x = cx + d[1]
+        c[0] = y
+        c[1] = x
+        c[2] = cellDistance (AIWaypointY, AIWaypointX, y, x)
+        c = c + 3
+        d = d + 2
+    sortTriples (AICandidates, 7)
+
+fun clearTargetList (n: u8{1..255}) =
+    var p : &u8 = AITargetList
+    repeat n do
+        p[0] = $FF
+        p = p + 1
+
+fun canSee (vy: u8, vx: u8, ty: u8, tx: u8, raider: u8) : bit =    // the line of sight at $6A22, in map squares
+    startFireLine (vx, vy, tx, ty)
+    FireSourceViewPixelPositionX = vx
+    FireSourceViewPixelPositionY = vy
+    while true do
+        advanceFireLine ()
+        let square = mapSquare (FireSourceViewPixelPositionX, FireSourceViewPixelPositionY)
+        let c = square[0]
+        if c == raider then return true
+        if c >= FirstUnit then return false
+        if c < FirstObject then
+            let cell = cellRecord (c)
+            if cell[CellSeeThrough] == 0 then return false
+    false
+
+fun scanRaiders (mode: u8) =                    // $69E7, $6AAF and $68BD: one pass over the map for each
+    let vy = SelectedUnitXYPosition
+    let vx = Data8BDD
+    var out : &u8 = AITargetList
+    var p : &u8 = Map
+    for y in 0..49 do
+        for x in 0..79 do
+            let e = p[0]
+            if e >= FirstUnit then
+                let raider = unitRecord (e)
+                if raider[UnitTeam] == Raiders then
+                    if mode == ScanVisible then
+                        if canSee (vy, vx, y, x, e) then
+                            out[0] = y
+                            out[1] = x
+                            out = out + 2
+                            AIVisibleCount += 1
+                    else
+                        let z = zoneAt (y, x)
+                        if mode == ScanZone then
+                            if z == AIChaseZone then
+                                out[0] = y
+                                out[1] = x
+                                out[2] = cellDistance (y, x, vy, vx)
+                                out = out + 3
+                        else if z != $FF then
+                            let w = AIGroupWeightsPointer[z]
+                            if w != 0 then
+                                let s : &u8 = AIZoneScores + z
+                                s[0] = s[0] + w * (raider[UnitValue] >> 2)
+            p = p + 1
+
+fun findVisibleEnemies () =                     // $69E7: the Raiders the selected position can see
+    clearTargetList (50)
+    AIVisibleCount = 0
+    scanRaiders (ScanVisible)
+
+fun listRaidersInZone () =                      // $6AAF: (Y, X, cellDistance), nearest first
+    clearTargetList (75)
+    AIChaseZone = zoneAt (SelectedUnitXYPosition, Data8BDD)
+    scanRaiders (ScanZone)
+    sortTriples (AITargetList, 24)
+
+fun scoreZones () =                             // $68BD: weight x value/4 of the Raiders in each zone
+    let group : u16 = CurrentSelectedUnitStats[UnitStrength] - 201
+    AIGroupWeightsPointer = AIGroupWeights + (group << 5) + (group << 3)
+    for z in 0..39 do AIZoneScores[z] = 0
+    scanRaiders (ScanScore)
+
+fun zoneProximity (a: u8, b: u8) : u8 =         // $6956: row max(a,b), column min(a,b) of a triangular matrix
+    var hi : u8 = a
+    var lo : u8 = b
+    if a < b then
+        hi = b
+        lo = a
+    var p : &u8 = AIZoneProximityMatrix - 1
+    var rows : u8 = 0
+    while true do
+        p = p + 1
+        if p[0] == $FF then
+            rows += 1
+            if rows == hi then break
+    let q = p + lo + 1
+    if q[0] == $FF then 6 else q[0]
+
+fun chooseTargetZone () : bit =                 // $64DE: false when no Raider is worth attacking
+    scoreZones ()
+    AIUnitZone = zoneAt (SelectedUnitXYPosition, Data8BDD)
+    for z in 0..39 do
+        AIZoneScores[z] = AIZoneScores[z] * zoneProximity (AIUnitZone, z)
+    var best : u8 = 0
+    AITargetZone = 0
+    for z in 0..39 do
+        if AIZoneScores[z] > best then
+            best = AIZoneScores[z]
+            AITargetZone = z
+    best != 0
+
+fun onTrail (y: u8, x: u8) : bit =              // the check at $66F9
+    var t : &u8 = AITrail
+    repeat 24 do
+        if t[0] == $FF then return false
+        if t[0] == y then
+            if t[1] == x then return true
+        t = t + 2
+    false
+
+fun moveTo (u: &u8, square: &u8, y: u8, x: u8) : u8 =   // $673C
+    u[UnitAp] = u[UnitAp] - CurrentActionPointCost
+    u[UnitApSpent] = u[UnitAp] + CurrentActionPointCost   // sic: the AP before the move, where a player's move adds the cost
+    AIUnitCellAddress[0] = u[UnitCellUnder]
+    AIUnitCellAddress = square
+    u[UnitCellUnder] = square[0]
+    square[0] = CurrentSelectedUnit
+    centreViewOnSelected ()
+    displayActionPoints ()
+    if u[UnitCellUnder] < FirstUnit then rememberPositionAndAp ()
+    checkOpportunityFire ()
+    if u[UnitCon] == 0 then return Killed
+    AITrailPointer[0] = y
+    AITrailPointer[1] = x
+    AITrailPointer = AITrailPointer + 2
+    Moved
+
+fun leaveFriend (u: &u8) =                      // don't stay on top of a friendly unit
+    if u[UnitCellUnder] >= FirstUnit then cancelMoveOntoUnit ()
+
+fun stepTowards () : u8 =                       // $6692: one step towards the waypoint, by the player's rules
+    let u = CurrentSelectedUnitStats
+    let cy = SelectedUnitXYPosition
+    let cx = Data8BDD
+    listNeighbours (cy, cx)
+    var c : &u8 = AICandidates
+    repeat 8 do
+        let y = c[0]
+        let x = c[1]
+        c = c + 3
+        SelectedUnitXYPosition = y
+        Data8BDD = x
+        WasDiagonalMoveKeyPressed = 0
+        if y != cy then
+            if x != cx then WasDiagonalMoveKeyPressed = 1
+        let result = analyseMove ()
+        SelectedUnitXYPosition = y
+        Data8BDD = x
+        let square = mapSquare (x, y)
+        var candidate : bit = true
+        if AIRetreatMode != 0 then
+            if square[0] >= FirstUnit then candidate = false
+        if candidate then
+            if result == 2 then
+                leaveFriend (u)
+                return Stuck
+            if AIRetreatMode == 0 then
+                if onTrail (y, x) then candidate = false
+            if candidate then
+                if result == 5 then return moveTo (u, square, y, x)
+    leaveFriend (u)
+    Stuck
+
+fun aimAtVisibleRaider () =                     // $65CF: a snap shot at one of the visible Raiders
+    let cursorY = ViewCursorPositionXY
+    let cursorX = Data84DF
+    let viewY = ViewStartCharacterPositionXY
+    let viewX = Data82B9
+    let unitY = SelectedUnitXYPosition
+    let unitX = Data8BDD
+    startFireModeView ()
+    let k : u16 = random (AIVisibleCount)
+    let t = AITargetList + k + k
+    ViewStartCharacterPositionXY = t[0]
+    Data82B9 = t[1]
+    ViewCursorPositionXY = 8
+    Data84DF = 8
+    drawFireModeMenu ()
+    ExecutingShotFlag[0] = 1
+    snapShot ()
+    ExecutingShotFlag[0] = 0
+    ViewCursorPositionXY = cursorY
+    Data84DF = cursorX
+    ViewStartCharacterPositionXY = viewY
+    Data82B9 = viewX
+    SelectedUnitXYPosition = unitY
+    Data8BDD = unitX
+    IsFireModeEnabled[0] = 0
+    ScreenMaxCoord = 10
+    ScreenMinCoord = 0
+    MapElementGraphicsTablePointer = ElementGraphics
+    drawView ()
+    showSelectedUnitMenu ()
+
+fun findCover () =                              // $6B53: own square and neighbours, by how many Raiders see them
+    AIStayInCover = 0
+    let cy = SelectedUnitXYPosition
+    let cx = Data8BDD
+    let home = mapSquare (cx, cy)
+    let resident = home[0]
+    home[0] = 0
+    var c : &u8 = AICandidates
+    var d : &u8 = AINeighbourOffsets
+    var y : u8 = cy
+    var x : u8 = cx
+    repeat 9 do
+        c[0] = y
+        c[1] = x
+        SelectedUnitXYPosition = y
+        Data8BDD = x
+        let square = mapSquare (x, y)
+        let cell = cellRecord (square[0])
+        var seen : u8 = $FF
+        if cell[CellSeeThrough] != 0 then
+            findVisibleEnemies ()
+            seen = AIVisibleCount
+        c[2] = seen
+        c = c + 3
+        y = cy + d[0]
+        x = cx + d[1]
+        d = d + 2
+    SelectedUnitXYPosition = cy
+    Data8BDD = cx
+    home[0] = resident
+    sortTriples (AICandidates, 8)
+    if AICandidates[0] == cy then
+        if AICandidates[1] == cx then AIStayInCover = 1
+
+fun takeCover () : bit =                        // $663F: true to think again
+    let u = CurrentSelectedUnitStats
+    while true do
+        findCover ()
+        if AIStayInCover != 0 then
+            if (u[UnitAp] + 3) < AIFireAPThreshold then return false
+            findVisibleEnemies ()
+            aimAtVisibleRaider ()
+            return true
+        AIRetreatMode = 1
+        AIWaypointY = AICandidates[0]
+        AIWaypointX = AICandidates[1]
+        let r = stepTowards ()
+        AIRetreatMode = 0
+        if r != Moved then return false
+        findVisibleEnemies ()
+        if AIVisibleCount == 0 then
+            leaveFriend (u)
+            return false
+    false
+
+fun shootOrTakeCover () : bit =                 // $65A0: true to think again
+    let u = CurrentSelectedUnitStats
+    let weapon = objectRecord (u[UnitActiveObject])
+    SelectedWeaponStatsForFireMode = weapon
+    AIFireAPThreshold = div8 (u[UnitApMax], weapon[ObjectSnapFactor]) + 3
+    if u[UnitAp] >= AIFireAPThreshold then
+        aimAtVisibleRaider ()
+        return true
+    takeCover ()
+
+fun stepAndLook () : u8 =                       // a step at $6548 or $6582, then a look round
+    if stepTowards () != Moved then return WalkStop
+    findVisibleEnemies ()
+    if CurrentSelectedUnitStats[UnitCellUnder] < FirstUnit then
+        if AIVisibleCount != 0 then return WalkShoot
+    WalkOn
+
+fun chase () : bit =                            // $6579: towards the nearest Raider in the zone; true to shoot
+    listRaidersInZone ()
+    AIWaypointY = AITargetList[0]
+    AIWaypointX = AITargetList[1]
+    while true do
+        let s = stepAndLook ()
+        if s != WalkOn then return s == WalkShoot
+    false
+
+fun advance () : bit =                          // $6535: waypoint to waypoint into the target zone; true to shoot
+    while true do
+        AICurrentZone = zoneAt (SelectedUnitXYPosition, Data8BDD)
+        if AICurrentZone == AITargetZone then return chase ()
+        findWaypoint ()
+        var walking : bit = true
+        while walking do
+            let s = stepAndLook ()
+            if s != WalkOn then return s == WalkShoot
+            if SelectedUnitXYPosition == AIWaypointY then
+                if Data8BDD == AIWaypointX then walking = false
+    false
+
+fun unitThink () =                              // $64D3
+    while true do
+        findVisibleEnemies ()
+        if AIVisibleCount != 0 then
+            if !shootOrTakeCover () then return
+        else
+            if !chooseTargetZone () then return
+            if !advance () then return
+
+fun aiPlayTurn () =                             // $6415: every Operative with 2 AP or more, in map order
+    var p : &u8 = Map
+    for i in 0..3999 do
+        let e = p[0]
+        MapElementUnderCursor = e
+        if e >= FirstUnit then
+            if isSelectable () then
+                CurrentSelectedUnit = e
+                let u = unitRecord (e)
+                CurrentSelectedUnitStats = u
+                if u[UnitAp] >= 2 then
+                    ViewCursorPositionXY = 0
+                    Data84DF = 0
+                    AIUnitCellAddress = p
+                    setSelectedPositionFromSquare (p)
+                    centreViewOnSelected ()
+                    rememberPositionAndAp ()
+                    let burdened = updateBurdened (u)
+                    let wounded = updateWounded ()
+                    showSelectedUnitMenu ()
+                    for k in 0..51 do AITrail[k] = $FF
+                    AITrail[0] = SelectedUnitXYPosition
+                    AITrail[1] = Data8BDD
+                    AITrailPointer = AITrail + 2
+                    unitThink ()
+                    u[UnitAp] = 0
+        p = p + 1

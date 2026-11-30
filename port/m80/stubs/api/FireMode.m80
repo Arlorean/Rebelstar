@@ -1,0 +1,25 @@
+// FireMode's exports: the final signatures, with stub bodies. The port is game/FireMode.m80.
+
+fun updateFireModeCursor () =                   // $808A: flash the fire-mode cursor circle, redrawing the view first if it scrolled
+    ()
+
+fun drawFireModeMenu () =                       // $813F: show the fire-mode menu; sets PercentageChanceToHit, ActionPointsForAimedShot and ActionPointsForSnapShot
+    ()
+
+fun meleeAttackUnit () : bit =                  // $9797: melee the enemy unit at SelectedUnitXYPosition; true when the attacker has no AP left, so its menu closes
+    false
+
+fun meleeAttackScenery () : u8 =                // $9832: the move was blocked: melee the scenery there if it can be destroyed; 0 when done, else the movement result $9707 reports (1 blocked, 2 not enough AP)
+    0
+
+fun startFireModeView () =                      // $98BC: enter fire mode for the selected unit: cache the view and cursor, centre the cursor on the firer's cell, use the fire-mode graphics
+    ()
+
+fun fireMode () =                               // $991C: the selected unit's fire-mode menu, until K (keys 1 aimed, 2 snap, U opportunity, I info)
+    ()
+
+fun snapShot () =                               // $99B4: a snap shot from the selected unit at the fire cursor (callers set ExecutingShotFlag around it)
+    ()
+
+fun fireCursorCell () =                         // $A087: the map cell under the fire-mode cursor, into OpportunityFireTargetRow and OpportunityFireTargetColumn
+    ()

@@ -1,0 +1,22 @@
+// Compiles the Player area alone: a main that reaches every export.
+
+fun main () =
+    asm di
+    drawElement (3)
+    humanTurn ()
+    drawCursorModeMenu ()
+    let r = analyseMove () + divRound (18, 10)
+    waitForNoKey ()
+    waitForKey ()
+    gatherObjectsOnSquare ()
+    updateSelectedPosition ()
+    setSelectedPositionFromSquare (Map + 5)
+    restoreView ()
+    centreViewOnCursor ()
+    centreViewOnSelected ()
+    cancelMoveOntoUnit ()
+    rememberPositionAndAp ()
+    drawNumber (r)
+    showSelectedUnitMenu ()
+    displayActionPoints ()
+    if isSelectable () || moveOntoSquare () || cannotMove (r) || resumeUnitMenu () then fireModeUnitInfo ()

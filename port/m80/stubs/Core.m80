@@ -1,0 +1,8 @@
+fun main () =
+    asm di
+    let u = unitRecord (203)
+    let o = objectRecord (154)
+    let c = cellRecord (5)
+    let m = mapSquare (10, 20)
+    m[0] = u[UnitAp] + o[ObjectToHit] + c[CellProtection] + keyScan () + keyboard () + refresh ()
+    beeper (2)

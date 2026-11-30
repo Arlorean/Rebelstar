@@ -1,0 +1,44 @@
+// The Spectrum the game runs on: its screen, its ports, and the two ROM key
+// routines the original calls, written here so the port needs no ROM. The
+// port runs with interrupts off (M80 keeps values in IY, which the ROM's
+// interrupt routine needs).
+
+const Pixels     : u8[6144] @ $4000
+const Attributes : u8[768]  @ $5800
+const UlaPort    = $FE
+const NoKey      = $FF
+
+let HalfRows : u16[8] = [ $FEFE; $FDFE; $FBFE; $F7FE; $EFFE; $DFFE; $BFFE; $7FFE ]
+
+let KeyCharacters : u8[40] = [                  // by KEY-SCAN code: the character KEYBOARD gives it in capitals ("BHY65TGV" ...)
+    $42; $48; $59; $36; $35; $54; $47; $56;
+    $4E; $4A; $55; $37; $34; $52; $46; $43;
+    $4D; $4B; $49; $38; $33; $45; $44; $58;
+    0;   $4C; $4F; $39; $32; $57; $53; $5A;
+    $20; 13;  $50; $30; $31; $51; $41; 0 ]
+
+fun readHalfRow (port: u16) : u8 =
+    asm
+        ld bc, @port
+        in a, (c)
+
+fun keyScan () : u8 =                           // KEY-SCAN, $028E: the last key down's code, $FF for none
+    var code : u8 = NoKey
+    for row in 0..7 do
+        var bits : u8 = ~readHalfRow (HalfRows[row]) & $1F
+        var k : u8 = $2F
+        k = k - row
+        while bits != 0 do
+            k = k - 8
+            if (bits & 1) != 0 then code = k
+            bits = bits >> 1
+    code
+
+fun keyboard () : u8 =                          // KEYBOARD, $02BF, as the game uses it: the key's character, 0 for none
+    let code = keyScan ()
+    if code < 40 then KeyCharacters[code] else 0
+
+fun beeper (level: u8) =
+    asm out (@UlaPort), @level
+
+fun refresh () : u8 = asm ld a, r

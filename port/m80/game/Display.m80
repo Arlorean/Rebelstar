@@ -1,0 +1,271 @@
+// Drawing characters, tiles and the map view; the cursor and the keys that
+// move it; the menu on the right and the text in it.
+//
+// Positions are the original's $XXYY pairs: ScreenCharacterPositionToWriteToXY
+// and ScreenPositionToStartNextLineAt hold the column in the high byte. The
+// view's origin, the view cursor and the cell being drawn are kept as the
+// original's (Y, X) byte pairs: (ViewStartCharacterPositionXY, Data82B9),
+// (ViewCursorPositionXY, Data84DF) and (DrawGridViewCursorPositionXY, Data82BB).
+
+const ViewSize     = 11
+const ViewMaxX     = MapWidth - ViewSize   // the view's left column at the right edge of the map
+const ViewMaxY     = MapHeight - ViewSize
+const MenuTop      = $1800                 // column 24, row 0
+const BorderLast   = 23
+
+const CharacterBase = ScreenRowAddresses + $68  // $BF30: CHARS, so that character c is at +8c; the font proper starts at $C030
+var DrawBitmapPointer : &u8 = CharacterBase   // the original kept it in CHARS, $5C36
+
+fun drawCharacter (c: u8) =                                // $82F2
+    let x = u8 (ScreenCharacterPositionToWriteToXY >> 8)
+    let row : u16 = u8 (ScreenCharacterPositionToWriteToXY)
+    var screen : &u8 = Pixels + ((row & $18) << 8) + ((row & 7) << 5) + x
+    var glyph : &u8 = DrawBitmapPointer + (u16 (c) << 3)
+    repeat 8 do
+        screen[0] = glyph[0]
+        glyph = glyph + 1
+        screen = screen + 256
+    let attribute : &u8 = Attributes + (row << 5) + x
+    attribute[0] = DrawColorAttribute
+
+fun drawCharacterAt (c: u8, x: u8, y: u8) =
+    ScreenCharacterPositionToWriteToXY = (u16 (x) << 8) | y
+    drawCharacter (c)
+
+fun drawViewBorder () =                                    // $8370
+    let saved = DrawBitmapPointer
+    DrawBitmapPointer = ViewBorderBitmaps
+    DrawColorAttribute = Data82BE
+    for k in 1..22 do
+        drawCharacterAt (1, k, 0)
+        drawCharacterAt (3, k, BorderLast)
+        drawCharacterAt (0, 0, k)
+        drawCharacterAt (2, BorderLast, k)
+    drawCharacterAt (4, 0, 0)
+    drawCharacterAt (5, BorderLast, 0)
+    drawCharacterAt (7, BorderLast, BorderLast)
+    drawCharacterAt (6, 0, BorderLast)
+    DrawBitmapPointer = saved
+
+fun drawTile () =                                          // $83F6
+    let x = Data82BB + Data82BB + 1
+    let y = DrawGridViewCursorPositionXY + DrawGridViewCursorPositionXY + 1
+    drawCharacterAt (0, x, y)
+    drawCharacterAt (1, x + 1, y)
+    drawCharacterAt (2, x, y + 1)
+    drawCharacterAt (3, x + 1, y + 1)
+
+fun drawViewInOrder (byColumns: bit) =                     // $843C row by row, $847A column by column
+    var line : &u8 = mapSquare (Data82B9, ViewStartCharacterPositionXY)
+    for a in 0..10 do
+        var p : &u8 = line
+        for b in 0..10 do
+            if byColumns then
+                Data82BB = a
+                DrawGridViewCursorPositionXY = b
+                drawElement (p[0])
+                p = p + MapWidth
+            else
+                DrawGridViewCursorPositionXY = a
+                Data82BB = b
+                drawElement (p[0])
+                p = p + 1
+        if byColumns then line = line + 1 else line = line + MapWidth
+
+fun drawView () = drawViewInOrder (false)                 // $843C
+
+fun drawSelectionCursor () =                               // $86FC
+    if IsFireModeEnabled[0] != 0 then
+        updateFireModeCursor ()
+    else
+        DrawBitmapPointer = CurrentCursorBitmap
+        DrawColorAttribute = $47
+        DrawGridViewCursorPositionXY = ViewCursorPositionXY
+        Data82BB = Data84DF
+        drawTile ()
+
+fun drawElementInView (x: u8, y: u8) =                     // $8726: the map element under view cell (x, y)
+    DrawGridViewCursorPositionXY = y
+    Data82BB = x
+    let p = mapSquare (Data82B9 + x, ViewStartCharacterPositionXY + y)
+    drawElement (p[0])
+
+fun drawElementUnderCursor () =                            // $8718
+    if IsFireModeEnabled[0] != 0 then
+        updateFireModeCursor ()
+    else
+        drawElementInView (Data84DF, ViewCursorPositionXY)
+
+fun pause () =                                             // $8587
+    asm
+        push bc
+        ld b, $FF
+        wait:
+        djnz wait
+        pop bc
+
+fun pauseFor (n: u8) =
+    var k : u8 = n
+    while k != 0 do
+        pause ()
+        k -= 1
+
+fun scrolled (sideways: bit) =
+    ViewHasScrolled = 1
+    if sideways then ViewHasAlsoScrolled = 1
+
+fun moveCursorEast () =                                    // $8640
+    if Data84DF != ScreenMaxCoord then Data84DF += 1
+    else if Data82B9 != ViewMaxX then
+        Data82B9 += 1
+        scrolled (true)
+
+fun moveCursorWest () =                                    // $8664
+    if Data84DF != ScreenMinCoord then Data84DF -= 1
+    else if Data82B9 != 0 then
+        Data82B9 -= 1
+        scrolled (true)
+
+fun moveCursorNorth () =                                   // $8688
+    if ViewCursorPositionXY != ScreenMinCoord then ViewCursorPositionXY -= 1
+    else if ViewStartCharacterPositionXY != 0 then
+        ViewStartCharacterPositionXY -= 1
+        scrolled (false)
+
+fun moveCursorSouth () =                                   // $86A7
+    if ViewCursorPositionXY != ScreenMaxCoord then ViewCursorPositionXY += 1
+    else if ViewStartCharacterPositionXY != ViewMaxY then
+        ViewStartCharacterPositionXY += 1
+        scrolled (false)
+
+fun moveDiagonally (north: bit, east: bit) =
+    if north then moveCursorNorth () else moveCursorSouth ()
+    if east then moveCursorEast () else moveCursorWest ()
+    WasDiagonalMoveKeyPressed = 1
+
+fun checkMovementKey (key: u8) : bit =                     // $85A1: D A W X move, E Q Z C move diagonally
+    ViewHasAlsoScrolled = 0
+    WasMoveKeyPressed = 0
+    WasDiagonalMoveKeyPressed = 0
+    ScreenCursorXYPosition = (u16 (Data84DF) << 8) | ViewCursorPositionXY
+    if key == $16 then moveCursorEast ()
+    else if key == $26 then moveCursorWest ()
+    else if key == $1D then moveCursorNorth ()
+    else if key == $17 then moveCursorSouth ()
+    else if key == $15 then moveDiagonally (true, true)
+    else if key == $25 then moveDiagonally (true, false)
+    else if key == $1F then moveDiagonally (false, false)
+    else if key == $0F then moveDiagonally (false, true)
+    else return false
+    WasMoveKeyPressed = 1
+    true
+
+fun moveKeyWasPressed () =                                 // $86C6
+    if ViewHasScrolled != 0 then
+        ViewHasScrolled = 0
+        drawViewInOrder (ViewHasAlsoScrolled != 0)
+        drawSelectionCursor ()
+    else
+        drawSelectionCursor ()
+        drawElementInView (u8 (ScreenCursorXYPosition >> 8), u8 (ScreenCursorXYPosition))
+        pauseFor ($50)
+
+fun updateMenuIfCursorMoved () =                           // $8540
+    if WasMoveKeyPressed == 0 then
+        if IsSelectionCursorMode == 0 then
+            IsSelectionCursorMode = 1
+            if IsFireModeEnabled[0] == 0 then
+                drawCursorMenuHeadings ()
+                describeCellUnderCursor ()
+                ScreenPositionToStartNextLineAt = $1811
+                DrawColorAttribute = $05
+                showMessage (4)
+    else if IsSelectionCursorMode != 0 then
+        if IsFireModeEnabled[0] == 0 then drawCursorMenuHeadings ()
+        pauseFor ($A0)
+        IsSelectionCursorMode = 0
+
+fun flashCursor () =                                       // $84EC
+    FlashSelectionCursorCounter -= 1
+    let c = FlashSelectionCursorCounter
+    if u8 (u8 (c >> 8) + u8 (c)) == 0 then                 // sic: the bytes' sum, not the counter, is tested
+        if FlashSelectionCursor == 0 then
+            drawSelectionCursor ()
+            FlashSelectionCursor = 1
+            FlashSelectionCursorCounter = $FDE8
+        else
+            drawElementUnderCursor ()
+            FlashSelectionCursor = 0
+            FlashSelectionCursorCounter = $C738
+
+fun scanKeyboard () : u8 =                                 // $84E8
+    var scanning : bit = true
+    while scanning do
+        flashCursor ()
+        KeyPressedStorage = keyScan ()
+        checkMovementKey (KeyPressedStorage)
+        if (IsFireModeEnabled[0] == 0) && (WasMoveKeyPressed != 0) then moveKeyWasPressed ()
+        updateMenuIfCursorMoved ()
+        if WasMoveKeyPressed != 0 then
+            FlashSelectionCursorCounter = 1
+            FlashSelectionCursor = 0
+        else scanning = false
+    KeyPressedStorage
+
+fun menuHeading (n: u8, colour: u8) =
+    DrawColorAttribute = colour
+    ScreenPositionToStartNextLineAt = MenuTop
+    showMapItemName (n)
+
+fun drawCursorMenuHeadings () = menuHeading ($35, $44)    // $8733
+
+fun clearMenuArea () = menuHeading ($36, $00)             // $874C
+
+fun describeCellUnderCursor () =                           // $8766
+    DrawColorAttribute = $46
+    let p = mapSquare (Data82B9 + Data84DF, ViewStartCharacterPositionXY + ViewCursorPositionXY)
+    let id = p[0]
+    MapElementUnderCursor = id
+    if id >= FirstUnit then
+        showElementName (id, $1809)
+        let u = unitRecord (id)
+        showElementName (u[UnitActiveObject], $180E)
+        var under : u8 = u[UnitCellUnder]
+        if under >= FirstObject then
+            showElementName (under, $1805)
+            gatherObjectsOnSquare ()
+            under = Data8BAD[0]
+        showElementName (under, $1801)
+    else if id >= FirstObject then
+        gatherObjectsOnSquare ()
+        showElementName (Data8BAD[0], $1801)
+        showElementName (id, $1805)
+    else
+        showElementName (id, $1801)
+
+fun showElementName (id: u8, at: u16) =                    // $87CF
+    ScreenPositionToStartNextLineAt = at
+    showMapItemName (MapItemNameIndices[id])
+
+fun showMapItemName (n: u8) = displayText (MapItemNamePointers, n)     // $8824
+
+fun showMessage (n: u8) = displayText (MessagePointerTable, n)         // $8829
+
+fun displayText (table: &u8, n: u8) =                      // $882C: entries are (address, length), 4 bytes
+    DrawBitmapPointer = CharacterBase
+    let entry : &u8 = table + (u16 (n) << 2)
+    let address : u16 = (u16 (entry[1]) << 8) | entry[0]
+    MessageTextToDisplayPointer = pointerTo (address)
+    MessageTextToDisplayLength = entry[2]
+    ScreenCharacterPositionToWriteToXY = ScreenPositionToStartNextLineAt
+    var left : u8 = MessageTextToDisplayLength
+    while left != 0 do
+        let c = MessageTextToDisplayPointer[0]
+        MessageTextToDisplayPointer = MessageTextToDisplayPointer + 1
+        if c == $2F then                                   // '/'
+            ScreenPositionToStartNextLineAt += 1           // the next row: the low byte is the row
+            ScreenCharacterPositionToWriteToXY = ScreenPositionToStartNextLineAt
+        else
+            drawCharacter (c)
+            ScreenCharacterPositionToWriteToXY += $100
+        left -= 1

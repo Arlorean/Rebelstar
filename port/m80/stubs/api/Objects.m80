@@ -1,0 +1,19 @@
+// The Objects area's exports: final signatures, trivial bodies.
+// The selected unit is CurrentSelectedUnitStats (a unit record).
+
+fun changeObject () = ()                                // $8F1B  the O key: choose which carried object is in use
+fun showHeldObject () = ()                              // $904B  set the selected unit's map graphic to its class holding the object in use
+fun targetCellUnder () : u8 = 0                         // $908C  the element under what is at SelectedUnitXYPosition (a unit's cell, or the pile's floor); also sets FireTargetMapCell
+fun topObjectOfPile () : u8 = 0                         // $90B9  of the objects GatherObjectsOnSquare collected, the one drawn on top (highest priority); also sets Data90B8
+fun addFloorObject (object: u8, ammo: u8) = ()          // $90FE  record an object lying at SelectedUnitXYPosition, over FireTargetMapCell, in FloorObjects
+fun dropObject () = ()                                  // $9136  the M key: put the object in use on the floor
+fun trySpendAp (u: &u8, cost: u8) : bit = false         // $9202  true if u can afford cost (ActionPointsRemainingAfterActionDone = AP - cost); else NOT ENOUGH ACTION POINTS
+fun updateBurdened (u: &u8) : bit = false               // $9400  carried weight >= strength; also sets SelectedUnitBurdenedFlag
+fun pickupObject () = ()                                // $944D  the P key: choose an object on the square and carry it
+fun updateWounded () : bit = false                      // $950E  the selected unit's constitution < its wound level; also sets SelectedUnitWoundedFlag
+fun loadWeapon () = ()                                  // $9DB2  the L key: reload the weapon in use from a carried ammunition object
+fun useObjectWhenMoving () : bit = false                // $A310  moving onto CurrentMapElementAddress with a medi probe, droid probe, droid key, lawn mower or coffee token: true if the object acted (the move is used up), false to move as usual
+fun loadSound (sound: &u8) = ()                         // $A706  copy a sound definition into the sound buffer
+fun playSound (sound: &u8) = ()                         // $A70F  loadSound, then playLoadedSound
+fun playLoadedSound () = ()                             // $A712  play the sound buffer; each play leaves its tones raised by their steps
+fun playFireLinePixelSound () = ()                      // $A75B  the click of one pixel of a fire line

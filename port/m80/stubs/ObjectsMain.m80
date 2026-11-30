@@ -1,0 +1,13 @@
+fun main () =
+    asm di
+    changeObject ()
+    showHeldObject ()
+    addFloorObject (targetCellUnder (), topObjectOfPile ())
+    dropObject ()
+    pickupObject ()
+    loadWeapon ()
+    if trySpendAp (CurrentSelectedUnitStats, 3) && updateBurdened (CurrentSelectedUnitStats) && updateWounded () && useObjectWhenMoving () then
+        playSound (SoundMovement)
+    loadSound (SoundA637)
+    playLoadedSound ()
+    playFireLinePixelSound ()

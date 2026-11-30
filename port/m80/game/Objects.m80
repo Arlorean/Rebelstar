@@ -1,0 +1,478 @@
+// Objects: carrying, using and dropping things, the special items, and the
+// sound player. Original $8F1B-$9652, $9DB2-$9E62, $A310-$A441, $A5F3-$A7AA.
+// A unit carries four slots from UnitSlot1, each an object and its ammo.
+
+const AsciiK          = $4B
+const Key0          = $30
+const Key1          = $31
+const CoffeeToken   = 161
+const DroidProbe    = 163
+const MediProbe     = 164
+const DroidKey      = 165
+const LawnMower     = 166
+const Coffee        = 173
+const CoffeeMachine = 77
+const FlagDroid     = 1
+const FlagNoCarry   = 2
+const FlagNoChange  = 4
+const FlagSwitchedOff = $10
+const NoSlot        = 4
+
+var SoundBuffer : u8[20] = [ 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0 ]
+
+fun menuMessage (n: u8) =
+    clearMenuArea ()
+    DrawColorAttribute = $47
+    ScreenPositionToStartNextLineAt = $1800
+    showMessage (n)
+
+fun flashMessage (n: u8) =                              // the menu shows message n for a moment
+    menuMessage (n)
+    repeat 255 do
+        pause ()
+        pause ()
+        pause ()
+        pause ()
+
+fun trySpendAp (u: &u8, cost: u8) : bit =               // $9202
+    if u[UnitAp] < cost then
+        flashMessage (1)
+        false
+    else
+        ActionPointsRemainingAfterActionDone = u[UnitAp] - cost
+        true
+
+fun trySpendFraction (u: &u8, part: u8{1..255}) : bit = trySpendAp (u, divRound (u[UnitApMax], part))
+
+fun takeTime (u: &u8) = u[UnitAp] = ActionPointsRemainingAfterActionDone
+
+fun changeObject () =                                   // $8F1B
+    drawView ()
+    let u = CurrentSelectedUnitStats
+    if (u[UnitFlags] & FlagNoChange) == 0 then
+        showCarriedObjects (u)
+        chooseObjectInUse (u)
+
+fun showCarriedObjects (u: &u8) =
+    DrawColorAttribute = $44
+    ScreenPositionToStartNextLineAt = $1800
+    showMessage (19)
+    DrawColorAttribute = $45
+    showMessage (20)
+    DrawColorAttribute = $47
+    showMessage (21)
+    DrawColorAttribute = $46
+    if u[UnitActiveObject] != 0 then
+        showElementName (u[UnitActiveObject], $1802)
+        ScreenCharacterPositionToWriteToXY = $1D04
+        drawNumber (u[UnitActiveAmmo])
+    var slot : &u8 = u + UnitSlot1
+    var at : u16 = $180D
+    repeat 4 do
+        if slot[0] != 0 then
+            showElementName (slot[0], at)
+            ScreenCharacterPositionToWriteToXY = at + $0300 - 1
+            DrawColorAttribute = 7
+            drawNumber (slot[1])
+            DrawColorAttribute = $46
+        slot = slot + 2
+        at = at + 3
+
+fun chooseObjectInUse (u: &u8) =                        // $8FC6
+    while true do
+        let key = keyboard ()
+        if key == AsciiK then break
+        if key == Key0 then
+            if trySpendFraction (u, 10) then
+                u[UnitActiveAmmo] = 0
+                u[UnitActiveObject] = 0
+                takeTime (u)
+                showHeldObject ()
+            break
+        if key >= Key1 then
+            if key < (Key1 + 4) then
+                if trySpendFraction (u, if u[UnitActiveObject] == 0 then 10 else 5) then
+                    let slot = u + UnitSlot1 + ((key - Key1) << 1)
+                    u[UnitActiveObject] = slot[0]
+                    u[UnitActiveAmmo] = slot[1]
+                    playEquipSound ()
+                    takeTime (u)
+                    showHeldObject ()
+                break
+    showSelectedUnitMenu ()
+    waitForNoKey ()
+
+fun showHeldObject () =                                 // $904B
+    let u = CurrentSelectedUnitStats
+    var held : u16 = u[UnitActiveObject]
+    if held != 0 then held = held - $91
+    let row : u16 = u[UnitClass]
+    let sprite = UnitHeldObjectSprites + (row << 6) + held + held
+    let id : u16 = CurrentSelectedUnit
+    let entry = ElementGraphics + id + id + id
+    entry[0] = sprite[0]
+    entry[1] = sprite[1]
+    drawView ()
+
+fun targetCellUnder () : u8 =                           // $908C
+    var under : u8 = mapSquare (Data8BDD, SelectedUnitXYPosition)[0]
+    if under >= FirstUnit then under = unitRecord (under)[UnitCellUnder]
+    if under >= FirstObject then
+        gatherObjectsOnSquare ()
+        under = Data8BAD[0]
+    FireTargetMapCell = under
+    under
+
+fun topObjectOfPile () : u8 =                           // $90B9: the highest priority of the objects gathered
+    var pile : &u8 = Data8BAD + 1
+    var best : u8 = pile[0]
+    repeat 10 do
+        let object = pile[0]
+        if object != 0 then
+            if objectRecord (best)[ObjectPriority] < objectRecord (object)[ObjectPriority] then best = object
+        pile = pile + 2
+    Data90B8 = best
+    best
+
+fun addFloorObject (object: u8, ammo: u8) =             // $90FE
+    var r : &u8 = FloorObjects
+    repeat 200 do
+        if r[FloorObject] == 0 then
+            r[FloorObject] = object
+            r[FloorY] = SelectedUnitXYPosition
+            r[FloorX] = Data8BDD
+            r[FloorUnder] = FireTargetMapCell
+            r[FloorAmmo] = ammo
+            return
+        r = r + 5
+
+fun removeFloorObject (object: u8, ammo: u8) =          // $932E
+    var r : &u8 = FloorObjects
+    repeat 200 do
+        if r[FloorObject] == object then
+            if r[FloorY] == SelectedUnitXYPosition then
+                if r[FloorX] == Data8BDD then
+                    if r[FloorAmmo] == ammo then
+                        r[FloorObject] = 0
+                        return
+        r = r + 5
+
+fun dropObject () =                                     // $9136
+    drawView ()
+    let u = CurrentSelectedUnitStats
+    if (u[UnitFlags] & FlagNoCarry) != 0 then return
+    let object = u[UnitActiveObject]
+    if object == 0 then return
+    if trySpendFraction (u, 10) then
+        if roomToDrop (object) then
+            targetCellUnder ()
+            addFloorObject (object, u[UnitActiveAmmo])
+            gatherObjectsOnSquare ()
+            u[UnitCellUnder] = topObjectOfPile ()
+            putAwayObjectInUse (u)
+            takeTime (u)
+            showHeldObject ()
+            updateBurdened (u)
+            showSelectedUnitMenu ()
+            playSound (SoundA643)
+            return
+        flashMessage (22)
+    showSelectedUnitMenu ()
+
+fun putAwayObjectInUse (u: &u8) =                       // $91C5: empty the slot the object in use came from
+    let object = u[UnitActiveObject]
+    let ammo = u[UnitActiveAmmo]
+    var slot : &u8 = u + UnitSlot1
+    repeat 4 do
+        if slot[0] == object then
+            if slot[1] == ammo then
+                slot[0] = 0
+                slot[1] = 0
+                u[UnitActiveObject] = 0
+                u[UnitActiveAmmo] = 0
+                return
+        slot = slot + 2
+
+fun roomToDrop (object: u8) : bit =                     // $9235: fewer than 10 objects, and a total bulk under 21
+    gatherObjectsOnSquare ()
+    var pile : &u8 = Data8BAD + 1
+    var count : u8 = 0
+    var bulk : u8 = objectRecord (object)[ObjectBulk]
+    repeat 10 do
+        if pile[0] != 0 then
+            count = count + 1
+            bulk = bulk + objectRecord (pile[0])[ObjectBulk]
+        pile = pile + 2
+    if count >= 10 then false else bulk < 21
+
+fun showPickupList () : u8 =                            // $928D: up to 7 objects, numbered; how many
+    drawView ()
+    DrawColorAttribute = $45
+    ScreenPositionToStartNextLineAt = $1800
+    showMessage (24)
+    var pile : &u8 = Data8BAD + 1
+    var shown : u8 = 0
+    var at : u16 = $1803
+    while shown < 7 do
+        if pile[0] == 0 then break
+        shown = shown + 1
+        DrawColorAttribute = $44
+        ScreenPositionToStartNextLineAt = at
+        showMessage (23)
+        ScreenCharacterPositionToWriteToXY = at + $0100
+        drawCharacter (Key0 + shown)
+        ScreenCharacterPositionToWriteToXY = at + $0400
+        drawNumber (pile[1])
+        DrawColorAttribute = $46
+        ScreenPositionToStartNextLineAt = at + 1
+        showElementName (pile[0], at + 1)
+        pile = pile + 2
+        at = at + 3
+    DrawColorAttribute = $45
+    ScreenCharacterPositionToWriteToXY = $1F00
+    drawCharacter (Key0 + shown)
+    shown
+
+fun slotHolding (u: &u8, object: u8) : u8 =             // the first slot holding object, NoSlot if none
+    var slot : &u8 = u + UnitSlot1
+    var k : u8 = 0
+    while k < NoSlot do
+        if slot[0] == object then return k
+        slot = slot + 2
+        k = k + 1
+    NoSlot
+
+fun hasFreeSlot (u: &u8) : bit =                        // $936C
+    if slotHolding (u, 0) != NoSlot then true
+    else
+        flashMessage (25)
+        false
+
+fun carriedWeight (u: &u8) : u8 =                       // $93AC
+    var slot : &u8 = u + UnitSlot1
+    var weight : u8 = 0
+    repeat 4 do
+        if slot[0] != 0 then weight = weight + objectRecord (slot[0])[ObjectWeight]
+        slot = slot + 2
+    CarriedWeight = weight
+    weight
+
+fun tooHeavy (u: &u8, object: u8) : bit =               // $93DD: the limit is twice the strength, in 8 bits
+    let limit : u8 = u[UnitStrength] << 1
+    (carriedWeight (u) + objectRecord (object)[ObjectWeight]) >= limit
+
+fun updateBurdened (u: &u8) : bit =                     // $9400
+    let burdened = carriedWeight (u) >= u[UnitStrength]
+    SelectedUnitBurdenedFlag = burdened
+    burdened
+
+fun takeObject (u: &u8, object: u8, ammo: u8) =         // $9416: into the first free slot, and into use
+    let slot = u + UnitSlot1 + (slotHolding (u, 0) << 1)
+    slot[0] = object
+    slot[1] = ammo
+    u[UnitActiveObject] = object
+    u[UnitActiveAmmo] = ammo
+
+fun pickupObject () =                                   // $944D
+    let u = CurrentSelectedUnitStats
+    if (u[UnitFlags] & FlagNoCarry) != 0 then return
+    gatherObjectsOnSquare ()
+    let floor = Data8BAD[0]
+    if Data8BAD[1] == 0 then return
+    clearMenuArea ()
+    let shown = showPickupList ()
+    while true do
+        let key = keyboard ()
+        if key == AsciiK then break
+        if key >= Key1 then
+            if (key - Key0) <= shown then
+                let picked = Data8BAD + 1 + ((key - Key1) << 1)
+                let object = picked[0]
+                let ammo = picked[1]
+                if hasFreeSlot (u) then
+                    if trySpendFraction (u, 4) then
+                        if tooHeavy (u, object) then
+                            flashMessage (26)
+                        else
+                            takeObject (u, object, ammo)
+                            updateBurdened (u)
+                            removeFloorObject (object, ammo)
+                            gatherObjectsOnSquare ()
+                            let top = topObjectOfPile ()
+                            playSound (SoundA64D)
+                            u[UnitCellUnder] = if top == 0 then floor else top
+                            takeTime (u)
+                break
+    showSelectedUnitMenu ()
+    showHeldObject ()
+    waitForNoKey ()
+
+fun updateWounded () : bit =                            // $950E
+    let u = CurrentSelectedUnitStats
+    let wounded = u[UnitCon] < u[UnitWoundLevel]
+    SelectedUnitWoundedFlag = wounded
+    wounded
+
+fun loadWeapon () =                                     // $9DB2
+    let u = CurrentSelectedUnitStats
+    let held = u[UnitActiveObject]
+    if held == 0 then return
+    let weapon = objectRecord (held)
+    SelectedWeaponStatsForFireMode = weapon
+    if (weapon[ObjectFlags] & 2) == 0 then return
+    if trySpendFraction (u, 2) then
+        let ammoType = weapon[ObjectAmmoType]
+        let pack = if ammoType == 0 then NoSlot else slotHolding (u, ammoType)
+        if pack == NoSlot then
+            menuMessage (40)
+            playSound (SoundA66B)
+        else
+            let packSlot = u + UnitSlot1 + (pack << 1)
+            let rounds = objectRecord (packSlot[0])[ObjectAmmo]
+            packSlot[0] = 0
+            var slot : &u8 = u + UnitSlot1
+            repeat 4 do
+                if slot[0] == held then
+                    if slot[1] == u[UnitActiveAmmo] then slot[1] = rounds
+                slot = slot + 2
+            u[UnitActiveAmmo] = rounds
+            takeTime (u)
+            menuMessage (41)
+            playSound (SoundA6DD)
+    showSelectedUnitMenu ()
+
+fun useObjectWhenMoving () : bit =                      // $A310
+    let u = CurrentSelectedUnitStats
+    let there = mapSquare (Data8BDD, SelectedUnitXYPosition)[0]
+    let held = u[UnitActiveObject]
+    if held == MediProbe then return probe (u, there, false)
+    if held == DroidProbe then return probe (u, there, true)
+    if held == DroidKey then return switchDroid (u, there)
+    if held == CoffeeToken then return drinkCoffee (u, there)
+    if held == LawnMower then mow (u)
+    false
+
+fun isDroid (id: u8) : bit = (unitRecord (id)[UnitFlags] & FlagDroid) != 0
+
+fun probe (u: &u8, id: u8, droid: bit) : bit =          // $A31B, $A338: a medi probe heals a human, a droid probe mends a droid
+    if id < FirstUnit then return false
+    if isDroid (id) != droid then return false
+    if trySpendAp (u, u[UnitApMax]) then
+        u[UnitAp] = 0
+        UnitHitByShot = id
+        adjustUnitStat (unitRecord (id), UnitConMax, i8 (random (9)))
+        playSound (SoundA67D)
+    usedUp ()
+
+fun switchDroid (u: &u8, id: u8) : bit =                // $A355: a droid key switches a droid off, or on again
+    if id < FirstUnit then return false
+    if !isDroid (id) then return false
+    if trySpendFraction (u, 5) then
+        takeTime (u)
+        let droid = unitRecord (id)
+        let flags = droid[UnitFlags]
+        droid[UnitFlags] = flags ^ FlagSwitchedOff
+        if (flags & FlagSwitchedOff) != 0 then playSound (SoundA68D)
+    usedUp ()
+
+fun mow (u: &u8) =                                      // $A3A5: a lawn mower cuts the grass the unit is standing on
+    let under = u[UnitCellUnder]
+    if under >= $79 then
+        if under < $7D then
+            u[UnitCellUnder] = 0
+            playSound (SoundA697)
+
+fun drinkCoffee (u: &u8, id: u8) : bit =                // $A3C3: a coffee token in the coffee machine gives a coffee
+    if id != CoffeeMachine then return false
+    if trySpendFraction (u, 3) then
+        takeTime (u)
+        u[UnitActiveObject] = Coffee
+        let k = slotHolding (u, CoffeeToken)
+        if k != NoSlot then
+            let slot = u + UnitSlot1 + (k << 1)
+            slot[0] = Coffee
+        showHeldObject ()
+        playSound (SoundA6AF)
+    usedUp ()
+
+fun usedUp () : bit =                                   // $A3FF
+    waitForNoKey ()
+    true
+
+fun loadSound (sound: &u8) =                            // $A706
+    for i in 0..19 do SoundBuffer[i] = sound[i]
+
+fun playSound (sound: &u8) =                            // $A70F
+    loadSound (sound)
+    playLoadedSound ()
+
+fun playEquipSound () =                                 // $A677 starts two bytes before the sound at $A679
+    SoundBuffer[0] = u8 (EquipObjectSoundEffect)
+    SoundBuffer[1] = u8 (EquipObjectSoundEffect >> 8)
+    for i in 0..3 do SoundBuffer[i + 2] = SoundA679[i]
+    playLoadedSound ()
+
+fun playLoadedSound () =                                // $A712: repeats, inner repeats, delay, tones, then (period, step) per tone
+    var repeats : u8 = SoundBuffer[0]
+    while true do
+        var inner : u8 = SoundBuffer[1]
+        while true do
+            var tone : &u8 = SoundBuffer + 4
+            var t : u8 = SoundBuffer[3]
+            while t != 0 do
+                toneWait (tone[0], SoundBuffer[2])
+                SoundCounterOfSomeKind = SoundCounterOfSomeKind ^ $10
+                beeper (SoundCounterOfSomeKind)
+                tone = tone + 2
+                t = t - 1
+            inner = inner - 1
+            if inner == 0 then break
+        var tone : &u8 = SoundBuffer + 4
+        var t : u8 = SoundBuffer[3]
+        while t != 0 do
+            tone[0] = tone[0] + tone[1]
+            tone = tone + 2
+            t = t - 1
+        repeats = repeats - 1
+        if repeats == 0 then break
+
+fun toneWait (period: u8, delay: u8) =                  // period x delay turns of a DEC loop, 0 counting as 256
+    asm
+        ld b, @period
+        ld e, @delay
+        wait:
+        ld c, e
+        count:
+        dec c
+        jr nz, count
+        djnz wait
+
+fun nopWait (n: u8) =
+    asm
+        ld b, @n
+        wait:
+        nop
+        djnz wait
+
+fun longNopWait () =
+    asm
+        ld b, $FF
+        wait:
+        nop
+        nop
+        nop
+        nop
+        djnz wait
+
+fun playFireLinePixelSound () =                         // $A75B: a click whose pitch falls as the line goes on
+    var total : u16 = 0
+    while true do
+        beeper ($10)
+        nopWait (FireLinePauseCounter)
+        total = total + FireLinePauseCounter
+        if total >= $82 then break
+        beeper (0)
+        nopWait (FireLinePauseCounter)
+        FireLinePauseCounter = FireLinePauseCounter + 1
+        if FireLinePauseCounter == $84 then FireLinePauseCounter = $83
+    if FireLinePauseCounter == $83 then longNopWait ()

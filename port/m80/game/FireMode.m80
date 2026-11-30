@@ -1,0 +1,382 @@
+// Fire mode, shots and melee: aiming with the cursor circle, the fire-mode menu,
+// aimed and snap shots, where a shot lands, and fighting hand to hand.
+// Docs/combat.md explains the rules.
+
+import Math.*
+
+const KeyAimed       = $24             // the codes KEY-SCAN gives for 1, 2, U, I and K
+const KeySnap        = $1C
+const KeyOpportunity = $0A
+const KeyInfo        = $12
+const KeyCancel      = $11
+
+const MessageNotEnoughAp = 1
+const MessageHeadings    = 34
+const MessageKeys        = 35
+const MessageCosts       = 36
+const MessageOnTarget    = 37
+const MessageOffTarget   = 38
+const MessageNoAmmo      = 39
+
+const ExplosionFrames = $9D09 - $9C26  // the frame list's offset in ExecutingShotFlag
+const ExplosionClear  = $9CE7 - $9C26  // its blank tile
+const RubbleTile      = $EC0F - $D8EF  // the first of the four frames of a hit on scenery
+
+type Melee =
+    row     : u8                       // the damage table row of the attack
+    divisor : u8                       // AP cost = APmax * 8 / divisor
+
+fun yx (y: u8, x: u8) : u16 = (u16 (x) << 8) | y
+
+fun waitAWhile () =
+    repeat 255 do
+        pause ()
+        pause ()
+        pause ()
+        pause ()
+
+fun alert (message: u8) =
+    clearMenuArea ()
+    say ($47, $1800, message)
+    waitAWhile ()
+
+fun showNumberAt (n: u8, at: u16) =
+    ScreenCharacterPositionToWriteToXY = at
+    drawNumber (n)
+
+fun updateFireModeCursor () =                   // $808A
+    if ViewHasScrolled != 0 then
+        drawView ()
+        FlashFireModeCursor = 1
+        ViewHasScrolled = 0
+    else
+        FlashFireModeCursor = 1 - FlashFireModeCursor
+        if WasMoveKeyPressed != 0 then
+            if FlashFireModeCursor == 0 then
+                FireModeCursorViewPixelPositionXY_2 = u8 (FireModeCursorViewPixelPositionXY)
+                Data8086 = u8 (FireModeCursorViewPixelPositionXY >> 8)
+                invertCursorCircle ()
+                FlashFireModeCursor = 1
+    FireModeCursorViewPixelPositionXY_2 = ViewCursorPositionXY
+    Data8086 = Data84DF
+    invertCursorCircle ()
+    FireModeCursorViewPixelPositionXY = yx (ViewCursorPositionXY, Data84DF)
+
+fun invertCursorCircle () =                     // $80D2: the 41 pixels of the circle round (Data8086, ...XY_2)
+    for k in 0..40 do
+        let i = k + k
+        let wasSet = plotFireLinePixel (Data8086 + Data8031[i + 1], FireModeCursorViewPixelPositionXY_2 + Data8031[i], 2)
+
+fun cursorGlobalPixels () =                     // $810F
+    FireCursorPixelPositionX = (u16 (Data82B9) << 4) + Data84DF
+    FireCursorPixelPositionY = (u16 (ViewStartCharacterPositionXY) << 4) + ViewCursorPositionXY
+
+fun drawFireModeMenu () =                       // $813F
+    say ($44, $1800, MessageHeadings)
+    DrawColorAttribute = $05
+    showMessage (MessageKeys)
+    say ($07, $180F, MessageCosts)
+    DrawColorAttribute = $46
+    let u = CurrentSelectedUnitStats
+    let w = SelectedWeaponStatsForFireMode
+    showElementName (u[UnitActiveObject], $1800)
+    PercentageChanceToHit = w[ObjectToHit] + u[UnitSkill] * w[ObjectToHitPerSkill]
+    showNumberAt (PercentageChanceToHit, $1804)
+    ActionPointsForAimedShot = div8 (u[UnitApMax], w[ObjectAimedFactor])
+    showNumberAt (ActionPointsForAimedShot, $1D0F)
+    ActionPointsForSnapShot = div8 (u[UnitApMax], w[ObjectSnapFactor])
+    showNumberAt (ActionPointsForSnapShot, $1D12)
+    showNumberAt (u[UnitActiveAmmo], $1806)
+    showNumberAt (u[UnitAp], $1809)
+
+fun scatter (axis: u16) : u16 =                 // $81E9: the divisor is 16-bit; the original's 8-bit sum can be 0 and hang
+    let p = PercentageChanceToHit
+    var d : u16 = random ($55 + p + (p >> 1))
+    d = d + 65
+    var h : u16 = MultipleOfLengthOfFireLine >> 3
+    var q : u16 = 0
+    while h >= d do
+        h -= d
+        q += 1
+    if h < (d >> 1) then q += 1               // sic: rounds up when the remainder is small
+    let offset : u16 = q & $FF
+    if random (100) < 50 then axis - offset else axis + offset
+
+fun squareHitByShot () : &u8 =                  // $8241
+    ViewCursorPositionXY = FireSourceViewPixelPositionY >> 4
+    Data84DF = FireSourceViewPixelPositionX >> 4
+    updateSelectedPosition ()
+    mapSquare (Data8BDD, SelectedUnitXYPosition)
+
+fun showSceneryHit () =                         // $8268
+    DrawColorAttribute = $47
+    loadSound (SoundA629)
+    DrawGridViewCursorPositionXY = ViewCursorPositionXY
+    Data82BB = Data84DF
+    for k in 0..3 do
+        DrawBitmapPointer = Tiles + RubbleTile + (u16 (k) << 5)
+        drawTile ()
+        playLoadedSound ()
+
+fun firingAtSelf () : bit =                     // $8292
+    let square = mapSquare (Data82B9 + (Data84DF >> 4), ViewStartCharacterPositionXY + (ViewCursorPositionXY >> 4))
+    square[0] == CurrentSelectedUnit
+
+fun unarmed () : Melee =
+    let u = CurrentSelectedUnitStats
+    let skill = u[UnitSkill]
+    ChanceToHitPlusWeaponSkill = 20 + skill + skill
+    Melee (row = u[UnitUnarmedRow], divisor = 40)
+
+fun meleeSetup () : Melee =                     // $975A
+    let held = CurrentSelectedUnitStats[UnitActiveObject]
+    if held == 0 then unarmed ()
+    else
+        let o = objectRecord (held)
+        if (o[ObjectFlags] & 1) == 0 then unarmed ()
+        else
+            ChanceToHitPlusWeaponSkill = o[ObjectToHit] + CurrentSelectedUnitStats[UnitSkill]
+            Melee (row = o[ObjectMeleeRow], divisor = o[ObjectMeleePower])
+
+fun payMeleeCost (u: &u8, divisor: u8) : bit =
+    let cost = div8 (u[UnitApMax], divisor)
+    if u[UnitAp] < cost then false
+    else
+        u[UnitAp] = u[UnitAp] - cost
+        u[UnitApSpent] = u[UnitApSpent] + cost
+        true
+
+fun meleeAttackUnit () : bit =                  // $9797
+    drawView ()
+    let m = meleeSetup ()
+    let u = CurrentSelectedUnitStats
+    var hit : bit = false
+    if !payMeleeCost (u, m.divisor) then
+        alert (MessageNotEnoughAp)
+    else
+        let victim = mapSquare (Data8BDD, SelectedUnitXYPosition)[0]
+        UnitHitByShot = victim
+        UnitHitByShotStatsAddress = unitRecord (victim)
+        if random (100) < ChanceToHitPlusWeaponSkill then
+            applyHit (victim, maxDamage (m.row, UnitHitByShotStatsAddress[UnitBody]))
+            hit = true
+    restoreView ()
+    showSelectedUnitMenu ()
+    waitForNoKey ()
+    hit && (u[UnitAp] == 0)
+
+fun meleeAttackScenery () : u8 =                // $9832
+    let u = CurrentSelectedUnitStats
+    let square = mapSquare (Data8BDD, SelectedUnitXYPosition)
+    let element = square[0]
+    if u[UnitCellUnder] >= FirstUnit then 1
+    else if element >= FirstObject then 1
+    else
+        let c = cellRecord (element)
+        let toughness = c[CellToughness]
+        if toughness == $FF then 1
+        else
+            UnitHitByShotMapAddress = square
+            let m = meleeSetup ()
+            if !payMeleeCost (u, m.divisor) then 2
+            else
+                let most = maxDamage (m.row, c[CellBody]) + 1
+                let roll = random (most) + random (most)
+                if roll >= toughness then
+                    addToTeamScore (CurrentTeam, CurrentTeam)   // sic: the original meant the cell's value
+                    let morale = u[UnitMorale] + c[CellValue]
+                    let highest = u[UnitMoraleMax]
+                    u[UnitMorale] = if morale < highest then morale else highest
+                    square[0] = 0
+                showSceneryHit ()
+                drawView ()
+                0
+
+fun startFireModeView () =                      // $98BC
+    IsFireModeEnabled[0] = 1
+    FireCachedViewStartCharacterPositionXY = yx (ViewStartCharacterPositionXY, Data82B9)
+    FireCachedCursorCharacterPositionXY = yx (ViewCursorPositionXY, Data84DF)
+    FireOriginPixelPositionXY = (Data84DF << 4) + 8
+    Data84DF = FireOriginPixelPositionXY
+    Data8105 = (ViewCursorPositionXY << 4) + 8
+    ViewCursorPositionXY = Data8105
+    cursorGlobalPixels ()
+    FireSourcePixelPositionX = FireCursorPixelPositionX
+    FireSourcePixelPositionY = FireCursorPixelPositionY
+    ScreenMaxCoord = $A7
+    ScreenMinCoord = 8
+    FlashFireModeCursor = 0
+    MapElementGraphicsTablePointer = FireModeElementGraphics
+
+fun fireMode () =                               // $991C
+    let u = CurrentSelectedUnitStats
+    let held = u[UnitActiveObject]
+    if u[UnitSkill] == $FF then ()
+    else if held == 0 then ()
+    else
+        let w = objectRecord (held)
+        SelectedWeaponStatsForFireMode = w
+        if (w[ObjectFlags] & 3) == 3 then
+            startFireModeView ()
+            drawView ()
+            drawFireModeMenu ()
+            while true do
+                let key = scanKeyboard ()
+                if key == KeySnap then
+                    snapShot ()
+                    drawFireModeMenu ()
+                else if key == KeyAimed then
+                    aimedShot ()
+                    drawFireModeMenu ()
+                else if key == KeyOpportunity then
+                    if !firingAtSelf () then
+                        declareOpportunityFire (CurrentSelectedUnitStats)
+                        break
+                else if key == KeyInfo then
+                    fireModeUnitInfo ()
+                else if key == KeyCancel then
+                    break
+            leaveFireMode ()
+
+fun leaveFireMode () =                          // $996D
+    IsFireModeEnabled[0] = 0
+    ScreenMaxCoord = 10
+    ScreenMinCoord = 0
+    ViewStartCharacterPositionXY = u8 (FireCachedViewStartCharacterPositionXY)
+    Data82B9 = u8 (FireCachedViewStartCharacterPositionXY >> 8)
+    ViewCursorPositionXY = u8 (FireCachedCursorCharacterPositionXY)
+    Data84DF = u8 (FireCachedCursorCharacterPositionXY >> 8)
+    MapElementGraphicsTablePointer = ElementGraphics
+    drawView ()
+    showSelectedUnitMenu ()
+    waitForNoKey ()
+
+fun aimedShot () =                              // $99A2
+    if !firingAtSelf () then
+        if trySpendAp (CurrentSelectedUnitStats, ActionPointsForAimedShot) then shoot ()
+
+fun snapShot () =                               // $99B4
+    if !firingAtSelf () then
+        if trySpendAp (CurrentSelectedUnitStats, ActionPointsForSnapShot) then
+            PercentageChanceToHit = PercentageChanceToHit >> 1
+            shoot ()
+
+fun shoot () =                                  // $99CC
+    if CurrentSelectedUnitStats[UnitActiveAmmo] == 0 then alert (MessageNoAmmo)
+    else fire ()
+
+fun useRound (u: &u8) =                         // $9A08: a round from the slot holding the object in use
+    var k : u8 = UnitSlot1
+    let object = u[UnitActiveObject]
+    let ammo = u[UnitActiveAmmo]
+    while true do
+        if u[k] == object then
+            if u[k + 1] == ammo then break
+        k += 2
+    u[k + 1] = ammo - 1
+    u[UnitActiveAmmo] = ammo - 1
+
+fun fire () =                                   // $99FC
+    FireModeTargetCursorPixelPositionXY = yx (ViewCursorPositionXY, Data84DF)
+    FireModeViewStartCharacterPositionXY = yx (ViewStartCharacterPositionXY, Data82B9)
+    useRound (CurrentSelectedUnitStats)
+    WeaponBulletPixelActionPoints = u16 (SelectedWeaponStatsForFireMode[ObjectRange]) << 4
+    cursorGlobalPixels ()
+    FireTargetPixelPositionX = FireCursorPixelPositionX
+    FireTargetPixelPositionY = FireCursorPixelPositionY
+    ViewStartCharacterPositionXY = u8 (FireCachedViewStartCharacterPositionXY)
+    Data82B9 = u8 (FireCachedViewStartCharacterPositionXY >> 8)
+    FireSourceViewPixelPositionX = FireOriginPixelPositionXY
+    FireSourceViewPixelPositionY = Data8105
+    drawView ()
+    DrawColorAttribute = $47
+    DrawGridViewCursorPositionXY = u8 (FireCachedCursorCharacterPositionXY)
+    Data82BB = u8 (FireCachedCursorCharacterPositionXY >> 8)
+    DrawBitmapPointer = Tiles
+    drawTile ()
+    let roll = random (100)
+    if roll < PercentageChanceToHit then
+        say ($CD, $180A, MessageOnTarget)
+    else
+        OffTargetByPercentageAmount = roll - PercentageChanceToHit + 1
+        scatterTarget ()
+        say ($D6, $180A, MessageOffTarget)
+    resolveShot ()
+
+fun scatterTarget () =                          // $9A7F
+    FireLineLengthX = distance (FireSourcePixelPositionX, FireTargetPixelPositionX)
+    FireLineLengthY = distance (FireSourcePixelPositionY, FireTargetPixelPositionY)
+    let longer = if FireLineLengthY >= FireLineLengthX then FireLineLengthY else FireLineLengthX
+    LengthOfFireLine = longer + FireLineLengthX + FireLineLengthY
+    MultipleOfLengthOfFireLine = LengthOfFireLine * u16 ((OffTargetByPercentageAmount >> 1) + 1)
+    FireTargetPixelPositionX = scatter (FireTargetPixelPositionX)
+    FireTargetPixelPositionY = scatter (FireTargetPixelPositionY)
+
+fun falloff (spent: u16, perEight: u8) : u8 =   // $9B3F: max damage lost to range
+    let d : u16 = u16 (perEight) << 3
+    var h : u16 = spent
+    var c : u8 = 0
+    if d != 0 then
+        while h >= d do
+            h -= d
+            c += 1
+    c
+
+fun resolveShot () =                            // $9B2F
+    startFireLine (FireSourcePixelPositionX, FireSourcePixelPositionY, FireTargetPixelPositionX, FireTargetPixelPositionY)
+    if traceFireLine () then
+        MapElementGraphicsTablePointer = ElementGraphics
+        SelectedWeaponDamageReduction = falloff (FireLineBulletPixelActionPointsSpent, SelectedWeaponStatsForFireMode[ObjectAmmo])
+        let square = squareHitByShot ()
+        showExplosion ()
+        let hit = square[0]
+        if hit >= FirstUnit then shotHitsUnit (hit)
+        else if hit < FirstObject then shotHitsScenery (hit)
+    drawView ()
+    waitAWhile ()
+    CurrentSelectedUnitStats[UnitAp] = ActionPointsRemainingAfterActionDone
+    FlashFireModeCursor = 0
+    MapElementGraphicsTablePointer = FireModeElementGraphics
+    if ExecutingShotFlag[0] == 0 then
+        ViewCursorPositionXY = u8 (FireModeTargetCursorPixelPositionXY)
+        Data84DF = u8 (FireModeTargetCursorPixelPositionXY >> 8)
+        ViewStartCharacterPositionXY = u8 (FireModeViewStartCharacterPositionXY)
+        Data82B9 = u8 (FireModeViewStartCharacterPositionXY >> 8)
+        drawView ()
+    drawFireModeMenu ()
+
+fun shotHitsScenery (hit: u8) =                 // $9B6C
+    let c = cellRecord (hit)
+    let most = maxDamage (SelectedWeaponStatsForFireMode[ObjectShotRow], c[CellBody])
+    if most >= SelectedWeaponDamageReduction then
+        let m = most - SelectedWeaponDamageReduction
+        let roll = random (m) + random (m)
+        if roll >= c[CellToughness] then
+            mapSquare (Data8BDD, SelectedUnitXYPosition)[0] = 0
+            let u = CurrentSelectedUnitStats
+            adjustUnitStat (u, UnitMoraleMax, i8 (c[CellValue]))
+            addToTeamScore (u[UnitTeam], u[UnitTeam])   // sic: the original meant the cell's value
+
+fun shotHitsUnit (hit: u8) =                    // $9BBF
+    UnitHitByShot = hit
+    let most = maxDamage (SelectedWeaponStatsForFireMode[ObjectShotRow], unitRecord (hit)[UnitBody])
+    if most >= SelectedWeaponDamageReduction then
+        applyHit (hit, most - SelectedWeaponDamageReduction)
+
+fun showExplosion () =                          // $9D25
+    drawView ()
+    DrawGridViewCursorPositionXY = ViewCursorPositionXY
+    Data82BB = Data84DF
+    DrawColorAttribute = $47
+    loadSound (SoundA5FB)
+    for k in 0..12 do
+        let i = ExplosionFrames + k + k
+        DrawBitmapPointer = pointerTo (u16 (ExecutingShotFlag[i]) | (u16 (ExecutingShotFlag[i + 1]) << 8))
+        drawTile ()
+        playLoadedSound ()
+    DrawBitmapPointer = ExecutingShotFlag + ExplosionClear
+    drawTile ()
+
+fun fireCursorCell () =                         // $A087
+    OpportunityFireTargetRow = (ViewCursorPositionXY >> 4) + ViewStartCharacterPositionXY
+    OpportunityFireTargetColumn = (Data84DF >> 4) + Data82B9
