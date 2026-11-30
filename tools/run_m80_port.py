@@ -7,6 +7,7 @@ off, as the port does, presses keys and saves screenshots:
 
     python tools/run_m80_port.py run:3000000 shot:prompt key:8:300000 run:30000000 shot:round
     python tools/run_m80_port.py --original ...   the same script on the original game (ROM, interrupts)
+    python tools/run_m80_port.py --image DIR ...  the image tools/build_m80_port.cs --out DIR wrote; shots go there too
 
 Steps: run:N (N instructions), key:K:N (hold key K for N instructions;
 K is a letter, digit, ENTER, SPACE, SHIFT or SYM), shot:NAME (write
@@ -19,7 +20,8 @@ from PIL import Image
 from skoolkit.csimulator import CSimulator
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMAGE = os.path.join(ROOT, 'build', 'port', 'RebelstarAllRam.bin')
+SHOTS = os.path.join(ROOT, 'build', 'port')
+IMAGE = os.path.join(SHOTS, 'RebelstarAllRam.bin')
 ORG = 0x8600
 
 ROWS = ['SHIFT Z X C V', 'A S D F G', 'Q W E R T', '1 2 3 4 5',
@@ -85,6 +87,11 @@ def original():
 
 
 def main(steps):
+    global IMAGE, SHOTS
+    if steps and steps[0] == '--image':
+        SHOTS = steps[1]
+        IMAGE = os.path.join(steps[1], 'RebelstarAllRam.bin')
+        steps = steps[2:]
     if steps and steps[0] == '--original':
         sim, interrupts = original()
         steps = steps[1:]
@@ -106,7 +113,7 @@ def main(steps):
             keyboard.held = set()
             total += int(n)
         elif kind == 'shot':
-            path = os.path.join(ROOT, 'build', 'port', ('original-' if interrupts else '') + rest + '.png')
+            path = os.path.join(SHOTS, ('original-' if interrupts else '') + rest + '.png')
             screenshot(sim.memory, path)
             print('wrote', path)
         else:

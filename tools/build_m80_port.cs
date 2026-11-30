@@ -2,7 +2,7 @@
 // with the `all-ram` layout (gen_m80_data.cs --all-ram), a 64K memory image
 // instead, for tools/run_m80_port.py, because the port does not fit 48K.
 //
-//   dotnet run tools/build_m80_port.cs [--m80 <m80>] [--lib <M80's lib directory>] [-- <more m80 options>]
+//   dotnet run tools/build_m80_port.cs [--m80 <m80>] [--lib <M80's lib directory>] [--out <directory>] [-- <more m80 options>]
 //
 // Needs port/m80/game/generated/ from tools/gen_m80_data.cs. Writes
 // build/port/Rebelstar.tap and .lst (m80's) and build/port/Rebelstar.sna:
@@ -15,11 +15,13 @@ using System.Diagnostics;
 
 var m80 = "m80";
 var lib = Path.Combine("..", "M80_assembler", "M80", "lib");
+var output = Path.Combine("build", "port");
 var extra = new List<string>();
 for (var i = 0; i < args.Length; i++)
 {
     if (args[i] == "--m80" && i + 1 < args.Length) m80 = args[++i];
     else if (args[i] == "--lib" && i + 1 < args.Length) lib = args[++i];
+    else if (args[i] == "--out" && i + 1 < args.Length) output = args[++i];
     else extra.Add(args[i]);
 }
 
@@ -34,9 +36,8 @@ var allRam = layout[0].Trim() == "all-ram";
 var Org = allRam ? 0x8600 : 0x6000;
 var limit = allRam ? 0x10000 : PinnedFrom;
 
-var output = Path.Combine("build", "port");
 Directory.CreateDirectory(output);
-var up = Path.Combine("..", "..");
+var up = Path.GetRelativePath(output, ".");
 var compile = new List<string> { Path.Combine(up, game), Path.Combine(up, lib, "math", "Math.m80"), "--org", $"${Org:X4}", "-o", "Rebelstar" };
 compile.AddRange(extra);
 var exit = Run(m80, output, compile);
