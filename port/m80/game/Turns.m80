@@ -72,8 +72,8 @@ fun playRound () =                              // $617C
         CurrentTeam += 1
         teams -= 1
 
-fun clearOpportunityFire () =                   // $618A: the Raiders' buffer, $B220 + 500*(team+1)
-    let buffer = OpportunityFireBuffers + BufferSize
+fun clearOpportunityFire () =                   // $618A: the Raiders' buffer, $B220 + 500*(team+1); the generator keeps only that half
+    let buffer = OpportunityFireBuffers
     for i in 0..BufferSize - 1 do buffer[i] = $FF
     OpportunityFireBufferPointer = buffer
     OpportunityFireCellsLeft = OpportunityCells
@@ -265,7 +265,7 @@ fun checkOpportunityFire () =                   // $A19E
     var team : u8 = 0
     while team != NumberOfTeams do
         if team != CurrentTeam then
-            var watch : &u8 = OpportunityFireBuffers + BufferSize + (u16 (team) * BufferSize)
+            var watch : &u8 = if team == Raiders then OpportunityFireBuffers else Units   // $B220 + 500*(team+1): for the Operatives, the original reads Units
             var left : u8 = OpportunityCells
             while left != 0 do
                 let row = watch[0]

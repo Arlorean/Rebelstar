@@ -5,14 +5,16 @@
 //
 // Reads Games/Rebelstar1P.Z80 and skool/Rebelstar1P.ctl (made by `m80 skool`),
 // and writes port/m80/game/generated/ (gitignored):
-//   - Data.m80: every table from $A7AB up as an array pinned at its own
-//     address, with no initializer (M80 drops a pinned array's initializer;
-//     tools/build_m80_port.cs puts the bytes, high.bin, into the snapshot);
-//   - every data block below $A7AB longer than two bytes as an array the
-//     compiler places;
-//   - low.bin, $4000-$5FFF (screen and system variables) for the snapshot;
+//   - Data.m80: every table the port names, as an array the compiler places,
+//     with the original's bytes: the tables from $A7AB up and every data block
+//     below it longer than two bytes. Tables the port never names (and the two
+//     the original leaves unused) are left out;
 //   - pointerTo (address), which turns an address the original stored in a
-//     table into a pointer into whichever array now holds that byte.
+//     table into a pointer into whichever array now holds that byte: only the
+//     arrays those stored addresses point into have an arm.
+// With --all-ram, a 64K machine instead: the tables from $A7AB are pinned
+// where the ROM was and after the screen, with no initializer, and
+// tools/build_m80_port.cs puts their bytes (high.bin) into the image.
 // One- and two-byte variables below $A7AB go to port/m80/game/core/Variables.m80,
 // written only if it is not there: the port owns it.
 
@@ -75,7 +77,69 @@ for (var i = 0; i + 1 < low.Count; i++)
 }
 var pins = tables.Keys.ToList();
 for (var i = 0; i < pins.Count; i++)
-    arrays.Add((tables[pins[i]], pins[i], (i + 1 < pins.Count ? pins[i + 1] : 0x10000) - pins[i], true));
+    arrays.Add((tables[pins[i]], pins[i], (i + 1 < pins.Count ? pins[i + 1] : 0x10000) - pins[i], allRam));
+
+// FireModeElementGraphics' last entry (element 255) runs on through
+// FireCursorBitmap into the first byte of Tiles, so where the tables are not
+// kept together it carries those three bytes itself.
+if (!allRam)
+{
+    var fire = arrays.FindIndex(a => a.Name == "FireModeElementGraphics");
+    arrays[fire] = arrays[fire] with { Length = 768 };
+    arrays.RemoveAll(a => a.Name == "FireCursorBitmap");
+
+    // What the port can read of each table, where that is not all of it:
+    // the entries after these are never indexed (ids that never occur, rows
+    // nothing selects, bytes the ctl marks unused). SoundA66B is the other way
+    // round: its five tones run two bytes past the block the ctl gives it.
+    var reads = new Dictionary<string, int>
+    {
+        ["Units"] = 55 * 40,                  // ids 200..254; 255 is never a unit
+        ["Objects"] = 28 * 16,                // ids 146..173
+        ["Font"] = (122 - 31) * 8,            // characters 31..121; no text uses a later one
+        ["UnitHeldObjectSprites"] = 29 * 2,   // row 0 only: showHeldObject runs for Raider humans
+        ["AIGroupWeights"] = 5 * 40,          // groups 0..4
+        ["DamageTable"] = 11 * 8 + 3,         // nothing indexes past row 11, column 2
+        ["DifficultyRemovalTable"] = 28 * 2,  // seven levels of four; the ctl marks the rest unused
+        ["TeamScores"] = 4,
+        ["AICandidates"] = 27,
+        ["RandomNumberTable"] = 32,
+        ["IsFireModeEnabled"] = 1,
+        ["Data8BAD"] = 41,
+        ["SoundA66B"] = 14,
+    };
+    for (var i = 0; i < arrays.Count; i++)
+        if (reads.TryGetValue(arrays[i].Name, out var length)) arrays[i] = arrays[i] with { Length = length };
+
+    // Of the two opportunity-fire buffers only the Raiders' second one is ever
+    // written or read (the Operatives' lookup lands on Units, as the original's does).
+    var buffers = arrays.FindIndex(a => a.Name == "OpportunityFireBuffers");
+    arrays[buffers] = arrays[buffers] with { At = arrays[buffers].At + 500, Length = 500 };
+}
+
+// The addresses the original stored in its tables, which pointerTo turns into
+// pointers: (table, offset of the first, bytes from one to the next, how many).
+(string Table, int Offset, int Stride, int Count)[] stored =
+[
+    ("MapItemNamePointers", 0, 4, 112), ("MessagePointerTable", 0, 4, 47),
+    ("DifficultyRemovalTable", 0, 2, 28), ("ExecutingShotFlag", 0x9D09 - 0x9C26, 2, 13),
+];
+var targets = new HashSet<string>();
+foreach (var (table, offset, stride, count) in stored)
+{
+    var from = arrays.First(a => a.Name == table).At + offset;
+    for (var k = 0; k < count; k++)
+    {
+        var address = memory[from + k * stride] | memory[from + k * stride + 1] << 8;
+        var into = arrays.FirstOrDefault(a => address >= a.At && address < a.At + a.Length);
+        if (into.Name != null) targets.Add(into.Name);
+    }
+}
+
+// The 48K layout leaves out what the port never names.
+var source = string.Join("\n", Directory.GetFiles(Path.Combine("port", "m80", "game"), "*.m80", SearchOption.AllDirectories)
+    .Where(f => !f.Contains(Path.Combine("game", "generated"))).Select(File.ReadAllText));
+if (!allRam) arrays.RemoveAll(a => !targets.Contains(a.Name) && !Regex.IsMatch(source, $@"\b{a.Name}\b"));
 
 // --all-ram: a 64K machine with RAM where the ROM was, for running a port that
 // does not fit a 48K Spectrum. SkoolKit's simulator, which runs it, ignores
@@ -94,7 +158,6 @@ if (allRam)
         else { placedAt[a] = readOnlyAt; readOnlyAt += length; }
     }
 }
-int Placed(int original) => allRam ? placedAt[original] : original;
 
 var o = new StringBuilder();
 o.AppendLine("// Generated by tools/gen_m80_data.cs from the local snapshot. Do not edit or commit.");
@@ -103,31 +166,22 @@ foreach (var (name, at, length, pinned) in arrays)
 {
     if (pinned)
     {
-        o.AppendLine($"var {name} : u8[{length}] @ ${Placed(at):X4}    // ${at:X4}, loaded from high.bin");
+        o.AppendLine($"var {name} : u8[{length}] @ ${placedAt[at]:X4}    // ${at:X4}, loaded from high.bin");
         continue;
     }
     var bytes = string.Join("; ", Enumerable.Range(at, length).Select(a => memory[a].ToString()));
     o.AppendLine($"var {name} : u8[{length}] = [ {bytes} ]    // ${at:X4}");
 }
 o.AppendLine();
-// Stored addresses point into the pinned tables (graphics -> tiles, names ->
-// text, the difficulty table -> units) or into the three message texts and
-// the explosion frames; nothing else is the target of an address in a table.
-string[] targets = ["TextMessages", "TextMessageFrom34", "TextMessagesFrom42", "ExecutingShotFlag"];
+// An arm for each array a stored address points into, highest first, so each
+// arm needs only its lower bound.
 o.AppendLine("fun pointerTo (address: u16) : &u8 =");
-if (allRam)
+var first = true;
+foreach (var (name, at, length, _) in arrays.Where(a => targets.Contains(a.Name)).OrderByDescending(x => x.At))
 {
-    var first = true;
-    foreach (var (name, at, length, _) in arrays.Where(a => a.Pinned).OrderByDescending(x => x.At))
-    {
-        o.AppendLine($"    {(first ? "if" : "else if")} address >= ${at:X4} then {name} + (address - ${at:X4})");
-        first = false;
-    }
+    o.AppendLine($"    {(first ? "if" : "else if")} address >= ${at:X4} then {name} + (address - ${at:X4})");
+    first = false;
 }
-else
-    o.AppendLine($"    if address >= ${PinnedFrom:X4} then {tables[PinnedFrom]} + (address - ${PinnedFrom:X4})    // the pinned tables are contiguous");
-foreach (var (name, at, length, _) in arrays.Where(a => !a.Pinned && targets.Contains(a.Name)).OrderBy(x => x.At))
-    o.AppendLine($"    else if (address >= ${at:X4}) && (address < ${at + length:X4}) then {name} + (address - ${at:X4})");
 o.AppendLine("    else DataNowhere");
 o.AppendLine();
 o.AppendLine("var DataNowhere : u8[1] = [ 0 ]");
@@ -135,11 +189,10 @@ o.AppendLine("var DataNowhere : u8[1] = [ 0 ]");
 var outDir = Path.Combine("port", "m80", "game", "generated");
 Directory.CreateDirectory(outDir);
 File.WriteAllText(Path.Combine(outDir, "Data.m80"), o.ToString());
-File.WriteAllBytes(Path.Combine(outDir, "high.bin"), memory[PinnedFrom..]);
+if (allRam) File.WriteAllBytes(Path.Combine(outDir, "high.bin"), memory[PinnedFrom..]);
 File.WriteAllText(Path.Combine(outDir, "layout.txt"), allRam
     ? "all-ram\n" + string.Join("\n", placedAt.Select(p => $"{p.Key:X4} {p.Value:X4} {arrays.First(x => x.Pinned && x.At == p.Key).Length}"))
     : "48k");
-File.WriteAllBytes(Path.Combine(outDir, "low.bin"), memory[0x4000..0x6000]);
 
 var v = new StringBuilder();
 v.AppendLine("// The original's one- and two-byte variables below $A7AB, with their values at the difficulty prompt.");

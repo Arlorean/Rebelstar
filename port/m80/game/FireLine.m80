@@ -2,7 +2,7 @@
 // pixel across the fire-mode view until it touches something. Docs/combat.md.
 
 const Rom       : u8[$4000] @ $0000
-var   RomFrames : u8 @ $5C78                     // FRAMES' low byte; still while interrupts are off
+const RomFrames = 58                            // FRAMES' low byte in the snapshot; it does not count while interrupts are off
 
 const RandomTableLength = 32
 const ViewPixels        = $B0                    // 176: the view is 11 cells of 16 pixels

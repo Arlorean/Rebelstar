@@ -321,7 +321,7 @@ fun showSelectedUnitMenu () =                   // $8E26
         showMessage (28)
 
 fun displayActionPoints () =                    // $8EC8
-    DrawBitmapPointer = CharacterBase
+    DrawBitmapPointer = characterBase ()
     let u = CurrentSelectedUnitStats
     DrawColorAttribute = $47
     numberAt ($1808, u[UnitAp])

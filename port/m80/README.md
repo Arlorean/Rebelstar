@@ -8,12 +8,14 @@ computer's turn.
 
 ![The M80 port running: the prompt, a selected unit, fire mode before and after an aimed shot, the computer's turn, back to the cursor](running.png)
 
-**It does not fit a 48K Spectrum yet.** It was 7,323 bytes over with M80
-0.3.0 and is 2,655 over now ([findings/README.md](findings/README.md),
-*Since then*): with the original's tables there is still no room. So it is built for a 64K machine with RAM where the ROM was, and
-run in SkoolKit's Z80 simulator, which the harness drives with key presses
-and screenshots. [findings/README.md](findings/README.md) says why it is
-bigger and what in the compiler would fix it.
+**It fits a 48K Spectrum**: code and data run from `$5B00` to `$FFB5`;
+the 54-byte stack the compiler computes is reserved at `$FFCA`, where
+`main` sets SP, and 20 bytes are left between them. Only the screen and the
+ROM stay where they were; the compiler places every table, and the generator leaves out what the port
+never reads ([findings/README.md](findings/README.md), *Since then*). The
+build makes a tape, `RebelstarM80.tap`, and a snapshot, `Rebelstar.sna`;
+the harness runs the snapshot in SkoolKit's Z80 simulator with key
+presses and screenshots.
 
 ## Layout
 
@@ -34,16 +36,18 @@ this repository (for `lib/math`), .NET 10 and `pip install skoolkit`.
 
 ```
 m80 skool Games/Rebelstar1P.Z80 -o skool --ctl skool/annotations --analysis AnalysisJson/Rebelstar1P.json
-dotnet run tools/gen_m80_data.cs -- --all-ram
+dotnet run tools/gen_m80_data.cs
 dotnet run tools/build_m80_port.cs
 python tools/run_m80_port.py run:2000000 shot:prompt key:8:200000 run:30000000 shot:round
 ```
 
 Screenshots go to `build/port/`. `python tools/run_m80_port.py --original ...`
 runs the same script on the original game (with its ROM and interrupts),
-for comparison. Without `--all-ram`, the generator lays the tables out as
-the original does and the build tool makes a 48K tape and snapshot, and
-stops with the number of bytes the code is over.
+for comparison. The tape's BASIC loader holds a short machine-code stub in
+a REM line: it copies itself to `$5B00` and loads the program over BASIC
+with the ROM's LD-BYTES, returning with interrupts still off.
+`gen_m80_data.cs --all-ram` builds for a 64K all-RAM machine instead, as
+the port was run before it fitted.
 
 ## Differences from the original
 

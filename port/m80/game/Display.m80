@@ -13,8 +13,8 @@ const ViewMaxY     = MapHeight - ViewSize
 const MenuTop      = $1800                 // column 24, row 0
 const BorderLast   = 23
 
-const CharacterBase = ScreenRowAddresses + $68  // $BF30: CHARS, so that character c is at +8c; the font proper starts at $C030
-var DrawBitmapPointer : &u8 = CharacterBase   // the original kept it in CHARS, $5C36
+fun characterBase () : &u8 = Font - $F8     // the original's CHARS, $BF30, so that character c is at +8c: Font holds characters 31 to 131
+var DrawBitmapPointer : &u8 = Font   // the original kept it in CHARS, $5C36; every drawing sets it first
 
 fun drawCharacter (c: u8) =                                // $82F2
     let x = u8 (ScreenCharacterPositionToWriteToXY >> 8)
@@ -252,7 +252,7 @@ fun showMapItemName (n: u8) = displayText (MapItemNamePointers, n)     // $8824
 fun showMessage (n: u8) = displayText (MessagePointerTable, n)         // $8829
 
 fun displayText (table: &u8, n: u8) =                      // $882C: entries are (address, length), 4 bytes
-    DrawBitmapPointer = CharacterBase
+    DrawBitmapPointer = characterBase ()
     let entry : &u8 = table + (u16 (n) << 2)
     let address : u16 = (u16 (entry[1]) << 8) | entry[0]
     MessageTextToDisplayPointer = pointerTo (address)

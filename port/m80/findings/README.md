@@ -42,6 +42,24 @@ with the installed `m80`:
   type-checking uncalled functions and path handling are fixed
   (0201–0204). The absolute-path exit printed its message on standard
   error; it was never silent.
+- **It now fits a 48K Spectrum**, 42,166 bytes from `$5B00` to `$FFB5`,
+  and the 54-byte stack M80 computes (its ADR 0219) at `$FFCA`, 20 bytes
+  to spare. The compiler was not the last step: the build stopped
+  keeping the original's memory map. The tables are no longer pinned at
+  their own addresses, so the compiler places them; the program starts
+  at `$5B00`, since it never returns to BASIC and needs nothing of the
+  system variables; the generator leaves out the tables the port never
+  names (the two the original leaves unused among them) and the entries
+  it can never index (unit 255, objects 174-175, characters past `y`,
+  the held-object sprites of every row but the Raiders', AI group 5, the
+  first opportunity-fire buffer, which only the original's addressing
+  skipped). Two places in the port relied on tables being adjacent
+  (`CharacterBase`, from the end of `ScreenRowAddresses`; the
+  Operatives' opportunity-fire buffer, which was `Units`) and now say so.
+  About 1 KB more is removable by the generator alone (unused tiles and
+  names, packed text) and about 6 KB more with code changes (map cells
+  by type, tiles as shared 8x8 cells, constant unit fields); see the
+  data review below.
 - Still open: constant folding through calls (item 6), and the
   random-number seed, which reads `R`, so unit positions move whenever the
   code changes.
@@ -129,3 +147,26 @@ all-RAM machine and run in SkoolKit's simulator (see ../README.md).
 - An assignment cannot take a multi-line `if` expression, an unwanted
   result must be bound with `let`, and `+` beside a comparison needs
   brackets.
+
+## Data review
+
+What else in the game's data could go, measured from the snapshot against
+what the port reads. Not done yet; the build fits without it.
+
+| Change | Bytes | Needs |
+| --- | ---: | --- |
+| Tiles: 17 never referenced, 2 duplicates, a 15-byte tail | 623 | the generator (rewrite the tile addresses it stores) |
+| Text: 19 names never shown, the rest packed with shared substrings | 444 | the generator (rewrite the (address, length) entries) |
+| Map cells: 43 distinct records of 142, as an index and a type table | ~850 | `cellRecord` |
+| Tiles as four indices into 534 distinct 8x8 cells of 732 | ~800 | `drawTile` |
+| Unit fields constant per class (11 of 40) in a class table | ~540 | every reader of those fields |
+| A run of spaces as one byte in text | ~520 | `displayText` |
+| Fire-mode graphics from a rule, not a table | ~500 | the fire-mode drawing |
+| Floor objects: at most 103 can exist, not 200 | 480 | three loops |
+
+Two things it found in the port: `SoundA66B`'s five tones run two bytes
+past the block the control file gives it, which the generator now
+includes; and `cellRecord` is called with unit and object ids from
+`findCover` and `placeUnit`, which index past the end of `MapCells` and
+read whatever the compiler placed after it (the original read `$F99C`
+on, `FloorObjects`). That one is still open.

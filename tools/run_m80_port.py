@@ -1,9 +1,9 @@
-"""Run the M80 port's 64K all-RAM build in SkoolKit's Z80 simulator.
+"""Run the M80 port in SkoolKit's Z80 simulator.
 
-The port does not fit a 48K Spectrum yet (see port/m80/findings), so
-tools/build_m80_port.cs can build it for a 64K all-RAM machine instead
-(tools/gen_m80_data.cs --all-ram). This runs that image with interrupts
-off, as the port does, presses keys and saves screenshots:
+Runs the 48K build's snapshot (build/port/Rebelstar.sna, with the 48K ROM)
+or, where tools/build_m80_port.cs wrote one, the 64K all-RAM image
+(tools/gen_m80_data.cs --all-ram), with interrupts off as the port runs,
+presses keys and saves screenshots:
 
     python tools/run_m80_port.py run:3000000 shot:prompt key:8:300000 run:30000000 shot:round
     python tools/run_m80_port.py --original ...   the same script on the original game (ROM, interrupts)
@@ -86,6 +86,17 @@ def original():
     return CSimulator(memory, registers, {'im': snap.im, 'iff': snap.iff1}), True
 
 
+def snapshot48k(path):
+    """The 48K build's snapshot, with the 48K ROM, interrupts off."""
+    from skoolkit.snapshot import Snapshot
+    import skoolkit
+    snap = Snapshot.get(path)
+    memory = bytearray(65536)
+    memory[:0x4000] = open(os.path.join(os.path.dirname(skoolkit.__file__), 'resources', '48.rom'), 'rb').read()
+    memory[0x4000:] = bytes(snap.memory[0x4000:0x10000])
+    return CSimulator(memory, {'PC': snap.pc, 'SP': snap.sp, 'IY': snap.iy}, {'im': 1, 'iff': 0})
+
+
 def main(steps):
     global IMAGE, SHOTS
     if steps and steps[0] == '--image':
@@ -95,8 +106,10 @@ def main(steps):
     if steps and steps[0] == '--original':
         sim, interrupts = original()
         steps = steps[1:]
-    else:
+    elif os.path.exists(IMAGE):
         sim, interrupts = CSimulator(bytearray(open(IMAGE, 'rb').read()), {'PC': ORG, 'SP': 0x0000}), False
+    else:
+        sim, interrupts = snapshot48k(os.path.join(SHOTS, 'Rebelstar.sna')), False
     keyboard = Keyboard()
     sim.set_tracer(keyboard)
     total = 0
