@@ -8,9 +8,9 @@ computer's turn.
 
 ![The M80 port running: the prompt, a selected unit, fire mode before and after an aimed shot, the computer's turn, back to the cursor](running.png)
 
-**It does not fit a 48K Spectrum yet.** M80's code is about 1.5 times the
-original's (19.9 KB against 13 KB), and with the original's tables there is
-no room. So it is built for a 64K machine with RAM where the ROM was, and
+**It does not fit a 48K Spectrum yet.** It was 7,323 bytes over with M80
+0.3.0 and is 2,655 over now ([findings/README.md](findings/README.md),
+*Since then*): with the original's tables there is still no room. So it is built for a 64K machine with RAM where the ROM was, and
 run in SkoolKit's Z80 simulator, which the harness drives with key presses
 and screenshots. [findings/README.md](findings/README.md) says why it is
 bigger and what in the compiler would fix it.

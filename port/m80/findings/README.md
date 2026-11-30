@@ -9,6 +9,43 @@ checked against the original in the same simulator. It does **not** fit a
 The per-area files beside this one have the reproductions, workarounds and
 listings; this file ranks them by what they cost a real program.
 
+## Since then
+
+M80 took up every item below (its ADRs 0201–0218), measured on this port
+with the installed `m80`:
+
+| | at 0.3.0 | now |
+| --- | ---: | ---: |
+| all-RAM build, code and placed data | 27,510 bytes | 21,832 bytes |
+| 48K layout, fastest configuration | 8,655 bytes over | 3,067 over |
+| 48K layout, smallest the size objective finds | 7,323 bytes over | 2,655 over |
+| static slots for locals | 805, 1,052 bytes | 242, 342 bytes |
+| `JP cc` / `JR cc` / `RET cc` | 482 / 100 / 0 | 24 / 467 / 83 |
+| `ADD HL,DE` / `(IY+d)` | 331 / 0 | 211 / 203 |
+
+- `&&` and `||` in a condition are branches, no bigger than nested `if`s
+  (ADRs 0209, 0210); the right operand sees the left's refinement.
+- Every branch that reaches is a `JR`, decided after layout; an early
+  return is `RET cc` (0211, 0212).
+- Values are placed in registers at once where the search's budget ran out,
+  wait on the stack with `PUSH`/`POP` where their accesses nest, and a byte
+  argument may arrive in `D` (0213, 0214, 0216). Where accesses do not nest,
+  a static slot measured cheaper than an IX frame, which is a lever,
+  `local.place=stack` (0215).
+- A record pointer lives in IY (the port starts with `di` and never
+  returns, so the ROM's interrupt handler cannot run) and a field is
+  `(IY+d)` (0217, 0218).
+- A pinned initializer is in the image, code flows around pins, and a
+  program that does not fit trades time for bytes, cheapest first, and
+  says how far over it is (0205–0207).
+- Character literals, `budget` and `target` as names, the whole-array loop,
+  type-checking uncalled functions and path handling are fixed
+  (0201–0204). The absolute-path exit printed its message on standard
+  error; it was never silent.
+- Still open: constant folding through calls (item 6), and the
+  random-number seed, which reads `R`, so unit positions move whenever the
+  code changes.
+
 ## Size
 
 | Area | Original code (bytes) | M80 (bytes) | Ratio |
