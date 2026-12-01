@@ -60,11 +60,12 @@ with the installed `m80`:
   names, packed text) and about 6 KB more with code changes (map cells
   by type, tiles as shared 8x8 cells, constant unit fields); see the
   data review below.
-- **Then 41,765 bytes, to `$FE24`**, with the 50-byte stack at `$FFCE`
-  and 425 bytes to spare, after [compact-code-plan.md](compact-code-plan.md):
+- **Then 41,681 bytes, to `$FDD0`**, with the 50-byte stack at `$FFCE`
+  and 509 bytes to spare, after [compact-code-plan.md](compact-code-plan.md):
   M80's ADRs 0225–0237 took the port from 42,166 to 41,854 bytes, and
   the port's own changes to 41,639, before the `cellRecord` fix spent
-  126 of them.
+  126 of them; ADRs 0238–0241, from `drawCharacter`'s remaining gap,
+  took it to 41,681.
 
   | Step | Port (bytes) |
   | --- | ---: |
@@ -85,11 +86,17 @@ with the installed `m80`:
   | `drawTile` sets the cursor once and steps it | → 41,771 |
   | the current unit's record indexed through the global | → 41,639 |
   | `placeUnit` and `findCover` read the floor under objects | → 41,765 |
+  | 0238: a pointer's low byte survives a page step | → 41,758 |
+  | 0239: a byte kept across a loop offered a free register | 41,758 |
+  | 0240: `LD (DE),A` where `DE` went through `HL` | → 41,721 |
+  | 0241: a constant loaded where it is copied | → 41,681 |
 
-  `drawCharacter` is 80 bytes and 654 T, from 135 and 1,372 T; the
-  hand-written target is 51. What is left there is allocation: the screen
-  address's low byte survives the loop's page step in `E` but is kept in
-  a slot, the row too, and the counter is `LD A,8 / LD B,A`.
+  `drawCharacter` is 71 bytes and 616 T, from 135 and 1,372 T; the
+  hand-written target is 51. What is left there: the row kept in a slot
+  across the loop, where `C` would need `BC` saved round the glyph's add,
+  which the model scores dearer; the position loaded into `HL` and
+  shuffled rather than into `BC`; the glyph built after the screen address,
+  so its add goes through `PUSH`/`POP`; and the `u5` masks.
 - **Measured and not kept.** Splitting
   `ScreenCharacterPositionToWriteToXY` into byte globals `CursorX` and
   `CursorRow`, and its line-start partner likewise, made the port 207
