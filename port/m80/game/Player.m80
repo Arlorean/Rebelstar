@@ -89,11 +89,10 @@ fun selectUnitUnderCursor () =                  // $77E6
     drawCursorModeMenu ()
 
 fun menuFor (steps: u8{1..255}) : bit =         // $7827: true once the unit's menu is finished
-    let u = CurrentSelectedUnitStats
     repeat steps do
         let done = unitMenuStep ()
         updateView ()
-        if done || ((u[UnitFlags] & OnOpportunityFire) != 0) then return true
+        if done || ((CurrentSelectedUnitStats[UnitFlags] & OnOpportunityFire) != 0) then return true
         pause ()
     false
 
@@ -111,47 +110,45 @@ fun moveResult () : u8 =
     CurrentActionPointCost = 0
     let square = mapSquare (Data8BDD, SelectedUnitXYPosition)
     CurrentMapElementPointer = square
-    let me = CurrentSelectedUnitStats
     var element : u8 = square[0]
     FireTargetMapCell = element
     if element >= FirstUnit then
         let other = unitRecord (element)
         if other[UnitTeam] != CurrentTeam then
-            return if me[UnitCellUnder] >= FirstUnit then MovePastFriend else MoveAttackUnit
+            return if CurrentSelectedUnitStats[UnitCellUnder] >= FirstUnit then MovePastFriend else MoveAttackUnit
         element = other[UnitCellUnder]
         FireTargetMapCell = element
-        if (me[UnitSize] + other[UnitSize]) >= 21 then return MoveTooLarge
+        if (CurrentSelectedUnitStats[UnitSize] + other[UnitSize]) >= 21 then return MoveTooLarge
     if element >= FirstObject then
         CurrentActionPointCost = objectRecord (element)[ObjectPriority]
         gatherObjectsOnSquare ()
         element = Data8BAD[0]
         FireTargetMapCell = element
-    let cost = cellRecord (element)[me[UnitMoveClass]]
+    let cost = cellRecord (element)[CurrentSelectedUnitStats[UnitMoveClass]]
     if cost == $FF then return MoveBlocked
     var total : u8 = CurrentActionPointCost + cost
     if WasDiagonalMoveKeyPressed != 0 then total += 1
     if SelectedUnitBurdenedFlag != 0 then total = total << 1
     CurrentActionPointCost = total
-    if me[UnitAp] >= total then MoveOk else MoveNoAp
+    if CurrentSelectedUnitStats[UnitAp] >= total then MoveOk else MoveNoAp
 
 fun moveSelectedUnit () : bit =                 // $794D: true when the unit can do no more
-    let u = CurrentSelectedUnitStats
-    u[UnitAp] = u[UnitAp] - CurrentActionPointCost
-    u[UnitApSpent] = u[UnitApSpent] + CurrentActionPointCost
-    SelectedUnitMapAddress[0] = u[UnitCellUnder]
-    u[UnitCellUnder] = CurrentMapElementPointer[0]
+    CurrentSelectedUnitStats[UnitAp] = CurrentSelectedUnitStats[UnitAp] - CurrentActionPointCost
+    CurrentSelectedUnitStats[UnitApSpent] = CurrentSelectedUnitStats[UnitApSpent] + CurrentActionPointCost
+    SelectedUnitMapAddress[0] = CurrentSelectedUnitStats[UnitCellUnder]
+    CurrentSelectedUnitStats[UnitCellUnder] = CurrentMapElementPointer[0]
     CurrentMapElementPointer[0] = CurrentSelectedUnit
     centreViewOnCursor ()
     playSound (SoundMovement)
-    if u[UnitAp] < 2 then
-        u[UnitAp] = 0
-        if u[UnitCellUnder] >= FirstUnit then
+    if CurrentSelectedUnitStats[UnitAp] < 2 then
+        CurrentSelectedUnitStats[UnitAp] = 0
+        if CurrentSelectedUnitStats[UnitCellUnder] >= FirstUnit then
             cancelMoveOntoUnit ()
             return false
         return true
     updateView ()
-    if u[UnitCellUnder] < FirstUnit then rememberPositionAndAp ()
-    u[UnitCon] == 0
+    if CurrentSelectedUnitStats[UnitCellUnder] < FirstUnit then rememberPositionAndAp ()
+    CurrentSelectedUnitStats[UnitCon] == 0
 
 fun waitForNoKey () =                           // $79B3
     var key : u8 = 0
@@ -246,20 +243,19 @@ fun centreViewOnSelected () =                   // $8D1C
     drawView ()
 
 fun cancelMoveOntoUnit () =                     // $8D62
-    let u = CurrentSelectedUnitStats
     updateSelectedPosition ()
     let here = mapSquare (Data8BDD, SelectedUnitXYPosition)
     let y = u8 (SelectedUnitLastXYPosition)
     let x = u8 (SelectedUnitLastXYPosition >> 8)
     ViewStartCharacterPositionXY = y
     Data82B9 = x
-    here[0] = u[UnitCellUnder]
+    here[0] = CurrentSelectedUnitStats[UnitCellUnder]
     let back = mapSquare (x, y)
-    u[UnitCellUnder] = back[0]
+    CurrentSelectedUnitStats[UnitCellUnder] = back[0]
     back[0] = CurrentSelectedUnit
     ViewCursorPositionXY = 0
     Data84DF = 0
-    u[UnitAp] = SelectedUnitLastActionPoints
+    CurrentSelectedUnitStats[UnitAp] = SelectedUnitLastActionPoints
     rememberPositionAndAp ()
     centreViewOnCursor ()
     displayActionPoints ()
@@ -306,10 +302,9 @@ fun showSelectedUnitMenu () =                   // $8E26
     DrawColorAttribute = $47
     showElementName (CurrentSelectedUnit, $1800)
     say ($05, $180B, 6)
-    let u = CurrentSelectedUnitStats
-    say ($46, $1803, 7 + band (u[UnitMorale]))
+    say ($46, $1803, 7 + band (CurrentSelectedUnitStats[UnitMorale]))
     ScreenPositionToStartNextLineAt = $1805
-    showMessage (13 + band (u[UnitStamina]))
+    showMessage (13 + band (CurrentSelectedUnitStats[UnitStamina]))
     displayActionPoints ()
     DrawColorAttribute = $D6
     if SelectedUnitWoundedFlag != 0 then
@@ -322,10 +317,9 @@ fun showSelectedUnitMenu () =                   // $8E26
 
 fun displayActionPoints () =                    // $8EC8
     DrawBitmapPointer = characterBase ()
-    let u = CurrentSelectedUnitStats
     DrawColorAttribute = $47
-    numberAt ($1808, u[UnitAp])
-    var under : u8 = u[UnitCellUnder]
+    numberAt ($1808, CurrentSelectedUnitStats[UnitAp])
+    var under : u8 = CurrentSelectedUnitStats[UnitCellUnder]
     if under >= FirstObject then
         gatherObjectsOnSquare ()
         under = Data8BAD[0]
@@ -342,8 +336,7 @@ fun divRound (a: u8, b: u8) : u8 =              // $8F04
 fun unitMenuStep () : bit =                     // $9653: true when the unit's menu closes
     let key = keyScan ()
     KeyPressedStorage = key
-    let u = CurrentSelectedUnitStats
-    if u[UnitCellUnder] < FirstUnit then
+    if CurrentSelectedUnitStats[UnitCellUnder] < FirstUnit then
         if key == KeyO then changeObject ()
         else if key == KeyM then dropObject ()
         else if key == KeyP then pickupObject ()
@@ -351,7 +344,7 @@ fun unitMenuStep () : bit =                     // $9653: true when the unit's m
         else if key == KeyL then loadWeapon ()
         else if key == KeyI then infoInUnitMenu ()
     if key == KeyK then
-        if u[UnitCellUnder] >= FirstUnit then
+        if CurrentSelectedUnitStats[UnitCellUnder] >= FirstUnit then
             cancelMoveOntoUnit ()
             return false
         return true
@@ -366,11 +359,10 @@ fun moveOntoSquare () : bit =                   // $96B7
     if element < FirstObject then
         let cell = cellRecord (element)
         let key = cell[CellKey]
-        let u = CurrentSelectedUnitStats
-        if (key != 0) && (key == u[UnitActiveObject]) then
-            if trySpendAp (u, divRound (u[UnitApMax], 4)) then
+        if (key != 0) && (key == CurrentSelectedUnitStats[UnitActiveObject]) then
+            if trySpendAp (CurrentSelectedUnitStats, divRound (CurrentSelectedUnitStats[UnitApMax], 4)) then
                 square[0] = cell[CellBecomes]   // the key opens or closes the door
-                u[UnitAp] = ActionPointsRemainingAfterActionDone
+                CurrentSelectedUnitStats[UnitAp] = ActionPointsRemainingAfterActionDone
                 drawView ()
                 waitForNoKey ()
             return resumeUnitMenu ()

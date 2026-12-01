@@ -214,7 +214,6 @@ fun leaveFriend (u: &u8) =                      // don't stay on top of a friend
     if u[UnitCellUnder] >= FirstUnit then cancelMoveOntoUnit ()
 
 fun stepTowards () : u8 =                       // $6692: one step towards the waypoint, by the player's rules
-    let u = CurrentSelectedUnitStats
     let cy = SelectedUnitXYPosition
     let cx = Data8BDD
     listNeighbours (cy, cx)
@@ -237,13 +236,13 @@ fun stepTowards () : u8 =                       // $6692: one step towards the w
             if square[0] >= FirstUnit then candidate = false
         if candidate then
             if result == 2 then
-                leaveFriend (u)
+                leaveFriend (CurrentSelectedUnitStats)
                 return Stuck
             if AIRetreatMode == 0 then
                 if onTrail (y, x) then candidate = false
             if candidate then
-                if result == 5 then return moveTo (u, square, y, x)
-    leaveFriend (u)
+                if result == 5 then return moveTo (CurrentSelectedUnitStats, square, y, x)
+    leaveFriend (CurrentSelectedUnitStats)
     Stuck
 
 fun aimAtVisibleRaider () =                     // $65CF: a snap shot at one of the visible Raiders
@@ -312,11 +311,10 @@ fun findCover () =                              // $6B53: own square and neighbo
         if AICandidates[1] == cx then AIStayInCover = 1
 
 fun takeCover () : bit =                        // $663F: true to think again
-    let u = CurrentSelectedUnitStats
     while true do
         findCover ()
         if AIStayInCover != 0 then
-            if (u[UnitAp] + 3) < AIFireAPThreshold then return false
+            if (CurrentSelectedUnitStats[UnitAp] + 3) < AIFireAPThreshold then return false
             findVisibleEnemies ()
             aimAtVisibleRaider ()
             return true
@@ -328,16 +326,15 @@ fun takeCover () : bit =                        // $663F: true to think again
         if r != Moved then return false
         findVisibleEnemies ()
         if AIVisibleCount == 0 then
-            leaveFriend (u)
+            leaveFriend (CurrentSelectedUnitStats)
             return false
     false
 
 fun shootOrTakeCover () : bit =                 // $65A0: true to think again
-    let u = CurrentSelectedUnitStats
-    let weapon = objectRecord (u[UnitActiveObject])
+    let weapon = objectRecord (CurrentSelectedUnitStats[UnitActiveObject])
     SelectedWeaponStatsForFireMode = weapon
-    AIFireAPThreshold = div8 (u[UnitApMax], weapon[ObjectSnapFactor]) + 3
-    if u[UnitAp] >= AIFireAPThreshold then
+    AIFireAPThreshold = div8 (CurrentSelectedUnitStats[UnitApMax], weapon[ObjectSnapFactor]) + 3
+    if CurrentSelectedUnitStats[UnitAp] >= AIFireAPThreshold then
         aimAtVisibleRaider ()
         return true
     takeCover ()

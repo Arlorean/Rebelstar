@@ -48,10 +48,9 @@ fun takeTime (u: &u8) = u[UnitAp] = ActionPointsRemainingAfterActionDone
 
 fun changeObject () =                                   // $8F1B
     drawView ()
-    let u = CurrentSelectedUnitStats
-    if (u[UnitFlags] & FlagNoChange) == 0 then
-        showCarriedObjects (u)
-        chooseObjectInUse (u)
+    if (CurrentSelectedUnitStats[UnitFlags] & FlagNoChange) == 0 then
+        showCarriedObjects (CurrentSelectedUnitStats)
+        chooseObjectInUse (CurrentSelectedUnitStats)
 
 fun showCarriedObjects (u: &u8) =
     DrawColorAttribute = $44
@@ -103,10 +102,9 @@ fun chooseObjectInUse (u: &u8) =                        // $8FC6
     waitForNoKey ()
 
 fun showHeldObject () =                                 // $904B
-    let u = CurrentSelectedUnitStats
-    var held : u16 = u[UnitActiveObject]
+    var held : u16 = CurrentSelectedUnitStats[UnitActiveObject]
     if held != 0 then held = held - $91
-    let row : u16 = u[UnitClass]
+    let row : u16 = CurrentSelectedUnitStats[UnitClass]
     let sprite = UnitHeldObjectSprites + (row << 6) + held + held
     let id : u16 = CurrentSelectedUnit
     let entry = ElementGraphics + id + id + id
@@ -159,20 +157,19 @@ fun removeFloorObject (object: u8, ammo: u8) =          // $932E
 
 fun dropObject () =                                     // $9136
     drawView ()
-    let u = CurrentSelectedUnitStats
-    if (u[UnitFlags] & FlagNoCarry) != 0 then return
-    let object = u[UnitActiveObject]
+    if (CurrentSelectedUnitStats[UnitFlags] & FlagNoCarry) != 0 then return
+    let object = CurrentSelectedUnitStats[UnitActiveObject]
     if object == 0 then return
-    if trySpendFraction (u, 10) then
+    if trySpendFraction (CurrentSelectedUnitStats, 10) then
         if roomToDrop (object) then
             targetCellUnder ()
-            addFloorObject (object, u[UnitActiveAmmo])
+            addFloorObject (object, CurrentSelectedUnitStats[UnitActiveAmmo])
             gatherObjectsOnSquare ()
-            u[UnitCellUnder] = topObjectOfPile ()
-            putAwayObjectInUse (u)
-            takeTime (u)
+            CurrentSelectedUnitStats[UnitCellUnder] = topObjectOfPile ()
+            putAwayObjectInUse (CurrentSelectedUnitStats)
+            takeTime (CurrentSelectedUnitStats)
             showHeldObject ()
-            updateBurdened (u)
+            updateBurdened (CurrentSelectedUnitStats)
             showSelectedUnitMenu ()
             playSound (SoundA643)
             return
@@ -274,8 +271,7 @@ fun takeObject (u: &u8, object: u8, ammo: u8) =         // $9416: into the first
     u[UnitActiveAmmo] = ammo
 
 fun pickupObject () =                                   // $944D
-    let u = CurrentSelectedUnitStats
-    if (u[UnitFlags] & FlagNoCarry) != 0 then return
+    if (CurrentSelectedUnitStats[UnitFlags] & FlagNoCarry) != 0 then return
     gatherObjectsOnSquare ()
     let floor = Data8BAD[0]
     if Data8BAD[1] == 0 then return
@@ -289,67 +285,64 @@ fun pickupObject () =                                   // $944D
                 let picked = Data8BAD + 1 + ((key - Key1) << 1)
                 let object = picked[0]
                 let ammo = picked[1]
-                if hasFreeSlot (u) then
-                    if trySpendFraction (u, 4) then
-                        if tooHeavy (u, object) then
+                if hasFreeSlot (CurrentSelectedUnitStats) then
+                    if trySpendFraction (CurrentSelectedUnitStats, 4) then
+                        if tooHeavy (CurrentSelectedUnitStats, object) then
                             flashMessage (26)
                         else
-                            takeObject (u, object, ammo)
-                            updateBurdened (u)
+                            takeObject (CurrentSelectedUnitStats, object, ammo)
+                            updateBurdened (CurrentSelectedUnitStats)
                             removeFloorObject (object, ammo)
                             gatherObjectsOnSquare ()
                             let top = topObjectOfPile ()
                             playSound (SoundA64D)
-                            u[UnitCellUnder] = if top == 0 then floor else top
-                            takeTime (u)
+                            CurrentSelectedUnitStats[UnitCellUnder] = if top == 0 then floor else top
+                            takeTime (CurrentSelectedUnitStats)
                 break
     showSelectedUnitMenu ()
     showHeldObject ()
     waitForNoKey ()
 
 fun updateWounded () : bit =                            // $950E
-    let u = CurrentSelectedUnitStats
-    let wounded = u[UnitCon] < u[UnitWoundLevel]
+    let wounded = CurrentSelectedUnitStats[UnitCon] < CurrentSelectedUnitStats[UnitWoundLevel]
     SelectedUnitWoundedFlag = wounded
     wounded
 
 fun loadWeapon () =                                     // $9DB2
-    let u = CurrentSelectedUnitStats
-    let held = u[UnitActiveObject]
+    let held = CurrentSelectedUnitStats[UnitActiveObject]
     if held == 0 then return
     let weapon = objectRecord (held)
     SelectedWeaponStatsForFireMode = weapon
     if (weapon[ObjectFlags] & 2) == 0 then return
-    if trySpendFraction (u, 2) then
+    if trySpendFraction (CurrentSelectedUnitStats, 2) then
         let ammoType = weapon[ObjectAmmoType]
-        let pack = if ammoType == 0 then NoSlot else slotHolding (u, ammoType)
+        let pack = if ammoType == 0 then NoSlot else slotHolding (CurrentSelectedUnitStats, ammoType)
         if pack == NoSlot then
             menuMessage (40)
             playSound (SoundA66B)
         else
-            let packSlot = u + UnitSlot1 + (pack << 1)
+            let packSlot = CurrentSelectedUnitStats + UnitSlot1 + (pack << 1)
             let rounds = objectRecord (packSlot[0])[ObjectAmmo]
             packSlot[0] = 0
-            var slot : &u8 = u + UnitSlot1
+            var slot : &u8 = CurrentSelectedUnitStats + UnitSlot1
             repeat 4 do
                 if slot[0] == held then
-                    if slot[1] == u[UnitActiveAmmo] then slot[1] = rounds
+                    if slot[1] == CurrentSelectedUnitStats[UnitActiveAmmo] then slot[1] = rounds
                 slot = slot + 2
-            u[UnitActiveAmmo] = rounds
-            takeTime (u)
+            CurrentSelectedUnitStats[UnitActiveAmmo] = rounds
+            takeTime (CurrentSelectedUnitStats)
             menuMessage (41)
             playSound (SoundA6DD)
     showSelectedUnitMenu ()
 
 fun useObjectWhenMoving () : bit =                      // $A310
-    let u = CurrentSelectedUnitStats
     let there = mapSquare (Data8BDD, SelectedUnitXYPosition)[0]
-    let held = u[UnitActiveObject]
-    if held == MediProbe then return probe (u, there, false)
-    if held == DroidProbe then return probe (u, there, true)
-    if held == DroidKey then return switchDroid (u, there)
-    if held == CoffeeToken then return drinkCoffee (u, there)
-    if held == LawnMower then mow (u)
+    let held = CurrentSelectedUnitStats[UnitActiveObject]
+    if held == MediProbe then return probe (CurrentSelectedUnitStats, there, false)
+    if held == DroidProbe then return probe (CurrentSelectedUnitStats, there, true)
+    if held == DroidKey then return switchDroid (CurrentSelectedUnitStats, there)
+    if held == CoffeeToken then return drinkCoffee (CurrentSelectedUnitStats, there)
+    if held == LawnMower then mow (CurrentSelectedUnitStats)
     false
 
 fun isDroid (id: u8) : bit = (unitRecord (id)[UnitFlags] & FlagDroid) != 0

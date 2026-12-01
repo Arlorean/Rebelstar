@@ -95,9 +95,8 @@ fun killUnit (victim: &u8) =                                           // $7B1E
     gatherObjectsOnSquare ()
     if Data8BAD[1] != 0 then square[0] = topObjectOfPile ()
     let points = victim[UnitValue]
-    let killer = CurrentSelectedUnitStats
-    addToTeamScore (killer[UnitTeam], points)
-    adjustUnitStat (killer, UnitMoraleMax, i8 (points))
+    addToTeamScore (CurrentSelectedUnitStats[UnitTeam], points)
+    adjustUnitStat (CurrentSelectedUnitStats, UnitMoraleMax, i8 (points))
     let share = i8 (points >> 2)
     for id in FirstUnit..254 do
         let u = unitRecord (id)

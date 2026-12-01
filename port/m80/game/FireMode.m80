@@ -77,17 +77,16 @@ fun drawFireModeMenu () =                       // $813F
     showMessage (MessageKeys)
     say ($07, $180F, MessageCosts)
     DrawColorAttribute = $46
-    let u = CurrentSelectedUnitStats
     let w = SelectedWeaponStatsForFireMode
-    showElementName (u[UnitActiveObject], $1800)
-    PercentageChanceToHit = w[ObjectToHit] + u[UnitSkill] * w[ObjectToHitPerSkill]
+    showElementName (CurrentSelectedUnitStats[UnitActiveObject], $1800)
+    PercentageChanceToHit = w[ObjectToHit] + CurrentSelectedUnitStats[UnitSkill] * w[ObjectToHitPerSkill]
     showNumberAt (PercentageChanceToHit, $1804)
-    ActionPointsForAimedShot = div8 (u[UnitApMax], w[ObjectAimedFactor])
+    ActionPointsForAimedShot = div8 (CurrentSelectedUnitStats[UnitApMax], w[ObjectAimedFactor])
     showNumberAt (ActionPointsForAimedShot, $1D0F)
-    ActionPointsForSnapShot = div8 (u[UnitApMax], w[ObjectSnapFactor])
+    ActionPointsForSnapShot = div8 (CurrentSelectedUnitStats[UnitApMax], w[ObjectSnapFactor])
     showNumberAt (ActionPointsForSnapShot, $1D12)
-    showNumberAt (u[UnitActiveAmmo], $1806)
-    showNumberAt (u[UnitAp], $1809)
+    showNumberAt (CurrentSelectedUnitStats[UnitActiveAmmo], $1806)
+    showNumberAt (CurrentSelectedUnitStats[UnitAp], $1809)
 
 fun scatter (axis: u16) : u16 =                 // $81E9: the divisor is 16-bit; the original's 8-bit sum can be 0 and hang
     let p = PercentageChanceToHit
@@ -123,10 +122,9 @@ fun firingAtSelf () : bit =                     // $8292
     square[0] == CurrentSelectedUnit
 
 fun unarmed () : Melee =
-    let u = CurrentSelectedUnitStats
-    let skill = u[UnitSkill]
+    let skill = CurrentSelectedUnitStats[UnitSkill]
     ChanceToHitPlusWeaponSkill = 20 + skill + skill
-    Melee (row = u[UnitUnarmedRow], divisor = 40)
+    Melee (row = CurrentSelectedUnitStats[UnitUnarmedRow], divisor = 40)
 
 fun meleeSetup () : Melee =                     // $975A
     let held = CurrentSelectedUnitStats[UnitActiveObject]
@@ -149,9 +147,8 @@ fun payMeleeCost (u: &u8, divisor: u8) : bit =
 fun meleeAttackUnit () : bit =                  // $9797
     drawView ()
     let m = meleeSetup ()
-    let u = CurrentSelectedUnitStats
     var hit : bit = false
-    if !payMeleeCost (u, m.divisor) then
+    if !payMeleeCost (CurrentSelectedUnitStats, m.divisor) then
         alert (MessageNotEnoughAp)
     else
         let victim = mapSquare (Data8BDD, SelectedUnitXYPosition)[0]
@@ -163,13 +160,12 @@ fun meleeAttackUnit () : bit =                  // $9797
     restoreView ()
     showSelectedUnitMenu ()
     waitForNoKey ()
-    hit && (u[UnitAp] == 0)
+    hit && (CurrentSelectedUnitStats[UnitAp] == 0)
 
 fun meleeAttackScenery () : u8 =                // $9832
-    let u = CurrentSelectedUnitStats
     let square = mapSquare (Data8BDD, SelectedUnitXYPosition)
     let element = square[0]
-    if u[UnitCellUnder] >= FirstUnit then 1
+    if CurrentSelectedUnitStats[UnitCellUnder] >= FirstUnit then 1
     else if element >= FirstObject then 1
     else
         let c = cellRecord (element)
@@ -178,15 +174,15 @@ fun meleeAttackScenery () : u8 =                // $9832
         else
             UnitHitByShotMapAddress = square
             let m = meleeSetup ()
-            if !payMeleeCost (u, m.divisor) then 2
+            if !payMeleeCost (CurrentSelectedUnitStats, m.divisor) then 2
             else
                 let most = maxDamage (m.row, c[CellBody]) + 1
                 let roll = random (most) + random (most)
                 if roll >= toughness then
                     addToTeamScore (CurrentTeam, CurrentTeam)   // sic: the original meant the cell's value
-                    let morale = u[UnitMorale] + c[CellValue]
-                    let highest = u[UnitMoraleMax]
-                    u[UnitMorale] = if morale < highest then morale else highest
+                    let morale = CurrentSelectedUnitStats[UnitMorale] + c[CellValue]
+                    let highest = CurrentSelectedUnitStats[UnitMoraleMax]
+                    CurrentSelectedUnitStats[UnitMorale] = if morale < highest then morale else highest
                     square[0] = 0
                 showSceneryHit ()
                 drawView ()
@@ -209,9 +205,8 @@ fun startFireModeView () =                      // $98BC
     MapElementGraphicsTablePointer = FireModeElementGraphics
 
 fun fireMode () =                               // $991C
-    let u = CurrentSelectedUnitStats
-    let held = u[UnitActiveObject]
-    if u[UnitSkill] == $FF then ()
+    let held = CurrentSelectedUnitStats[UnitActiveObject]
+    if CurrentSelectedUnitStats[UnitSkill] == $FF then ()
     else if held == 0 then ()
     else
         let w = objectRecord (held)
@@ -353,9 +348,8 @@ fun shotHitsScenery (hit: u8) =                 // $9B6C
         let roll = random (m) + random (m)
         if roll >= c[CellToughness] then
             mapSquare (Data8BDD, SelectedUnitXYPosition)[0] = 0
-            let u = CurrentSelectedUnitStats
-            adjustUnitStat (u, UnitMoraleMax, i8 (c[CellValue]))
-            addToTeamScore (u[UnitTeam], u[UnitTeam])   // sic: the original meant the cell's value
+            adjustUnitStat (CurrentSelectedUnitStats, UnitMoraleMax, i8 (c[CellValue]))
+            addToTeamScore (CurrentSelectedUnitStats[UnitTeam], CurrentSelectedUnitStats[UnitTeam])   // sic: the original meant the cell's value
 
 fun shotHitsUnit (hit: u8) =                    // $9BBF
     UnitHitByShot = hit
