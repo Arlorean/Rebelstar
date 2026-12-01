@@ -48,12 +48,14 @@ fun drawViewBorder () =                                    // $8370
     DrawBitmapPointer = saved
 
 fun drawTile () =                                          // $83F6
-    let x = Data82BB + Data82BB + 1
-    let y = DrawGridViewCursorPositionXY + DrawGridViewCursorPositionXY + 1
-    drawCharacterAt (0, x, y)
-    drawCharacterAt (1, x + 1, y)
-    drawCharacterAt (2, x, y + 1)
-    drawCharacterAt (3, x + 1, y + 1)
+    ScreenCharacterPositionToWriteToXY = (u16 (Data82BB + Data82BB + 1) << 8) | (DrawGridViewCursorPositionXY + DrawGridViewCursorPositionXY + 1)
+    drawCharacter (0)
+    nextColumn ()
+    drawCharacter (1)
+    ScreenCharacterPositionToWriteToXY = ScreenCharacterPositionToWriteToXY - $FF
+    drawCharacter (2)
+    nextColumn ()
+    drawCharacter (3)
 
 fun drawViewInOrder (byColumns: bit) =                     // $843C row by row, $847A column by column
     var line : &u8 = mapSquare (Data82B9, ViewStartCharacterPositionXY)
