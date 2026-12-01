@@ -60,6 +60,55 @@ with the installed `m80`:
   names, packed text) and about 6 KB more with code changes (map cells
   by type, tiles as shared 8x8 cells, constant unit fields); see the
   data review below.
+- **Then 41,765 bytes, to `$FE24`**, with the 50-byte stack at `$FFCE`
+  and 425 bytes to spare, after [compact-code-plan.md](compact-code-plan.md):
+  M80's ADRs 0225–0237 took the port from 42,166 to 41,854 bytes, and
+  the port's own changes to 41,639, before the `cellRecord` fix spent
+  126 of them.
+
+  | Step | Port (bytes) |
+  | --- | ---: |
+  | 0225: a bitwise byte the constant forces is a load | 42,166 → 42,159 |
+  | 0226: a page step is `INC`/`DEC` of the high byte | → 42,142 |
+  | 0227: a `repeat` counter in `B` where that measures cheaper | → 42,118 |
+  | 0228: register pins, `@R` (the port pins nothing) | 42,118 |
+  | 0229: a loop's two pointers in `HL` and `DE` | → 42,079 |
+  | 0230: a word's bits read from what built it | 42,079 |
+  | 0231: a once-defined byte copy is its value | → 42,036 |
+  | 0232: CSE across dominating blocks; one spelling of a shifted byte | → 42,027 |
+  | 0233: a left shift is a rotate where shorter | → 42,025 |
+  | 0234: a branched-on `bit` result in carry | → 41,981 |
+  | 0235: a tail call to the next function falls through | → 41,949 |
+  | 0236: an `asm` label at any indentation | 41,949 |
+  | 0237: inlining only where the program is no larger | → 41,854 |
+  | `drawCharacter` reads `u5` column and row; 36 unread variables gone | → 41,783 |
+  | `drawTile` sets the cursor once and steps it | → 41,771 |
+  | the current unit's record indexed through the global | → 41,639 |
+  | `placeUnit` and `findCover` read the floor under objects | → 41,765 |
+
+  `drawCharacter` is 80 bytes and 654 T, from 135 and 1,372 T; the
+  hand-written target is 51. What is left there is allocation: the screen
+  address's low byte survives the loop's page step in `E` but is kept in
+  a slot, the row too, and the counter is `LD A,8 / LD B,A`.
+- **Measured and not kept.** Splitting
+  `ScreenCharacterPositionToWriteToXY` into byte globals `CursorX` and
+  `CursorRow`, and its line-start partner likewise, made the port 207
+  bytes larger to save 5 in `drawCharacter`: a constant `$XXYY` store is
+  `LD HL,nn / LD (nn),HL`, 6 bytes, and two byte stores are 10, at every
+  one of some 40 writers, and every `at` parameter splits too. Range types
+  on the view coordinates are refused without a mask at each move, since
+  the moves compare with `ScreenMaxCoord`, a variable. The unit record
+  pinned `@IX`, as the original kept it, is 82 bytes larger than leaving
+  it unpinned, and `@IY` 532, because the compiler's own `IY` use
+  (198 `(IY+d)` accesses) is worth more than any one fixed pointer.
+  `drawViewInOrder` with stride variables was 149 bytes to its 122.
+- **The `cellRecord` bug is fixed.** The original's `placeUnit` (`$9EB6`)
+  and `findCover` (`$6B53`) pass `$880C` whatever the square holds; an
+  object id reads past `MapCells` into `FloorObjects`, a unit id further.
+  Moving onto objects and the menu already resolve an object to the floor
+  under it, and a unit to the square being taken, so now both do:
+  `floorUnder (x, y)` reads an object square's `FloorUnder`, and
+  `findCover` scores a square another unit stands on `$FF`.
 - Still open: constant folding through calls (item 6), and the
   random-number seed, which reads `R`, so unit positions move whenever the
   code changes.
@@ -169,4 +218,4 @@ past the block the control file gives it, which the generator now
 includes; and `cellRecord` is called with unit and object ids from
 `findCover` and `placeUnit`, which index past the end of `MapCells` and
 read whatever the compiler placed after it (the original read `$F99C`
-on, `FloorObjects`). That one is still open.
+on, `FloorObjects`). That one is fixed (*Since then*).

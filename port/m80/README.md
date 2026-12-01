@@ -8,9 +8,9 @@ computer's turn.
 
 ![The M80 port running: the prompt, a selected unit, fire mode before and after an aimed shot, the computer's turn, back to the cursor](running.png)
 
-**It fits a 48K Spectrum**: code and data run from `$5B00` to `$FFB5`;
-the 54-byte stack the compiler computes is reserved at `$FFCA`, where
-`main` sets SP, and 20 bytes are left between them. Only the screen and the
+**It fits a 48K Spectrum**: code and data run from `$5B00` to `$FE24`,
+41,765 bytes; the 50-byte stack the compiler computes is reserved at
+`$FFCE`, where `main` sets SP, and 425 bytes are left between them. Only the screen and the
 ROM stay where they were; the compiler places every table, and the generator leaves out what the port
 never reads ([findings/README.md](findings/README.md), *Since then*). The
 build makes a tape, `RebelstarM80.tap`, and a snapshot, `Rebelstar.sna`;
