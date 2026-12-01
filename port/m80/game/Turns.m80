@@ -115,7 +115,8 @@ fun placeUnit (id: u8, u: &u8) : bit =          // $9E85: up to 255 random squar
         let under = square[0]
         u[UnitCellUnder] = under
         if under < FirstUnit then
-            if cellRecord (under)[u[UnitMoveClass]] != $FF then
+            let floor = if under >= FirstObject then floorUnder (x, y) else under
+            if cellRecord (floor)[u[UnitMoveClass]] != $FF then
                 square[0] = id
                 return true
         tries -= 1

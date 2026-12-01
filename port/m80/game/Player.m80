@@ -180,6 +180,13 @@ fun gatherObjectsOnSquare () =                  // $8BE3
             if Data8BE2 == 20 then return
         floor = floor + 5
 
+fun floorUnder (x: u8, y: u8) : u8 =            // the cell under the objects lying at (x, y)
+    var floor : &u8 @DE = FloorObjects
+    repeat 200 do
+        if (floor[FloorObject] != 0) && (floor[FloorY] == y) && (floor[FloorX] == x) then return floor[FloorUnder]
+        floor = floor + 5
+    0
+
 fun updateSelectedPosition () =                 // $8C51
     SelectedUnitXYPosition = ViewStartCharacterPositionXY + ViewCursorPositionXY
     Data8BDD = Data82B9 + Data84DF

@@ -293,11 +293,13 @@ fun findCover () =                              // $6B53: own square and neighbo
         SelectedUnitXYPosition = y
         Data8BDD = x
         let square = mapSquare (x, y)
-        let cell = cellRecord (square[0])
+        let element = square[0]
         var seen : u8 = $FF
-        if cell[CellSeeThrough] != 0 then
-            findVisibleEnemies ()
-            seen = AIVisibleCount
+        if element < FirstUnit then
+            let cell = cellRecord (if element >= FirstObject then floorUnder (x, y) else element)
+            if cell[CellSeeThrough] != 0 then
+                findVisibleEnemies ()
+                seen = AIVisibleCount
         c[2] = seen
         c = c + 3
         y = cy + d[0]
