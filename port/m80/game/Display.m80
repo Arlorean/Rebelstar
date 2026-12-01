@@ -17,15 +17,15 @@ fun characterBase () : &u8 = Font - $F8     // the original's CHARS, $BF30, so t
 var DrawBitmapPointer : &u8 = Font   // the original kept it in CHARS, $5C36; every drawing sets it first
 
 fun drawCharacter (c: u8) =                                // $82F2
-    let x = u8 (ScreenCharacterPositionToWriteToXY >> 8)
-    let row : u16 = u8 (ScreenCharacterPositionToWriteToXY)
-    var screen : &u8 = Pixels + ((row & $18) << 8) + ((row & 7) << 5) + x
+    let x = u5 (u8 (ScreenCharacterPositionToWriteToXY >> 8))
+    let row = u5 (u8 (ScreenCharacterPositionToWriteToXY))
+    var screen : &u8 = Pixels + (u16 (row & $18) << 8) + u16 ((u8 (row & 7) << 5) | x)
     var glyph : &u8 = DrawBitmapPointer + (u16 (c) << 3)
     repeat 8 do
         screen[0] = glyph[0]
         glyph = glyph + 1
         screen = screen + 256
-    let attribute : &u8 = Attributes + (row << 5) + x
+    let attribute : &u8 = Attributes + (u16 (row) << 5) + x
     attribute[0] = DrawColorAttribute
 
 fun drawCharacterAt (c: u8, x: u8, y: u8) =
