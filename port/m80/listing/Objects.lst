@@ -1,0 +1,1534 @@
+                     AsciiK                          EQU   $4B                  ; 75
+                     Key0                            EQU   $30                  ; 48
+                     Key1                            EQU   $31                  ; 49
+                     CoffeeToken                     EQU   161
+                     DroidProbe                      EQU   163
+                     MediProbe                       EQU   164
+                     DroidKey                        EQU   165
+                     LawnMower                       EQU   166
+                     Coffee                          EQU   173
+                     CoffeeMachine                   EQU   77
+                     FlagDroid                       EQU   1
+                     FlagNoCarry                     EQU   2
+                     FlagNoChange                    EQU   4
+                     FlagSwitchedOff                 EQU   $10                  ; 16
+                     NoSlot                          EQU   4
+                     SoundBuffer.Length              EQU   20
+5D2F                 playSound:                  ; fun playSound (sound: 2 bytes) -- 3 bytes, 17 T
+5D2F  CD A9 5D           CALL  loadSound         ; 17
+5D32                 playLoadedSound:            ; fun playLoadedSound () -- 119 bytes, at least 338 T
+5D32  3A CF 94           LD    A,(SoundBuffer)   ; 13
+5D35  32 D1 FC           LD    (playLoadedSound.v1),A; 13
+5D38  11 CF 94           LD    DE,SoundBuffer    ; 10
+5D3B  21 04 00           LD    HL,$0004          ; 10
+5D3E  19                 ADD   HL,DE             ; 11
+5D3F  44                 LD    B,H               ; 4
+5D40  4D                 LD    C,L               ; 4
+5D41  22 D3 FC           LD    (playLoadedSound.v18),HL; 16
+5D44                 playLoadedSound.while:
+5D44  3A D0 94           LD    A,(SoundBuffer+1) ; 13
+5D47  32 D2 FC           LD    (playLoadedSound.v3),A; 13
+5D4A                 playLoadedSound.while1:
+5D4A  60                 LD    H,B               ; 4
+5D4B  69                 LD    L,C               ; 4
+5D4C  3A D2 94           LD    A,(SoundBuffer+3) ; 13
+5D4F  57                 LD    D,A               ; 4
+5D50                 playLoadedSound.while2:
+5D50  7A                 LD    A,D               ; 4
+5D51  B7                 OR    A                 ; 4
+5D52  28 1E              JR    Z,playLoadedSound.wend2; 12/7
+5D54  7E                 LD    A,(HL)            ; 7
+5D55  F5                 PUSH  AF                ; 11
+5D56  3A D1 94           LD    A,(SoundBuffer+2) ; 13
+5D59  5F                 LD    E,A               ; 4
+5D5A  F1                 POP   AF                ; 10
+5D5B  D5                 PUSH  DE                ; 11
+5D5C  C5                 PUSH  BC                ; 11
+5D5D  CD D8 5D           CALL  toneWait          ; 17
+5D60  C1                 POP   BC                ; 10
+5D61  D1                 POP   DE                ; 10
+5D62  DD 7D              LD    A,IXL             ; 8
+5D64  EE 10              XOR   $10               ; 7
+5D66  DD 6F              LD    IXL,A             ; 8
+5D68  CD E0 5D           CALL  beeper            ; 17
+5D6B  23                 INC   HL                ; 6
+5D6C  23                 INC   HL                ; 6
+5D6D  7A                 LD    A,D               ; 4
+5D6E  3D                 DEC   A                 ; 4
+5D6F  57                 LD    D,A               ; 4
+5D70  18 DE              JR    playLoadedSound.while2; 12
+5D72                 playLoadedSound.wend2:
+5D72  3A D2 FC           LD    A,(playLoadedSound.v3); 13
+5D75  3D                 DEC   A                 ; 4
+5D76  5F                 LD    E,A               ; 4
+5D77  32 D2 FC           LD    (playLoadedSound.v3),A; 13
+5D7A  7B                 LD    A,E               ; 4
+5D7B  B7                 OR    A                 ; 4
+5D7C  20 CC              JR    NZ,playLoadedSound.while1; 12/7
+5D7E  2A D3 FC           LD    HL,(playLoadedSound.v18); 16
+5D81  E5                 PUSH  HL                ; 11
+5D82  FD E1              POP   IY                ; 14
+5D84  3A D2 94           LD    A,(SoundBuffer+3) ; 13
+5D87  5F                 LD    E,A               ; 4
+5D88                 playLoadedSound.while3:
+5D88  7B                 LD    A,E               ; 4
+5D89  B7                 OR    A                 ; 4
+5D8A  28 10              JR    Z,playLoadedSound.wend3; 12/7
+5D8C  FD 7E 01           LD    A,(IY+$01)        ; 19
+5D8F  FD 86 00           ADD   A,(IY+$00)        ; 19
+5D92  FD 77 00           LD    (IY+$00),A        ; 19
+5D95  FD 23              INC   IY                ; 10
+5D97  FD 23              INC   IY                ; 10
+5D99  1D                 DEC   E                 ; 4
+5D9A  18 EC              JR    playLoadedSound.while3; 12
+5D9C                 playLoadedSound.wend3:
+5D9C  3A D1 FC           LD    A,(playLoadedSound.v1); 13
+5D9F  3D                 DEC   A                 ; 4
+5DA0  5F                 LD    E,A               ; 4
+5DA1  32 D1 FC           LD    (playLoadedSound.v1),A; 13
+5DA4  7B                 LD    A,E               ; 4
+5DA5  B7                 OR    A                 ; 4
+5DA6  20 9C              JR    NZ,playLoadedSound.while; 12/7
+5DA8  C9                 RET                     ; 10
+5DA9                 loadSound:                  ; fun loadSound (sound: 2 bytes) -- 47 bytes, 3777 T
+5DA9  22 CE FC           LD    (loadSound.v0),HL ; 16
+5DAC  AF                 XOR   A                 ; 4
+5DAD  32 D0 FC           LD    (loadSound.v1),A  ; 13
+5DB0                 loadSound.for:
+5DB0  01 CF 94           LD    BC,SoundBuffer    ; 10
+5DB3  3A D0 FC           LD    A,(loadSound.v1)  ; 13
+5DB6  6F                 LD    L,A               ; 4
+5DB7  26 00              LD    H,$00             ; 7
+5DB9  09                 ADD   HL,BC             ; 11
+5DBA  EB                 EX    DE,HL             ; 4
+5DBB  3A D0 FC           LD    A,(loadSound.v1)  ; 13
+5DBE  6F                 LD    L,A               ; 4
+5DBF  26 00              LD    H,$00             ; 7
+5DC1  44                 LD    B,H               ; 4
+5DC2  4D                 LD    C,L               ; 4
+5DC3  2A CE FC           LD    HL,(loadSound.v0) ; 16
+5DC6  09                 ADD   HL,BC             ; 11
+5DC7  7E                 LD    A,(HL)            ; 7
+5DC8  12                 LD    (DE),A            ; 7
+5DC9  3A D0 FC           LD    A,(loadSound.v1)  ; 13
+5DCC  FE 13              CP    $13               ; 7
+5DCE  C8                 RET   Z                 ; 11/5
+5DCF  3A D0 FC           LD    A,(loadSound.v1)  ; 13
+5DD2  3C                 INC   A                 ; 4
+5DD3  32 D0 FC           LD    (loadSound.v1),A  ; 13
+5DD6  18 D8              JR    loadSound.for     ; 12
+5DD8                 toneWait:                   ; fun toneWait (period: 1 bytes, delay: 1 bytes) -- 8 bytes, at least 37 T
+5DD8  47                 LD    B,A               ; 4
+5DD9                 toneWait.wait:
+5DD9  4B                 LD    C,E               ; 4
+5DDA                 toneWait.count:
+5DDA  0D                 DEC   C                 ; 4
+5DDB  20 FD              JR    NZ,toneWait.count ; 12/7
+5DDD  10 FA              DJNZ  toneWait.wait     ; 13/8
+5DDF  C9                 RET                     ; 10
+62C0                 updateWounded:              ; fun updateWounded () -> A -- 20 bytes, 103..104 T
+62C0  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+62C4  FD 7E 09           LD    A,(IY+$09)        ; 19
+62C7  FD 46 0A           LD    B,(IY+$0A)        ; 19
+62CA  B8                 CP    B                 ; 4
+62CB  3E 00              LD    A,$00             ; 7
+62CD  30 01              JR    NC,updateWounded.cmp; 12/7
+62CF  3C                 INC   A                 ; 4
+62D0                 updateWounded.cmp:
+62D0  32 F2 95           LD    (SelectedUnitWoundedFlag),A; 13
+62D3  C9                 RET                     ; 10
+6C7F                 showHeldObject:             ; fun showHeldObject () -- 87 bytes, 449..474 T
+6C7F  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+6C83  FD 7E 13           LD    A,(IY+$13)        ; 19
+6C86  6F                 LD    L,A               ; 4
+6C87  26 00              LD    H,$00             ; 7
+6C89  44                 LD    B,H               ; 4
+6C8A  4D                 LD    C,L               ; 4
+6C8B  78                 LD    A,B               ; 4
+6C8C  B1                 OR    C                 ; 4
+6C8D  28 08              JR    Z,showHeldObject.endif; 12/7
+6C8F  79                 LD    A,C               ; 4
+6C90  D6 91              SUB   $91               ; 7
+6C92  4F                 LD    C,A               ; 4
+6C93  78                 LD    A,B               ; 4
+6C94  DE 00              SBC   A,$00             ; 7
+6C96  47                 LD    B,A               ; 4
+6C97                 showHeldObject.endif:
+6C97  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+6C9A  7E                 LD    A,(HL)            ; 7
+6C9B  6F                 LD    L,A               ; 4
+6C9C  26 00              LD    H,$00             ; 7
+6C9E  29                 ADD   HL,HL             ; 11
+6C9F  29                 ADD   HL,HL             ; 11
+6CA0  29                 ADD   HL,HL             ; 11
+6CA1  29                 ADD   HL,HL             ; 11
+6CA2  29                 ADD   HL,HL             ; 11
+6CA3  29                 ADD   HL,HL             ; 11
+6CA4  11 5E B3           LD    DE,UnitHeldObjectSprites; 10
+6CA7  19                 ADD   HL,DE             ; 11
+6CA8  EB                 EX    DE,HL             ; 4
+6CA9  60                 LD    H,B               ; 4
+6CAA  69                 LD    L,C               ; 4
+6CAB  19                 ADD   HL,DE             ; 11
+6CAC  EB                 EX    DE,HL             ; 4
+6CAD  60                 LD    H,B               ; 4
+6CAE  69                 LD    L,C               ; 4
+6CAF  19                 ADD   HL,DE             ; 11
+6CB0  E5                 PUSH  HL                ; 11
+6CB1  FD E1              POP   IY                ; 14
+6CB3  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+6CB6  6F                 LD    L,A               ; 4
+6CB7  26 00              LD    H,$00             ; 7
+6CB9  44                 LD    B,H               ; 4
+6CBA  4D                 LD    C,L               ; 4
+6CBB  11 57 D2           LD    DE,ElementGraphics; 10
+6CBE  19                 ADD   HL,DE             ; 11
+6CBF  EB                 EX    DE,HL             ; 4
+6CC0  60                 LD    H,B               ; 4
+6CC1  69                 LD    L,C               ; 4
+6CC2  19                 ADD   HL,DE             ; 11
+6CC3  EB                 EX    DE,HL             ; 4
+6CC4  60                 LD    H,B               ; 4
+6CC5  69                 LD    L,C               ; 4
+6CC6  19                 ADD   HL,DE             ; 11
+6CC7  54                 LD    D,H               ; 4
+6CC8  5D                 LD    E,L               ; 4
+6CC9  FD 46 00           LD    B,(IY+$00)        ; 19
+6CCC  78                 LD    A,B               ; 4
+6CCD  77                 LD    (HL),A            ; 7
+6CCE  13                 INC   DE                ; 6
+6CCF  FD 7E 01           LD    A,(IY+$01)        ; 19
+6CD2  12                 LD    (DE),A            ; 7
+6CD3  C3 A9 60           JP    drawView          ; 10
+6D1F                 updateBurdened:             ; fun updateBurdened (u: 2 bytes) -> A -- 19 bytes, 106..107 T
+6D1F  E5                 PUSH  HL                ; 11
+6D20  FD E1              POP   IY                ; 14
+6D22  CD 32 6D           CALL  carriedWeight     ; 17
+6D25  FD 46 11           LD    B,(IY+$11)        ; 19
+6D28  B8                 CP    B                 ; 4
+6D29  3E 00              LD    A,$00             ; 7
+6D2B  38 01              JR    C,updateBurdened.cmp; 12/7
+6D2D  3C                 INC   A                 ; 4
+6D2E                 updateBurdened.cmp:
+6D2E  32 F1 95           LD    (SelectedUnitBurdenedFlag),A; 13
+6D31  C9                 RET                     ; 10
+6D32                 carriedWeight:              ; fun carriedWeight (u: 2 bytes) -> A -- 38 bytes, 282..670 T
+6D32  11 15 00           LD    DE,UnitSlot1      ; 10
+6D35  19                 ADD   HL,DE             ; 11
+6D36  EB                 EX    DE,HL             ; 4
+6D37  4C                 LD    C,H               ; 4
+6D38  06 04              LD    B,$04             ; 7
+6D3A                 carriedWeight.rep:
+6D3A  1A                 LD    A,(DE)            ; 7
+6D3B  B7                 OR    A                 ; 4
+6D3C  28 0F              JR    Z,carriedWeight.endif; 12/7
+6D3E  1A                 LD    A,(DE)            ; 7
+6D3F  D5                 PUSH  DE                ; 11
+6D40  CD 58 6D           CALL  objectRecord      ; 17
+6D43  D1                 POP   DE                ; 10
+6D44  D5                 PUSH  DE                ; 11
+6D45  11 08 00           LD    DE,ObjectWeight   ; 10
+6D48  19                 ADD   HL,DE             ; 11
+6D49  D1                 POP   DE                ; 10
+6D4A  7E                 LD    A,(HL)            ; 7
+6D4B  81                 ADD   A,C               ; 4
+6D4C  4F                 LD    C,A               ; 4
+6D4D                 carriedWeight.endif:
+6D4D  EB                 EX    DE,HL             ; 4
+6D4E  23                 INC   HL                ; 6
+6D4F  23                 INC   HL                ; 6
+6D50  EB                 EX    DE,HL             ; 4
+6D51  10 E7              DJNZ  carriedWeight.rep ; 13/8
+6D53  79                 LD    A,C               ; 4
+6D54  32 EE 95           LD    (CarriedWeight),A ; 13
+6D57  C9                 RET                     ; 10
+6F4D                 changeObject:               ; fun changeObject () -- 25 bytes, 74..127 T
+6F4D  CD A9 60           CALL  drawView          ; 17
+6F50  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+6F54  FD 7E 27           LD    A,(IY+$27)        ; 19
+6F57  E6 04              AND   FlagNoChange      ; 7
+6F59  C0                 RET   NZ                ; 11/5
+6F5A  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+6F5D  CD 66 6F           CALL  showCarriedObjects; 17
+6F60  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+6F63  C3 00 70           JP    chooseObjectInUse ; 10
+6F66                 showCarriedObjects:         ; fun showCarriedObjects (u: 2 bytes) -- 154 bytes, 767..1877 T
+6F66  E5                 PUSH  HL                ; 11
+6F67  3E 44              LD    A,$44             ; 7
+6F69  32 BD 95           LD    (DrawColorAttribute),A; 13
+6F6C  21 00 18           LD    HL,$1800          ; 10
+6F6F  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+6F72  3E 13              LD    A,$13             ; 7
+6F74  CD 17 62           CALL  showMessage       ; 17
+6F77  3E 45              LD    A,$45             ; 7
+6F79  32 BD 95           LD    (DrawColorAttribute),A; 13
+6F7C  3E 14              LD    A,$14             ; 7
+6F7E  CD 17 62           CALL  showMessage       ; 17
+6F81  3E 47              LD    A,$47             ; 7
+6F83  32 BD 95           LD    (DrawColorAttribute),A; 13
+6F86  3E 15              LD    A,$15             ; 7
+6F88  CD 17 62           CALL  showMessage       ; 17
+6F8B  3E 46              LD    A,$46             ; 7
+6F8D  32 BD 95           LD    (DrawColorAttribute),A; 13
+6F90  11 13 00           LD    DE,$0013          ; 10
+6F93  E1                 POP   HL                ; 10
+6F94  E5                 PUSH  HL                ; 11
+6F95  19                 ADD   HL,DE             ; 11
+6F96  22 07 FD           LD    (showCarriedObjects.v1),HL; 16
+6F99  7E                 LD    A,(HL)            ; 7
+6F9A  B7                 OR    A                 ; 4
+6F9B  28 17              JR    Z,showCarriedObjects.endif; 12/7
+6F9D  2A 07 FD           LD    HL,(showCarriedObjects.v1); 16
+6FA0  7E                 LD    A,(HL)            ; 7
+6FA1  21 02 18           LD    HL,$1802          ; 10
+6FA4  CD 03 64           CALL  showElementName   ; 17
+6FA7  21 04 1D           LD    HL,$1D04          ; 10
+6FAA  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+6FAD  E1                 POP   HL                ; 10
+6FAE  E5                 PUSH  HL                ; 11
+6FAF  23                 INC   HL                ; 6
+6FB0  7E                 LD    A,(HL)            ; 7
+6FB1  CD 19 6A           CALL  drawNumber        ; 17
+6FB4                 showCarriedObjects.endif:
+6FB4  11 15 00           LD    DE,$0015          ; 10
+6FB7  E1                 POP   HL                ; 10
+6FB8  19                 ADD   HL,DE             ; 11
+6FB9  EB                 EX    DE,HL             ; 4
+6FBA  21 0D 18           LD    HL,$180D          ; 10
+6FBD  22 09 FD           LD    (showCarriedObjects.v10),HL; 16
+6FC0  06 04              LD    B,$04             ; 7
+6FC2                 showCarriedObjects.rep:
+6FC2  1A                 LD    A,(DE)            ; 7
+6FC3  B7                 OR    A                 ; 4
+6FC4  28 2A              JR    Z,showCarriedObjects.endif1; 12/7
+6FC6  1A                 LD    A,(DE)            ; 7
+6FC7  2A 09 FD           LD    HL,(showCarriedObjects.v10); 16
+6FCA  D5                 PUSH  DE                ; 11
+6FCB  C5                 PUSH  BC                ; 11
+6FCC  CD 03 64           CALL  showElementName   ; 17
+6FCF  C1                 POP   BC                ; 10
+6FD0  D1                 POP   DE                ; 10
+6FD1  2A 09 FD           LD    HL,(showCarriedObjects.v10); 16
+6FD4  24                 INC   H                 ; 4
+6FD5  24                 INC   H                 ; 4
+6FD6  24                 INC   H                 ; 4
+6FD7  2B                 DEC   HL                ; 6
+6FD8  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+6FDB  3E 07              LD    A,$07             ; 7
+6FDD  32 BD 95           LD    (DrawColorAttribute),A; 13
+6FE0  62                 LD    H,D               ; 4
+6FE1  6B                 LD    L,E               ; 4
+6FE2  23                 INC   HL                ; 6
+6FE3  7E                 LD    A,(HL)            ; 7
+6FE4  D5                 PUSH  DE                ; 11
+6FE5  C5                 PUSH  BC                ; 11
+6FE6  CD 19 6A           CALL  drawNumber        ; 17
+6FE9  C1                 POP   BC                ; 10
+6FEA  D1                 POP   DE                ; 10
+6FEB  3E 46              LD    A,$46             ; 7
+6FED  32 BD 95           LD    (DrawColorAttribute),A; 13
+6FF0                 showCarriedObjects.endif1:
+6FF0  EB                 EX    DE,HL             ; 4
+6FF1  23                 INC   HL                ; 6
+6FF2  23                 INC   HL                ; 6
+6FF3  EB                 EX    DE,HL             ; 4
+6FF4  2A 09 FD           LD    HL,(showCarriedObjects.v10); 16
+6FF7  23                 INC   HL                ; 6
+6FF8  23                 INC   HL                ; 6
+6FF9  23                 INC   HL                ; 6
+6FFA  22 09 FD           LD    (showCarriedObjects.v10),HL; 16
+6FFD  10 C3              DJNZ  showCarriedObjects.rep; 13/8
+6FFF  C9                 RET                     ; 10
+7000                 chooseObjectInUse:          ; fun chooseObjectInUse (u: 2 bytes) -- 168 bytes, at least 297 T
+7000  22 0B FD           LD    (chooseObjectInUse.v0),HL; 16
+7003  23                 INC   HL                ; 6
+7004  22 0E FD           LD    (chooseObjectInUse.v6),HL; 16
+7007  11 13 00           LD    DE,UnitActiveObject; 10
+700A  2A 0B FD           LD    HL,(chooseObjectInUse.v0); 16
+700D  19                 ADD   HL,DE             ; 11
+700E  22 10 FD           LD    (chooseObjectInUse.v7),HL; 16
+7011  22 12 FD           LD    (chooseObjectInUse.v10),HL; 16
+7014  1E 15              LD    E,UnitSlot1       ; 7
+7016  2A 0B FD           LD    HL,(chooseObjectInUse.v0); 16
+7019  19                 ADD   HL,DE             ; 11
+701A  22 14 FD           LD    (chooseObjectInUse.v15),HL; 16
+701D  2A 10 FD           LD    HL,(chooseObjectInUse.v7); 16
+7020  22 16 FD           LD    (chooseObjectInUse.v20),HL; 16
+7023  2A 0E FD           LD    HL,(chooseObjectInUse.v6); 16
+7026  22 18 FD           LD    (chooseObjectInUse.v22),HL; 16
+7029                 chooseObjectInUse.while:
+7029  CD DD 5C           CALL  keyboard          ; 17
+702C  32 0D FD           LD    (chooseObjectInUse.v1),A; 13
+702F  FE 4B              CP    AsciiK            ; 7
+7031  28 6F              JR    Z,chooseObjectInUse.wend; 12/7
+7033  3A 0D FD           LD    A,(chooseObjectInUse.v1); 13
+7036  FE 30              CP    Key0              ; 7
+7038  20 1E              JR    NZ,chooseObjectInUse.endif1; 12/7
+703A  2A 0B FD           LD    HL,(chooseObjectInUse.v0); 16
+703D  3E 0A              LD    A,$0A             ; 7
+703F  CD A8 70           CALL  trySpendFraction  ; 17
+7042  30 5E              JR    NC,chooseObjectInUse.wend; 12/7
+7044  AF                 XOR   A                 ; 4
+7045  2A 0E FD           LD    HL,(chooseObjectInUse.v6); 16
+7048  77                 LD    (HL),A            ; 7
+7049  2A 10 FD           LD    HL,(chooseObjectInUse.v7); 16
+704C  77                 LD    (HL),A            ; 7
+704D  2A 0B FD           LD    HL,(chooseObjectInUse.v0); 16
+7050  CD 07 71           CALL  takeTime          ; 17
+7053  CD 7F 6C           CALL  showHeldObject    ; 17
+7056  18 4A              JR    chooseObjectInUse.wend; 12
+7058                 chooseObjectInUse.endif1:
+7058  3A 0D FD           LD    A,(chooseObjectInUse.v1); 13
+705B  FE 31              CP    Key1              ; 7
+705D  38 CA              JR    C,chooseObjectInUse.while; 12/7
+705F  3A 0D FD           LD    A,(chooseObjectInUse.v1); 13
+7062  FE 35              CP    Key1 + 4          ; 7
+7064  30 C3              JR    NC,chooseObjectInUse.while; 12/7
+7066  2A 12 FD           LD    HL,(chooseObjectInUse.v10); 16
+7069  7E                 LD    A,(HL)            ; 7
+706A  B7                 OR    A                 ; 4
+706B  20 04              JR    NZ,chooseObjectInUse.elsev; 12/7
+706D  3E 0A              LD    A,$0A             ; 7
+706F  18 02              JR    chooseObjectInUse.ifvend; 12
+7071                 chooseObjectInUse.elsev:
+7071  3E 05              LD    A,$05             ; 7
+7073                 chooseObjectInUse.ifvend:
+7073  2A 0B FD           LD    HL,(chooseObjectInUse.v0); 16
+7076  CD A8 70           CALL  trySpendFraction  ; 17
+7079  30 27              JR    NC,chooseObjectInUse.wend; 12/7
+707B  3A 0D FD           LD    A,(chooseObjectInUse.v1); 13
+707E  D6 31              SUB   Key1              ; 7
+7080  87                 ADD   A,A               ; 4
+7081  6F                 LD    L,A               ; 4
+7082  26 00              LD    H,$00             ; 7
+7084  EB                 EX    DE,HL             ; 4
+7085  2A 14 FD           LD    HL,(chooseObjectInUse.v15); 16
+7088  19                 ADD   HL,DE             ; 11
+7089  E5                 PUSH  HL                ; 11
+708A  7E                 LD    A,(HL)            ; 7
+708B  2A 16 FD           LD    HL,(chooseObjectInUse.v20); 16
+708E  77                 LD    (HL),A            ; 7
+708F  E1                 POP   HL                ; 10
+7090  23                 INC   HL                ; 6
+7091  7E                 LD    A,(HL)            ; 7
+7092  2A 18 FD           LD    HL,(chooseObjectInUse.v22); 16
+7095  77                 LD    (HL),A            ; 7
+7096  CD 11 71           CALL  playEquipSound    ; 17
+7099  2A 0B FD           LD    HL,(chooseObjectInUse.v0); 16
+709C  CD 07 71           CALL  takeTime          ; 17
+709F  CD 7F 6C           CALL  showHeldObject    ; 17
+70A2                 chooseObjectInUse.wend:
+70A2  CD 05 6C           CALL  showSelectedUnitMenu; 17
+70A5  C3 44 69           JP    waitForNoKey      ; 10
+70A8                 trySpendFraction:           ; fun trySpendFraction (u: 2 bytes, part: 1 bytes) -> carry -- 21 bytes, 147 T
+70A8  E5                 PUSH  HL                ; 11
+70A9  47                 LD    B,A               ; 4
+70AA  11 06 00           LD    DE,$0006          ; 10
+70AD  E1                 POP   HL                ; 10
+70AE  E5                 PUSH  HL                ; 11
+70AF  19                 ADD   HL,DE             ; 11
+70B0  7E                 LD    A,(HL)            ; 7
+70B1  58                 LD    E,B               ; 4
+70B2  C5                 PUSH  BC                ; 11
+70B3  CD D4 62           CALL  divRound          ; 17
+70B6  C1                 POP   BC                ; 10
+70B7  E1                 POP   HL                ; 10
+70B8  CD BD 70           CALL  trySpendAp        ; 17
+70BB  0F                 RRCA                    ; 4
+70BC  C9                 RET                     ; 10
+70BD                 trySpendAp:                 ; fun trySpendAp (u: 2 bytes, cost: 1 bytes) -> A -- 29 bytes, 94..102 T
+70BD  EB                 EX    DE,HL             ; 4
+70BE  47                 LD    B,A               ; 4
+70BF  7B                 LD    A,E               ; 4
+70C0  C6 07              ADD   A,UnitAp          ; 7
+70C2  5F                 LD    E,A               ; 4
+70C3  7A                 LD    A,D               ; 4
+70C4  CE 00              ADC   A,$00             ; 7
+70C6  57                 LD    D,A               ; 4
+70C7  1A                 LD    A,(DE)            ; 7
+70C8  B8                 CP    B                 ; 4
+70C9  30 07              JR    NC,trySpendAp.else; 12/7
+70CB  3E 01              LD    A,$01             ; 7
+70CD  CD DA 70           CALL  flashMessage      ; 17
+70D0  AF                 XOR   A                 ; 4
+70D1  C9                 RET                     ; 10
+70D2                 trySpendAp.else:
+70D2  1A                 LD    A,(DE)            ; 7
+70D3  90                 SUB   B                 ; 4
+70D4  32 ED 95           LD    (ActionPointsRemainingAfterActionDone),A; 13
+70D7  3E 01              LD    A,$01             ; 7
+70D9  C9                 RET                     ; 10
+70DA                 flashMessage:               ; fun flashMessage (n: 1 bytes) -- 22 bytes, 21453 T
+70DA  CD F0 70           CALL  menuMessage       ; 17
+70DD  3E FF              LD    A,$FF             ; 7
+70DF  5F                 LD    E,A               ; 4
+70E0                 flashMessage.rep:
+70E0  CD 45 63           CALL  pause             ; 17
+70E3  CD 45 63           CALL  pause             ; 17
+70E6  CD 45 63           CALL  pause             ; 17
+70E9  CD 45 63           CALL  pause             ; 17
+70EC  1D                 DEC   E                 ; 4
+70ED  20 F1              JR    NZ,flashMessage.rep; 12/7
+70EF  C9                 RET                     ; 10
+70F0                 menuMessage:                ; fun menuMessage (n: 1 bytes) -- 23 bytes, 99 T
+70F0  32 1A FD           LD    (menuMessage.v0),A; 13
+70F3  CD 1D 62           CALL  clearMenuArea     ; 17
+70F6  3E 47              LD    A,$47             ; 7
+70F8  32 BD 95           LD    (DrawColorAttribute),A; 13
+70FB  21 00 18           LD    HL,$1800          ; 10
+70FE  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+7101  3A 1A FD           LD    A,(menuMessage.v0); 13
+7104  C3 17 62           JP    showMessage       ; 10
+7107                 takeTime:                   ; fun takeTime (u: 2 bytes) -- 10 bytes, 67 T
+7107  E5                 PUSH  HL                ; 11
+7108  FD E1              POP   IY                ; 14
+710A  3A ED 95           LD    A,(ActionPointsRemainingAfterActionDone); 13
+710D  FD 77 07           LD    (IY+$07),A        ; 19
+7110  C9                 RET                     ; 10
+7111                 playEquipSound:             ; fun playEquipSound () -- 50 bytes, 662 T
+7111  2A 07 96           LD    HL,(EquipObjectSoundEffect); 16
+7114  7D                 LD    A,L               ; 4
+7115  32 CF 94           LD    (SoundBuffer),A   ; 13
+7118  2A 07 96           LD    HL,(EquipObjectSoundEffect); 16
+711B  6C                 LD    L,H               ; 4
+711C  26 00              LD    H,$00             ; 7
+711E  7D                 LD    A,L               ; 4
+711F  32 D0 94           LD    (SoundBuffer+1),A ; 13
+7122  44                 LD    B,H               ; 4
+7123                 playEquipSound.for:
+7123  78                 LD    A,B               ; 4
+7124  C6 02              ADD   A,$02             ; 7
+7126  E6 03              AND   $03               ; 7
+7128  11 CF 94           LD    DE,SoundBuffer    ; 10
+712B  6F                 LD    L,A               ; 4
+712C  26 00              LD    H,$00             ; 7
+712E  19                 ADD   HL,DE             ; 11
+712F  E5                 PUSH  HL                ; 11
+7130  11 45 AA           LD    DE,SoundA679      ; 10
+7133  68                 LD    L,B               ; 4
+7134  26 00              LD    H,$00             ; 7
+7136  19                 ADD   HL,DE             ; 11
+7137  7E                 LD    A,(HL)            ; 7
+7138  E1                 POP   HL                ; 10
+7139  77                 LD    (HL),A            ; 7
+713A  78                 LD    A,B               ; 4
+713B  04                 INC   B                 ; 4
+713C  FE 03              CP    $03               ; 7
+713E  20 E3              JR    NZ,playEquipSound.for; 12/7
+7140  C3 32 5D           JP    playLoadedSound   ; 10
+7143                 dropObject:                 ; fun dropObject () -- 110 bytes, 74..522 T
+7143  CD A9 60           CALL  drawView          ; 17
+7146  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+714A  FD 7E 27           LD    A,(IY+$27)        ; 19
+714D  E6 02              AND   FlagNoCarry       ; 7
+714F  C0                 RET   NZ                ; 11/5
+7150  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+7154  FD 7E 13           LD    A,(IY+$13)        ; 19
+7157  32 1B FD           LD    (dropObject.v7),A ; 13
+715A  B7                 OR    A                 ; 4
+715B  C8                 RET   Z                 ; 11/5
+715C  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+715F  3E 0A              LD    A,$0A             ; 7
+7161  CD A8 70           CALL  trySpendFraction  ; 17
+7164  D2 05 6C           JP    NC,showSelectedUnitMenu; 10
+7167  3A 1B FD           LD    A,(dropObject.v7) ; 13
+716A  CD B1 71           CALL  roomToDrop        ; 17
+716D  30 3A              JR    NC,dropObject.endif3; 12/7
+716F  CD 00 72           CALL  targetCellUnder   ; 17
+7172  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+7175  23                 INC   HL                ; 6
+7176  7E                 LD    A,(HL)            ; 7
+7177  5F                 LD    E,A               ; 4
+7178  3A 1B FD           LD    A,(dropObject.v7) ; 13
+717B  CD 2E 72           CALL  addFloorObject    ; 17
+717E  CD 12 64           CALL  gatherObjectsOnSquare; 17
+7181  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+7185  CD 61 72           CALL  topObjectOfPile   ; 17
+7188  FD 77 14           LD    (IY+$14),A        ; 19
+718B  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+718E  CD AB 72           CALL  putAwayObjectInUse; 17
+7191  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+7194  CD 07 71           CALL  takeTime          ; 17
+7197  CD 7F 6C           CALL  showHeldObject    ; 17
+719A  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+719D  CD 1F 6D           CALL  updateBurdened    ; 17
+71A0  CD 05 6C           CALL  showSelectedUnitMenu; 17
+71A3  21 0F AA           LD    HL,SoundA643      ; 10
+71A6  C3 2F 5D           JP    playSound         ; 10
+71A9                 dropObject.endif3:
+71A9  3E 16              LD    A,$16             ; 7
+71AB  CD DA 70           CALL  flashMessage      ; 17
+71AE  C3 05 6C           JP    showSelectedUnitMenu; 10
+71B1                 roomToDrop:                 ; fun roomToDrop (object: 1 bytes) -> carry -- 79 bytes, 792..2074 T
+71B1  F5                 PUSH  AF                ; 11
+71B2  CD 12 64           CALL  gatherObjectsOnSquare; 17
+71B5  11 D9 A5           LD    DE,Data8BAD       ; 10
+71B8  21 01 00           LD    HL,$0001          ; 10
+71BB  19                 ADD   HL,DE             ; 11
+71BC  EB                 EX    DE,HL             ; 4
+71BD  AF                 XOR   A                 ; 4
+71BE  32 1C FD           LD    (roomToDrop.v3),A ; 13
+71C1  F1                 POP   AF                ; 10
+71C2  D5                 PUSH  DE                ; 11
+71C3  CD 58 6D           CALL  objectRecord      ; 17
+71C6  D1                 POP   DE                ; 10
+71C7  D5                 PUSH  DE                ; 11
+71C8  11 09 00           LD    DE,ObjectBulk     ; 10
+71CB  19                 ADD   HL,DE             ; 11
+71CC  44                 LD    B,H               ; 4
+71CD  4D                 LD    C,L               ; 4
+71CE  D1                 POP   DE                ; 10
+71CF  0A                 LD    A,(BC)            ; 7
+71D0  4F                 LD    C,A               ; 4
+71D1  06 0A              LD    B,$0A             ; 7
+71D3                 roomToDrop.rep:
+71D3  1A                 LD    A,(DE)            ; 7
+71D4  B7                 OR    A                 ; 4
+71D5  28 16              JR    Z,roomToDrop.endif; 12/7
+71D7  3A 1C FD           LD    A,(roomToDrop.v3) ; 13
+71DA  3C                 INC   A                 ; 4
+71DB  32 1C FD           LD    (roomToDrop.v3),A ; 13
+71DE  1A                 LD    A,(DE)            ; 7
+71DF  D5                 PUSH  DE                ; 11
+71E0  CD 58 6D           CALL  objectRecord      ; 17
+71E3  D1                 POP   DE                ; 10
+71E4  D5                 PUSH  DE                ; 11
+71E5  11 09 00           LD    DE,ObjectBulk     ; 10
+71E8  19                 ADD   HL,DE             ; 11
+71E9  D1                 POP   DE                ; 10
+71EA  7E                 LD    A,(HL)            ; 7
+71EB  81                 ADD   A,C               ; 4
+71EC  4F                 LD    C,A               ; 4
+71ED                 roomToDrop.endif:
+71ED  EB                 EX    DE,HL             ; 4
+71EE  23                 INC   HL                ; 6
+71EF  23                 INC   HL                ; 6
+71F0  EB                 EX    DE,HL             ; 4
+71F1  10 E0              DJNZ  roomToDrop.rep    ; 13/8
+71F3  3A 1C FD           LD    A,(roomToDrop.v3) ; 13
+71F6  FE 0A              CP    $0A               ; 7
+71F8  38 02              JR    C,roomToDrop.else1; 12/7
+71FA  B7                 OR    A                 ; 4
+71FB  C9                 RET                     ; 10
+71FC                 roomToDrop.else1:
+71FC  79                 LD    A,C               ; 4
+71FD  FE 15              CP    $15               ; 7
+71FF  C9                 RET                     ; 10
+7200                 targetCellUnder:            ; fun targetCellUnder () -> A -- 46 bytes, 147..241 T
+7200  3A D5 95           LD    A,(Data8BDD)      ; 13
+7203  F5                 PUSH  AF                ; 11
+7204  DD 7C              LD    A,IXH             ; 8
+7206  5F                 LD    E,A               ; 4
+7207  F1                 POP   AF                ; 10
+7208  CD BF 5F           CALL  mapSquare         ; 17
+720B  4E                 LD    C,(HL)            ; 7
+720C  41                 LD    B,C               ; 4
+720D  79                 LD    A,C               ; 4
+720E  FE C8              CP    FirstUnit         ; 7
+7210  38 0B              JR    C,targetCellUnder.endif; 12/7
+7212  78                 LD    A,B               ; 4
+7213  C5                 PUSH  BC                ; 11
+7214  CD C4 5E           CALL  unitRecord        ; 17
+7217  C1                 POP   BC                ; 10
+7218  11 14 00           LD    DE,UnitCellUnder  ; 10
+721B  19                 ADD   HL,DE             ; 11
+721C  46                 LD    B,(HL)            ; 7
+721D                 targetCellUnder.endif:
+721D  78                 LD    A,B               ; 4
+721E  FE 92              CP    FirstObject       ; 7
+7220  38 07              JR    C,targetCellUnder.endif1; 12/7
+7222  CD 12 64           CALL  gatherObjectsOnSquare; 17
+7225  3A D9 A5           LD    A,(Data8BAD)      ; 13
+7228  47                 LD    B,A               ; 4
+7229                 targetCellUnder.endif1:
+7229  78                 LD    A,B               ; 4
+722A  32 D7 95           LD    (FireTargetMapCell),A; 13
+722D  C9                 RET                     ; 10
+722E                 addFloorObject:             ; fun addFloorObject (object: 1 bytes, ammo: 1 bytes) -- 51 bytes, 116..18835 T
+722E  32 1D FD           LD    (addFloorObject.v0),A; 13
+7231  4B                 LD    C,E               ; 4
+7232  FD 21 DA F8        LD    IY,FloorObjects   ; 14
+7236  06 C8              LD    B,$C8             ; 7
+7238                 addFloorObject.rep:
+7238  FD 7E 00           LD    A,(IY+$00)        ; 19
+723B  B7                 OR    A                 ; 4
+723C  20 1B              JR    NZ,addFloorObject.endif; 12/7
+723E  3A 1D FD           LD    A,(addFloorObject.v0); 13
+7241  FD 77 00           LD    (IY+$00),A        ; 19
+7244  DD 7C              LD    A,IXH             ; 8
+7246  FD 77 01           LD    (IY+$01),A        ; 19
+7249  3A D5 95           LD    A,(Data8BDD)      ; 13
+724C  FD 77 02           LD    (IY+$02),A        ; 19
+724F  3A D7 95           LD    A,(FireTargetMapCell); 13
+7252  FD 77 03           LD    (IY+$03),A        ; 19
+7255  FD 71 04           LD    (IY+$04),C        ; 19
+7258  C9                 RET                     ; 10
+7259                 addFloorObject.endif:
+7259  11 05 00           LD    DE,$0005          ; 10
+725C  FD 19              ADD   IY,DE             ; 15
+725E  10 D8              DJNZ  addFloorObject.rep; 13/8
+7260  C9                 RET                     ; 10
+7261                 topObjectOfPile:            ; fun topObjectOfPile () -> A -- 74 bytes, 1113..2703 T
+7261  11 D9 A5           LD    DE,Data8BAD       ; 10
+7264  21 01 00           LD    HL,$0001          ; 10
+7267  19                 ADD   HL,DE             ; 11
+7268  54                 LD    D,H               ; 4
+7269  5D                 LD    E,L               ; 4
+726A  22 1E FD           LD    (topObjectOfPile.v1),HL; 16
+726D  1A                 LD    A,(DE)            ; 7
+726E  32 20 FD           LD    (topObjectOfPile.v3),A; 13
+7271  06 0A              LD    B,$0A             ; 7
+7273                 topObjectOfPile.rep:
+7273  2A 1E FD           LD    HL,(topObjectOfPile.v1); 16
+7276  4E                 LD    C,(HL)            ; 7
+7277  79                 LD    A,C               ; 4
+7278  B7                 OR    A                 ; 4
+7279  28 1F              JR    Z,topObjectOfPile.endif; 12/7
+727B  3A 20 FD           LD    A,(topObjectOfPile.v3); 13
+727E  CD 58 6D           CALL  objectRecord      ; 17
+7281  11 0A 00           LD    DE,$000A          ; 10
+7284  19                 ADD   HL,DE             ; 11
+7285  7E                 LD    A,(HL)            ; 7
+7286  F5                 PUSH  AF                ; 11
+7287  79                 LD    A,C               ; 4
+7288  CD 58 6D           CALL  objectRecord      ; 17
+728B  11 0A 00           LD    DE,$000A          ; 10
+728E  19                 ADD   HL,DE             ; 11
+728F  EB                 EX    DE,HL             ; 4
+7290  1A                 LD    A,(DE)            ; 7
+7291  5F                 LD    E,A               ; 4
+7292  F1                 POP   AF                ; 10
+7293  BB                 CP    E                 ; 4
+7294  30 04              JR    NC,topObjectOfPile.endif1; 12/7
+7296  79                 LD    A,C               ; 4
+7297  32 20 FD           LD    (topObjectOfPile.v3),A; 13
+729A                 topObjectOfPile.endif1:
+729A                 topObjectOfPile.endif:
+729A  2A 1E FD           LD    HL,(topObjectOfPile.v1); 16
+729D  23                 INC   HL                ; 6
+729E  23                 INC   HL                ; 6
+729F  22 1E FD           LD    (topObjectOfPile.v1),HL; 16
+72A2  10 CF              DJNZ  topObjectOfPile.rep; 13/8
+72A4  3A 20 FD           LD    A,(topObjectOfPile.v3); 13
+72A7  32 EC 95           LD    (Data90B8),A      ; 13
+72AA  C9                 RET                     ; 10
+72AB                 putAwayObjectInUse:         ; fun putAwayObjectInUse (u: 2 bytes) -- 80 bytes, 296..44773 T
+72AB  44                 LD    B,H               ; 4
+72AC  4D                 LD    C,L               ; 4
+72AD  11 13 00           LD    DE,UnitActiveObject; 10
+72B0  19                 ADD   HL,DE             ; 11
+72B1  EB                 EX    DE,HL             ; 4
+72B2  1A                 LD    A,(DE)            ; 7
+72B3  32 21 FD           LD    (putAwayObjectInUse.v2),A; 13
+72B6  60                 LD    H,B               ; 4
+72B7  69                 LD    L,C               ; 4
+72B8  23                 INC   HL                ; 6
+72B9  22 22 FD           LD    (putAwayObjectInUse.v4),HL; 16
+72BC  7E                 LD    A,(HL)            ; 7
+72BD  32 24 FD           LD    (putAwayObjectInUse.v5),A; 13
+72C0  D5                 PUSH  DE                ; 11
+72C1  11 15 00           LD    DE,UnitSlot1      ; 10
+72C4  60                 LD    H,B               ; 4
+72C5  69                 LD    L,C               ; 4
+72C6  19                 ADD   HL,DE             ; 11
+72C7  E5                 PUSH  HL                ; 11
+72C8  FD E1              POP   IY                ; 14
+72CA  D1                 POP   DE                ; 10
+72CB  06 04              LD    B,$04             ; 7
+72CD                 putAwayObjectInUse.rep:
+72CD  FD 7E 00           LD    A,(IY+$00)        ; 19
+72D0  F5                 PUSH  AF                ; 11
+72D1  3A 21 FD           LD    A,(putAwayObjectInUse.v2); 13
+72D4  4F                 LD    C,A               ; 4
+72D5  F1                 POP   AF                ; 10
+72D6  B9                 CP    C                 ; 4
+72D7  20 1B              JR    NZ,putAwayObjectInUse.endif; 12/7
+72D9  FD 7E 01           LD    A,(IY+$01)        ; 19
+72DC  F5                 PUSH  AF                ; 11
+72DD  3A 24 FD           LD    A,(putAwayObjectInUse.v5); 13
+72E0  4F                 LD    C,A               ; 4
+72E1  F1                 POP   AF                ; 10
+72E2  B9                 CP    C                 ; 4
+72E3  20 0F              JR    NZ,putAwayObjectInUse.endif1; 12/7
+72E5  FD 36 00 00        LD    (IY+$00),$00      ; 19
+72E9  FD 36 01 00        LD    (IY+$01),$00      ; 19
+72ED  AF                 XOR   A                 ; 4
+72EE  12                 LD    (DE),A            ; 7
+72EF  2A 22 FD           LD    HL,(putAwayObjectInUse.v4); 16
+72F2  77                 LD    (HL),A            ; 7
+72F3  C9                 RET                     ; 10
+72F4                 putAwayObjectInUse.endif1:
+72F4                 putAwayObjectInUse.endif:
+72F4  FD 23              INC   IY                ; 10
+72F6  FD 23              INC   IY                ; 10
+72F8  10 D3              DJNZ  putAwayObjectInUse.rep; 13/8
+72FA  C9                 RET                     ; 10
+72FB                 pickupObject:               ; fun pickupObject () -- 202 bytes, at least 57 T
+72FB  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+72FF  FD 7E 27           LD    A,(IY+$27)        ; 19
+7302  E6 02              AND   FlagNoCarry       ; 7
+7304  C0                 RET   NZ                ; 11/5
+7305  CD 12 64           CALL  gatherObjectsOnSquare; 17
+7308  3A D9 A5           LD    A,(Data8BAD)      ; 13
+730B  32 25 FD           LD    (pickupObject.v5),A; 13
+730E  3A DA A5           LD    A,(Data8BAD+1)    ; 13
+7311  B7                 OR    A                 ; 4
+7312  C8                 RET   Z                 ; 11/5
+7313  CD 1D 62           CALL  clearMenuArea     ; 17
+7316  CD C5 73           CALL  showPickupList    ; 17
+7319  32 26 FD           LD    (pickupObject.v9),A; 13
+731C  11 D9 A5           LD    DE,Data8BAD       ; 10
+731F  21 01 00           LD    HL,$0001          ; 10
+7322  19                 ADD   HL,DE             ; 11
+7323  22 27 FD           LD    (pickupObject.v17),HL; 16
+7326                 pickupObject.while:
+7326  CD DD 5C           CALL  keyboard          ; 17
+7329  47                 LD    B,A               ; 4
+732A  FE 4B              CP    AsciiK            ; 7
+732C  CA BC 73           JP    Z,pickupObject.wend; 10
+732F  78                 LD    A,B               ; 4
+7330  FE 31              CP    Key1              ; 7
+7332  38 F2              JR    C,pickupObject.while; 12/7
+7334  78                 LD    A,B               ; 4
+7335  D6 30              SUB   Key0              ; 7
+7337  5F                 LD    E,A               ; 4
+7338  3A 26 FD           LD    A,(pickupObject.v9); 13
+733B  4F                 LD    C,A               ; 4
+733C  7B                 LD    A,E               ; 4
+733D  B9                 CP    C                 ; 4
+733E  38 02              JR    C,pickupObject.then4; 12/7
+7340  20 E4              JR    NZ,pickupObject.while; 12/7
+7342                 pickupObject.then4:
+7342  78                 LD    A,B               ; 4
+7343  D6 31              SUB   Key1              ; 7
+7345  87                 ADD   A,A               ; 4
+7346  6F                 LD    L,A               ; 4
+7347  26 00              LD    H,$00             ; 7
+7349  EB                 EX    DE,HL             ; 4
+734A  2A 27 FD           LD    HL,(pickupObject.v17); 16
+734D  19                 ADD   HL,DE             ; 11
+734E  E5                 PUSH  HL                ; 11
+734F  46                 LD    B,(HL)            ; 7
+7350  E1                 POP   HL                ; 10
+7351  23                 INC   HL                ; 6
+7352  EB                 EX    DE,HL             ; 4
+7353  1A                 LD    A,(DE)            ; 7
+7354  4F                 LD    C,A               ; 4
+7355  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+7358  C5                 PUSH  BC                ; 11
+7359  CD 6F 74           CALL  hasFreeSlot       ; 17
+735C  C1                 POP   BC                ; 10
+735D  30 5D              JR    NC,pickupObject.wend; 12/7
+735F  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+7362  3E 04              LD    A,$04             ; 7
+7364  C5                 PUSH  BC                ; 11
+7365  CD A8 70           CALL  trySpendFraction  ; 17
+7368  C1                 POP   BC                ; 10
+7369  30 51              JR    NC,pickupObject.wend; 12/7
+736B  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+736E  78                 LD    A,B               ; 4
+736F  C5                 PUSH  BC                ; 11
+7370  CD 9A 74           CALL  tooHeavy          ; 17
+7373  C1                 POP   BC                ; 10
+7374  30 07              JR    NC,pickupObject.else7; 12/7
+7376  3E 1A              LD    A,$1A             ; 7
+7378  CD DA 70           CALL  flashMessage      ; 17
+737B  18 3F              JR    pickupObject.wend ; 12
+737D                 pickupObject.else7:
+737D  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+7380  59                 LD    E,C               ; 4
+7381  78                 LD    A,B               ; 4
+7382  C5                 PUSH  BC                ; 11
+7383  CD BC 74           CALL  takeObject        ; 17
+7386  C1                 POP   BC                ; 10
+7387  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+738A  C5                 PUSH  BC                ; 11
+738B  CD 1F 6D           CALL  updateBurdened    ; 17
+738E  C1                 POP   BC                ; 10
+738F  59                 LD    E,C               ; 4
+7390  78                 LD    A,B               ; 4
+7391  C5                 PUSH  BC                ; 11
+7392  CD E7 74           CALL  removeFloorObject ; 17
+7395  C1                 POP   BC                ; 10
+7396  CD 12 64           CALL  gatherObjectsOnSquare; 17
+7399  CD 61 72           CALL  topObjectOfPile   ; 17
+739C  47                 LD    B,A               ; 4
+739D  21 19 AA           LD    HL,SoundA64D      ; 10
+73A0  C5                 PUSH  BC                ; 11
+73A1  CD 2F 5D           CALL  playSound         ; 17
+73A4  C1                 POP   BC                ; 10
+73A5  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+73A9  78                 LD    A,B               ; 4
+73AA  B7                 OR    A                 ; 4
+73AB  20 05              JR    NZ,pickupObject.elsev; 12/7
+73AD  3A 25 FD           LD    A,(pickupObject.v5); 13
+73B0  18 01              JR    pickupObject.ifvend; 12
+73B2                 pickupObject.elsev:
+73B2  78                 LD    A,B               ; 4
+73B3                 pickupObject.ifvend:
+73B3  FD 77 14           LD    (IY+$14),A        ; 19
+73B6  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+73B9  CD 07 71           CALL  takeTime          ; 17
+73BC                 pickupObject.wend:
+73BC  CD 05 6C           CALL  showSelectedUnitMenu; 17
+73BF  CD 7F 6C           CALL  showHeldObject    ; 17
+73C2  C3 44 69           JP    waitForNoKey      ; 10
+73C5                 showPickupList:             ; fun showPickupList () -> A -- 170 bytes, at least 312 T
+73C5  CD A9 60           CALL  drawView          ; 17
+73C8  3E 45              LD    A,$45             ; 7
+73CA  32 BD 95           LD    (DrawColorAttribute),A; 13
+73CD  21 00 18           LD    HL,$1800          ; 10
+73D0  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+73D3  7C                 LD    A,H               ; 4
+73D4  CD 17 62           CALL  showMessage       ; 17
+73D7  11 D9 A5           LD    DE,Data8BAD       ; 10
+73DA  21 01 00           LD    HL,$0001          ; 10
+73DD  19                 ADD   HL,DE             ; 11
+73DE  22 29 FD           LD    (showPickupList.v1),HL; 16
+73E1  AF                 XOR   A                 ; 4
+73E2  32 2B FD           LD    (showPickupList.v2),A; 13
+73E5  21 03 18           LD    HL,$1803          ; 10
+73E8  22 2C FD           LD    (showPickupList.v3),HL; 16
+73EB                 showPickupList.while:
+73EB  3A 2B FD           LD    A,(showPickupList.v2); 13
+73EE  FE 07              CP    $07               ; 7
+73F0  30 66              JR    NC,showPickupList.wend; 12/7
+73F2  2A 29 FD           LD    HL,(showPickupList.v1); 16
+73F5  7E                 LD    A,(HL)            ; 7
+73F6  B7                 OR    A                 ; 4
+73F7  28 5F              JR    Z,showPickupList.wend; 12/7
+73F9  3A 2B FD           LD    A,(showPickupList.v2); 13
+73FC  3C                 INC   A                 ; 4
+73FD  F5                 PUSH  AF                ; 11
+73FE  32 2B FD           LD    (showPickupList.v2),A; 13
+7401  3E 44              LD    A,$44             ; 7
+7403  32 BD 95           LD    (DrawColorAttribute),A; 13
+7406  2A 2C FD           LD    HL,(showPickupList.v3); 16
+7409  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+740C  3E 17              LD    A,$17             ; 7
+740E  CD 17 62           CALL  showMessage       ; 17
+7411  2A 2C FD           LD    HL,(showPickupList.v3); 16
+7414  24                 INC   H                 ; 4
+7415  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+7418  F1                 POP   AF                ; 10
+7419  F6 30              OR    Key0              ; 7
+741B  CD 97 5C           CALL  drawCharacter     ; 17
+741E  2A 2C FD           LD    HL,(showPickupList.v3); 16
+7421  7C                 LD    A,H               ; 4
+7422  C6 04              ADD   A,$04             ; 7
+7424  67                 LD    H,A               ; 4
+7425  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+7428  2A 29 FD           LD    HL,(showPickupList.v1); 16
+742B  23                 INC   HL                ; 6
+742C  7E                 LD    A,(HL)            ; 7
+742D  CD 19 6A           CALL  drawNumber        ; 17
+7430  3E 46              LD    A,$46             ; 7
+7432  32 BD 95           LD    (DrawColorAttribute),A; 13
+7435  2A 2C FD           LD    HL,(showPickupList.v3); 16
+7438  23                 INC   HL                ; 6
+7439  E5                 PUSH  HL                ; 11
+743A  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+743D  2A 29 FD           LD    HL,(showPickupList.v1); 16
+7440  7E                 LD    A,(HL)            ; 7
+7441  E1                 POP   HL                ; 10
+7442  CD 03 64           CALL  showElementName   ; 17
+7445  2A 29 FD           LD    HL,(showPickupList.v1); 16
+7448  23                 INC   HL                ; 6
+7449  23                 INC   HL                ; 6
+744A  22 29 FD           LD    (showPickupList.v1),HL; 16
+744D  2A 2C FD           LD    HL,(showPickupList.v3); 16
+7450  23                 INC   HL                ; 6
+7451  23                 INC   HL                ; 6
+7452  23                 INC   HL                ; 6
+7453  22 2C FD           LD    (showPickupList.v3),HL; 16
+7456  18 93              JR    showPickupList.while; 12
+7458                 showPickupList.wend:
+7458  3E 45              LD    A,$45             ; 7
+745A  32 BD 95           LD    (DrawColorAttribute),A; 13
+745D  21 00 1F           LD    HL,$1F00          ; 10
+7460  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+7463  3A 2B FD           LD    A,(showPickupList.v2); 13
+7466  C6 30              ADD   A,Key0            ; 7
+7468  CD 97 5C           CALL  drawCharacter     ; 17
+746B  3A 2B FD           LD    A,(showPickupList.v2); 13
+746E  C9                 RET                     ; 10
+746F                 hasFreeSlot:                ; fun hasFreeSlot (u: 2 bytes) -> carry -- 17 bytes, 49..78 T
+746F  AF                 XOR   A                 ; 4
+7470  CD 80 74           CALL  slotHolding       ; 17
+7473  FE 04              CP    NoSlot            ; 7
+7475  28 02              JR    Z,hasFreeSlot.else; 12/7
+7477  37                 SCF                     ; 4
+7478  C9                 RET                     ; 10
+7479                 hasFreeSlot.else:
+7479  3E 19              LD    A,$19             ; 7
+747B  CD DA 70           CALL  flashMessage      ; 17
+747E  B7                 OR    A                 ; 4
+747F  C9                 RET                     ; 10
+7480                 slotHolding:                ; fun slotHolding (u: 2 bytes, object: 1 bytes) -> A -- 26 bytes, at least 73 T
+7480  4F                 LD    C,A               ; 4
+7481  11 15 00           LD    DE,UnitSlot1      ; 10
+7484  19                 ADD   HL,DE             ; 11
+7485  EB                 EX    DE,HL             ; 4
+7486  44                 LD    B,H               ; 4
+7487                 slotHolding.while:
+7487  78                 LD    A,B               ; 4
+7488  FE 04              CP    NoSlot            ; 7
+748A  30 0B              JR    NC,slotHolding.wend; 12/7
+748C  1A                 LD    A,(DE)            ; 7
+748D  B9                 CP    C                 ; 4
+748E  20 02              JR    NZ,slotHolding.endif; 12/7
+7490  78                 LD    A,B               ; 4
+7491  C9                 RET                     ; 10
+7492                 slotHolding.endif:
+7492  13                 INC   DE                ; 6
+7493  13                 INC   DE                ; 6
+7494  04                 INC   B                 ; 4
+7495  18 F0              JR    slotHolding.while ; 12
+7497                 slotHolding.wend:
+7497  3E 04              LD    A,NoSlot          ; 7
+7499  C9                 RET                     ; 10
+749A                 tooHeavy:                   ; fun tooHeavy (u: 2 bytes, object: 1 bytes) -> carry -- 34 bytes, 219 T
+749A  E5                 PUSH  HL                ; 11
+749B  FD E1              POP   IY                ; 14
+749D  47                 LD    B,A               ; 4
+749E  FD 7E 11           LD    A,(IY+$11)        ; 19
+74A1  87                 ADD   A,A               ; 4
+74A2  4F                 LD    C,A               ; 4
+74A3  FD E5              PUSH  IY                ; 15
+74A5  E1                 POP   HL                ; 10
+74A6  C5                 PUSH  BC                ; 11
+74A7  CD 32 6D           CALL  carriedWeight     ; 17
+74AA  C1                 POP   BC                ; 10
+74AB  F5                 PUSH  AF                ; 11
+74AC  78                 LD    A,B               ; 4
+74AD  CD 58 6D           CALL  objectRecord      ; 17
+74B0  11 08 00           LD    DE,ObjectWeight   ; 10
+74B3  19                 ADD   HL,DE             ; 11
+74B4  EB                 EX    DE,HL             ; 4
+74B5  1A                 LD    A,(DE)            ; 7
+74B6  47                 LD    B,A               ; 4
+74B7  F1                 POP   AF                ; 10
+74B8  80                 ADD   A,B               ; 4
+74B9  B9                 CP    C                 ; 4
+74BA  3F                 CCF                     ; 4
+74BB  C9                 RET                     ; 10
+74BC                 takeObject:                 ; fun takeObject (u: 2 bytes, object: 1 bytes, ammo: 1 bytes) -- 43 bytes, 281 T
+74BC  E5                 PUSH  HL                ; 11
+74BD  FD E1              POP   IY                ; 14
+74BF  47                 LD    B,A               ; 4
+74C0  4B                 LD    C,E               ; 4
+74C1  11 15 00           LD    DE,UnitSlot1      ; 10
+74C4  FD E5              PUSH  IY                ; 15
+74C6  E1                 POP   HL                ; 10
+74C7  19                 ADD   HL,DE             ; 11
+74C8  E5                 PUSH  HL                ; 11
+74C9  FD E5              PUSH  IY                ; 15
+74CB  E1                 POP   HL                ; 10
+74CC  7A                 LD    A,D               ; 4
+74CD  C5                 PUSH  BC                ; 11
+74CE  CD 80 74           CALL  slotHolding       ; 17
+74D1  C1                 POP   BC                ; 10
+74D2  87                 ADD   A,A               ; 4
+74D3  6F                 LD    L,A               ; 4
+74D4  26 00              LD    H,$00             ; 7
+74D6  EB                 EX    DE,HL             ; 4
+74D7  E1                 POP   HL                ; 10
+74D8  19                 ADD   HL,DE             ; 11
+74D9  54                 LD    D,H               ; 4
+74DA  5D                 LD    E,L               ; 4
+74DB  78                 LD    A,B               ; 4
+74DC  77                 LD    (HL),A            ; 7
+74DD  13                 INC   DE                ; 6
+74DE  79                 LD    A,C               ; 4
+74DF  12                 LD    (DE),A            ; 7
+74E0  FD 70 13           LD    (IY+$13),B        ; 19
+74E3  FD 71 01           LD    (IY+$01),C        ; 19
+74E6  C9                 RET                     ; 10
+74E7                 removeFloorObject:          ; fun removeFloorObject (object: 1 bytes, ammo: 1 bytes) -- 57 bytes, 124..65310 T
+74E7  57                 LD    D,A               ; 4
+74E8  FD 21 DA F8        LD    IY,FloorObjects   ; 14
+74EC  06 C8              LD    B,$C8             ; 7
+74EE                 removeFloorObject.rep:
+74EE  FD 7E 00           LD    A,(IY+$00)        ; 19
+74F1  BA                 CP    D                 ; 4
+74F2  20 22              JR    NZ,removeFloorObject.endif; 12/7
+74F4  FD 7E 01           LD    A,(IY+$01)        ; 19
+74F7  F5                 PUSH  AF                ; 11
+74F8  DD 7C              LD    A,IXH             ; 8
+74FA  4F                 LD    C,A               ; 4
+74FB  F1                 POP   AF                ; 10
+74FC  B9                 CP    C                 ; 4
+74FD  20 17              JR    NZ,removeFloorObject.endif1; 12/7
+74FF  FD 7E 02           LD    A,(IY+$02)        ; 19
+7502  F5                 PUSH  AF                ; 11
+7503  3A D5 95           LD    A,(Data8BDD)      ; 13
+7506  4F                 LD    C,A               ; 4
+7507  F1                 POP   AF                ; 10
+7508  B9                 CP    C                 ; 4
+7509  20 0B              JR    NZ,removeFloorObject.endif2; 12/7
+750B  FD 7E 04           LD    A,(IY+$04)        ; 19
+750E  BB                 CP    E                 ; 4
+750F  20 05              JR    NZ,removeFloorObject.endif3; 12/7
+7511  FD 36 00 00        LD    (IY+$00),$00      ; 19
+7515  C9                 RET                     ; 10
+7516                 removeFloorObject.endif3:
+7516                 removeFloorObject.endif2:
+7516                 removeFloorObject.endif1:
+7516                 removeFloorObject.endif:
+7516  D5                 PUSH  DE                ; 11
+7517  11 05 00           LD    DE,$0005          ; 10
+751A  FD 19              ADD   IY,DE             ; 15
+751C  D1                 POP   DE                ; 10
+751D  10 CF              DJNZ  removeFloorObject.rep; 13/8
+751F  C9                 RET                     ; 10
+7C52                 playFireLinePixelSound:     ; fun playFireLinePixelSound () -- 80 bytes, at least 217 T
+7C52  21 00 00           LD    HL,$0000          ; 10
+7C55  22 41 FD           LD    (playFireLinePixelSound.v0),HL; 16
+7C58                 playFireLinePixelSound.while:
+7C58  3E 10              LD    A,$10             ; 7
+7C5A  CD E0 5D           CALL  beeper            ; 17
+7C5D  3A 09 96           LD    A,(FireLinePauseCounter); 13
+7C60  CD A2 7C           CALL  nopWait           ; 17
+7C63  3A 09 96           LD    A,(FireLinePauseCounter); 13
+7C66  6F                 LD    L,A               ; 4
+7C67  26 00              LD    H,$00             ; 7
+7C69  EB                 EX    DE,HL             ; 4
+7C6A  2A 41 FD           LD    HL,(playFireLinePixelSound.v0); 16
+7C6D  19                 ADD   HL,DE             ; 11
+7C6E  54                 LD    D,H               ; 4
+7C6F  5D                 LD    E,L               ; 4
+7C70  22 41 FD           LD    (playFireLinePixelSound.v0),HL; 16
+7C73  7A                 LD    A,D               ; 4
+7C74  B7                 OR    A                 ; 4
+7C75  38 07              JR    C,playFireLinePixelSound.endif; 12/7
+7C77  20 21              JR    NZ,playFireLinePixelSound.wend; 12/7
+7C79  7B                 LD    A,E               ; 4
+7C7A  FE 82              CP    $82               ; 7
+7C7C  30 1C              JR    NC,playFireLinePixelSound.wend; 12/7
+7C7E                 playFireLinePixelSound.endif:
+7C7E  AF                 XOR   A                 ; 4
+7C7F  CD E0 5D           CALL  beeper            ; 17
+7C82  3A 09 96           LD    A,(FireLinePauseCounter); 13
+7C85  CD A2 7C           CALL  nopWait           ; 17
+7C88  3A 09 96           LD    A,(FireLinePauseCounter); 13
+7C8B  3C                 INC   A                 ; 4
+7C8C  32 09 96           LD    (FireLinePauseCounter),A; 13
+7C8F  FE 84              CP    $84               ; 7
+7C91  20 C5              JR    NZ,playFireLinePixelSound.while; 12/7
+7C93  3E 83              LD    A,$83             ; 7
+7C95  32 09 96           LD    (FireLinePauseCounter),A; 13
+7C98  18 BE              JR    playFireLinePixelSound.while; 12
+7C9A                 playFireLinePixelSound.wend:
+7C9A  3A 09 96           LD    A,(FireLinePauseCounter); 13
+7C9D  FE 83              CP    $83               ; 7
+7C9F  C0                 RET   NZ                ; 11/5
+7CA0  18 06              JR    longNopWait       ; 12
+7CA2                 nopWait:                    ; fun nopWait (n: 1 bytes) -- 6 bytes, 30..4365 T
+7CA2  4F                 LD    C,A               ; 4
+7CA3  41                 LD    B,C               ; 4
+7CA4                 nopWait.wait:
+7CA4  00                 NOP                     ; 4
+7CA5  10 FD              DJNZ  nopWait.wait      ; 13/8
+7CA7  C9                 RET                     ; 10
+7CA8                 longNopWait:                ; fun longNopWait () -- 9 bytes, 41..7436 T
+7CA8  06 FF              LD    B,$FF             ; 7
+7CAA                 longNopWait.wait:
+7CAA  00                 NOP                     ; 4
+7CAB  00                 NOP                     ; 4
+7CAC  00                 NOP                     ; 4
+7CAD  00                 NOP                     ; 4
+7CAE  10 FA              DJNZ  longNopWait.wait  ; 13/8
+7CB0  C9                 RET                     ; 10
+82D2                 loadWeapon:                 ; fun loadWeapon () -- 187 bytes, 67..1388 T
+82D2  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+82D6  FD 7E 13           LD    A,(IY+$13)        ; 19
+82D9  32 5E FD           LD    (loadWeapon.v2),A ; 13
+82DC  B7                 OR    A                 ; 4
+82DD  C8                 RET   Z                 ; 11/5
+82DE  3A 5E FD           LD    A,(loadWeapon.v2) ; 13
+82E1  CD 58 6D           CALL  objectRecord      ; 17
+82E4  54                 LD    D,H               ; 4
+82E5  5D                 LD    E,L               ; 4
+82E6  FD 62              LD    IYH,D             ; 8
+82E8  FD 6B              LD    IYL,E             ; 8
+82EA  22 A3 95           LD    (SelectedWeaponStatsForFireMode),HL; 16
+82ED  1A                 LD    A,(DE)            ; 7
+82EE  E6 02              AND   $02               ; 7
+82F0  C8                 RET   Z                 ; 11/5
+82F1  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+82F4  3E 02              LD    A,$02             ; 7
+82F6  FD E5              PUSH  IY                ; 15
+82F8  CD A8 70           CALL  trySpendFraction  ; 17
+82FB  FD E1              POP   IY                ; 14
+82FD  D2 05 6C           JP    NC,showSelectedUnitMenu; 10
+8300  FD 7E 05           LD    A,(IY+$05)        ; 19
+8303  32 5F FD           LD    (loadWeapon.v13),A; 13
+8306  B7                 OR    A                 ; 4
+8307  20 05              JR    NZ,loadWeapon.elsev; 12/7
+8309  3E 04              LD    A,$04             ; 7
+830B  47                 LD    B,A               ; 4
+830C  18 0A              JR    loadWeapon.ifvend ; 12
+830E                 loadWeapon.elsev:
+830E  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+8311  3A 5F FD           LD    A,(loadWeapon.v13); 13
+8314  CD 80 74           CALL  slotHolding       ; 17
+8317  47                 LD    B,A               ; 4
+8318                 loadWeapon.ifvend:
+8318  48                 LD    C,B               ; 4
+8319  FE 04              CP    $04               ; 7
+831B  20 0E              JR    NZ,loadWeapon.else3; 12/7
+831D  3E 28              LD    A,$28             ; 7
+831F  CD F0 70           CALL  menuMessage       ; 17
+8322  21 37 AA           LD    HL,SoundA66B      ; 10
+8325  CD 2F 5D           CALL  playSound         ; 17
+8328  C3 05 6C           JP    showSelectedUnitMenu; 10
+832B                 loadWeapon.else3:
+832B  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+832E  11 15 00           LD    DE,UnitSlot1      ; 10
+8331  19                 ADD   HL,DE             ; 11
+8332  E5                 PUSH  HL                ; 11
+8333  79                 LD    A,C               ; 4
+8334  87                 ADD   A,A               ; 4
+8335  47                 LD    B,A               ; 4
+8336  68                 LD    L,B               ; 4
+8337  62                 LD    H,D               ; 4
+8338  EB                 EX    DE,HL             ; 4
+8339  E1                 POP   HL                ; 10
+833A  19                 ADD   HL,DE             ; 11
+833B  E5                 PUSH  HL                ; 11
+833C  7E                 LD    A,(HL)            ; 7
+833D  CD 58 6D           CALL  objectRecord      ; 17
+8340  23                 INC   HL                ; 6
+8341  5E                 LD    E,(HL)            ; 7
+8342  AF                 XOR   A                 ; 4
+8343  E1                 POP   HL                ; 10
+8344  77                 LD    (HL),A            ; 7
+8345  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+8348  D5                 PUSH  DE                ; 11
+8349  11 15 00           LD    DE,UnitSlot1      ; 10
+834C  19                 ADD   HL,DE             ; 11
+834D  E5                 PUSH  HL                ; 11
+834E  FD E1              POP   IY                ; 14
+8350  D1                 POP   DE                ; 10
+8351  06 04              LD    B,$04             ; 7
+8353                 loadWeapon.rep:
+8353  FD 56 00           LD    D,(IY+$00)        ; 19
+8356  3A 5E FD           LD    A,(loadWeapon.v2) ; 13
+8359  4F                 LD    C,A               ; 4
+835A  7A                 LD    A,D               ; 4
+835B  B9                 CP    C                 ; 4
+835C  20 0F              JR    NZ,loadWeapon.endif4; 12/7
+835E  FD 4E 01           LD    C,(IY+$01)        ; 19
+8361  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+8364  23                 INC   HL                ; 6
+8365  56                 LD    D,(HL)            ; 7
+8366  79                 LD    A,C               ; 4
+8367  BA                 CP    D                 ; 4
+8368  20 03              JR    NZ,loadWeapon.endif5; 12/7
+836A  FD 73 01           LD    (IY+$01),E        ; 19
+836D                 loadWeapon.endif5:
+836D                 loadWeapon.endif4:
+836D  FD 23              INC   IY                ; 10
+836F  FD 23              INC   IY                ; 10
+8371  10 E0              DJNZ  loadWeapon.rep    ; 13/8
+8373  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+8376  23                 INC   HL                ; 6
+8377  7B                 LD    A,E               ; 4
+8378  77                 LD    (HL),A            ; 7
+8379  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+837C  CD 07 71           CALL  takeTime          ; 17
+837F  3E 29              LD    A,$29             ; 7
+8381  CD F0 70           CALL  menuMessage       ; 17
+8384  21 A9 AA           LD    HL,SoundA6DD      ; 10
+8387  CD 2F 5D           CALL  playSound         ; 17
+838A  C3 05 6C           JP    showSelectedUnitMenu; 10
+83EE                 useObjectWhenMoving:        ; fun useObjectWhenMoving () -> carry -- 103 bytes, 207..279 T
+83EE  3A D5 95           LD    A,(Data8BDD)      ; 13
+83F1  F5                 PUSH  AF                ; 11
+83F2  DD 7C              LD    A,IXH             ; 8
+83F4  5F                 LD    E,A               ; 4
+83F5  F1                 POP   AF                ; 10
+83F6  CD BF 5F           CALL  mapSquare         ; 17
+83F9  7E                 LD    A,(HL)            ; 7
+83FA  32 60 FD           LD    (useObjectWhenMoving.v3),A; 13
+83FD  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+8401  FD 46 13           LD    B,(IY+$13)        ; 19
+8404  78                 LD    A,B               ; 4
+8405  FE A4              CP    MediProbe         ; 7
+8407  20 0D              JR    NZ,useObjectWhenMoving.endif; 12/7
+8409  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+840C  1E 00              LD    E,$00             ; 7
+840E  3A 60 FD           LD    A,(useObjectWhenMoving.v3); 13
+8411  CD 55 84           CALL  probe             ; 17
+8414  0F                 RRCA                    ; 4
+8415  C9                 RET                     ; 10
+8416                 useObjectWhenMoving.endif:
+8416  78                 LD    A,B               ; 4
+8417  FE A3              CP    DroidProbe        ; 7
+8419  20 0D              JR    NZ,useObjectWhenMoving.endif1; 12/7
+841B  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+841E  1E 01              LD    E,$01             ; 7
+8420  3A 60 FD           LD    A,(useObjectWhenMoving.v3); 13
+8423  CD 55 84           CALL  probe             ; 17
+8426  0F                 RRCA                    ; 4
+8427  C9                 RET                     ; 10
+8428                 useObjectWhenMoving.endif1:
+8428  78                 LD    A,B               ; 4
+8429  FE A5              CP    DroidKey          ; 7
+842B  20 0B              JR    NZ,useObjectWhenMoving.endif2; 12/7
+842D  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+8430  3A 60 FD           LD    A,(useObjectWhenMoving.v3); 13
+8433  CD B8 84           CALL  switchDroid       ; 17
+8436  0F                 RRCA                    ; 4
+8437  C9                 RET                     ; 10
+8438                 useObjectWhenMoving.endif2:
+8438  78                 LD    A,B               ; 4
+8439  FE A1              CP    CoffeeToken       ; 7
+843B  20 0B              JR    NZ,useObjectWhenMoving.endif3; 12/7
+843D  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+8440  3A 60 FD           LD    A,(useObjectWhenMoving.v3); 13
+8443  CD FC 84           CALL  drinkCoffee       ; 17
+8446  0F                 RRCA                    ; 4
+8447  C9                 RET                     ; 10
+8448                 useObjectWhenMoving.endif3:
+8448  78                 LD    A,B               ; 4
+8449  FE A6              CP    LawnMower         ; 7
+844B  20 06              JR    NZ,useObjectWhenMoving.endif4; 12/7
+844D  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+8450  CD 50 85           CALL  mow               ; 17
+8453                 useObjectWhenMoving.endif4:
+8453  B7                 OR    A                 ; 4
+8454  C9                 RET                     ; 10
+8455                 probe:                      ; fun probe (u: 2 bytes, id: 1 bytes, droid: 1 bytes) -> A -- 78 bytes, 70..405 T
+8455  E5                 PUSH  HL                ; 11
+8456  FD E1              POP   IY                ; 14
+8458  32 61 FD           LD    (probe.v1),A      ; 13
+845B  43                 LD    B,E               ; 4
+845C  FE C8              CP    FirstUnit         ; 7
+845E  30 02              JR    NC,probe.endif    ; 12/7
+8460  AF                 XOR   A                 ; 4
+8461  C9                 RET                     ; 10
+8462                 probe.endif:
+8462  3A 61 FD           LD    A,(probe.v1)      ; 13
+8465  C5                 PUSH  BC                ; 11
+8466  CD A9 84           CALL  isDroid           ; 17
+8469  C1                 POP   BC                ; 10
+846A  B8                 CP    B                 ; 4
+846B  28 02              JR    Z,probe.endif1    ; 12/7
+846D  AF                 XOR   A                 ; 4
+846E  C9                 RET                     ; 10
+846F                 probe.endif1:
+846F  FD 7E 06           LD    A,(IY+$06)        ; 19
+8472  FD E5              PUSH  IY                ; 15
+8474  E1                 POP   HL                ; 10
+8475  FD E5              PUSH  IY                ; 15
+8477  CD BD 70           CALL  trySpendAp        ; 17
+847A  FD E1              POP   IY                ; 14
+847C  B7                 OR    A                 ; 4
+847D  28 24              JR    Z,usedUp          ; 12/7
+847F  FD 36 07 00        LD    (IY+$07),$00      ; 19
+8483  3A 61 FD           LD    A,(probe.v1)      ; 13
+8486  32 6E 95           LD    (UnitHitByShot),A ; 13
+8489  CD C4 5E           CALL  unitRecord        ; 17
+848C  E5                 PUSH  HL                ; 11
+848D  3E 09              LD    A,$09             ; 7
+848F  CD 5D 5F           CALL  random            ; 17
+8492  EE 80              XOR   $80               ; 7
+8494  D6 80              SUB   $80               ; 7
+8496  5F                 LD    E,A               ; 4
+8497  E1                 POP   HL                ; 10
+8498  3E 08              LD    A,UnitConMax      ; 7
+849A  CD EE 62           CALL  adjustUnitStat    ; 17
+849D  21 49 AA           LD    HL,SoundA67D      ; 10
+84A0  CD 2F 5D           CALL  playSound         ; 17
+84A3                 usedUp:                     ; fun usedUp () -> A -- 6 bytes, 34 T
+84A3  CD 44 69           CALL  waitForNoKey      ; 17
+84A6  3E 01              LD    A,$01             ; 7
+84A8  C9                 RET                     ; 10
+84A9                 isDroid:                    ; fun isDroid (id: 1 bytes) -> A -- 15 bytes, 71..79 T
+84A9  CD C4 5E           CALL  unitRecord        ; 17
+84AC  11 27 00           LD    DE,$0027          ; 10
+84AF  19                 ADD   HL,DE             ; 11
+84B0  7E                 LD    A,(HL)            ; 7
+84B1  E6 01              AND   $01               ; 7
+84B3  B7                 OR    A                 ; 4
+84B4  7A                 LD    A,D               ; 4
+84B5  C8                 RET   Z                 ; 11/5
+84B6  3C                 INC   A                 ; 4
+84B7  C9                 RET                     ; 10
+84B8                 switchDroid:                ; fun switchDroid (u: 2 bytes, id: 1 bytes) -> A -- 68 bytes, 57..311 T
+84B8  22 62 FD           LD    (switchDroid.v0),HL; 16
+84BB  32 64 FD           LD    (switchDroid.v1),A; 13
+84BE  FE C8              CP    FirstUnit         ; 7
+84C0  30 02              JR    NC,switchDroid.endif; 12/7
+84C2  AF                 XOR   A                 ; 4
+84C3  C9                 RET                     ; 10
+84C4                 switchDroid.endif:
+84C4  3A 64 FD           LD    A,(switchDroid.v1); 13
+84C7  CD A9 84           CALL  isDroid           ; 17
+84CA  B7                 OR    A                 ; 4
+84CB  20 02              JR    NZ,switchDroid.endif1; 12/7
+84CD  AF                 XOR   A                 ; 4
+84CE  C9                 RET                     ; 10
+84CF                 switchDroid.endif1:
+84CF  2A 62 FD           LD    HL,(switchDroid.v0); 16
+84D2  3E 05              LD    A,$05             ; 7
+84D4  CD A8 70           CALL  trySpendFraction  ; 17
+84D7  30 CA              JR    NC,usedUp         ; 12/7
+84D9  2A 62 FD           LD    HL,(switchDroid.v0); 16
+84DC  CD 07 71           CALL  takeTime          ; 17
+84DF  3A 64 FD           LD    A,(switchDroid.v1); 13
+84E2  CD C4 5E           CALL  unitRecord        ; 17
+84E5  11 27 00           LD    DE,UnitFlags      ; 10
+84E8  19                 ADD   HL,DE             ; 11
+84E9  EB                 EX    DE,HL             ; 4
+84EA  1A                 LD    A,(DE)            ; 7
+84EB  47                 LD    B,A               ; 4
+84EC  EE 10              XOR   FlagSwitchedOff   ; 7
+84EE  12                 LD    (DE),A            ; 7
+84EF  78                 LD    A,B               ; 4
+84F0  E6 10              AND   FlagSwitchedOff   ; 7
+84F2  28 AF              JR    Z,usedUp          ; 12/7
+84F4  21 59 AA           LD    HL,SoundA68D      ; 10
+84F7  CD 2F 5D           CALL  playSound         ; 17
+84FA  18 A7              JR    usedUp            ; 12
+84FC                 drinkCoffee:                ; fun drinkCoffee (u: 2 bytes, id: 1 bytes) -> A -- 84 bytes, 44..394 T
+84FC  22 65 FD           LD    (drinkCoffee.v0),HL; 16
+84FF  FE 4D              CP    CoffeeMachine     ; 7
+8501  28 02              JR    Z,drinkCoffee.endif; 12/7
+8503  AF                 XOR   A                 ; 4
+8504  C9                 RET                     ; 10
+8505                 drinkCoffee.endif:
+8505  2A 65 FD           LD    HL,(drinkCoffee.v0); 16
+8508  3E 03              LD    A,$03             ; 7
+850A  CD A8 70           CALL  trySpendFraction  ; 17
+850D  30 94              JR    NC,usedUp         ; 12/7
+850F  2A 65 FD           LD    HL,(drinkCoffee.v0); 16
+8512  CD 07 71           CALL  takeTime          ; 17
+8515  11 13 00           LD    DE,UnitActiveObject; 10
+8518  2A 65 FD           LD    HL,(drinkCoffee.v0); 16
+851B  19                 ADD   HL,DE             ; 11
+851C  3E AD              LD    A,Coffee          ; 7
+851E  77                 LD    (HL),A            ; 7
+851F  2A 65 FD           LD    HL,(drinkCoffee.v0); 16
+8522  3E A1              LD    A,CoffeeToken     ; 7
+8524  CD 80 74           CALL  slotHolding       ; 17
+8527  32 67 FD           LD    (drinkCoffee.v5),A; 13
+852A  FE 04              CP    NoSlot            ; 7
+852C  28 16              JR    Z,drinkCoffee.endif2; 12/7
+852E  11 15 00           LD    DE,UnitSlot1      ; 10
+8531  2A 65 FD           LD    HL,(drinkCoffee.v0); 16
+8534  19                 ADD   HL,DE             ; 11
+8535  44                 LD    B,H               ; 4
+8536  4D                 LD    C,L               ; 4
+8537  3A 67 FD           LD    A,(drinkCoffee.v5); 13
+853A  87                 ADD   A,A               ; 4
+853B  6F                 LD    L,A               ; 4
+853C  62                 LD    H,D               ; 4
+853D  EB                 EX    DE,HL             ; 4
+853E  60                 LD    H,B               ; 4
+853F  69                 LD    L,C               ; 4
+8540  19                 ADD   HL,DE             ; 11
+8541  3E AD              LD    A,Coffee          ; 7
+8543  77                 LD    (HL),A            ; 7
+8544                 drinkCoffee.endif2:
+8544  CD 7F 6C           CALL  showHeldObject    ; 17
+8547  21 7B AA           LD    HL,SoundA6AF      ; 10
+854A  CD 2F 5D           CALL  playSound         ; 17
+854D  C3 A3 84           JP    usedUp            ; 10
+8550                 mow:                        ; fun mow (u: 2 bytes) -- 22 bytes, 54..95 T
+8550  11 14 00           LD    DE,UnitCellUnder  ; 10
+8553  19                 ADD   HL,DE             ; 11
+8554  EB                 EX    DE,HL             ; 4
+8555  1A                 LD    A,(DE)            ; 7
+8556  47                 LD    B,A               ; 4
+8557  FE 79              CP    $79               ; 7
+8559  D8                 RET   C                 ; 11/5
+855A  78                 LD    A,B               ; 4
+855B  FE 7D              CP    $7D               ; 7
+855D  D0                 RET   NC                ; 11/5
+855E  AF                 XOR   A                 ; 4
+855F  12                 LD    (DE),A            ; 7
+8560  21 63 AA           LD    HL,SoundA697      ; 10
+8563  C3 2F 5D           JP    playSound         ; 10
+94CF                 SoundBuffer:                ; 20 bytes
+94CF                 DB 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+94DF                 DB 00 00 00 00
+FCCE                 loadSound.v0:               ; 2 bytes
+FCCE                 DS 2,$00
+FCD0                 loadSound.v1:               ; 1 byte
+FCD0                 DS 1,$00
+FCD1                 playLoadedSound.v1:         ; 1 byte
+FCD1                 DS 1,$00
+FCD2                 playLoadedSound.v3:         ; 1 byte
+FCD2                 DS 1,$00
+FCD3                 playLoadedSound.v18:        ; 2 bytes
+FCD3                 DS 2,$00
+FD07                 showCarriedObjects.v1:      ; 2 bytes
+FD07                 DS 2,$00
+FD09                 showCarriedObjects.v10:     ; 2 bytes
+FD09                 DS 2,$00
+FD0B                 chooseObjectInUse.v0:       ; 2 bytes
+FD0B                 DS 2,$00
+FD0D                 chooseObjectInUse.v1:       ; 1 byte
+FD0D                 DS 1,$00
+FD0E                 chooseObjectInUse.v6:       ; 2 bytes
+FD0E                 DS 2,$00
+FD10                 chooseObjectInUse.v7:       ; 2 bytes
+FD10                 DS 2,$00
+FD12                 chooseObjectInUse.v10:      ; 2 bytes
+FD12                 DS 2,$00
+FD14                 chooseObjectInUse.v15:      ; 2 bytes
+FD14                 DS 2,$00
+FD16                 chooseObjectInUse.v20:      ; 2 bytes
+FD16                 DS 2,$00
+FD18                 chooseObjectInUse.v22:      ; 2 bytes
+FD18                 DS 2,$00
+FD1A                 menuMessage.v0:             ; 1 byte
+FD1A                 DS 1,$00
+FD1B                 dropObject.v7:              ; 1 byte
+FD1B                 DS 1,$00
+FD1C                 roomToDrop.v3:              ; 1 byte
+FD1C                 DS 1,$00
+FD1D                 addFloorObject.v0:          ; 1 byte
+FD1D                 DS 1,$00
+FD1E                 topObjectOfPile.v1:         ; 2 bytes
+FD1E                 DS 2,$00
+FD20                 topObjectOfPile.v3:         ; 1 byte
+FD20                 DS 1,$00
+FD21                 putAwayObjectInUse.v2:      ; 1 byte
+FD21                 DS 1,$00
+FD22                 putAwayObjectInUse.v4:      ; 2 bytes
+FD22                 DS 2,$00
+FD24                 putAwayObjectInUse.v5:      ; 1 byte
+FD24                 DS 1,$00
+FD25                 pickupObject.v5:            ; 1 byte
+FD25                 DS 1,$00
+FD26                 pickupObject.v9:            ; 1 byte
+FD26                 DS 1,$00
+FD27                 pickupObject.v17:           ; 2 bytes
+FD27                 DS 2,$00
+FD29                 showPickupList.v1:          ; 2 bytes
+FD29                 DS 2,$00
+FD2B                 showPickupList.v2:          ; 1 byte
+FD2B                 DS 1,$00
+FD2C                 showPickupList.v3:          ; 2 bytes
+FD2C                 DS 2,$00
+FD41                 playFireLinePixelSound.v0:  ; 2 bytes
+FD41                 DS 2,$00
+FD5E                 loadWeapon.v2:              ; 1 byte
+FD5E                 DS 1,$00
+FD5F                 loadWeapon.v13:             ; 1 byte
+FD5F                 DS 1,$00
+FD60                 useObjectWhenMoving.v3:     ; 1 byte
+FD60                 DS 1,$00
+FD61                 probe.v1:                   ; 1 byte
+FD61                 DS 1,$00
+FD62                 switchDroid.v0:             ; 2 bytes
+FD62                 DS 2,$00
+FD64                 switchDroid.v1:             ; 1 byte
+FD64                 DS 1,$00
+FD65                 drinkCoffee.v0:             ; 2 bytes
+FD65                 DS 2,$00
+FD67                 drinkCoffee.v5:             ; 1 byte
+FD67                 DS 1,$00

@@ -1,0 +1,1099 @@
+                     Rom                             EQU   $0000                ; 0
+                     RomFrames                       EQU   58
+                     RandomTableLength               EQU   32
+                     ViewPixels                      EQU   $B0                  ; 176
+                     LastViewStart                   EQU   69
+                     LastViewStartY                  EQU   39
+                     ViewCells                       EQU   11
+                     TrailBytes                      EQU   88
+                     PlotSet                         EQU   0
+                     PlotClear                       EQU   1
+                     PlotInvert                      EQU   2
+                     Rom.Length                      EQU   $4000                ; 16384
+5F5D                 random:                     ; fun random (max: 1 bytes) -> A -- 65 bytes, at least 109 T
+5F5D  47                 LD    B,A               ; 4
+5F5E  32 6D 95           LD    (RandomNumberMax),A; 13
+5F61  0E FF              LD    C,$FF             ; 7
+5F63  78                 LD    A,B               ; 4
+5F64  CB 3F              SRL   A                 ; 8
+5F66  32 DD FC           LD    (random.v3),A     ; 13
+5F69                 random.while:
+5F69  79                 LD    A,C               ; 4
+5F6A  B7                 OR    A                 ; 4
+5F6B  28 2A              JR    Z,random.wend     ; 12/7
+5F6D  CD 9E 5F           CALL  refresh           ; 17
+5F70  5F                 LD    E,A               ; 4
+5F71  CD 9E 5F           CALL  refresh           ; 17
+5F74  F5                 PUSH  AF                ; 11
+5F75  16 06              LD    D,$06             ; 7
+5F77  1A                 LD    A,(DE)            ; 7
+5F78  5F                 LD    E,A               ; 4
+5F79  F1                 POP   AF                ; 10
+5F7A  83                 ADD   A,E               ; 4
+5F7B  57                 LD    D,A               ; 4
+5F7C  2A 6B 95           LD    HL,(RandomNumberSeed); 16
+5F7F  5E                 LD    E,(HL)            ; 7
+5F80  7A                 LD    A,D               ; 4
+5F81  83                 ADD   A,E               ; 4
+5F82  C6 3A              ADD   A,RomFrames       ; 7
+5F84  57                 LD    D,A               ; 4
+5F85  1C                 INC   E                 ; 4
+5F86  7B                 LD    A,E               ; 4
+5F87  77                 LD    (HL),A            ; 7
+5F88  7A                 LD    A,D               ; 4
+5F89  B8                 CP    B                 ; 4
+5F8A  30 06              JR    NC,random.endif   ; 12/7
+5F8C  7A                 LD    A,D               ; 4
+5F8D  32 DD FC           LD    (random.v3),A     ; 13
+5F90  18 05              JR    random.wend       ; 12
+5F92                 random.endif:
+5F92  79                 LD    A,C               ; 4
+5F93  3D                 DEC   A                 ; 4
+5F94  4F                 LD    C,A               ; 4
+5F95  18 D2              JR    random.while      ; 12
+5F97                 random.wend:
+5F97  CD A1 5F           CALL  nextRandomSeed    ; 17
+5F9A  3A DD FC           LD    A,(random.v3)     ; 13
+5F9D  C9                 RET                     ; 10
+5FA1                 nextRandomSeed:             ; fun nextRandomSeed () -- 30 bytes, 119..149 T
+5FA1  2A 6B 95           LD    HL,(RandomNumberSeed); 16
+5FA4  23                 INC   HL                ; 6
+5FA5  22 6B 95           LD    (RandomNumberSeed),HL; 16
+5FA8  44                 LD    B,H               ; 4
+5FA9  4D                 LD    C,L               ; 4
+5FAA  11 33 A1           LD    DE,RandomNumberTable; 10
+5FAD  21 20 00           LD    HL,RandomTableLength; 10
+5FB0  19                 ADD   HL,DE             ; 11
+5FB1  EB                 EX    DE,HL             ; 4
+5FB2  60                 LD    H,B               ; 4
+5FB3  69                 LD    L,C               ; 4
+5FB4  A7                 AND   A                 ; 4
+5FB5  ED 52              SBC   HL,DE             ; 15
+5FB7  C0                 RET   NZ                ; 11/5
+5FB8  21 33 A1           LD    HL,RandomNumberTable; 10
+5FBB  22 6B 95           LD    (RandomNumberSeed),HL; 16
+5FBE  C9                 RET                     ; 10
+6605                 plotFireLinePixel:          ; fun plotFireLinePixel (x: 1 bytes, y: 1 bytes, mode: 1 bytes) -> A -- 115 bytes, 388..612 T
+6605  32 F1 FC           LD    (plotFireLinePixel.v0),A; 13
+6608  43                 LD    B,E               ; 4
+6609  7A                 LD    A,D               ; 4
+660A  32 F2 FC           LD    (plotFireLinePixel.v2),A; 13
+660D  68                 LD    L,B               ; 4
+660E  26 00              LD    H,$00             ; 7
+6610  29                 ADD   HL,HL             ; 11
+6611  11 7F BE           LD    DE,ScreenRowAddresses; 10
+6614  19                 ADD   HL,DE             ; 11
+6615  E5                 PUSH  HL                ; 11
+6616  46                 LD    B,(HL)            ; 7
+6617  E1                 POP   HL                ; 10
+6618  23                 INC   HL                ; 6
+6619  7E                 LD    A,(HL)            ; 7
+661A  67                 LD    H,A               ; 4
+661B  2E 00              LD    L,$00             ; 7
+661D  EB                 EX    DE,HL             ; 4
+661E  68                 LD    L,B               ; 4
+661F  63                 LD    H,E               ; 4
+6620  19                 ADD   HL,DE             ; 11
+6621  7C                 LD    A,H               ; 4
+6622  C6 C0              ADD   A,$C0             ; 7
+6624  C6 40              ADD   A,$40             ; 7
+6626  47                 LD    B,A               ; 4
+6627  4D                 LD    C,L               ; 4
+6628  3A F1 FC           LD    A,(plotFireLinePixel.v0); 13
+662B  0F                 RRCA                    ; 4
+662C  0F                 RRCA                    ; 4
+662D  0F                 RRCA                    ; 4
+662E  E6 1F              AND   $1F               ; 7
+6630  6F                 LD    L,A               ; 4
+6631  63                 LD    H,E               ; 4
+6632  EB                 EX    DE,HL             ; 4
+6633  60                 LD    H,B               ; 4
+6634  69                 LD    L,C               ; 4
+6635  19                 ADD   HL,DE             ; 11
+6636  EB                 EX    DE,HL             ; 4
+6637  3A F1 FC           LD    A,(plotFireLinePixel.v0); 13
+663A  E6 07              AND   $07               ; 7
+663C  47                 LD    B,A               ; 4
+663D  3E 80              LD    A,$80             ; 7
+663F  04                 INC   B                 ; 4
+6640  18 02              JR    plotFireLinePixel.shx; 12
+6642                 plotFireLinePixel.sh:
+6642  CB 3F              SRL   A                 ; 8
+6644                 plotFireLinePixel.shx:
+6644  10 FC              DJNZ  plotFireLinePixel.sh; 13/8
+6646  47                 LD    B,A               ; 4
+6647  4C                 LD    C,H               ; 4
+6648  3A F2 FC           LD    A,(plotFireLinePixel.v2); 13
+664B  3D                 DEC   A                 ; 4
+664C  20 08              JR    NZ,plotFireLinePixel.else; 12/7
+664E  78                 LD    A,B               ; 4
+664F  2F                 CPL                     ; 4
+6650  62                 LD    H,D               ; 4
+6651  6B                 LD    L,E               ; 4
+6652  A6                 AND   (HL)              ; 7
+6653  12                 LD    (DE),A            ; 7
+6654  18 20              JR    plotFireLinePixel.endif; 12
+6656                 plotFireLinePixel.else:
+6656  3A F2 FC           LD    A,(plotFireLinePixel.v2); 13
+6659  FE 02              CP    PlotInvert        ; 7
+665B  20 07              JR    NZ,plotFireLinePixel.else1; 12/7
+665D  78                 LD    A,B               ; 4
+665E  62                 LD    H,D               ; 4
+665F  6B                 LD    L,E               ; 4
+6660  AE                 XOR   (HL)              ; 7
+6661  12                 LD    (DE),A            ; 7
+6662  18 12              JR    plotFireLinePixel.endif1; 12
+6664                 plotFireLinePixel.else1:
+6664  78                 LD    A,B               ; 4
+6665  62                 LD    H,D               ; 4
+6666  6B                 LD    L,E               ; 4
+6667  A6                 AND   (HL)              ; 7
+6668  32 75 95           LD    (FireLineBitANDScreenBit),A; 13
+666B  B7                 OR    A                 ; 4
+666C  79                 LD    A,C               ; 4
+666D  28 01              JR    Z,plotFireLinePixel.cmp; 12/7
+666F  3C                 INC   A                 ; 4
+6670                 plotFireLinePixel.cmp:
+6670  4F                 LD    C,A               ; 4
+6671  78                 LD    A,B               ; 4
+6672  62                 LD    H,D               ; 4
+6673  6B                 LD    L,E               ; 4
+6674  B6                 OR    (HL)              ; 7
+6675  12                 LD    (DE),A            ; 7
+6676                 plotFireLinePixel.endif1:
+6676                 plotFireLinePixel.endif:
+6676  79                 LD    A,C               ; 4
+6677  C9                 RET                     ; 10
+6958                 stirRandom:                 ; fun stirRandom () -- 30 bytes, 119..149 T
+6958  2A 69 95           LD    HL,(FrameCounterForRNG); 16
+695B  23                 INC   HL                ; 6
+695C  22 69 95           LD    (FrameCounterForRNG),HL; 16
+695F  44                 LD    B,H               ; 4
+6960  4D                 LD    C,L               ; 4
+6961  11 33 A1           LD    DE,RandomNumberTable; 10
+6964  21 20 00           LD    HL,RandomTableLength; 10
+6967  19                 ADD   HL,DE             ; 11
+6968  EB                 EX    DE,HL             ; 4
+6969  60                 LD    H,B               ; 4
+696A  69                 LD    L,C               ; 4
+696B  A7                 AND   A                 ; 4
+696C  ED 52              SBC   HL,DE             ; 15
+696E  C0                 RET   NZ                ; 11/5
+696F  21 33 A1           LD    HL,RandomNumberTable; 10
+6972  22 69 95           LD    (FrameCounterForRNG),HL; 16
+6975  C9                 RET                     ; 10
+76DC                 div8:                       ; fun div8 (a: 1 bytes, b: 1 bytes) -> A -- 48 bytes, at least 143 T
+76DC  6F                 LD    L,A               ; 4
+76DD  26 00              LD    H,$00             ; 7
+76DF  44                 LD    B,H               ; 4
+76E0  4D                 LD    C,L               ; 4
+76E1  CB 21              SLA   C                 ; 8
+76E3  CB 10              RL    B                 ; 8
+76E5  CB 21              SLA   C                 ; 8
+76E7  CB 10              RL    B                 ; 8
+76E9  CB 21              SLA   C                 ; 8
+76EB  CB 10              RL    B                 ; 8
+76ED  6B                 LD    L,E               ; 4
+76EE  EB                 EX    DE,HL             ; 4
+76EF  7A                 LD    A,D               ; 4
+76F0  32 2F FD           LD    (div8.v8),A       ; 13
+76F3                 div8.while:
+76F3  79                 LD    A,C               ; 4
+76F4  93                 SUB   E                 ; 4
+76F5  78                 LD    A,B               ; 4
+76F6  9A                 SBC   A,D               ; 4
+76F7  38 0F              JR    C,div8.wend       ; 12/7
+76F9  79                 LD    A,C               ; 4
+76FA  93                 SUB   E                 ; 4
+76FB  4F                 LD    C,A               ; 4
+76FC  78                 LD    A,B               ; 4
+76FD  9A                 SBC   A,D               ; 4
+76FE  47                 LD    B,A               ; 4
+76FF  3A 2F FD           LD    A,(div8.v8)       ; 13
+7702  3C                 INC   A                 ; 4
+7703  32 2F FD           LD    (div8.v8),A       ; 13
+7706  18 EB              JR    div8.while        ; 12
+7708                 div8.wend:
+7708  3A 2F FD           LD    A,(div8.v8)       ; 13
+770B  C9                 RET                     ; 10
+798B                 distance:                   ; fun distance (a: 2 bytes, b: 2 bytes) -> HL -- 18 bytes, 60..73 T
+798B  44                 LD    B,H               ; 4
+798C  4D                 LD    C,L               ; 4
+798D  79                 LD    A,C               ; 4
+798E  93                 SUB   E                 ; 4
+798F  78                 LD    A,B               ; 4
+7990  9A                 SBC   A,D               ; 4
+7991  38 04              JR    C,distance.else   ; 12/7
+7993  A7                 AND   A                 ; 4
+7994  ED 52              SBC   HL,DE             ; 15
+7996  C9                 RET                     ; 10
+7997                 distance.else:
+7997  62                 LD    H,D               ; 4
+7998  6B                 LD    L,E               ; 4
+7999  A7                 AND   A                 ; 4
+799A  ED 42              SBC   HL,BC             ; 15
+799C  C9                 RET                     ; 10
+7A17                 startFireLine:              ; fun startFireLine (fromX: 2 bytes, fromY: 2 bytes, toX: 2 bytes, toY: 2 bytes) -- 31 bytes, 169 T
+7A17  44                 LD    B,H               ; 4
+7A18  4D                 LD    C,L               ; 4
+7A19  2A C3 FC           LD    HL,(startFireLine.toX); 16
+7A1C  E5                 PUSH  HL                ; 11
+7A1D  2A C5 FC           LD    HL,(startFireLine.toY); 16
+7A20  22 37 FD           LD    (startFireLine.v3),HL; 16
+7A23  60                 LD    H,B               ; 4
+7A24  69                 LD    L,C               ; 4
+7A25  22 79 95           LD    (FireSourcePixelPositionX),HL; 16
+7A28  EB                 EX    DE,HL             ; 4
+7A29  22 7B 95           LD    (FireSourcePixelPositionY),HL; 16
+7A2C  E1                 POP   HL                ; 10
+7A2D  22 7D 95           LD    (FireTargetPixelPositionX),HL; 16
+7A30  2A 37 FD           LD    HL,(startFireLine.v3); 16
+7A33  22 7F 95           LD    (FireTargetPixelPositionY),HL; 16
+7A36                 setUpFireLine:              ; fun setUpFireLine () -- 156 bytes, 635..656 T
+7A36  2A 7D 95           LD    HL,(FireTargetPixelPositionX); 16
+7A39  EB                 EX    DE,HL             ; 4
+7A3A  2A 79 95           LD    HL,(FireSourcePixelPositionX); 16
+7A3D  7B                 LD    A,E               ; 4
+7A3E  95                 SUB   L                 ; 4
+7A3F  7A                 LD    A,D               ; 4
+7A40  9C                 SBC   A,H               ; 4
+7A41  38 04              JR    C,setUpFireLine.elsev; 12/7
+7A43  3E 01              LD    A,$01             ; 7
+7A45  18 02              JR    setUpFireLine.ifvend; 12
+7A47                 setUpFireLine.elsev:
+7A47  3E FF              LD    A,$FF             ; 7
+7A49                 setUpFireLine.ifvend:
+7A49  32 88 95           LD    (FireLineXDirection),A; 13
+7A4C  2A 7F 95           LD    HL,(FireTargetPixelPositionY); 16
+7A4F  EB                 EX    DE,HL             ; 4
+7A50  2A 7B 95           LD    HL,(FireSourcePixelPositionY); 16
+7A53  7B                 LD    A,E               ; 4
+7A54  95                 SUB   L                 ; 4
+7A55  7A                 LD    A,D               ; 4
+7A56  9C                 SBC   A,H               ; 4
+7A57  38 04              JR    C,setUpFireLine.elsev1; 12/7
+7A59  3E 01              LD    A,$01             ; 7
+7A5B  18 02              JR    setUpFireLine.ifvend1; 12
+7A5D                 setUpFireLine.elsev1:
+7A5D  3E FF              LD    A,$FF             ; 7
+7A5F                 setUpFireLine.ifvend1:
+7A5F  32 87 95           LD    (FireLineYDirection),A; 13
+7A62  2A 79 95           LD    HL,(FireSourcePixelPositionX); 16
+7A65  E5                 PUSH  HL                ; 11
+7A66  2A 7D 95           LD    HL,(FireTargetPixelPositionX); 16
+7A69  EB                 EX    DE,HL             ; 4
+7A6A  E1                 POP   HL                ; 10
+7A6B  CD 8B 79           CALL  distance          ; 17
+7A6E  22 83 95           LD    (FireLineLengthX),HL; 16
+7A71  2A 7B 95           LD    HL,(FireSourcePixelPositionY); 16
+7A74  E5                 PUSH  HL                ; 11
+7A75  2A 7F 95           LD    HL,(FireTargetPixelPositionY); 16
+7A78  EB                 EX    DE,HL             ; 4
+7A79  E1                 POP   HL                ; 10
+7A7A  CD 8B 79           CALL  distance          ; 17
+7A7D  22 85 95           LD    (FireLineLengthY),HL; 16
+7A80  2A 83 95           LD    HL,(FireLineLengthX); 16
+7A83  EB                 EX    DE,HL             ; 4
+7A84  2A 85 95           LD    HL,(FireLineLengthY); 16
+7A87  7B                 LD    A,E               ; 4
+7A88  95                 SUB   L                 ; 4
+7A89  7A                 LD    A,D               ; 4
+7A8A  9C                 SBC   A,H               ; 4
+7A8B  38 18              JR    C,setUpFireLine.else; 12/7
+7A8D  2A 85 95           LD    HL,(FireLineLengthY); 16
+7A90  22 8F 95           LD    (FireLineLengthShortest),HL; 16
+7A93  2A 83 95           LD    HL,(FireLineLengthX); 16
+7A96  22 8D 95           LD    (FireLineLengthLongest),HL; 16
+7A99  3A 88 95           LD    A,(FireLineXDirection); 13
+7A9C  32 8A 95           LD    (FireLineStepX),A ; 13
+7A9F  AF                 XOR   A                 ; 4
+7AA0  32 89 95           LD    (FireLineStepY),A ; 13
+7AA3  18 16              JR    setUpFireLine.endif; 12
+7AA5                 setUpFireLine.else:
+7AA5  2A 83 95           LD    HL,(FireLineLengthX); 16
+7AA8  22 8F 95           LD    (FireLineLengthShortest),HL; 16
+7AAB  2A 85 95           LD    HL,(FireLineLengthY); 16
+7AAE  22 8D 95           LD    (FireLineLengthLongest),HL; 16
+7AB1  3A 87 95           LD    A,(FireLineYDirection); 13
+7AB4  32 89 95           LD    (FireLineStepY),A ; 13
+7AB7  AF                 XOR   A                 ; 4
+7AB8  32 8A 95           LD    (FireLineStepX),A ; 13
+7ABB                 setUpFireLine.endif:
+7ABB  2A 8D 95           LD    HL,(FireLineLengthLongest); 16
+7ABE  CB 3C              SRL   H                 ; 8
+7AC0  CB 1D              RR    L                 ; 8
+7AC2  22 8B 95           LD    (FireLineLengthLongestAccumulator),HL; 16
+7AC5  CD D2 7A           CALL  clearFireLineBuffer; 17
+7AC8  AF                 XOR   A                 ; 4
+7AC9  32 CE 94           LD    (FireLineBufferIndex),A; 13
+7ACC  67                 LD    H,A               ; 4
+7ACD  6F                 LD    L,A               ; 4
+7ACE  22 93 95           LD    (FireLineBulletPixelActionPointsSpent),HL; 16
+7AD1  C9                 RET                     ; 10
+7AD2                 clearFireLineBuffer:        ; fun clearFireLineBuffer () -- 19 bytes, 6436 T
+7AD2  06 00              LD    B,$00             ; 7
+7AD4                 clearFireLineBuffer.for:
+7AD4  11 93 A1           LD    DE,FireLineViewBuffer; 10
+7AD7  68                 LD    L,B               ; 4
+7AD8  26 00              LD    H,$00             ; 7
+7ADA  19                 ADD   HL,DE             ; 11
+7ADB  3E FF              LD    A,$FF             ; 7
+7ADD  77                 LD    (HL),A            ; 7
+7ADE  78                 LD    A,B               ; 4
+7ADF  04                 INC   B                 ; 4
+7AE0  FE 57              CP    TrailBytes - 1    ; 7
+7AE2  20 F0              JR    NZ,clearFireLineBuffer.for; 12/7
+7AE4  C9                 RET                     ; 10
+7AE5                 traceFireLine:              ; fun traceFireLine () -> carry -- 55 bytes, at least 113 T
+7AE5  CD 36 7A           CALL  setUpFireLine     ; 17
+7AE8  3E 01              LD    A,$01             ; 7
+7AEA  32 09 96           LD    (FireLinePauseCounter),A; 13
+7AED                 traceFireLine.while:
+7AED  CD 1C 7B           CALL  scrollWithFireLine; 17
+7AF0  38 21              JR    C,traceFireLine.wend; 12/7
+7AF2  3A 81 95           LD    A,(FireSourceViewPixelPositionX); 13
+7AF5  F5                 PUSH  AF                ; 11
+7AF6  3A 82 95           LD    A,(FireSourceViewPixelPositionY); 13
+7AF9  5F                 LD    E,A               ; 4
+7AFA  F1                 POP   AF                ; 10
+7AFB  CD CD 7B           CALL  storeFireLinePixel; 17
+7AFE  38 13              JR    C,traceFireLine.wend; 12/7
+7B00  CD 52 7C           CALL  playFireLinePixelSound; 17
+7B03  CD B1 7C           CALL  advanceFireLine   ; 17
+7B06  2A 93 95           LD    HL,(FireLineBulletPixelActionPointsSpent); 16  bulletInRange (inlined)
+7B09  EB                 EX    DE,HL             ; 4
+7B0A  2A 91 95           LD    HL,(WeaponBulletPixelActionPoints); 16
+7B0D  7B                 LD    A,E               ; 4
+7B0E  95                 SUB   L                 ; 4
+7B0F  7A                 LD    A,D               ; 4
+7B10  9C                 SBC   A,H               ; 4
+7B11  38 DA              JR    C,traceFireLine.while; 12/7
+7B13                 traceFireLine.wend:
+7B13  CD 23 7D           CALL  eraseFireLine     ; 17
+7B16  3A 75 95           LD    A,(FireLineBitANDScreenBit); 13
+7B19  C6 FF              ADD   A,$FF             ; 7
+7B1B  C9                 RET                     ; 10
+7B1C                 scrollWithFireLine:         ; fun scrollWithFireLine () -> carry -- 110 bytes, 279..503 T
+7B1C  AF                 XOR   A                 ; 4
+7B1D  32 95 95           LD    (FireCharactersLengthY),A; 13
+7B20  3A 81 95           LD    A,(FireSourceViewPixelPositionX); 13
+7B23  F5                 PUSH  AF                ; 11
+7B24  3A B7 95           LD    A,(Data82B9)      ; 13
+7B27  5F                 LD    E,A               ; 4
+7B28  16 45              LD    D,LastViewStart   ; 7
+7B2A  F1                 POP   AF                ; 10
+7B2B  CD 8A 7B           CALL  viewShift         ; 17
+7B2E  47                 LD    B,A               ; 4
+7B2F  3A B7 95           LD    A,(Data82B9)      ; 13
+7B32  4F                 LD    C,A               ; 4
+7B33  78                 LD    A,B               ; 4
+7B34  B9                 CP    C                 ; 4
+7B35  28 1B              JR    Z,scrollWithFireLine.endif; 12/7
+7B37  3A 81 95           LD    A,(FireSourceViewPixelPositionX); 13
+7B3A  4F                 LD    C,A               ; 4
+7B3B  3A B7 95           LD    A,(Data82B9)      ; 13
+7B3E  5F                 LD    E,A               ; 4
+7B3F  78                 LD    A,B               ; 4
+7B40  93                 SUB   E                 ; 4
+7B41  87                 ADD   A,A               ; 4
+7B42  87                 ADD   A,A               ; 4
+7B43  87                 ADD   A,A               ; 4
+7B44  87                 ADD   A,A               ; 4
+7B45  5F                 LD    E,A               ; 4
+7B46  79                 LD    A,C               ; 4
+7B47  93                 SUB   E                 ; 4
+7B48  32 81 95           LD    (FireSourceViewPixelPositionX),A; 13
+7B4B  78                 LD    A,B               ; 4
+7B4C  32 B7 95           LD    (Data82B9),A      ; 13
+7B4F  CD C7 7B           CALL  redrawFireView    ; 17
+7B52                 scrollWithFireLine.endif:
+7B52  3A 82 95           LD    A,(FireSourceViewPixelPositionY); 13
+7B55  F5                 PUSH  AF                ; 11
+7B56  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+7B59  5F                 LD    E,A               ; 4
+7B5A  16 27              LD    D,LastViewStartY  ; 7
+7B5C  F1                 POP   AF                ; 10
+7B5D  CD 8A 7B           CALL  viewShift         ; 17
+7B60  47                 LD    B,A               ; 4
+7B61  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+7B64  4F                 LD    C,A               ; 4
+7B65  78                 LD    A,B               ; 4
+7B66  B9                 CP    C                 ; 4
+7B67  28 1B              JR    Z,scrollWithFireLine.endif1; 12/7
+7B69  3A 82 95           LD    A,(FireSourceViewPixelPositionY); 13
+7B6C  4F                 LD    C,A               ; 4
+7B6D  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+7B70  5F                 LD    E,A               ; 4
+7B71  78                 LD    A,B               ; 4
+7B72  93                 SUB   E                 ; 4
+7B73  87                 ADD   A,A               ; 4
+7B74  87                 ADD   A,A               ; 4
+7B75  87                 ADD   A,A               ; 4
+7B76  87                 ADD   A,A               ; 4
+7B77  5F                 LD    E,A               ; 4
+7B78  79                 LD    A,C               ; 4
+7B79  93                 SUB   E                 ; 4
+7B7A  32 82 95           LD    (FireSourceViewPixelPositionY),A; 13
+7B7D  78                 LD    A,B               ; 4
+7B7E  32 B6 95           LD    (ViewStartCharacterPositionXY),A; 13
+7B81  CD C7 7B           CALL  redrawFireView    ; 17
+7B84                 scrollWithFireLine.endif1:
+7B84  3A 95 95           LD    A,(FireCharactersLengthY); 13
+7B87  C6 FF              ADD   A,$FF             ; 7
+7B89  C9                 RET                     ; 10
+7B8A                 viewShift:                  ; fun viewShift (pixel: 1 bytes, start: 1 bytes, last: 1 bytes) -> A -- 61 bytes, 83..128 T
+7B8A  32 39 FD           LD    (viewShift.v0),A  ; 13
+7B8D  43                 LD    B,E               ; 4
+7B8E  4A                 LD    C,D               ; 4
+7B8F  FE B0              CP    ViewPixels        ; 7
+7B91  20 16              JR    NZ,viewShift.else ; 12/7
+7B93  78                 LD    A,B               ; 4
+7B94  B9                 CP    C                 ; 4
+7B95  20 07              JR    NZ,viewShift.else1; 12/7
+7B97  3E 01              LD    A,$01             ; 7
+7B99  32 95 95           LD    (FireCharactersLengthY),A; 13
+7B9C  78                 LD    A,B               ; 4
+7B9D  C9                 RET                     ; 10
+7B9E                 viewShift.else1:
+7B9E  78                 LD    A,B               ; 4
+7B9F  C6 0B              ADD   A,ViewCells       ; 7
+7BA1  47                 LD    B,A               ; 4
+7BA2  B9                 CP    C                 ; 4
+7BA3  38 02              JR    C,viewShift.else2 ; 12/7
+7BA5  79                 LD    A,C               ; 4
+7BA6  C9                 RET                     ; 10
+7BA7                 viewShift.else2:
+7BA7  78                 LD    A,B               ; 4
+7BA8  C9                 RET                     ; 10
+7BA9                 viewShift.else:
+7BA9  3A 39 FD           LD    A,(viewShift.v0)  ; 13
+7BAC  3C                 INC   A                 ; 4
+7BAD  20 16              JR    NZ,viewShift.else3; 12/7
+7BAF  78                 LD    A,B               ; 4
+7BB0  B7                 OR    A                 ; 4
+7BB1  20 07              JR    NZ,viewShift.else4; 12/7
+7BB3  3E 01              LD    A,$01             ; 7
+7BB5  32 95 95           LD    (FireCharactersLengthY),A; 13
+7BB8  78                 LD    A,B               ; 4
+7BB9  C9                 RET                     ; 10
+7BBA                 viewShift.else4:
+7BBA  78                 LD    A,B               ; 4
+7BBB  FE 0B              CP    ViewCells         ; 7
+7BBD  30 02              JR    NC,viewShift.else5; 12/7
+7BBF  AF                 XOR   A                 ; 4
+7BC0  C9                 RET                     ; 10
+7BC1                 viewShift.else5:
+7BC1  78                 LD    A,B               ; 4
+7BC2  D6 0B              SUB   ViewCells         ; 7
+7BC4  C9                 RET                     ; 10
+7BC5                 viewShift.else3:
+7BC5  78                 LD    A,B               ; 4
+7BC6  C9                 RET                     ; 10
+7BC7                 redrawFireView:             ; fun redrawFireView () -- 6 bytes, 27 T
+7BC7  CD D2 7A           CALL  clearFireLineBuffer; 17
+7BCA  C3 A9 60           JP    drawView          ; 10
+7BCD                 storeFireLinePixel:         ; fun storeFireLinePixel (x: 1 bytes, y: 1 bytes) -> carry -- 122 bytes, 433..598 T
+7BCD  32 3A FD           LD    (storeFireLinePixel.v0),A; 13
+7BD0  7B                 LD    A,E               ; 4
+7BD1  32 3B FD           LD    (storeFireLinePixel.v1),A; 13
+7BD4  21 93 A1           LD    HL,FireLineViewBuffer; 10
+7BD7  22 3C FD           LD    (storeFireLinePixel.v2),HL; 16
+7BDA  3A CE 94           LD    A,(FireLineBufferIndex); 13
+7BDD  32 3E FD           LD    (storeFireLinePixel.v3),A; 13
+7BE0  11 93 A1           LD    DE,FireLineViewBuffer; 10
+7BE3  6F                 LD    L,A               ; 4
+7BE4  26 00              LD    H,$00             ; 7
+7BE6  19                 ADD   HL,DE             ; 11
+7BE7  3A 3A FD           LD    A,(storeFireLinePixel.v0); 13
+7BEA  77                 LD    (HL),A            ; 7
+7BEB  3A 3E FD           LD    A,(storeFireLinePixel.v3); 13
+7BEE  3C                 INC   A                 ; 4
+7BEF  11 93 A1           LD    DE,FireLineViewBuffer; 10
+7BF2  6F                 LD    L,A               ; 4
+7BF3  26 00              LD    H,$00             ; 7
+7BF5  19                 ADD   HL,DE             ; 11
+7BF6  3A 3B FD           LD    A,(storeFireLinePixel.v1); 13
+7BF9  77                 LD    (HL),A            ; 7
+7BFA  3A 3E FD           LD    A,(storeFireLinePixel.v3); 13
+7BFD  CD 47 7C           CALL  nextTrailPixel    ; 17
+7C00  32 CE 94           LD    (FireLineBufferIndex),A; 13
+7C03  3A 3B FD           LD    A,(storeFireLinePixel.v1); 13
+7C06  5F                 LD    E,A               ; 4
+7C07  16 00              LD    D,$00             ; 7
+7C09  3A 3A FD           LD    A,(storeFireLinePixel.v0); 13
+7C0C  CD 05 66           CALL  plotFireLinePixel ; 17
+7C0F  F5                 PUSH  AF                ; 11
+7C10  3A CE 94           LD    A,(FireLineBufferIndex); 13
+7C13  32 3F FD           LD    (storeFireLinePixel.v11),A; 13
+7C16  3C                 INC   A                 ; 4
+7C17  32 40 FD           LD    (storeFireLinePixel.v13),A; 13
+7C1A  11 93 A1           LD    DE,FireLineViewBuffer; 10
+7C1D  6F                 LD    L,A               ; 4
+7C1E  26 00              LD    H,$00             ; 7
+7C20  19                 ADD   HL,DE             ; 11
+7C21  7E                 LD    A,(HL)            ; 7
+7C22  3C                 INC   A                 ; 4
+7C23  28 1F              JR    Z,storeFireLinePixel.endif; 12/7
+7C25  3A 3F FD           LD    A,(storeFireLinePixel.v11); 13
+7C28  6F                 LD    L,A               ; 4
+7C29  26 00              LD    H,$00             ; 7
+7C2B  EB                 EX    DE,HL             ; 4
+7C2C  2A 3C FD           LD    HL,(storeFireLinePixel.v2); 16
+7C2F  19                 ADD   HL,DE             ; 11
+7C30  7E                 LD    A,(HL)            ; 7
+7C31  F5                 PUSH  AF                ; 11
+7C32  3A 40 FD           LD    A,(storeFireLinePixel.v13); 13
+7C35  6F                 LD    L,A               ; 4
+7C36  62                 LD    H,D               ; 4
+7C37  EB                 EX    DE,HL             ; 4
+7C38  2A 3C FD           LD    HL,(storeFireLinePixel.v2); 16
+7C3B  19                 ADD   HL,DE             ; 11
+7C3C  7E                 LD    A,(HL)            ; 7
+7C3D  5F                 LD    E,A               ; 4
+7C3E  16 01              LD    D,$01             ; 7
+7C40  F1                 POP   AF                ; 10
+7C41  CD 05 66           CALL  plotFireLinePixel ; 17
+7C44                 storeFireLinePixel.endif:
+7C44  F1                 POP   AF                ; 10
+7C45  0F                 RRCA                    ; 4
+7C46  C9                 RET                     ; 10
+7C47                 nextTrailPixel:             ; fun nextTrailPixel (at: 1 bytes) -> A -- 11 bytes, 39..44 T
+7C47  C6 02              ADD   A,$02             ; 7
+7C49  47                 LD    B,A               ; 4
+7C4A  FE 58              CP    TrailBytes        ; 7
+7C4C  38 02              JR    C,nextTrailPixel.else; 12/7
+7C4E  AF                 XOR   A                 ; 4
+7C4F  C9                 RET                     ; 10
+7C50                 nextTrailPixel.else:
+7C50  78                 LD    A,B               ; 4
+7C51  C9                 RET                     ; 10
+7CB1                 advanceFireLine:            ; fun advanceFireLine () -- 68 bytes, 177..178 T
+7CB1  CD F5 7C           CALL  fireLineStepsBothAxes; 17
+7CB4  30 20              JR    NC,advanceFireLine.else; 12/7
+7CB6  3A 82 95           LD    A,(FireSourceViewPixelPositionY); 13
+7CB9  47                 LD    B,A               ; 4
+7CBA  3A 87 95           LD    A,(FireLineYDirection); 13
+7CBD  80                 ADD   A,B               ; 4
+7CBE  32 82 95           LD    (FireSourceViewPixelPositionY),A; 13
+7CC1  3A 81 95           LD    A,(FireSourceViewPixelPositionX); 13
+7CC4  47                 LD    B,A               ; 4
+7CC5  3A 88 95           LD    A,(FireLineXDirection); 13
+7CC8  80                 ADD   A,B               ; 4
+7CC9  32 81 95           LD    (FireSourceViewPixelPositionX),A; 13
+7CCC  2A 93 95           LD    HL,(FireLineBulletPixelActionPointsSpent); 16
+7CCF  23                 INC   HL                ; 6
+7CD0  23                 INC   HL                ; 6
+7CD1  23                 INC   HL                ; 6
+7CD2  22 93 95           LD    (FireLineBulletPixelActionPointsSpent),HL; 16
+7CD5  C9                 RET                     ; 10
+7CD6                 advanceFireLine.else:
+7CD6  3A 82 95           LD    A,(FireSourceViewPixelPositionY); 13
+7CD9  47                 LD    B,A               ; 4
+7CDA  3A 89 95           LD    A,(FireLineStepY) ; 13
+7CDD  80                 ADD   A,B               ; 4
+7CDE  32 82 95           LD    (FireSourceViewPixelPositionY),A; 13
+7CE1  3A 81 95           LD    A,(FireSourceViewPixelPositionX); 13
+7CE4  47                 LD    B,A               ; 4
+7CE5  3A 8A 95           LD    A,(FireLineStepX) ; 13
+7CE8  80                 ADD   A,B               ; 4
+7CE9  32 81 95           LD    (FireSourceViewPixelPositionX),A; 13
+7CEC  2A 93 95           LD    HL,(FireLineBulletPixelActionPointsSpent); 16
+7CEF  23                 INC   HL                ; 6
+7CF0  23                 INC   HL                ; 6
+7CF1  22 93 95           LD    (FireLineBulletPixelActionPointsSpent),HL; 16
+7CF4  C9                 RET                     ; 10
+7CF5                 fireLineStepsBothAxes:      ; fun fireLineStepsBothAxes () -> carry -- 46 bytes, 136..228 T
+7CF5  2A 8B 95           LD    HL,(FireLineLengthLongestAccumulator); 16
+7CF8  44                 LD    B,H               ; 4
+7CF9  4D                 LD    C,L               ; 4
+7CFA  2A 8F 95           LD    HL,(FireLineLengthShortest); 16
+7CFD  EB                 EX    DE,HL             ; 4
+7CFE  60                 LD    H,B               ; 4
+7CFF  69                 LD    L,C               ; 4
+7D00  19                 ADD   HL,DE             ; 11
+7D01  22 8B 95           LD    (FireLineLengthLongestAccumulator),HL; 16
+7D04  EB                 EX    DE,HL             ; 4
+7D05  2A 8D 95           LD    HL,(FireLineLengthLongest); 16
+7D08  7B                 LD    A,E               ; 4
+7D09  95                 SUB   L                 ; 4
+7D0A  7A                 LD    A,D               ; 4
+7D0B  9C                 SBC   A,H               ; 4
+7D0C  30 02              JR    NC,fireLineStepsBothAxes.else; 12/7
+7D0E  B7                 OR    A                 ; 4
+7D0F  C9                 RET                     ; 10
+7D10                 fireLineStepsBothAxes.else:
+7D10  2A 8B 95           LD    HL,(FireLineLengthLongestAccumulator); 16
+7D13  44                 LD    B,H               ; 4
+7D14  4D                 LD    C,L               ; 4
+7D15  2A 8D 95           LD    HL,(FireLineLengthLongest); 16
+7D18  EB                 EX    DE,HL             ; 4
+7D19  60                 LD    H,B               ; 4
+7D1A  69                 LD    L,C               ; 4
+7D1B  A7                 AND   A                 ; 4
+7D1C  ED 52              SBC   HL,DE             ; 15
+7D1E  22 8B 95           LD    (FireLineLengthLongestAccumulator),HL; 16
+7D21  37                 SCF                     ; 4
+7D22  C9                 RET                     ; 10
+7D23                 eraseFireLine:              ; fun eraseFireLine () -- 77 bytes, 7991..13579 T
+7D23  3E 01              LD    A,$01             ; 7
+7D25  32 76 95           LD    (FireLineDrawCount),A; 13
+7D28  21 93 A1           LD    HL,FireLineViewBuffer; 10
+7D2B  22 43 FD           LD    (eraseFireLine.v0),HL; 16
+7D2E  3E 2C              LD    A,TrailBytes >> 1 ; 7
+7D30  32 45 FD           LD    (eraseFireLine.v1),A; 13
+7D33                 eraseFireLine.rep:
+7D33  3A CE 94           LD    A,(FireLineBufferIndex); 13
+7D36  32 46 FD           LD    (eraseFireLine.v2),A; 13
+7D39  6F                 LD    L,A               ; 4
+7D3A  26 00              LD    H,$00             ; 7
+7D3C  EB                 EX    DE,HL             ; 4
+7D3D  2A 43 FD           LD    HL,(eraseFireLine.v0); 16
+7D40  19                 ADD   HL,DE             ; 11
+7D41  EB                 EX    DE,HL             ; 4
+7D42  1A                 LD    A,(DE)            ; 7
+7D43  3C                 INC   A                 ; 4
+7D44  28 17              JR    Z,eraseFireLine.endif; 12/7
+7D46  1A                 LD    A,(DE)            ; 7
+7D47  F5                 PUSH  AF                ; 11
+7D48  3A 46 FD           LD    A,(eraseFireLine.v2); 13
+7D4B  3C                 INC   A                 ; 4
+7D4C  6F                 LD    L,A               ; 4
+7D4D  EB                 EX    DE,HL             ; 4
+7D4E  2A 43 FD           LD    HL,(eraseFireLine.v0); 16
+7D51  19                 ADD   HL,DE             ; 11
+7D52  7E                 LD    A,(HL)            ; 7
+7D53  5F                 LD    E,A               ; 4
+7D54  16 01              LD    D,$01             ; 7
+7D56  F1                 POP   AF                ; 10
+7D57  CD 05 66           CALL  plotFireLinePixel ; 17
+7D5A  CD 52 7C           CALL  playFireLinePixelSound; 17
+7D5D                 eraseFireLine.endif:
+7D5D  3A 46 FD           LD    A,(eraseFireLine.v2); 13
+7D60  CD 47 7C           CALL  nextTrailPixel    ; 17
+7D63  32 CE 94           LD    (FireLineBufferIndex),A; 13
+7D66  3A 45 FD           LD    A,(eraseFireLine.v1); 13
+7D69  3D                 DEC   A                 ; 4
+7D6A  32 45 FD           LD    (eraseFireLine.v1),A; 13
+7D6D  20 C4              JR    NZ,eraseFireLine.rep; 12/7
+7D6F  C9                 RET                     ; 10
+7E5B                 maxDamage:                  ; fun maxDamage (row: 1 bytes, column: 1 bytes) -> A -- 14 bytes, 69 T
+7E5B  43                 LD    B,E               ; 4
+7E5C  87                 ADD   A,A               ; 4
+7E5D  87                 ADD   A,A               ; 4
+7E5E  87                 ADD   A,A               ; 4
+7E5F  80                 ADD   A,B               ; 4
+7E60  11 98 B3           LD    DE,DamageTable    ; 10
+7E63  6F                 LD    L,A               ; 4
+7E64  26 00              LD    H,$00             ; 7
+7E66  19                 ADD   HL,DE             ; 11
+7E67  7E                 LD    A,(HL)            ; 7
+7E68  C9                 RET                     ; 10
+7E69                 applyHit:                   ; fun applyHit (victim: 1 bytes, most: 1 bytes) -- 177 bytes, 36..895 T
+7E69  32 4B FD           LD    (applyHit.v0),A   ; 13
+7E6C  43                 LD    B,E               ; 4
+7E6D  78                 LD    A,B               ; 4
+7E6E  B7                 OR    A                 ; 4
+7E6F  C8                 RET   Z                 ; 11/5
+7E70  3A 4B FD           LD    A,(applyHit.v0)   ; 13
+7E73  32 6E 95           LD    (UnitHitByShot),A ; 13
+7E76  04                 INC   B                 ; 4
+7E77  78                 LD    A,B               ; 4
+7E78  C5                 PUSH  BC                ; 11
+7E79  CD 5D 5F           CALL  random            ; 17
+7E7C  C1                 POP   BC                ; 10
+7E7D  4F                 LD    C,A               ; 4
+7E7E  78                 LD    A,B               ; 4
+7E7F  C5                 PUSH  BC                ; 11
+7E80  CD 5D 5F           CALL  random            ; 17
+7E83  C1                 POP   BC                ; 10
+7E84  81                 ADD   A,C               ; 4
+7E85  5F                 LD    E,A               ; 4
+7E86  32 4C FD           LD    (applyHit.v8),A   ; 13
+7E89  3A 4B FD           LD    A,(applyHit.v0)   ; 13
+7E8C  D5                 PUSH  DE                ; 11
+7E8D  CD C4 5E           CALL  unitRecord        ; 17
+7E90  D1                 POP   DE                ; 10
+7E91  44                 LD    B,H               ; 4
+7E92  4D                 LD    C,L               ; 4
+7E93  22 4D FD           LD    (applyHit.v10),HL ; 16
+7E96  60                 LD    H,B               ; 4
+7E97  69                 LD    L,C               ; 4
+7E98  22 6F 95           LD    (UnitHitByShotStatsAddress),HL; 16
+7E9B  D5                 PUSH  DE                ; 11
+7E9C  11 0D 00           LD    DE,UnitArmour     ; 10
+7E9F  19                 ADD   HL,DE             ; 11
+7EA0  D1                 POP   DE                ; 10
+7EA1  46                 LD    B,(HL)            ; 7
+7EA2  7B                 LD    A,E               ; 4
+7EA3  B8                 CP    B                 ; 4
+7EA4  D8                 RET   C                 ; 11/5
+7EA5  C8                 RET   Z                 ; 11/5
+7EA6  11 0D 00           LD    DE,UnitArmour     ; 10
+7EA9  2A 4D FD           LD    HL,(applyHit.v10) ; 16
+7EAC  19                 ADD   HL,DE             ; 11
+7EAD  46                 LD    B,(HL)            ; 7
+7EAE  3A 4C FD           LD    A,(applyHit.v8)   ; 13
+7EB1  90                 SUB   B                 ; 4
+7EB2  47                 LD    B,A               ; 4
+7EB3  32 4C FD           LD    (applyHit.v8),A   ; 13
+7EB6  78                 LD    A,B               ; 4
+7EB7  32 73 95           LD    (DamageToApplyToHitUnit),A; 13
+7EBA  C5                 PUSH  BC                ; 11
+7EBB  CD 00 72           CALL  targetCellUnder   ; 17
+7EBE  C1                 POP   BC                ; 10
+7EBF  3A D7 95           LD    A,(FireTargetMapCell); 13
+7EC2  CD 27 60           CALL  cellRecord        ; 17
+7EC5  EB                 EX    DE,HL             ; 4
+7EC6  FD 62              LD    IYH,D             ; 8
+7EC8  FD 6B              LD    IYL,E             ; 8
+7ECA  7B                 LD    A,E               ; 4
+7ECB  C6 07              ADD   A,CellProtection  ; 7
+7ECD  5F                 LD    E,A               ; 4
+7ECE  7A                 LD    A,D               ; 4
+7ECF  CE 00              ADC   A,$00             ; 7
+7ED1  57                 LD    D,A               ; 4
+7ED2  1A                 LD    A,(DE)            ; 7
+7ED3  4F                 LD    C,A               ; 4
+7ED4  78                 LD    A,B               ; 4
+7ED5  B9                 CP    C                 ; 4
+7ED6  D8                 RET   C                 ; 11/5
+7ED7  C8                 RET   Z                 ; 11/5
+7ED8  FD 46 07           LD    B,(IY+$07)        ; 19
+7EDB  3A 4C FD           LD    A,(applyHit.v8)   ; 13
+7EDE  90                 SUB   B                 ; 4
+7EDF  47                 LD    B,A               ; 4
+7EE0  32 4C FD           LD    (applyHit.v8),A   ; 13
+7EE3  11 09 00           LD    DE,UnitCon        ; 10
+7EE6  2A 4D FD           LD    HL,(applyHit.v10) ; 16
+7EE9  19                 ADD   HL,DE             ; 11
+7EEA  54                 LD    D,H               ; 4
+7EEB  5D                 LD    E,L               ; 4
+7EEC  78                 LD    A,B               ; 4
+7EED  BE                 CP    (HL)              ; 7
+7EEE  38 04              JR    C,applyHit.endif3 ; 12/7
+7EF0  1A                 LD    A,(DE)            ; 7
+7EF1  32 4C FD           LD    (applyHit.v8),A   ; 13
+7EF4                 applyHit.endif3:
+7EF4  3A 4C FD           LD    A,(applyHit.v8)   ; 13
+7EF7  32 73 95           LD    (DamageToApplyToHitUnit),A; 13
+7EFA  D5                 PUSH  DE                ; 11
+7EFB  CD 1A 7F           CALL  showDamageAnimation; 17
+7EFE  D1                 POP   DE                ; 10
+7EFF  1A                 LD    A,(DE)            ; 7
+7F00  F5                 PUSH  AF                ; 11
+7F01  3A 4C FD           LD    A,(applyHit.v8)   ; 13
+7F04  4F                 LD    C,A               ; 4
+7F05  F1                 POP   AF                ; 10
+7F06  91                 SUB   C                 ; 4
+7F07  12                 LD    (DE),A            ; 7
+7F08  1A                 LD    A,(DE)            ; 7
+7F09  B7                 OR    A                 ; 4
+7F0A  20 05              JR    NZ,applyHit.else4 ; 12/7
+7F0C  2A 4D FD           LD    HL,(applyHit.v10) ; 16
+7F0F  18 7C              JR    killUnit          ; 12
+7F11                 applyHit.else4:
+7F11  2A 4D FD           LD    HL,(applyHit.v10) ; 16
+7F14  3A 4C FD           LD    A,(applyHit.v8)   ; 13
+7F17  C3 CC 80           JP    loseMorale        ; 10
+7F1A                 showDamageAnimation:        ; fun showDamageAnimation () -- 115 bytes, at least 260 T
+7F1A  CD A9 60           CALL  drawView          ; 17
+7F1D  3A B7 95           LD    A,(Data82B9)      ; 13
+7F20  47                 LD    B,A               ; 4
+7F21  3A C0 95           LD    A,(Data84DF)      ; 13
+7F24  80                 ADD   A,B               ; 4
+7F25  F5                 PUSH  AF                ; 11
+7F26  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+7F29  47                 LD    B,A               ; 4
+7F2A  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+7F2D  80                 ADD   A,B               ; 4
+7F2E  5F                 LD    E,A               ; 4
+7F2F  F1                 POP   AF                ; 10
+7F30  CD BF 5F           CALL  mapSquare         ; 17
+7F33  7E                 LD    A,(HL)            ; 7
+7F34  32 74 95           LD    (UnitDamagedByFiredShot),A; 13
+7F37  3A 73 95           LD    A,(DamageToApplyToHitUnit); 13
+7F3A  3C                 INC   A                 ; 4
+7F3B  CB 3F              SRL   A                 ; 8
+7F3D  32 4F FD           LD    (showDamageAnimation.v12),A; 13
+7F40  11 53 A1           LD    DE,ExplosionBitmaps; 10
+7F43  21 20 00           LD    HL,$0020          ; 10
+7F46  19                 ADD   HL,DE             ; 11
+7F47  22 50 FD           LD    (showDamageAnimation.v16),HL; 16
+7F4A                 showDamageAnimation.while:
+7F4A  3A 4F FD           LD    A,(showDamageAnimation.v12); 13
+7F4D  B7                 OR    A                 ; 4
+7F4E  C8                 RET   Z                 ; 11/5
+7F4F  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+7F52  32 B8 95           LD    (DrawGridViewCursorPositionXY),A; 13
+7F55  3A C0 95           LD    A,(Data84DF)      ; 13
+7F58  32 B9 95           LD    (Data82BB),A      ; 13
+7F5B  21 53 A1           LD    HL,ExplosionBitmaps; 10
+7F5E  22 CC 94           LD    (DrawBitmapPointer),HL; 16
+7F61  3E 46              LD    A,$46             ; 7
+7F63  32 BD 95           LD    (DrawColorAttribute),A; 13
+7F66  CD 56 61           CALL  drawTile          ; 17
+7F69  21 E7 A9           LD    HL,SoundHitOnTarget; 10
+7F6C  CD 2F 5D           CALL  playSound         ; 17
+7F6F  2A 50 FD           LD    HL,(showDamageAnimation.v16); 16
+7F72  22 CC 94           LD    (DrawBitmapPointer),HL; 16
+7F75  CD 56 61           CALL  drawTile          ; 17
+7F78  CD 32 5D           CALL  playLoadedSound   ; 17
+7F7B  3A 74 95           LD    A,(UnitDamagedByFiredShot); 13
+7F7E  CD 24 61           CALL  drawElement       ; 17
+7F81  CD 32 5D           CALL  playLoadedSound   ; 17
+7F84  3A 4F FD           LD    A,(showDamageAnimation.v12); 13
+7F87  3D                 DEC   A                 ; 4
+7F88  32 4F FD           LD    (showDamageAnimation.v12),A; 13
+7F8B  18 BD              JR    showDamageAnimation.while; 12
+7F8D                 killUnit:                   ; fun killUnit (victim: 2 bytes) -- 280 bytes, 18294..19742 T
+7F8D  22 52 FD           LD    (killUnit.v0),HL  ; 16
+7F90  CD 00 72           CALL  targetCellUnder   ; 17
+7F93  3A D5 95           LD    A,(Data8BDD)      ; 13
+7F96  F5                 PUSH  AF                ; 11
+7F97  DD 7C              LD    A,IXH             ; 8
+7F99  5F                 LD    E,A               ; 4
+7F9A  F1                 POP   AF                ; 10
+7F9B  CD BF 5F           CALL  mapSquare         ; 17
+7F9E  54                 LD    D,H               ; 4
+7F9F  5D                 LD    E,L               ; 4
+7FA0  22 54 FD           LD    (killUnit.v5),HL  ; 16
+7FA3  62                 LD    H,D               ; 4
+7FA4  6B                 LD    L,E               ; 4
+7FA5  22 71 95           LD    (UnitHitByShotMapAddress),HL; 16
+7FA8  3A D7 95           LD    A,(FireTargetMapCell); 13
+7FAB  12                 LD    (DE),A            ; 7
+7FAC  06 01              LD    B,$01             ; 7
+7FAE  11 04 00           LD    DE,UnitRemains    ; 10
+7FB1  2A 52 FD           LD    HL,(killUnit.v0)  ; 16
+7FB4  19                 ADD   HL,DE             ; 11
+7FB5  22 56 FD           LD    (killUnit.v8),HL  ; 16
+7FB8  7E                 LD    A,(HL)            ; 7
+7FB9  B7                 OR    A                 ; 4
+7FBA  28 18              JR    Z,killUnit.endif  ; 12/7
+7FBC  2A 56 FD           LD    HL,(killUnit.v8)  ; 16
+7FBF  7E                 LD    A,(HL)            ; 7
+7FC0  5A                 LD    E,D               ; 4
+7FC1  CD 2E 72           CALL  addFloorObject    ; 17
+7FC4  11 27 00           LD    DE,UnitFlags      ; 10
+7FC7  2A 52 FD           LD    HL,(killUnit.v0)  ; 16
+7FCA  19                 ADD   HL,DE             ; 11
+7FCB  7E                 LD    A,(HL)            ; 7
+7FCC  E6 08              AND   $08               ; 7
+7FCE  B7                 OR    A                 ; 4
+7FCF  7A                 LD    A,D               ; 4
+7FD0  20 01              JR    NZ,killUnit.cmp   ; 12/7
+7FD2  3C                 INC   A                 ; 4
+7FD3                 killUnit.cmp:
+7FD3  47                 LD    B,A               ; 4
+7FD4                 killUnit.endif:
+7FD4  78                 LD    A,B               ; 4
+7FD5  B7                 OR    A                 ; 4
+7FD6  28 2B              JR    Z,killUnit.endif1 ; 12/7
+7FD8  42                 LD    B,D               ; 4
+7FD9                 killUnit.for:
+7FD9  78                 LD    A,B               ; 4
+7FDA  C6 15              ADD   A,UnitSlot1       ; 7
+7FDC  80                 ADD   A,B               ; 4
+7FDD  4F                 LD    C,A               ; 4
+7FDE  69                 LD    L,C               ; 4
+7FDF  26 00              LD    H,$00             ; 7
+7FE1  EB                 EX    DE,HL             ; 4
+7FE2  2A 52 FD           LD    HL,(killUnit.v0)  ; 16
+7FE5  19                 ADD   HL,DE             ; 11
+7FE6  EB                 EX    DE,HL             ; 4
+7FE7  1A                 LD    A,(DE)            ; 7
+7FE8  B7                 OR    A                 ; 4
+7FE9  28 12              JR    Z,killUnit.endif2 ; 12/7
+7FEB  1A                 LD    A,(DE)            ; 7
+7FEC  F5                 PUSH  AF                ; 11
+7FED  0C                 INC   C                 ; 4
+7FEE  69                 LD    L,C               ; 4
+7FEF  EB                 EX    DE,HL             ; 4
+7FF0  2A 52 FD           LD    HL,(killUnit.v0)  ; 16
+7FF3  19                 ADD   HL,DE             ; 11
+7FF4  EB                 EX    DE,HL             ; 4
+7FF5  1A                 LD    A,(DE)            ; 7
+7FF6  5F                 LD    E,A               ; 4
+7FF7  F1                 POP   AF                ; 10
+7FF8  C5                 PUSH  BC                ; 11
+7FF9  CD 2E 72           CALL  addFloorObject    ; 17
+7FFC  C1                 POP   BC                ; 10
+7FFD                 killUnit.endif2:
+7FFD  78                 LD    A,B               ; 4
+7FFE  04                 INC   B                 ; 4
+7FFF  FE 03              CP    $03               ; 7
+8001  20 D6              JR    NZ,killUnit.for   ; 12/7
+8003                 killUnit.endif1:
+8003  CD 12 64           CALL  gatherObjectsOnSquare; 17
+8006  3A DA A5           LD    A,(Data8BAD+1)    ; 13
+8009  B7                 OR    A                 ; 4
+800A  28 07              JR    Z,killUnit.endif3 ; 12/7
+800C  CD 61 72           CALL  topObjectOfPile   ; 17
+800F  2A 54 FD           LD    HL,(killUnit.v5)  ; 16
+8012  77                 LD    (HL),A            ; 7
+8013                 killUnit.endif3:
+8013  2A 52 FD           LD    HL,(killUnit.v0)  ; 16
+8016  23                 INC   HL                ; 6
+8017  23                 INC   HL                ; 6
+8018  46                 LD    B,(HL)            ; 7
+8019  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+801C  11 12 00           LD    DE,UnitTeam       ; 10
+801F  19                 ADD   HL,DE             ; 11
+8020  7E                 LD    A,(HL)            ; 7
+8021  58                 LD    E,B               ; 4
+8022  C5                 PUSH  BC                ; 11
+8023  CD A5 80           CALL  addToTeamScore    ; 17
+8026  C1                 POP   BC                ; 10
+8027  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+802A  E5                 PUSH  HL                ; 11
+802B  78                 LD    A,B               ; 4
+802C  EE 80              XOR   $80               ; 7
+802E  D6 80              SUB   $80               ; 7
+8030  5F                 LD    E,A               ; 4
+8031  E1                 POP   HL                ; 10
+8032  3E 0B              LD    A,UnitMoraleMax   ; 7
+8034  C5                 PUSH  BC                ; 11
+8035  CD EE 62           CALL  adjustUnitStat    ; 17
+8038  C1                 POP   BC                ; 10
+8039  78                 LD    A,B               ; 4
+803A  0F                 RRCA                    ; 4
+803B  0F                 RRCA                    ; 4
+803C  E6 3F              AND   $3F               ; 7
+803E  32 58 FD           LD    (killUnit.v44),A  ; 13
+8041  3E C8              LD    A,FirstUnit       ; 7
+8043  32 59 FD           LD    (killUnit.v46),A  ; 13
+8046  11 12 00           LD    DE,UnitTeam       ; 10
+8049  2A 52 FD           LD    HL,(killUnit.v0)  ; 16
+804C  19                 ADD   HL,DE             ; 11
+804D  44                 LD    B,H               ; 4
+804E  4D                 LD    C,L               ; 4
+804F  C5                 PUSH  BC                ; 11
+8050  3A 58 FD           LD    A,(killUnit.v44)  ; 13
+8053  4F                 LD    C,A               ; 4
+8054  7A                 LD    A,D               ; 4
+8055  91                 SUB   C                 ; 4
+8056  32 5A FD           LD    (killUnit.v55),A  ; 13
+8059  C1                 POP   BC                ; 10
+805A                 killUnit.for1:
+805A  3A 59 FD           LD    A,(killUnit.v46)  ; 13
+805D  C5                 PUSH  BC                ; 11
+805E  CD C4 5E           CALL  unitRecord        ; 17
+8061  C1                 POP   BC                ; 10
+8062  EB                 EX    DE,HL             ; 4
+8063  FD 62              LD    IYH,D             ; 8
+8065  FD 6B              LD    IYL,E             ; 8
+8067  7B                 LD    A,E               ; 4
+8068  C6 12              ADD   A,UnitTeam        ; 7
+806A  5F                 LD    E,A               ; 4
+806B  7A                 LD    A,D               ; 4
+806C  CE 00              ADC   A,$00             ; 7
+806E  57                 LD    D,A               ; 4
+806F  1A                 LD    A,(DE)            ; 7
+8070  60                 LD    H,B               ; 4
+8071  69                 LD    L,C               ; 4
+8072  BE                 CP    (HL)              ; 7
+8073  20 05              JR    NZ,killUnit.elsev ; 12/7
+8075  3A 5A FD           LD    A,(killUnit.v55)  ; 13
+8078  18 03              JR    killUnit.ifvend   ; 12
+807A                 killUnit.elsev:
+807A  3A 58 FD           LD    A,(killUnit.v44)  ; 13
+807D                 killUnit.ifvend:
+807D  5F                 LD    E,A               ; 4
+807E  FD E5              PUSH  IY                ; 15
+8080  E1                 POP   HL                ; 10
+8081  3E 0B              LD    A,UnitMoraleMax   ; 7
+8083  C5                 PUSH  BC                ; 11
+8084  FD E5              PUSH  IY                ; 15
+8086  CD EE 62           CALL  adjustUnitStat    ; 17
+8089  FD E1              POP   IY                ; 14
+808B  C1                 POP   BC                ; 10
+808C  3A 59 FD           LD    A,(killUnit.v46)  ; 13
+808F  FE FE              CP    $FE               ; 7
+8091  28 09              JR    Z,killUnit.forend1; 12/7
+8093  3A 59 FD           LD    A,(killUnit.v46)  ; 13
+8096  3C                 INC   A                 ; 4
+8097  32 59 FD           LD    (killUnit.v46),A  ; 13
+809A  18 BE              JR    killUnit.for1     ; 12
+809C                 killUnit.forend1:
+809C  CD A9 60           CALL  drawView          ; 17
+809F  21 23 AA           LD    HL,SoundA657      ; 10
+80A2  C3 2F 5D           JP    playSound         ; 10
+80CC                 loseMorale:                 ; fun loseMorale (u: 2 bytes, damage: 1 bytes) -- 33 bytes, 189..203 T
+80CC  E5                 PUSH  HL                ; 11
+80CD  FD E1              POP   IY                ; 14
+80CF  F5                 PUSH  AF                ; 11
+80D0  FD 7E 08           LD    A,(IY+$08)        ; 19
+80D3  5F                 LD    E,A               ; 4
+80D4  F1                 POP   AF                ; 10
+80D5  CD DC 76           CALL  div8              ; 17
+80D8  87                 ADD   A,A               ; 4
+80D9  87                 ADD   A,A               ; 4
+80DA  87                 ADD   A,A               ; 4
+80DB  87                 ADD   A,A               ; 4
+80DC  4F                 LD    C,A               ; 4
+80DD  FD BE 0C           CP    (IY+$0C)          ; 19
+80E0  38 03              JR    C,loseMorale.endif; 12/7
+80E2  FD 4E 0C           LD    C,(IY+$0C)        ; 19
+80E5                 loseMorale.endif:
+80E5  FD 7E 0C           LD    A,(IY+$0C)        ; 19
+80E8  91                 SUB   C                 ; 4
+80E9  FD 77 0C           LD    (IY+$0C),A        ; 19
+80EC  C9                 RET                     ; 10
+94CE                 FireLineBufferIndex:        ; 1 byte
+94CE                 DB 00
+FCC3                 startFireLine.toX:          ; 2 bytes
+FCC3                 DS 2,$00
+FCC5                 startFireLine.toY:          ; 2 bytes
+FCC5                 DS 2,$00
+FCDD                 random.v3:                  ; 1 byte
+FCDD                 DS 1,$00
+FCF1                 plotFireLinePixel.v0:       ; 1 byte
+FCF1                 DS 1,$00
+FCF2                 plotFireLinePixel.v2:       ; 1 byte
+FCF2                 DS 1,$00
+FD2F                 div8.v8:                    ; 1 byte
+FD2F                 DS 1,$00
+FD37                 startFireLine.v3:           ; 2 bytes
+FD37                 DS 2,$00
+FD39                 viewShift.v0:               ; 1 byte
+FD39                 DS 1,$00
+FD3A                 storeFireLinePixel.v0:      ; 1 byte
+FD3A                 DS 1,$00
+FD3B                 storeFireLinePixel.v1:      ; 1 byte
+FD3B                 DS 1,$00
+FD3C                 storeFireLinePixel.v2:      ; 2 bytes
+FD3C                 DS 2,$00
+FD3E                 storeFireLinePixel.v3:      ; 1 byte
+FD3E                 DS 1,$00
+FD3F                 storeFireLinePixel.v11:     ; 1 byte
+FD3F                 DS 1,$00
+FD40                 storeFireLinePixel.v13:     ; 1 byte
+FD40                 DS 1,$00
+FD43                 eraseFireLine.v0:           ; 2 bytes
+FD43                 DS 2,$00
+FD45                 eraseFireLine.v1:           ; 1 byte
+FD45                 DS 1,$00
+FD46                 eraseFireLine.v2:           ; 1 byte
+FD46                 DS 1,$00
+FD4B                 applyHit.v0:                ; 1 byte
+FD4B                 DS 1,$00
+FD4C                 applyHit.v8:                ; 1 byte
+FD4C                 DS 1,$00
+FD4D                 applyHit.v10:               ; 2 bytes
+FD4D                 DS 2,$00
+FD4F                 showDamageAnimation.v12:    ; 1 byte
+FD4F                 DS 1,$00
+FD50                 showDamageAnimation.v16:    ; 2 bytes
+FD50                 DS 2,$00
+FD52                 killUnit.v0:                ; 2 bytes
+FD52                 DS 2,$00
+FD54                 killUnit.v5:                ; 2 bytes
+FD54                 DS 2,$00
+FD56                 killUnit.v8:                ; 2 bytes
+FD56                 DS 2,$00
+FD58                 killUnit.v44:               ; 1 byte
+FD58                 DS 1,$00
+FD59                 killUnit.v46:               ; 1 byte
+FD59                 DS 1,$00
+FD5A                 killUnit.v55:               ; 1 byte
+FD5A                 DS 1,$00

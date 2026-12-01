@@ -1,9 +1,13 @@
 // Compiles the M80 port of Rebelstar for a 48K Spectrum.
 //
-//   dotnet run tools/build_m80_port.cs [--m80 <m80>] [--lib <M80's lib directory>] [--out <directory>] [-- <more m80 options>]
+//   dotnet run tools/build_m80_port.cs [--m80 <m80>] [--out <directory>] [-- <more m80 options>]
 //
-// Needs port/m80/game/generated/ from tools/gen_m80_data.cs. Writes, in
-// build/port/, m80's Rebelstar.tap and .lst, and:
+// Needs port/m80/game/generated/ from tools/gen_m80_data.cs, and an m80 that
+// takes the modules the game imports (Math) from its own library (M80's
+// ADR 0245). Writes m80's listing split by the source file that declares each
+// name into port/m80/listing/<File>.lst, which is committed so a change to the
+// generated code shows in a diff; Data.lst, the game's tables, is not, like
+// generated/. Writes, in build/port/, m80's Rebelstar.tap and .lst, and:
 //   - Rebelstar.sna, a snapshot: the program and its tables from $5B00, where
 //     the compiler placed them, and the stack the compiler computed, reserved
 //     at the top of memory, where main sets SP (M80's ADR 0219); nothing of the
@@ -15,15 +19,14 @@
 //     interrupts on return, and starts the program with interrupts off.
 
 using System.Diagnostics;
+using System.Text.RegularExpressions;
 
 var m80 = "m80";
-var lib = Path.Combine("..", "M80_assembler", "M80", "lib");
 var output = Path.Combine("build", "port");
 var extra = new List<string>();
 for (var i = 0; i < args.Length; i++)
 {
     if (args[i] == "--m80" && i + 1 < args.Length) m80 = args[++i];
-    else if (args[i] == "--lib" && i + 1 < args.Length) lib = args[++i];
     else if (args[i] == "--out" && i + 1 < args.Length) output = args[++i];
     else extra.Add(args[i]);
 }
@@ -38,7 +41,7 @@ const int Org = 0x5B00;
 
 Directory.CreateDirectory(output);
 var up = Path.GetRelativePath(output, ".");
-var compile = new List<string> { Path.Combine(up, game), Path.Combine(up, lib, "math", "Math.m80"), "--org", $"${Org:X4}", "-o", "Rebelstar" };
+var compile = new List<string> { Path.Combine(up, game), "--org", $"${Org:X4}", "-o", "Rebelstar" };
 compile.AddRange(extra);
 var exit = Run(m80, output, compile);
 if (exit != 0) return Fail($"build: m80 failed (exit {exit})");
@@ -48,6 +51,9 @@ var end = org + code.Length;
 Console.WriteLine($"build: code and placed data ${org:X4}-${end - 1:X4}, {code.Length} bytes");
 
 var listing = File.ReadAllLines(Path.Combine(output, "Rebelstar.lst"));
+var listings = Path.Combine("port", "m80", "listing");
+var areas = SplitListing(listing, end, game, listings);
+Console.WriteLine($"build: {listings}: {string.Join(", ", areas.Select(a => $"{a.Area} {a.Bytes}"))} bytes");
 int? Find(string pattern, int radix) => listing.Select(l => System.Text.RegularExpressions.Regex.Match(l, pattern))
     .Where(m => m.Success).Select(m => (int?)Convert.ToInt32(m.Groups[1].Value, radix)).FirstOrDefault();
 var entry = Find(@"^([0-9A-F]{4})\s+main:", 16)!.Value;
@@ -162,6 +168,67 @@ static int Run(string file, string dir, List<string> arguments)
     using var p = Process.Start(start)!;
     p.WaitForExit();
     return p.ExitCode;
+}
+
+// Each line of the listing goes to the file that declares the name it is for:
+// an equate's name, or the label above it, or that label less its last .part
+// (stepTowards.v17 is stepTowards's). A module the game imports (Math) is its
+// own file; what is the build's (ORG, Stack.Depth) is Rebelstar.lst.
+static List<(string Area, int Bytes)> SplitListing(string[] listing, int end, string game, string dir)
+{
+    var owners = new Dictionary<string, string>();
+    var imported = new HashSet<string>();
+    foreach (var file in Directory.GetFiles(game, "*.m80", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
+    {
+        var area = Path.GetFileNameWithoutExtension(file);
+        string? module = null;
+        foreach (var line in File.ReadLines(file))
+        {
+            var m = Regex.Match(line, @"^module\s+([A-Za-z_][A-Za-z0-9_.]*)");
+            if (m.Success) module = m.Groups[1].Value;
+            var i = Regex.Match(line, @"^import\s+([A-Za-z_][A-Za-z0-9_.]*?)(\.\*|\.\{|\s*$)");
+            if (i.Success) imported.Add(i.Groups[1].Value);
+            var d = Regex.Match(line, @"^(?:fun|var|let|const|type)\s+([A-Za-z_][A-Za-z0-9_]*)");
+            if (d.Success) owners[module is null ? d.Groups[1].Value : $"{module}.{d.Groups[1].Value}"] = area;
+        }
+    }
+    string? Owner(string name)
+    {
+        for (var n = name; ; n = n[..n.LastIndexOf('.')])
+        {
+            if (owners.TryGetValue(n, out var area)) return area;
+            if (imported.Contains(n)) return n;
+            if (!n.Contains('.')) return null;
+        }
+    }
+    var lines = new Dictionary<string, List<string>>();
+    var bytes = new Dictionary<string, int>();
+    var current = "Rebelstar";
+    (string, int)? last = null;
+    foreach (var line in listing)
+    {
+        var equ = Regex.Match(line, @"^\s+([A-Za-z_][A-Za-z0-9_.]*)\s+EQU\s");
+        var label = Regex.Match(line, @"^[0-9A-F]{4}\s+([A-Za-z_][A-Za-z0-9_.]*)(?:\([^)]*\)[A-Za-z0-9_.]*)?:");  // Math.mul(u8,u8): is an overload
+        var area = current;
+        if (equ.Success) area = Owner(equ.Groups[1].Value) ?? "Rebelstar";
+        else if (label.Success) area = current = Owner(label.Groups[1].Value) ?? current;
+        else if (line.TrimStart().StartsWith("ORG")) area = current = "Rebelstar";
+        if (!lines.TryGetValue(area, out var into)) lines[area] = into = [];
+        into.Add(line);
+        var at = Regex.Match(line, @"^([0-9A-F]{4}) ");
+        if (at.Success)
+        {
+            var address = Convert.ToInt32(at.Groups[1].Value, 16);
+            if (last is var (a, from)) bytes[a] = bytes.GetValueOrDefault(a) + address - from;
+            last = (area, address);
+        }
+    }
+    if (last is var (lastArea, lastFrom)) bytes[lastArea] = bytes.GetValueOrDefault(lastArea) + end - lastFrom;
+    Directory.CreateDirectory(dir);
+    foreach (var old in Directory.GetFiles(dir, "*.lst")) File.Delete(old);
+    foreach (var (area, into) in lines)
+        File.WriteAllText(Path.Combine(dir, area + ".lst"), string.Join("\n", into) + "\n");
+    return [.. lines.Keys.Order(StringComparer.Ordinal).Select(a => (a, bytes.GetValueOrDefault(a)))];
 }
 
 static int Fail(string why) { Console.Error.WriteLine(why); return 1; }

@@ -1,0 +1,278 @@
+953D                 AIZoneScanPointer:          ; 2 bytes
+953D  B1 9B             DW AIZoneRectangles
+953F                 AIWaypointY:                ; 1 byte
+953F                 DB 00
+9540                 AIWaypointX:                ; 1 byte
+9540                 DB 00
+9541                 AICurrentZone:              ; 1 byte
+9541                 DB 00
+9542                 AITargetZone:               ; 1 byte
+9542                 DB 00
+9543                 AIListPointer:              ; 2 bytes
+9543  52 96             DW AICandidates
+9545                 AIOffsetPointer:            ; 2 bytes
+9545  42 96             DW AINeighbourOffsets
+9547                 SortListBase:               ; 2 bytes
+9547  52 96             DW AICandidates
+9549                 SortPointer:                ; 2 bytes
+9549  52 96             DW AICandidates
+954B                 AIMapScanPointer:           ; 2 bytes
+954B  B7 C2             DW Map
+954D                 AIChaseZone:                ; 1 byte
+954D                 DB 00
+954E                 AIUnitCellAddress:          ; 2 bytes
+954E  B7 C2             DW Map
+9550                 AITrailPointer:             ; 2 bytes
+9550  6D 96             DW AITrail
+9552                 AIRetreatMode:              ; 1 byte
+9552                 DB 00
+9553                 AIFireAPThreshold:          ; 1 byte
+9553                 DB 00
+9554                 AIGroupWeightsPointer:      ; 2 bytes
+9554  A3 96             DW AIGroupWeights
+9556                 AIUnitZone:                 ; 1 byte
+9556                 DB 00
+9557                 AIMapScanPointer2:          ; 2 bytes
+9557  B7 C2             DW Map
+9559                 AIListWritePointer:         ; 2 bytes
+9559  93 97             DW AITargetList
+955B                 AIZoneListPointer:          ; 2 bytes
+955B  93 97             DW AITargetList
+955D                 AICoverListPointer:         ; 2 bytes
+955D  52 96             DW AICandidates
+955F                 AICoverOffsetPointer:       ; 2 bytes
+955F  42 96             DW AINeighbourOffsets
+9561                 AIStayInCover:              ; 1 byte
+9561                 DB 00
+9562                 GameOverMapScanPointer:     ; 2 bytes
+9562  B7 C2             DW Map
+9564                 GameOverPicturePointer:     ; 2 bytes
+9564  E5 9F             DW RaidersVictoryPicture
+9566                 MapElementGraphicsTablePointer: ; 2 bytes
+9566  57 D2             DW ElementGraphics
+9568                 RoundCounter:               ; 1 byte
+9568                 DB 00
+9569                 FrameCounterForRNG:         ; 2 bytes
+9569  33 A1             DW RandomNumberTable
+956B                 RandomNumberSeed:           ; 2 bytes
+956B  33 A1             DW RandomNumberTable
+956D                 RandomNumberMax:            ; 1 byte
+956D                 DB 64
+956E                 UnitHitByShot:              ; 1 byte
+956E                 DB 00
+956F                 UnitHitByShotStatsAddress:  ; 2 bytes
+956F  E7 B5             DW Units
+9571                 UnitHitByShotMapAddress:    ; 2 bytes
+9571  B7 C2             DW Map
+9573                 DamageToApplyToHitUnit:     ; 1 byte
+9573                 DB 00
+9574                 UnitDamagedByFiredShot:     ; 1 byte
+9574                 DB 00
+9575                 FireLineBitANDScreenBit:    ; 1 byte
+9575                 DB 00
+9576                 FireLineDrawCount:          ; 1 byte
+9576                 DB 00
+9577                 FireLineBufferCurrentPixelPointer: ; 2 bytes
+9577  93 A1             DW FireLineViewBuffer
+9579                 FireSourcePixelPositionX:   ; 2 bytes
+9579                 DB 01 00
+957B                 FireSourcePixelPositionY:   ; 2 bytes
+957B                 DB 01 00
+957D                 FireTargetPixelPositionX:   ; 2 bytes
+957D                 DB 01 00
+957F                 FireTargetPixelPositionY:   ; 2 bytes
+957F                 DB A0 00
+9581                 FireSourceViewPixelPositionX: ; 1 byte
+9581                 DB 00
+9582                 FireSourceViewPixelPositionY: ; 1 byte
+9582                 DB 00
+9583                 FireLineLengthX:            ; 2 bytes
+9583                 DB 00 00
+9585                 FireLineLengthY:            ; 2 bytes
+9585                 DB 00 00
+9587                 FireLineYDirection:         ; 1 byte
+9587                 DB 00
+9588                 FireLineXDirection:         ; 1 byte
+9588                 DB 00
+9589                 FireLineStepY:              ; 1 byte
+9589                 DB 00
+958A                 FireLineStepX:              ; 1 byte
+958A                 DB 00
+958B                 FireLineLengthLongestAccumulator: ; 2 bytes
+958B                 DB 00 00
+958D                 FireLineLengthLongest:      ; 2 bytes
+958D                 DB 00 00
+958F                 FireLineLengthShortest:     ; 2 bytes
+958F                 DB 00 00
+9591                 WeaponBulletPixelActionPoints: ; 2 bytes
+9591                 DB FF FF
+9593                 FireLineBulletPixelActionPointsSpent: ; 2 bytes
+9593                 DB 00 00
+9595                 FireCharactersLengthY:      ; 1 byte
+9595                 DB 00
+9596                 Data8083:                   ; 2 bytes
+9596  EB A1             DW Data8031
+9598                 FireModeCursorViewPixelPositionXY_2: ; 1 byte
+9598                 DB 00
+9599                 Data8086:                   ; 1 byte
+9599                 DB 00
+959A                 FireModeCursorViewPixelPositionXY: ; 2 bytes
+959A                 DB 00 00
+959C                 FlashFireModeCursor:        ; 1 byte
+959C                 DB 00
+959D                 FireCachedViewStartCharacterPositionXY: ; 2 bytes
+959D                 DB 00 00
+959F                 FireOriginPixelPositionXY:  ; 1 byte
+959F                 DB 00
+95A0                 Data8105:                   ; 1 byte
+95A0                 DB 00
+95A1                 FireCachedCursorCharacterPositionXY: ; 2 bytes
+95A1                 DB 00 00
+95A3                 SelectedWeaponStatsForFireMode: ; 2 bytes
+95A3  66 F1             DW Objects
+95A5                 SelectedWeaponDamageReduction: ; 1 byte
+95A5                 DB 00
+95A6                 FireModeViewStartCharacterPositionXY: ; 2 bytes
+95A6                 DB 00 00
+95A8                 FireModeTargetCursorPixelPositionXY: ; 2 bytes
+95A8                 DB 00 00
+95AA                 FireCursorPixelPositionX:   ; 2 bytes
+95AA                 DB 00 00
+95AC                 FireCursorPixelPositionY:   ; 2 bytes
+95AC                 DB 00 00
+95AE                 PercentageChanceToHit:      ; 1 byte
+95AE                 DB 00
+95AF                 ActionPointsForAimedShot:   ; 1 byte
+95AF                 DB 00
+95B0                 ActionPointsForSnapShot:    ; 1 byte
+95B0                 DB 00
+95B1                 LengthOfFireLine:           ; 2 bytes
+95B1                 DB 00 00
+95B3                 MultipleOfLengthOfFireLine: ; 2 bytes
+95B3                 DB 00 00
+95B5                 OffTargetByPercentageAmount: ; 1 byte
+95B5                 DB 00
+95B6                 ViewStartCharacterPositionXY: ; 1 byte
+95B6                 DB 00
+95B7                 Data82B9:                   ; 1 byte
+95B7                 DB 00
+95B8                 DrawGridViewCursorPositionXY: ; 1 byte
+95B8                 DB 00
+95B9                 Data82BB:                   ; 1 byte
+95B9                 DB 00
+95BA                 ScreenCharacterPositionToWriteToXY: ; 2 bytes
+95BA                 DB 0C 14
+95BC                 Data82BE:                   ; 1 byte
+95BC                 DB 41
+95BD                 DrawColorAttribute:         ; 1 byte
+95BD                 DB 44
+95BE                 IsSelectionCursorMode:      ; 1 byte
+95BE                 DB 01
+95BF                 ViewCursorPositionXY:       ; 1 byte
+95BF                 DB 00
+95C0                 Data84DF:                   ; 1 byte
+95C0                 DB 00
+95C1                 CurrentCursorBitmap:        ; 2 bytes
+95C1  7E A2             DW SelectionCursorBitmap4x4
+95C3                 ScreenCursorXYPosition:     ; 2 bytes
+95C3                 DB 00 00
+95C5                 KeyPressedStorage:          ; 1 byte
+95C5                 DB 00
+95C6                 FlashSelectionCursorCounter: ; 2 bytes
+95C6                 DB 01 00
+95C8                 FlashSelectionCursor:       ; 1 byte
+95C8                 DB 00
+95C9                 ViewHasAlsoScrolled:        ; 1 byte
+95C9                 DB 00
+95CA                 WasMoveKeyPressed:          ; 1 byte
+95CA                 DB 00
+95CB                 WasDiagonalMoveKeyPressed:  ; 1 byte
+95CB                 DB 00
+95CC                 ViewHasScrolled:            ; 1 byte
+95CC                 DB 00
+95CD                 ScreenMaxCoord:             ; 1 byte
+95CD                 DB 0A
+95CE                 ScreenMinCoord:             ; 1 byte
+95CE                 DB 00
+95CF                 MapElementUnderCursor:      ; 1 byte
+95CF                 DB 00
+95D0                 MessageTextToDisplayPointer: ; 2 bytes
+95D0  7D AC             DW MapItemNameText
+95D2                 MessageTextToDisplayLength: ; 1 byte
+95D2                 DB 0E
+95D3                 ScreenPositionToStartNextLineAt: ; 2 bytes
+95D3                 DB 0C 06
+95D5                 Data8BDD:                   ; 1 byte
+95D5                 DB 00
+95D6                 CurrentSelectedUnit:        ; 1 byte
+95D6                 DB 00
+95D7                 FireTargetMapCell:          ; 1 byte
+95D7                 DB 00
+95D8                 CurrentActionPointCost:     ; 1 byte
+95D8                 DB 00
+95D9                 MovementAnalysisResult:     ; 1 byte
+95D9                 DB 00
+95DA                 Data8BE2:                   ; 1 byte
+95DA                 DB 00
+95DB                 CurrentTeam:                ; 1 byte
+95DB                 DB 00
+95DC                 SelectedUnitWorldXYOutsideMap: ; 2 bytes
+95DC                 DB 00 00
+95DE                 SelectedUnitWorldXYCoordinate: ; 2 bytes
+95DE                 DB 00 00
+95E0                 SelectedUnitMapAddress:     ; 2 bytes
+95E0  B7 C2             DW Map
+95E2                 NumberOfTeams:              ; 1 byte
+95E2                 DB 02
+95E3                 PointerToMapData:           ; 2 bytes
+95E3  B7 C2             DW Map
+95E5                 SelectedUnitLastXYPosition: ; 2 bytes
+95E5                 DB 00 00
+95E7                 SelectedUnitLastActionPoints: ; 1 byte
+95E7                 DB 00
+95E8                 Data8F14:                   ; 2 bytes
+95E8  E7 B5             DW Units
+95EA                 Data8F16:                   ; 2 bytes
+95EA  E7 B5             DW Units
+95EC                 Data90B8:                   ; 1 byte
+95EC                 DB 00
+95ED                 ActionPointsRemainingAfterActionDone: ; 1 byte
+95ED                 DB 00
+95EE                 CarriedWeight:              ; 1 byte
+95EE                 DB 00
+95EF                 CurrentSelectedUnitStats:   ; 2 bytes
+95EF  E7 B5             DW Units
+95F1                 SelectedUnitBurdenedFlag:   ; 1 byte
+95F1                 DB 00
+95F2                 SelectedUnitWoundedFlag:    ; 1 byte
+95F2                 DB 00
+95F3                 ChanceToHitPlusWeaponSkill: ; 1 byte
+95F3                 DB 00
+95F4                 Data9D23:                   ; 2 bytes
+95F4  2E A7             DW ExecutingShotFlag
+95F6                 StatDelta:                  ; 1 byte
+95F6                 DB 00
+95F7                 OpportunityFireBufferPointer: ; 2 bytes
+95F7  F3 B3             DW OpportunityFireBuffers
+95F9                 OpportunityFireCellsLeft:   ; 1 byte
+95F9                 DB 00
+95FA                 OpportunityFireTargetRow:   ; 1 byte
+95FA                 DB 00
+95FB                 OpportunityFireTargetColumn: ; 1 byte
+95FB                 DB 00
+95FC                 OpportunityFireSavedUnit:   ; 1 byte
+95FC                 DB 00
+95FD                 OpportunityFireSavedUnitStats: ; 2 bytes
+95FD  E7 B5             DW Units
+95FF                 OpportunityFireSavedUnitXY: ; 2 bytes
+95FF                 DB 00 00
+9601                 OpportunityFireSavedViewStart: ; 2 bytes
+9601                 DB 00 00
+9603                 OpportunityFireSavedCursor: ; 2 bytes
+9603                 DB 00 00
+9605                 DataA30E:                   ; 2 bytes
+9605  F3 B3             DW OpportunityFireBuffers
+9607                 EquipObjectSoundEffect:     ; 2 bytes
+9607                 DB 7F 01
+9609                 FireLinePauseCounter:       ; 1 byte
+9609                 DB 00

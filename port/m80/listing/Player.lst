@@ -1,0 +1,1428 @@
+                     KeyZero                         EQU   $23                  ; 35
+                     KeyJ                            EQU   $09                  ; 9
+                     KeyN                            EQU   $08                  ; 8
+                     KeyI                            EQU   $12                  ; 18
+                     KeyS                            EQU   $1E                  ; 30
+                     KeyO                            EQU   $1A                  ; 26
+                     KeyM                            EQU   $10                  ; 16
+                     KeyP                            EQU   $22                  ; 34
+                     KeyF                            EQU   $0E                  ; 14
+                     KeyL                            EQU   $19                  ; 25
+                     KeyK                            EQU   $11                  ; 17
+                     KeyYes                          EQU   $02                  ; 2
+                     KeyNo                           EQU   $08                  ; 8
+                     Digit0                          EQU   $30                  ; 48
+                     Space                           EQU   $20                  ; 32
+                     MoveAttackUnit                  EQU   0
+                     MoveBlocked                     EQU   1
+                     MoveNoAp                        EQU   2
+                     MovePastFriend                  EQU   3
+                     MoveTooLarge                    EQU   4
+                     MoveOk                          EQU   5
+                     OnOpportunityFire               EQU   $80                  ; 128
+                     SwitchedOff                     EQU   $10                  ; 16
+                     InfoAt.Length                   EQU   10
+                     InfoField.Length                EQU   10
+5FE2                 floorUnder:                 ; fun floorUnder (x: 1 bytes, y: 1 bytes) -> A -- 69 bytes, at least 163 T
+5FE2  32 E0 FC           LD    (floorUnder.v0),A ; 13
+5FE5  7B                 LD    A,E               ; 4
+5FE6  32 E1 FC           LD    (floorUnder.v1),A ; 13
+5FE9  11 DA F8           LD    DE,FloorObjects   ; 10
+5FEC  3E C8              LD    A,$C8             ; 7
+5FEE  32 E2 FC           LD    (floorUnder.v3),A ; 13
+5FF1                 floorUnder.rep:
+5FF1  1A                 LD    A,(DE)            ; 7
+5FF2  B7                 OR    A                 ; 4
+5FF3  28 21              JR    Z,floorUnder.endif; 12/7
+5FF5  62                 LD    H,D               ; 4
+5FF6  6B                 LD    L,E               ; 4
+5FF7  23                 INC   HL                ; 6
+5FF8  44                 LD    B,H               ; 4
+5FF9  4D                 LD    C,L               ; 4
+5FFA  0A                 LD    A,(BC)            ; 7
+5FFB  47                 LD    B,A               ; 4
+5FFC  3A E1 FC           LD    A,(floorUnder.v1) ; 13
+5FFF  4F                 LD    C,A               ; 4
+6000  78                 LD    A,B               ; 4
+6001  B9                 CP    C                 ; 4
+6002  20 12              JR    NZ,floorUnder.endif; 12/7
+6004  62                 LD    H,D               ; 4
+6005  6B                 LD    L,E               ; 4
+6006  23                 INC   HL                ; 6
+6007  23                 INC   HL                ; 6
+6008  46                 LD    B,(HL)            ; 7
+6009  3A E0 FC           LD    A,(floorUnder.v0) ; 13
+600C  4F                 LD    C,A               ; 4
+600D  78                 LD    A,B               ; 4
+600E  B9                 CP    C                 ; 4
+600F  20 05              JR    NZ,floorUnder.endif; 12/7
+6011  13                 INC   DE                ; 6
+6012  13                 INC   DE                ; 6
+6013  13                 INC   DE                ; 6
+6014  1A                 LD    A,(DE)            ; 7
+6015  C9                 RET                     ; 10
+6016                 floorUnder.endif:
+6016  01 05 00           LD    BC,$0005          ; 10
+6019  EB                 EX    DE,HL             ; 4
+601A  09                 ADD   HL,BC             ; 11
+601B  EB                 EX    DE,HL             ; 4
+601C  3A E2 FC           LD    A,(floorUnder.v3) ; 13
+601F  3D                 DEC   A                 ; 4
+6020  32 E2 FC           LD    (floorUnder.v3),A ; 13
+6023  20 CC              JR    NZ,floorUnder.rep ; 12/7
+6025  78                 LD    A,B               ; 4
+6026  C9                 RET                     ; 10
+6124                 drawElement:                ; fun drawElement (id: 1 bytes) -- 50 bytes, 273 T
+6124  6F                 LD    L,A               ; 4
+6125  26 00              LD    H,$00             ; 7
+6127  44                 LD    B,H               ; 4
+6128  4D                 LD    C,L               ; 4
+6129  2A 66 95           LD    HL,(MapElementGraphicsTablePointer); 16
+612C  EB                 EX    DE,HL             ; 4
+612D  60                 LD    H,B               ; 4
+612E  69                 LD    L,C               ; 4
+612F  19                 ADD   HL,DE             ; 11
+6130  EB                 EX    DE,HL             ; 4
+6131  60                 LD    H,B               ; 4
+6132  69                 LD    L,C               ; 4
+6133  19                 ADD   HL,DE             ; 11
+6134  EB                 EX    DE,HL             ; 4
+6135  60                 LD    H,B               ; 4
+6136  69                 LD    L,C               ; 4
+6137  19                 ADD   HL,DE             ; 11
+6138  E5                 PUSH  HL                ; 11
+6139  FD E1              POP   IY                ; 14
+613B  FD 46 00           LD    B,(IY+$00)        ; 19
+613E  FD 7E 01           LD    A,(IY+$01)        ; 19
+6141  67                 LD    H,A               ; 4  pair (inlined)
+6142  68                 LD    L,B               ; 4
+6143  11 EF D8           LD    DE,$D8EF          ; 10  tileAt (inlined)
+6146  A7                 AND   A                 ; 4
+6147  ED 52              SBC   HL,DE             ; 15
+6149  11 57 D8           LD    DE,Tiles          ; 10
+614C  19                 ADD   HL,DE             ; 11
+614D  22 CC 94           LD    (DrawBitmapPointer),HL; 16
+6150  FD 7E 02           LD    A,(IY+$02)        ; 19
+6153  32 BD 95           LD    (DrawColorAttribute),A; 13
+618D                 nextColumn:                 ; fun nextColumn () -- 8 bytes, 46 T
+618D  2A BA 95           LD    HL,(ScreenCharacterPositionToWriteToXY); 16
+6190  24                 INC   H                 ; 4
+6191  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+6194  C9                 RET                     ; 10
+62D4                 divRound:                   ; fun divRound (a: 1 bytes, b: 1 bytes) -> A -- 26 bytes, at least 80 T
+62D4  4F                 LD    C,A               ; 4
+62D5  43                 LD    B,E               ; 4
+62D6  1E 00              LD    E,$00             ; 7
+62D8                 divRound.while:
+62D8  79                 LD    A,C               ; 4
+62D9  B8                 CP    B                 ; 4
+62DA  38 06              JR    C,divRound.wend   ; 12/7
+62DC  79                 LD    A,C               ; 4
+62DD  90                 SUB   B                 ; 4
+62DE  4F                 LD    C,A               ; 4
+62DF  1C                 INC   E                 ; 4
+62E0  18 F6              JR    divRound.while    ; 12
+62E2                 divRound.wend:
+62E2  04                 INC   B                 ; 4
+62E3  CB 38              SRL   B                 ; 8
+62E5  79                 LD    A,C               ; 4
+62E6  B8                 CP    B                 ; 4
+62E7  38 03              JR    C,divRound.else   ; 12/7
+62E9  7B                 LD    A,E               ; 4
+62EA  3C                 INC   A                 ; 4
+62EB  C9                 RET                     ; 10
+62EC                 divRound.else:
+62EC  7B                 LD    A,E               ; 4
+62ED  C9                 RET                     ; 10
+634C                 drawCursorModeMenu:         ; fun drawCursorModeMenu () -- 13 bytes, 58 T
+634C  CD E6 63           CALL  drawCursorMenuHeadings; 17
+634F  1E 04              LD    E,$04             ; 7
+6351  21 11 18           LD    HL,$1811          ; 10
+6354  3E 05              LD    A,$05             ; 7
+6356  CD ED 63           CALL  say               ; 17
+63ED                 say:                        ; fun say (colour: 1 bytes, at: 2 bytes, n: 1 bytes) -- 22 bytes, 93 T
+63ED  57                 LD    D,A               ; 4
+63EE  44                 LD    B,H               ; 4
+63EF  4D                 LD    C,L               ; 4
+63F0  7B                 LD    A,E               ; 4
+63F1  32 EA FC           LD    (say.v2),A        ; 13
+63F4  7A                 LD    A,D               ; 4
+63F5  32 BD 95           LD    (DrawColorAttribute),A; 13
+63F8  60                 LD    H,B               ; 4
+63F9  69                 LD    L,C               ; 4
+63FA  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+63FD  3A EA FC           LD    A,(say.v2)        ; 13
+6400  C3 17 62           JP    showMessage       ; 10
+6412                 gatherObjectsOnSquare:      ; fun gatherObjectsOnSquare () -- 115 bytes, 1582..98021 T
+6412  06 01              LD    B,$01             ; 7
+6414                 gatherObjectsOnSquare.for:
+6414  11 D9 A5           LD    DE,Data8BAD       ; 10
+6417  68                 LD    L,B               ; 4
+6418  26 00              LD    H,$00             ; 7
+641A  19                 ADD   HL,DE             ; 11
+641B  AF                 XOR   A                 ; 4
+641C  77                 LD    (HL),A            ; 7
+641D  78                 LD    A,B               ; 4
+641E  04                 INC   B                 ; 4
+641F  FE 14              CP    $14               ; 7
+6421  20 F1              JR    NZ,gatherObjectsOnSquare.for; 12/7
+6423  AF                 XOR   A                 ; 4
+6424  32 DA 95           LD    (Data8BE2),A      ; 13
+6427  CD 85 64           CALL  updateSelectedPosition; 17
+642A  11 D9 A5           LD    DE,Data8BAD       ; 10
+642D  21 01 00           LD    HL,$0001          ; 10
+6430  19                 ADD   HL,DE             ; 11
+6431  22 ED FC           LD    (gatherObjectsOnSquare.v23),HL; 16
+6434  FD 21 DA F8        LD    IY,FloorObjects   ; 14
+6438  06 C8              LD    B,$C8             ; 7
+643A                 gatherObjectsOnSquare.rep:
+643A  FD 7E 00           LD    A,(IY+$00)        ; 19
+643D  B7                 OR    A                 ; 4
+643E  28 3D              JR    Z,gatherObjectsOnSquare.endif; 12/7
+6440  FD 5E 01           LD    E,(IY+$01)        ; 19
+6443  DD 7C              LD    A,IXH             ; 8
+6445  4F                 LD    C,A               ; 4
+6446  7B                 LD    A,E               ; 4
+6447  B9                 CP    C                 ; 4
+6448  20 33              JR    NZ,gatherObjectsOnSquare.endif; 12/7
+644A  FD 5E 02           LD    E,(IY+$02)        ; 19
+644D  3A D5 95           LD    A,(Data8BDD)      ; 13
+6450  4F                 LD    C,A               ; 4
+6451  7B                 LD    A,E               ; 4
+6452  B9                 CP    C                 ; 4
+6453  20 28              JR    NZ,gatherObjectsOnSquare.endif; 12/7
+6455  FD 7E 03           LD    A,(IY+$03)        ; 19
+6458  32 D9 A5           LD    (Data8BAD),A      ; 13
+645B  FD 7E 00           LD    A,(IY+$00)        ; 19
+645E  2A ED FC           LD    HL,(gatherObjectsOnSquare.v23); 16
+6461  77                 LD    (HL),A            ; 7
+6462  2A ED FC           LD    HL,(gatherObjectsOnSquare.v23); 16
+6465  23                 INC   HL                ; 6
+6466  FD 4E 04           LD    C,(IY+$04)        ; 19
+6469  79                 LD    A,C               ; 4
+646A  77                 LD    (HL),A            ; 7
+646B  2A ED FC           LD    HL,(gatherObjectsOnSquare.v23); 16
+646E  23                 INC   HL                ; 6
+646F  23                 INC   HL                ; 6
+6470  22 ED FC           LD    (gatherObjectsOnSquare.v23),HL; 16
+6473  3A DA 95           LD    A,(Data8BE2)      ; 13
+6476  3C                 INC   A                 ; 4
+6477  32 DA 95           LD    (Data8BE2),A      ; 13
+647A  FE 14              CP    $14               ; 7
+647C  C8                 RET   Z                 ; 11/5
+647D                 gatherObjectsOnSquare.endif:
+647D  11 05 00           LD    DE,$0005          ; 10
+6480  FD 19              ADD   IY,DE             ; 15
+6482  10 B6              DJNZ  gatherObjectsOnSquare.rep; 13/8
+6484  C9                 RET                     ; 10
+6485                 updateSelectedPosition:     ; fun updateSelectedPosition () -- 22 bytes, 99 T
+6485  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+6488  47                 LD    B,A               ; 4
+6489  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+648C  80                 ADD   A,B               ; 4
+648D  DD 67              LD    IXH,A             ; 8
+648F  3A B7 95           LD    A,(Data82B9)      ; 13
+6492  47                 LD    B,A               ; 4
+6493  3A C0 95           LD    A,(Data84DF)      ; 13
+6496  80                 ADD   A,B               ; 4
+6497  32 D5 95           LD    (Data8BDD),A      ; 13
+649A  C9                 RET                     ; 10
+649B                 humanTurn:                  ; fun humanTurn () -- 54 bytes, at least 55 T
+649B                 humanTurn.while:
+649B  CD D1 64           CALL  scanKeyboard      ; 17
+649E  47                 LD    B,A               ; 4
+649F  FE 23              CP    KeyZero           ; 7
+64A1  20 06              JR    NZ,humanTurn.endif; 12/7
+64A3  21 03 AA           LD    HL,SoundA637      ; 10
+64A6  C3 2F 5D           JP    playSound         ; 10
+64A9                 humanTurn.endif:
+64A9  78                 LD    A,B               ; 4
+64AA  FE 09              CP    KeyJ              ; 7
+64AC  20 05              JR    NZ,humanTurn.else1; 12/7
+64AE  CD 5A 68           CALL  centreViewOnCursor; 17
+64B1  18 E8              JR    humanTurn.while   ; 12
+64B3                 humanTurn.else1:
+64B3  78                 LD    A,B               ; 4
+64B4  FE 08              CP    KeyN              ; 7
+64B6  20 05              JR    NZ,humanTurn.else2; 12/7
+64B8  CD AC 68           CALL  moveCursorToNextUnit; 17
+64BB  18 DE              JR    humanTurn.while   ; 12
+64BD                 humanTurn.else2:
+64BD  78                 LD    A,B               ; 4
+64BE  FE 12              CP    KeyI              ; 7
+64C0  20 05              JR    NZ,humanTurn.else3; 12/7
+64C2  CD 76 69           CALL  infoInCursorMode  ; 17
+64C5  18 D4              JR    humanTurn.while   ; 12
+64C7                 humanTurn.else3:
+64C7  78                 LD    A,B               ; 4
+64C8  FE 1E              CP    KeyS              ; 7
+64CA  20 CF              JR    NZ,humanTurn.while; 12/7
+64CC  CD A4 6A           CALL  selectUnitUnderCursor; 17
+64CF  18 CA              JR    humanTurn.while   ; 12
+685A                 centreViewOnCursor:         ; fun centreViewOnCursor () -- 3 bytes, 17 T
+685A  CD 85 64           CALL  updateSelectedPosition; 17
+685D                 centreViewOnSelected:       ; fun centreViewOnSelected () -- 59 bytes, 253 T
+685D  3A D5 95           LD    A,(Data8BDD)      ; 13
+6860  1E 4A              LD    E,$4A             ; 7
+6862  CD 98 68           CALL  viewStart         ; 17
+6865  32 B7 95           LD    (Data82B9),A      ; 13
+6868  3A D5 95           LD    A,(Data8BDD)      ; 13
+686B  47                 LD    B,A               ; 4
+686C  3A B7 95           LD    A,(Data82B9)      ; 13
+686F  4F                 LD    C,A               ; 4
+6870  78                 LD    A,B               ; 4
+6871  91                 SUB   C                 ; 4
+6872  32 C0 95           LD    (Data84DF),A      ; 13
+6875  DD 7C              LD    A,IXH             ; 8
+6877  1E 2C              LD    E,$2C             ; 7
+6879  CD 98 68           CALL  viewStart         ; 17
+687C  32 B6 95           LD    (ViewStartCharacterPositionXY),A; 13
+687F  DD 7C              LD    A,IXH             ; 8
+6881  47                 LD    B,A               ; 4
+6882  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+6885  4F                 LD    C,A               ; 4
+6886  78                 LD    A,B               ; 4
+6887  91                 SUB   C                 ; 4
+6888  32 BF 95           LD    (ViewCursorPositionXY),A; 13
+688B  21 01 00           LD    HL,$0001          ; 10
+688E  22 C6 95           LD    (FlashSelectionCursorCounter),HL; 16
+6891  7C                 LD    A,H               ; 4
+6892  32 C8 95           LD    (FlashSelectionCursor),A; 13
+6895  C3 A9 60           JP    drawView          ; 10
+6898                 viewStart:                  ; fun viewStart (at: 1 bytes, last: 1 bytes) -> A -- 20 bytes, 36..68 T
+6898  47                 LD    B,A               ; 4
+6899  4B                 LD    C,E               ; 4
+689A  FE 05              CP    $05               ; 7
+689C  30 02              JR    NC,viewStart.else ; 12/7
+689E  AF                 XOR   A                 ; 4
+689F  C9                 RET                     ; 10
+68A0                 viewStart.else:
+68A0  78                 LD    A,B               ; 4
+68A1  B9                 CP    C                 ; 4
+68A2  38 04              JR    C,viewStart.else1 ; 12/7
+68A4  79                 LD    A,C               ; 4
+68A5  D6 05              SUB   $05               ; 7
+68A7  C9                 RET                     ; 10
+68A8                 viewStart.else1:
+68A8  78                 LD    A,B               ; 4
+68A9  D6 05              SUB   $05               ; 7
+68AB  C9                 RET                     ; 10
+68AC                 moveCursorToNextUnit:       ; fun moveCursorToNextUnit () -- 113 bytes, at least 29 T
+68AC  01 A0 0F           LD    BC,$0FA0          ; 10
+68AF                 moveCursorToNextUnit.while:
+68AF  78                 LD    A,B               ; 4
+68B0  B1                 OR    C                 ; 4
+68B1  C8                 RET   Z                 ; 11/5
+68B2  2A E5 94           LD    HL,(NextUnitScanIndex); 16
+68B5  7C                 LD    A,H               ; 4
+68B6  FE 0F              CP    $0F               ; 7
+68B8  38 0C              JR    C,moveCursorToNextUnit.elsev; 12/7
+68BA  20 05              JR    NZ,moveCursorToNextUnit.ifv; 12/7
+68BC  7D                 LD    A,L               ; 4
+68BD  FE 9F              CP    $9F               ; 7
+68BF  38 05              JR    C,moveCursorToNextUnit.elsev; 12/7
+68C1                 moveCursorToNextUnit.ifv:
+68C1  21 00 00           LD    HL,$0000          ; 10
+68C4  18 04              JR    moveCursorToNextUnit.ifvend; 12
+68C6                 moveCursorToNextUnit.elsev:
+68C6  2A E5 94           LD    HL,(NextUnitScanIndex); 16
+68C9  23                 INC   HL                ; 6
+68CA                 moveCursorToNextUnit.ifvend:
+68CA  22 E5 94           LD    (NextUnitScanIndex),HL; 16
+68CD  11 B7 C2           LD    DE,Map            ; 10
+68D0  19                 ADD   HL,DE             ; 11
+68D1  54                 LD    D,H               ; 4
+68D2  5D                 LD    E,L               ; 4
+68D3  22 F4 FC           LD    (moveCursorToNextUnit.v9),HL; 16
+68D6  1A                 LD    A,(DE)            ; 7
+68D7  32 F6 FC           LD    (moveCursorToNextUnit.v10),A; 13
+68DA  FE C8              CP    FirstUnit         ; 7
+68DC  38 38              JR    C,moveCursorToNextUnit.endif; 12/7
+68DE  3A F6 FC           LD    A,(moveCursorToNextUnit.v10); 13
+68E1  C5                 PUSH  BC                ; 11
+68E2  CD C4 5E           CALL  unitRecord        ; 17
+68E5  C1                 POP   BC                ; 10
+68E6  22 F7 FC           LD    (moveCursorToNextUnit.v14),HL; 16
+68E9  11 12 00           LD    DE,UnitTeam       ; 10
+68EC  19                 ADD   HL,DE             ; 11
+68ED  5E                 LD    E,(HL)            ; 7
+68EE  3A DB 95           LD    A,(CurrentTeam)   ; 13
+68F1  57                 LD    D,A               ; 4
+68F2  7B                 LD    A,E               ; 4
+68F3  BA                 CP    D                 ; 4
+68F4  20 20              JR    NZ,moveCursorToNextUnit.endif1; 12/7
+68F6  11 07 00           LD    DE,UnitAp         ; 10
+68F9  2A F7 FC           LD    HL,(moveCursorToNextUnit.v14); 16
+68FC  19                 ADD   HL,DE             ; 11
+68FD  7E                 LD    A,(HL)            ; 7
+68FE  B7                 OR    A                 ; 4
+68FF  28 15              JR    Z,moveCursorToNextUnit.endif1; 12/7
+6901  2A F4 FC           LD    HL,(moveCursorToNextUnit.v9); 16
+6904  CD 1D 69           CALL  setSelectedPositionFromSquare; 17
+6907  AF                 XOR   A                 ; 4
+6908  32 BF 95           LD    (ViewCursorPositionXY),A; 13
+690B  32 C0 95           LD    (Data84DF),A      ; 13
+690E  CD 5D 68           CALL  centreViewOnSelected; 17
+6911  CD 4C 63           CALL  drawCursorModeMenu; 17
+6914  18 2E              JR    waitForNoKey      ; 12
+6916                 moveCursorToNextUnit.endif1:
+6916                 moveCursorToNextUnit.endif:
+6916  60                 LD    H,B               ; 4
+6917  69                 LD    L,C               ; 4
+6918  2B                 DEC   HL                ; 6
+6919  44                 LD    B,H               ; 4
+691A  4D                 LD    C,L               ; 4
+691B  18 92              JR    moveCursorToNextUnit.while; 12
+691D                 setSelectedPositionFromSquare: ; fun setSelectedPositionFromSquare (square: 2 bytes) -- 39 bytes, at least 99 T
+691D  11 B7 C2           LD    DE,Map            ; 10
+6920  A7                 AND   A                 ; 4
+6921  ED 52              SBC   HL,DE             ; 15
+6923  EB                 EX    DE,HL             ; 4
+6924  06 00              LD    B,$00             ; 7
+6926                 setSelectedPositionFromSquare.while:
+6926  7A                 LD    A,D               ; 4
+6927  B7                 OR    A                 ; 4
+6928  38 12              JR    C,setSelectedPositionFromSquare.wend; 12/7
+692A  20 05              JR    NZ,setSelectedPositionFromSquare.wbody; 12/7
+692C  7B                 LD    A,E               ; 4
+692D  FE 50              CP    MapWidth          ; 7
+692F  38 0B              JR    C,setSelectedPositionFromSquare.wend; 12/7
+6931                 setSelectedPositionFromSquare.wbody:
+6931  7B                 LD    A,E               ; 4
+6932  D6 50              SUB   MapWidth          ; 7
+6934  5F                 LD    E,A               ; 4
+6935  7A                 LD    A,D               ; 4
+6936  DE 00              SBC   A,$00             ; 7
+6938  57                 LD    D,A               ; 4
+6939  04                 INC   B                 ; 4
+693A  18 EA              JR    setSelectedPositionFromSquare.while; 12
+693C                 setSelectedPositionFromSquare.wend:
+693C  78                 LD    A,B               ; 4
+693D  DD 67              LD    IXH,A             ; 8
+693F  7B                 LD    A,E               ; 4
+6940  32 D5 95           LD    (Data8BDD),A      ; 13
+6943  C9                 RET                     ; 10
+6944                 waitForNoKey:               ; fun waitForNoKey () -- 20 bytes, at least 30 T
+6944  06 00              LD    B,$00             ; 7
+6946                 waitForNoKey.while:
+6946  78                 LD    A,B               ; 4
+6947  FE FF              CP    NoKey             ; 7
+6949  28 0D              JR    Z,stirRandom      ; 12/7
+694B  2A 69 95           LD    HL,(FrameCounterForRNG); 16
+694E  EB                 EX    DE,HL             ; 4
+694F  1A                 LD    A,(DE)            ; 7
+6950  3C                 INC   A                 ; 4
+6951  12                 LD    (DE),A            ; 7
+6952  CD F0 5C           CALL  keyScan           ; 17
+6955  47                 LD    B,A               ; 4
+6956  18 EE              JR    waitForNoKey.while; 12
+6976                 infoInCursorMode:           ; fun infoInCursorMode () -- 9 bytes, 44 T
+6976  CD 85 64           CALL  updateSelectedPosition; 17
+6979  CD 7F 69           CALL  showUnitInfo      ; 17
+697C  C3 4C 63           JP    drawCursorModeMenu; 10
+697F                 showUnitInfo:               ; fun showUnitInfo () -- 151 bytes, 134..2937 T
+697F  CD A9 60           CALL  drawView          ; 17
+6982  3A D5 95           LD    A,(Data8BDD)      ; 13
+6985  F5                 PUSH  AF                ; 11
+6986  DD 7C              LD    A,IXH             ; 8
+6988  5F                 LD    E,A               ; 4
+6989  F1                 POP   AF                ; 10
+698A  CD BF 5F           CALL  mapSquare         ; 17
+698D  22 E3 94           LD    (CurrentMapElementPointer),HL; 16
+6990  7E                 LD    A,(HL)            ; 7
+6991  32 F9 FC           LD    (showUnitInfo.v4),A; 13
+6994  FE C8              CP    FirstUnit         ; 7
+6996  D8                 RET   C                 ; 11/5
+6997  3A F9 FC           LD    A,(showUnitInfo.v4); 13
+699A  CD C4 5E           CALL  unitRecord        ; 17
+699D  E5                 PUSH  HL                ; 11
+699E  22 FA FC           LD    (showUnitInfo.v8),HL; 16
+69A1  CD 1D 62           CALL  clearMenuArea     ; 17
+69A4  1E 2B              LD    E,$2B             ; 7
+69A6  21 06 18           LD    HL,$1806          ; 10
+69A9  3E 44              LD    A,$44             ; 7
+69AB  CD ED 63           CALL  say               ; 17
+69AE  1E 2C              LD    E,$2C             ; 7
+69B0  21 16 18           LD    HL,$1816          ; 10
+69B3  3E 43              LD    A,$43             ; 7
+69B5  CD ED 63           CALL  say               ; 17
+69B8  3E 45              LD    A,$45             ; 7
+69BA  32 BD 95           LD    (DrawColorAttribute),A; 13
+69BD  21 00 18           LD    HL,$1800          ; 10
+69C0  3A F9 FC           LD    A,(showUnitInfo.v4); 13
+69C3  CD 03 64           CALL  showElementName   ; 17
+69C6  11 12 00           LD    DE,UnitTeam       ; 10
+69C9  E1                 POP   HL                ; 10
+69CA  19                 ADD   HL,DE             ; 11
+69CB  7E                 LD    A,(HL)            ; 7
+69CC  C6 1D              ADD   A,$1D             ; 7
+69CE  5F                 LD    E,A               ; 4
+69CF  21 02 18           LD    HL,$1802          ; 10
+69D2  3E 06              LD    A,$06             ; 7
+69D4  CD ED 63           CALL  say               ; 17
+69D7  3E 46              LD    A,$46             ; 7
+69D9  32 BD 95           LD    (DrawColorAttribute),A; 13
+69DC  06 00              LD    B,$00             ; 7
+69DE                 showUnitInfo.for:
+69DE  68                 LD    L,B               ; 4
+69DF  26 00              LD    H,$00             ; 7
+69E1  29                 ADD   HL,HL             ; 11
+69E2  11 E7 94           LD    DE,InfoAt         ; 10
+69E5  19                 ADD   HL,DE             ; 11
+69E6  5E                 LD    E,(HL)            ; 7
+69E7  23                 INC   HL                ; 6
+69E8  56                 LD    D,(HL)            ; 7
+69E9  EB                 EX    DE,HL             ; 4
+69EA  E5                 PUSH  HL                ; 11
+69EB  11 FB 94           LD    DE,InfoField      ; 10
+69EE  68                 LD    L,B               ; 4
+69EF  26 00              LD    H,$00             ; 7
+69F1  19                 ADD   HL,DE             ; 11
+69F2  7E                 LD    A,(HL)            ; 7
+69F3  6F                 LD    L,A               ; 4
+69F4  26 00              LD    H,$00             ; 7
+69F6  EB                 EX    DE,HL             ; 4
+69F7  2A FA FC           LD    HL,(showUnitInfo.v8); 16
+69FA  19                 ADD   HL,DE             ; 11
+69FB  7E                 LD    A,(HL)            ; 7
+69FC  E1                 POP   HL                ; 10
+69FD  C5                 PUSH  BC                ; 11
+69FE  CD 16 6A           CALL  numberAt          ; 17
+6A01  C1                 POP   BC                ; 10
+6A02  78                 LD    A,B               ; 4
+6A03  04                 INC   B                 ; 4
+6A04  FE 09              CP    $09               ; 7
+6A06  20 D6              JR    NZ,showUnitInfo.for; 12/7
+6A08  CD 44 69           CALL  waitForNoKey      ; 17
+6A0B  CD 8F 6A           CALL  waitForKey        ; 17
+6A0E  CD 44 69           CALL  waitForNoKey      ; 17
+6A11  AF                 XOR   A                 ; 4
+6A12  32 9C 95           LD    (FlashFireModeCursor),A; 13
+6A15  C9                 RET                     ; 10
+6A16                 numberAt:                   ; fun numberAt (at: 2 bytes, n: 1 bytes) -- 3 bytes, 16 T
+6A16  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+6A19                 drawNumber:                 ; fun drawNumber (n: 1 bytes) -- 80 bytes, 117..186 T
+6A19  47                 LD    B,A               ; 4
+6A1A  FE 0A              CP    $0A               ; 7
+6A1C  30 16              JR    NC,drawNumber.else; 12/7
+6A1E  78                 LD    A,B               ; 4
+6A1F  C6 30              ADD   A,Digit0          ; 7
+6A21  CD 97 5C           CALL  drawCharacter     ; 17
+6A24  CD 8D 61           CALL  nextColumn        ; 17
+6A27  3E 20              LD    A,Space           ; 7
+6A29  CD 97 5C           CALL  drawCharacter     ; 17
+6A2C  CD 8D 61           CALL  nextColumn        ; 17
+6A2F  3E 20              LD    A,Space           ; 7
+6A31  C3 97 5C           JP    drawCharacter     ; 10
+6A34                 drawNumber.else:
+6A34  78                 LD    A,B               ; 4
+6A35  FE 64              CP    $64               ; 7
+6A37  30 0E              JR    NC,drawNumber.else1; 12/7
+6A39  78                 LD    A,B               ; 4
+6A3A  C5                 PUSH  BC                ; 11
+6A3B  CD 69 6A           CALL  drawTwoDigits     ; 17
+6A3E  C1                 POP   BC                ; 10
+6A3F  CD 8D 61           CALL  nextColumn        ; 17
+6A42  3E 20              LD    A,Space           ; 7
+6A44  C3 97 5C           JP    drawCharacter     ; 10
+6A47                 drawNumber.else1:
+6A47  78                 LD    A,B               ; 4
+6A48  FE C8              CP    $C8               ; 7
+6A4A  38 04              JR    C,drawNumber.elsev; 12/7
+6A4C  3E 02              LD    A,$02             ; 7
+6A4E  18 02              JR    drawNumber.ifvend ; 12
+6A50                 drawNumber.elsev:
+6A50  3E 01              LD    A,$01             ; 7
+6A52                 drawNumber.ifvend:
+6A52  F6 30              OR    Digit0            ; 7
+6A54  C5                 PUSH  BC                ; 11
+6A55  CD 97 5C           CALL  drawCharacter     ; 17
+6A58  C1                 POP   BC                ; 10
+6A59  CD 8D 61           CALL  nextColumn        ; 17
+6A5C  78                 LD    A,B               ; 4
+6A5D  FE C8              CP    $C8               ; 7
+6A5F  38 05              JR    C,drawNumber.elsev1; 12/7
+6A61  78                 LD    A,B               ; 4
+6A62  D6 C8              SUB   $C8               ; 7
+6A64  18 03              JR    drawTwoDigits     ; 12
+6A66                 drawNumber.elsev1:
+6A66  78                 LD    A,B               ; 4
+6A67  D6 64              SUB   $64               ; 7
+6A69                 drawTwoDigits:              ; fun drawTwoDigits (n: 1 bytes) -- 38 bytes, at least 147 T
+6A69  32 FC FC           LD    (drawTwoDigits.v0),A; 13
+6A6C  0E 00              LD    C,$00             ; 7
+6A6E  3A FC FC           LD    A,(drawTwoDigits.v0); 13
+6A71  47                 LD    B,A               ; 4
+6A72                 drawTwoDigits.while:
+6A72  78                 LD    A,B               ; 4
+6A73  FE 0A              CP    $0A               ; 7
+6A75  38 07              JR    C,drawTwoDigits.wend; 12/7
+6A77  78                 LD    A,B               ; 4
+6A78  D6 0A              SUB   $0A               ; 7
+6A7A  47                 LD    B,A               ; 4
+6A7B  0C                 INC   C                 ; 4
+6A7C  18 F4              JR    drawTwoDigits.while; 12
+6A7E                 drawTwoDigits.wend:
+6A7E  79                 LD    A,C               ; 4
+6A7F  C6 30              ADD   A,Digit0          ; 7
+6A81  C5                 PUSH  BC                ; 11
+6A82  CD 97 5C           CALL  drawCharacter     ; 17
+6A85  C1                 POP   BC                ; 10
+6A86  CD 8D 61           CALL  nextColumn        ; 17
+6A89  78                 LD    A,B               ; 4
+6A8A  C6 30              ADD   A,Digit0          ; 7
+6A8C  C3 97 5C           JP    drawCharacter     ; 10
+6A8F                 waitForKey:                 ; fun waitForKey () -- 21 bytes, at least 28 T
+6A8F  06 FF              LD    B,NoKey           ; 7
+6A91                 waitForKey.while:
+6A91  78                 LD    A,B               ; 4
+6A92  FE FF              CP    NoKey             ; 7
+6A94  C2 58 69           JP    NZ,stirRandom     ; 10
+6A97  2A 69 95           LD    HL,(FrameCounterForRNG); 16
+6A9A  EB                 EX    DE,HL             ; 4
+6A9B  1A                 LD    A,(DE)            ; 7
+6A9C  3C                 INC   A                 ; 4
+6A9D  12                 LD    (DE),A            ; 7
+6A9E  CD F0 5C           CALL  keyScan           ; 17
+6AA1  47                 LD    B,A               ; 4
+6AA2  18 ED              JR    waitForKey.while  ; 12
+6AA4                 selectUnitUnderCursor:      ; fun selectUnitUnderCursor () -- 137 bytes, at least 31 T
+6AA4  3A CF 95           LD    A,(MapElementUnderCursor); 13
+6AA7  FE C8              CP    FirstUnit         ; 7
+6AA9  D8                 RET   C                 ; 11/5
+6AAA  CD 2D 6B           CALL  isSelectable      ; 17
+6AAD  D0                 RET   NC                ; 11/5
+6AAE  3A CF 95           LD    A,(MapElementUnderCursor); 13
+6AB1  32 D6 95           LD    (CurrentSelectedUnit),A; 13
+6AB4  CD C4 5E           CALL  unitRecord        ; 17
+6AB7  44                 LD    B,H               ; 4
+6AB8  4D                 LD    C,L               ; 4
+6AB9  22 FD FC           LD    (selectUnitUnderCursor.v6),HL; 16
+6ABC  60                 LD    H,B               ; 4
+6ABD  69                 LD    L,C               ; 4
+6ABE  22 EF 95           LD    (CurrentSelectedUnitStats),HL; 16
+6AC1  11 27 00           LD    DE,UnitFlags      ; 10
+6AC4  19                 ADD   HL,DE             ; 11
+6AC5  7E                 LD    A,(HL)            ; 7
+6AC6  E6 90              AND   OnOpportunityFire | SwitchedOff; 7
+6AC8  C0                 RET   NZ                ; 11/5
+6AC9  CD 5A 68           CALL  centreViewOnCursor; 17
+6ACC  21 B5 AA           LD    HL,SoundA6E9      ; 10
+6ACF  CD 2F 5D           CALL  playSound         ; 17
+6AD2  2A FD FC           LD    HL,(selectUnitUnderCursor.v6); 16
+6AD5  CD 50 6B           CALL  offerCoffee       ; 17
+6AD8  2A FD FC           LD    HL,(selectUnitUnderCursor.v6); 16
+6ADB  CD 1F 6D           CALL  updateBurdened    ; 17
+6ADE  CD C0 62           CALL  updateWounded     ; 17
+6AE1  CD 05 6C           CALL  showSelectedUnitMenu; 17
+6AE4  CD 66 6D           CALL  updateView        ; 17
+6AE7  CD 98 6D           CALL  rememberPositionAndAp; 17
+6AEA                 selectUnitUnderCursor.while:
+6AEA  CD A9 60           CALL  drawView          ; 17
+6AED  3E 50              LD    A,$50             ; 7
+6AEF  CD B1 6D           CALL  menuFor           ; 17
+6AF2  38 20              JR    C,selectUnitUnderCursor.wend; 12/7
+6AF4  AF                 XOR   A                 ; 4
+6AF5  32 BD 95           LD    (DrawColorAttribute),A; 13
+6AF8  21 57 D8           LD    HL,Tiles          ; 10
+6AFB  22 CC 94           LD    (DrawBitmapPointer),HL; 16
+6AFE  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+6B01  32 B8 95           LD    (DrawGridViewCursorPositionXY),A; 13
+6B04  3A C0 95           LD    A,(Data84DF)      ; 13
+6B07  32 B9 95           LD    (Data82BB),A      ; 13
+6B0A  CD 56 61           CALL  drawTile          ; 17
+6B0D  3E 28              LD    A,$28             ; 7
+6B0F  CD B1 6D           CALL  menuFor           ; 17
+6B12  30 D6              JR    NC,selectUnitUnderCursor.while; 12/7
+6B14                 selectUnitUnderCursor.wend:
+6B14  11 07 00           LD    DE,UnitAp         ; 10
+6B17  2A FD FC           LD    HL,(selectUnitUnderCursor.v6); 16
+6B1A  19                 ADD   HL,DE             ; 11
+6B1B  22 FF FC           LD    (selectUnitUnderCursor.v19),HL; 16
+6B1E  7E                 LD    A,(HL)            ; 7
+6B1F  3D                 DEC   A                 ; 4
+6B20  20 05              JR    NZ,selectUnitUnderCursor.endif5; 12/7
+6B22  7A                 LD    A,D               ; 4
+6B23  2A FF FC           LD    HL,(selectUnitUnderCursor.v19); 16
+6B26  77                 LD    (HL),A            ; 7
+6B27                 selectUnitUnderCursor.endif5:
+6B27  CD A9 60           CALL  drawView          ; 17
+6B2A  C3 4C 63           JP    drawCursorModeMenu; 10
+6B2D                 isSelectable:               ; fun isSelectable () -> carry -- 35 bytes, 124..164 T
+6B2D  3A CF 95           LD    A,(MapElementUnderCursor); 13
+6B30  CD C4 5E           CALL  unitRecord        ; 17
+6B33  EB                 EX    DE,HL             ; 4
+6B34  FD 62              LD    IYH,D             ; 8
+6B36  FD 6B              LD    IYL,E             ; 8
+6B38  FD 46 12           LD    B,(IY+$12)        ; 19
+6B3B  3A DB 95           LD    A,(CurrentTeam)   ; 13
+6B3E  4F                 LD    C,A               ; 4
+6B3F  78                 LD    A,B               ; 4
+6B40  B9                 CP    C                 ; 4
+6B41  20 0A              JR    NZ,isSelectable.scno; 12/7
+6B43  FD 7E 07           LD    A,(IY+$07)        ; 19
+6B46  B7                 OR    A                 ; 4
+6B47  28 04              JR    Z,isSelectable.scno; 12/7
+6B49  3E 01              LD    A,$01             ; 7
+6B4B  18 01              JR    isSelectable.scend; 12
+6B4D                 isSelectable.scno:
+6B4D  AF                 XOR   A                 ; 4
+6B4E                 isSelectable.scend:
+6B4E  0F                 RRCA                    ; 4
+6B4F  C9                 RET                     ; 10
+6B50                 offerCoffee:                ; fun offerCoffee (u: 2 bytes) -- 181 bytes, at least 157 T
+6B50  22 01 FD           LD    (offerCoffee.v0),HL; 16
+6B53  CD A9 60           CALL  drawView          ; 17
+6B56  11 07 00           LD    DE,UnitAp         ; 10
+6B59  2A 01 FD           LD    HL,(offerCoffee.v0); 16
+6B5C  19                 ADD   HL,DE             ; 11
+6B5D  22 03 FD           LD    (offerCoffee.v1),HL; 16
+6B60  46                 LD    B,(HL)            ; 7
+6B61  1E 06              LD    E,UnitApMax       ; 7
+6B63  2A 01 FD           LD    HL,(offerCoffee.v0); 16
+6B66  19                 ADD   HL,DE             ; 11
+6B67  7E                 LD    A,(HL)            ; 7
+6B68  4F                 LD    C,A               ; 4
+6B69  78                 LD    A,B               ; 4
+6B6A  B9                 CP    C                 ; 4
+6B6B  C0                 RET   NZ                ; 11/5
+6B6C  1E 13              LD    E,UnitActiveObject; 7
+6B6E  2A 01 FD           LD    HL,(offerCoffee.v0); 16
+6B71  19                 ADD   HL,DE             ; 11
+6B72  44                 LD    B,H               ; 4
+6B73  4D                 LD    C,L               ; 4
+6B74  0A                 LD    A,(BC)            ; 7
+6B75  FE AD              CP    Coffee            ; 7
+6B77  C0                 RET   NZ                ; 11/5
+6B78  C5                 PUSH  BC                ; 11
+6B79  CD 1D 62           CALL  clearMenuArea     ; 17
+6B7C  C1                 POP   BC                ; 10
+6B7D  1E 2E              LD    E,$2E             ; 7
+6B7F  21 00 18           LD    HL,$1800          ; 10
+6B82  3E 45              LD    A,$45             ; 7
+6B84  C5                 PUSH  BC                ; 11
+6B85  CD ED 63           CALL  say               ; 17
+6B88  C1                 POP   BC                ; 10
+6B89  C5                 PUSH  BC                ; 11
+6B8A  CD F0 5C           CALL  keyScan           ; 17
+6B8D  C1                 POP   BC                ; 10
+6B8E  5F                 LD    E,A               ; 4
+6B8F                 offerCoffee.while:
+6B8F  7B                 LD    A,E               ; 4
+6B90  FE 08              CP    KeyNo             ; 7
+6B92  28 0D              JR    Z,offerCoffee.wend; 12/7
+6B94  7B                 LD    A,E               ; 4
+6B95  FE 02              CP    $02               ; 7
+6B97  28 08              JR    Z,offerCoffee.wend; 12/7
+6B99  C5                 PUSH  BC                ; 11
+6B9A  CD F0 5C           CALL  keyScan           ; 17
+6B9D  C1                 POP   BC                ; 10
+6B9E  5F                 LD    E,A               ; 4
+6B9F  18 EE              JR    offerCoffee.while ; 12
+6BA1                 offerCoffee.wend:
+6BA1  7B                 LD    A,E               ; 4
+6BA2  FE 02              CP    $02               ; 7
+6BA4  20 5F              JR    NZ,showSelectedUnitMenu; 12/7
+6BA6  C5                 PUSH  BC                ; 11
+6BA7  CD 1D 62           CALL  clearMenuArea     ; 17
+6BAA  C1                 POP   BC                ; 10
+6BAB  1E 2D              LD    E,$2D             ; 7
+6BAD  21 00 18           LD    HL,$1800          ; 10
+6BB0  3E 47              LD    A,$47             ; 7
+6BB2  C5                 PUSH  BC                ; 11
+6BB3  CD ED 63           CALL  say               ; 17
+6BB6  C1                 POP   BC                ; 10
+6BB7  3E 14              LD    A,$14             ; 7
+6BB9  C5                 PUSH  BC                ; 11
+6BBA  CD 5D 5F           CALL  random            ; 17
+6BBD  C1                 POP   BC                ; 10
+6BBE  EE 80              XOR   $80               ; 7
+6BC0  D6 80              SUB   $80               ; 7
+6BC2  5F                 LD    E,A               ; 4
+6BC3  2A 01 FD           LD    HL,(offerCoffee.v0); 16
+6BC6  3E 0B              LD    A,UnitMoraleMax   ; 7
+6BC8  C5                 PUSH  BC                ; 11
+6BC9  CD EE 62           CALL  adjustUnitStat    ; 17
+6BCC  C1                 POP   BC                ; 10
+6BCD  3E 0A              LD    A,$0A             ; 7
+6BCF  C5                 PUSH  BC                ; 11
+6BD0  CD 5D 5F           CALL  random            ; 17
+6BD3  C1                 POP   BC                ; 10
+6BD4  EE 80              XOR   $80               ; 7
+6BD6  D6 80              SUB   $80               ; 7
+6BD8  5F                 LD    E,A               ; 4
+6BD9  2A 01 FD           LD    HL,(offerCoffee.v0); 16
+6BDC  3E 20              LD    A,UnitStaminaMax  ; 7
+6BDE  C5                 PUSH  BC                ; 11
+6BDF  CD EE 62           CALL  adjustUnitStat    ; 17
+6BE2  C1                 POP   BC                ; 10
+6BE3  AF                 XOR   A                 ; 4
+6BE4  02                 LD    (BC),A            ; 7
+6BE5  11 15 00           LD    DE,UnitSlot1      ; 10
+6BE8  2A 01 FD           LD    HL,(offerCoffee.v0); 16
+6BEB  19                 ADD   HL,DE             ; 11
+6BEC  EB                 EX    DE,HL             ; 4
+6BED                 offerCoffee.while1:
+6BED  1A                 LD    A,(DE)            ; 7
+6BEE  FE AD              CP    Coffee            ; 7
+6BF0  28 04              JR    Z,offerCoffee.wend1; 12/7
+6BF2  13                 INC   DE                ; 6
+6BF3  13                 INC   DE                ; 6
+6BF4  18 F7              JR    offerCoffee.while1; 12
+6BF6                 offerCoffee.wend1:
+6BF6  AF                 XOR   A                 ; 4
+6BF7  12                 LD    (DE),A            ; 7
+6BF8  2A 03 FD           LD    HL,(offerCoffee.v1); 16
+6BFB  77                 LD    (HL),A            ; 7
+6BFC  21 6F AA           LD    HL,SoundA6A3      ; 10
+6BFF  CD 2F 5D           CALL  playSound         ; 17
+6C02  CD 7F 6C           CALL  showHeldObject    ; 17
+6C05                 showSelectedUnitMenu:       ; fun showSelectedUnitMenu () -- 122 bytes, 463..545 T
+6C05  1E 05              LD    E,$05             ; 7
+6C07  21 00 18           LD    HL,$1800          ; 10
+6C0A  3E 44              LD    A,$44             ; 7
+6C0C  CD ED 63           CALL  say               ; 17
+6C0F  3E 47              LD    A,$47             ; 7
+6C11  32 BD 95           LD    (DrawColorAttribute),A; 13
+6C14  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+6C17  21 00 18           LD    HL,$1800          ; 10
+6C1A  CD 03 64           CALL  showElementName   ; 17
+6C1D  1E 06              LD    E,$06             ; 7
+6C1F  21 0B 18           LD    HL,$180B          ; 10
+6C22  3E 05              LD    A,$05             ; 7
+6C24  CD ED 63           CALL  say               ; 17
+6C27  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+6C2B  FD 7E 0C           LD    A,(IY+$0C)        ; 19
+6C2E  CD D6 6C           CALL  band              ; 17
+6C31  C6 07              ADD   A,$07             ; 7
+6C33  5F                 LD    E,A               ; 4
+6C34  21 03 18           LD    HL,$1803          ; 10
+6C37  3E 46              LD    A,$46             ; 7
+6C39  CD ED 63           CALL  say               ; 17
+6C3C  21 05 18           LD    HL,$1805          ; 10
+6C3F  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+6C42  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+6C46  FD 7E 21           LD    A,(IY+$21)        ; 19
+6C49  CD D6 6C           CALL  band              ; 17
+6C4C  C6 0D              ADD   A,$0D             ; 7
+6C4E  CD 17 62           CALL  showMessage       ; 17
+6C51  CD E4 6C           CALL  displayActionPoints; 17
+6C54  3E D6              LD    A,$D6             ; 7
+6C56  32 BD 95           LD    (DrawColorAttribute),A; 13
+6C59  3A F2 95           LD    A,(SelectedUnitWoundedFlag); 13
+6C5C  B7                 OR    A                 ; 4
+6C5D  28 0B              JR    Z,showSelectedUnitMenu.endif; 12/7
+6C5F  21 0B 18           LD    HL,$180B          ; 10
+6C62  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+6C65  3E 1B              LD    A,$1B             ; 7
+6C67  CD 17 62           CALL  showMessage       ; 17
+6C6A                 showSelectedUnitMenu.endif:
+6C6A  3E CD              LD    A,$CD             ; 7
+6C6C  32 BD 95           LD    (DrawColorAttribute),A; 13
+6C6F  3A F1 95           LD    A,(SelectedUnitBurdenedFlag); 13
+6C72  B7                 OR    A                 ; 4
+6C73  C8                 RET   Z                 ; 11/5
+6C74  21 0C 18           LD    HL,$180C          ; 10
+6C77  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+6C7A  3E 1C              LD    A,$1C             ; 7
+6C7C  C3 17 62           JP    showMessage       ; 10
+6CD6                 band:                       ; fun band (v: 1 bytes) -> A -- 14 bytes, 56..58 T
+6CD6  47                 LD    B,A               ; 4
+6CD7  FE A0              CP    $A0               ; 7
+6CD9  38 02              JR    C,band.ifvend     ; 12/7
+6CDB  06 A0              LD    B,$A0             ; 7
+6CDD                 band.ifvend:
+6CDD  78                 LD    A,B               ; 4
+6CDE  07                 RLCA                    ; 4
+6CDF  07                 RLCA                    ; 4
+6CE0  07                 RLCA                    ; 4
+6CE1  E6 07              AND   $07               ; 7
+6CE3  C9                 RET                     ; 10
+6CE4                 displayActionPoints:        ; fun displayActionPoints () -- 59 bytes, 254..283 T
+6CE4  CD FF 5B           CALL  characterBase     ; 17
+6CE7  22 CC 94           LD    (DrawBitmapPointer),HL; 16
+6CEA  3E 47              LD    A,$47             ; 7
+6CEC  32 BD 95           LD    (DrawColorAttribute),A; 13
+6CEF  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+6CF3  FD 7E 07           LD    A,(IY+$07)        ; 19
+6CF6  21 08 18           LD    HL,$1808          ; 10
+6CF9  CD 16 6A           CALL  numberAt          ; 17
+6CFC  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+6D00  FD 46 14           LD    B,(IY+$14)        ; 19
+6D03  48                 LD    C,B               ; 4
+6D04  78                 LD    A,B               ; 4
+6D05  FE 92              CP    FirstObject       ; 7
+6D07  38 07              JR    C,displayActionPoints.endif; 12/7
+6D09  CD 12 64           CALL  gatherObjectsOnSquare; 17
+6D0C  3A D9 A5           LD    A,(Data8BAD)      ; 13
+6D0F  4F                 LD    C,A               ; 4
+6D10                 displayActionPoints.endif:
+6D10  79                 LD    A,C               ; 4
+6D11  CD 27 60           CALL  cellRecord        ; 17
+6D14  11 07 00           LD    DE,$0007          ; 10
+6D17  19                 ADD   HL,DE             ; 11
+6D18  7E                 LD    A,(HL)            ; 7
+6D19  21 0A 18           LD    HL,$180A          ; 10
+6D1C  C3 16 6A           JP    numberAt          ; 10
+6D66                 updateView:                 ; fun updateView () -- 50 bytes, 244 T
+6D66  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+6D69  47                 LD    B,A               ; 4
+6D6A  3A C0 95           LD    A,(Data84DF)      ; 13
+6D6D  67                 LD    H,A               ; 4  pair (inlined)
+6D6E  68                 LD    L,B               ; 4
+6D6F  22 DC 95           LD    (SelectedUnitWorldXYOutsideMap),HL; 16
+6D72  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+6D75  47                 LD    B,A               ; 4
+6D76  3A B7 95           LD    A,(Data82B9)      ; 13
+6D79  67                 LD    H,A               ; 4  pair (inlined)
+6D7A  68                 LD    L,B               ; 4
+6D7B  22 DE 95           LD    (SelectedUnitWorldXYCoordinate),HL; 16
+6D7E  3A B7 95           LD    A,(Data82B9)      ; 13
+6D81  47                 LD    B,A               ; 4
+6D82  3A C0 95           LD    A,(Data84DF)      ; 13
+6D85  80                 ADD   A,B               ; 4
+6D86  F5                 PUSH  AF                ; 11
+6D87  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+6D8A  47                 LD    B,A               ; 4
+6D8B  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+6D8E  80                 ADD   A,B               ; 4
+6D8F  5F                 LD    E,A               ; 4
+6D90  F1                 POP   AF                ; 10
+6D91  CD BF 5F           CALL  mapSquare         ; 17
+6D94  22 E0 95           LD    (SelectedUnitMapAddress),HL; 16
+6D97  C9                 RET                     ; 10
+6D98                 rememberPositionAndAp:      ; fun rememberPositionAndAp () -- 25 bytes, 128 T
+6D98  CD 85 64           CALL  updateSelectedPosition; 17
+6D9B  DD 7C              LD    A,IXH             ; 8
+6D9D  47                 LD    B,A               ; 4
+6D9E  3A D5 95           LD    A,(Data8BDD)      ; 13
+6DA1  67                 LD    H,A               ; 4  pair (inlined)
+6DA2  68                 LD    L,B               ; 4
+6DA3  22 E5 95           LD    (SelectedUnitLastXYPosition),HL; 16
+6DA6  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+6DAA  FD 7E 07           LD    A,(IY+$07)        ; 19
+6DAD  32 E7 95           LD    (SelectedUnitLastActionPoints),A; 13
+6DB0  C9                 RET                     ; 10
+6DB1                 menuFor:                    ; fun menuFor (steps: 1 bytes) -> carry -- 41 bytes, at least 98 T
+6DB1  32 05 FD           LD    (menuFor.v1),A    ; 13
+6DB4                 menuFor.rep:
+6DB4  CD DA 6D           CALL  unitMenuStep      ; 17
+6DB7  F5                 PUSH  AF                ; 11
+6DB8  CD 66 6D           CALL  updateView        ; 17
+6DBB  F1                 POP   AF                ; 10
+6DBC  B7                 OR    A                 ; 4
+6DBD  20 0B              JR    NZ,menuFor.then   ; 12/7
+6DBF  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+6DC3  FD 7E 27           LD    A,(IY+$27)        ; 19
+6DC6  E6 80              AND   OnOpportunityFire ; 7
+6DC8  28 02              JR    Z,menuFor.endif   ; 12/7
+6DCA                 menuFor.then:
+6DCA  37                 SCF                     ; 4
+6DCB  C9                 RET                     ; 10
+6DCC                 menuFor.endif:
+6DCC  CD 45 63           CALL  pause             ; 17
+6DCF  3A 05 FD           LD    A,(menuFor.v1)    ; 13
+6DD2  3D                 DEC   A                 ; 4
+6DD3  32 05 FD           LD    (menuFor.v1),A    ; 13
+6DD6  20 DC              JR    NZ,menuFor.rep    ; 12/7
+6DD8  B7                 OR    A                 ; 4
+6DD9  C9                 RET                     ; 10
+6DDA                 unitMenuStep:               ; fun unitMenuStep () -> A -- 149 bytes, 177..499 T
+6DDA  CD F0 5C           CALL  keyScan           ; 17
+6DDD  32 06 FD           LD    (unitMenuStep.v0),A; 13
+6DE0  32 C5 95           LD    (KeyPressedStorage),A; 13
+6DE3  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+6DE7  FD 7E 14           LD    A,(IY+$14)        ; 19
+6DEA  FE C8              CP    FirstUnit         ; 7
+6DEC  30 46              JR    NC,unitMenuStep.endif; 12/7
+6DEE  3A 06 FD           LD    A,(unitMenuStep.v0); 13
+6DF1  FE 1A              CP    KeyO              ; 7
+6DF3  20 05              JR    NZ,unitMenuStep.else1; 12/7
+6DF5  CD 4D 6F           CALL  changeObject      ; 17
+6DF8  18 3A              JR    unitMenuStep.endif1; 12
+6DFA                 unitMenuStep.else1:
+6DFA  3A 06 FD           LD    A,(unitMenuStep.v0); 13
+6DFD  FE 10              CP    KeyM              ; 7
+6DFF  20 05              JR    NZ,unitMenuStep.else2; 12/7
+6E01  CD 43 71           CALL  dropObject        ; 17
+6E04  18 2E              JR    unitMenuStep.endif2; 12
+6E06                 unitMenuStep.else2:
+6E06  3A 06 FD           LD    A,(unitMenuStep.v0); 13
+6E09  FE 22              CP    KeyP              ; 7
+6E0B  20 05              JR    NZ,unitMenuStep.else3; 12/7
+6E0D  CD FB 72           CALL  pickupObject      ; 17
+6E10  18 22              JR    unitMenuStep.endif3; 12
+6E12                 unitMenuStep.else3:
+6E12  3A 06 FD           LD    A,(unitMenuStep.v0); 13
+6E15  FE 0E              CP    KeyF              ; 7
+6E17  20 05              JR    NZ,unitMenuStep.else4; 12/7
+6E19  CD 20 75           CALL  fireMode          ; 17
+6E1C  18 16              JR    unitMenuStep.endif4; 12
+6E1E                 unitMenuStep.else4:
+6E1E  3A 06 FD           LD    A,(unitMenuStep.v0); 13
+6E21  FE 19              CP    KeyL              ; 7
+6E23  20 05              JR    NZ,unitMenuStep.else5; 12/7
+6E25  CD D2 82           CALL  loadWeapon        ; 17
+6E28  18 0A              JR    unitMenuStep.endif5; 12
+6E2A                 unitMenuStep.else5:
+6E2A  3A 06 FD           LD    A,(unitMenuStep.v0); 13
+6E2D  FE 12              CP    KeyI              ; 7
+6E2F  20 03              JR    NZ,unitMenuStep.endif6; 12/7
+6E31  CD 8D 83           CALL  infoInUnitMenu    ; 17
+6E34                 unitMenuStep.endif6:
+6E34                 unitMenuStep.endif5:
+6E34                 unitMenuStep.endif4:
+6E34                 unitMenuStep.endif3:
+6E34                 unitMenuStep.endif2:
+6E34                 unitMenuStep.endif1:
+6E34                 unitMenuStep.endif:
+6E34  3A 06 FD           LD    A,(unitMenuStep.v0); 13
+6E37  FE 11              CP    KeyK              ; 7
+6E39  20 13              JR    NZ,unitMenuStep.endif7; 12/7
+6E3B  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+6E3F  FD 7E 14           LD    A,(IY+$14)        ; 19
+6E42  FE C8              CP    FirstUnit         ; 7
+6E44  38 05              JR    C,unitMenuStep.endif8; 12/7
+6E46  CD 96 83           CALL  cancelMoveOntoUnit; 17
+6E49  AF                 XOR   A                 ; 4
+6E4A  C9                 RET                     ; 10
+6E4B                 unitMenuStep.endif8:
+6E4B  3E 01              LD    A,$01             ; 7
+6E4D  C9                 RET                     ; 10
+6E4E                 unitMenuStep.endif7:
+6E4E  3A C5 95           LD    A,(KeyPressedStorage); 13
+6E51  CD A8 66           CALL  checkMovementKey  ; 17
+6E54  B7                 OR    A                 ; 4
+6E55  CA 3D 6F           JP    Z,stayInMenu      ; 10
+6E58  CD 85 64           CALL  updateSelectedPosition; 17
+6E5B  3A D5 95           LD    A,(Data8BDD)      ; 13
+6E5E  F5                 PUSH  AF                ; 11
+6E5F  DD 7C              LD    A,IXH             ; 8
+6E61  5F                 LD    E,A               ; 4
+6E62  F1                 POP   AF                ; 10
+6E63  CD BF 5F           CALL  mapSquare         ; 17
+6E66  22 E3 94           LD    (CurrentMapElementPointer),HL; 16
+6E69  CD EE 83           CALL  useObjectWhenMoving; 17
+6E6C  DA 37 6F           JP    C,resumeUnitMenu  ; 10
+6E6F                 moveOntoSquare:             ; fun moveOntoSquare () -> A -- 150 bytes, 114..493 T
+6E6F  2A E3 94           LD    HL,(CurrentMapElementPointer); 16
+6E72  54                 LD    D,H               ; 4
+6E73  5D                 LD    E,L               ; 4
+6E74  22 68 FD           LD    (moveOntoSquare.v1),HL; 16
+6E77  1A                 LD    A,(DE)            ; 7
+6E78  47                 LD    B,A               ; 4
+6E79  FE 92              CP    FirstObject       ; 7
+6E7B  30 50              JR    NC,moveOntoSquare.endif; 12/7
+6E7D  78                 LD    A,B               ; 4
+6E7E  CD 27 60           CALL  cellRecord        ; 17
+6E81  44                 LD    B,H               ; 4
+6E82  4D                 LD    C,L               ; 4
+6E83  FD 60              LD    IYH,B             ; 8
+6E85  FD 69              LD    IYL,C             ; 8
+6E87  FD 46 08           LD    B,(IY+$08)        ; 19
+6E8A  78                 LD    A,B               ; 4
+6E8B  B7                 OR    A                 ; 4
+6E8C  28 3F              JR    Z,moveOntoSquare.endif1; 12/7
+6E8E  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+6E91  11 13 00           LD    DE,UnitActiveObject; 10
+6E94  19                 ADD   HL,DE             ; 11
+6E95  7E                 LD    A,(HL)            ; 7
+6E96  4F                 LD    C,A               ; 4
+6E97  78                 LD    A,B               ; 4
+6E98  B9                 CP    C                 ; 4
+6E99  20 32              JR    NZ,moveOntoSquare.endif1; 12/7
+6E9B  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+6E9E  E5                 PUSH  HL                ; 11
+6E9F  1E 06              LD    E,UnitApMax       ; 7
+6EA1  19                 ADD   HL,DE             ; 11
+6EA2  7E                 LD    A,(HL)            ; 7
+6EA3  1E 04              LD    E,$04             ; 7
+6EA5  CD D4 62           CALL  divRound          ; 17
+6EA8  E1                 POP   HL                ; 10
+6EA9  FD E5              PUSH  IY                ; 15
+6EAB  CD BD 70           CALL  trySpendAp        ; 17
+6EAE  FD E1              POP   IY                ; 14
+6EB0  B7                 OR    A                 ; 4
+6EB1  CA 37 6F           JP    Z,resumeUnitMenu  ; 10
+6EB4  FD 7E 09           LD    A,(IY+$09)        ; 19
+6EB7  2A 68 FD           LD    HL,(moveOntoSquare.v1); 16
+6EBA  77                 LD    (HL),A            ; 7
+6EBB  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+6EBF  3A ED 95           LD    A,(ActionPointsRemainingAfterActionDone); 13
+6EC2  FD 77 07           LD    (IY+$07),A        ; 19
+6EC5  CD A9 60           CALL  drawView          ; 17
+6EC8  CD 44 69           CALL  waitForNoKey      ; 17
+6ECB  18 6A              JR    resumeUnitMenu    ; 12
+6ECD                 moveOntoSquare.endif1:
+6ECD                 moveOntoSquare.endif:
+6ECD  CD 86 85           CALL  analyseMove       ; 17
+6ED0  32 6A FD           LD    (moveOntoSquare.v27),A; 13
+6ED3  B7                 OR    A                 ; 4
+6ED4  CA 49 86           JP    Z,meleeAttackUnit ; 10
+6ED7  3A 6A FD           LD    A,(moveOntoSquare.v27); 13
+6EDA  FE 05              CP    MoveOk            ; 7
+6EDC  20 10              JR    NZ,moveOntoSquare.endif4; 12/7
+6EDE  CD 37 87           CALL  moveSelectedUnit  ; 17
+6EE1  32 6B FD           LD    (moveOntoSquare.v32),A; 13
+6EE4  CD E4 6C           CALL  displayActionPoints; 17
+6EE7  CD 44 69           CALL  waitForNoKey      ; 17
+6EEA  3A 6B FD           LD    A,(moveOntoSquare.v32); 13
+6EED  C9                 RET                     ; 10
+6EEE                 moveOntoSquare.endif4:
+6EEE  3A 6A FD           LD    A,(moveOntoSquare.v27); 13
+6EF1  3D                 DEC   A                 ; 4
+6EF2  20 0E              JR    NZ,moveOntoSquare.endif5; 12/7
+6EF4  CD C4 87           CALL  meleeAttackScenery; 17
+6EF7  32 6C FD           LD    (moveOntoSquare.v35),A; 13
+6EFA  B7                 OR    A                 ; 4
+6EFB  28 3A              JR    Z,resumeUnitMenu  ; 12/7
+6EFD  3A 6C FD           LD    A,(moveOntoSquare.v35); 13
+6F00  18 03              JR    cannotMove        ; 12
+6F02                 moveOntoSquare.endif5:
+6F02  3A 6A FD           LD    A,(moveOntoSquare.v27); 13
+6F05                 cannotMove:                 ; fun cannotMove (result: 1 bytes) -> A -- 50 bytes, 28192 T
+6F05  3D                 DEC   A                 ; 4
+6F06  F5                 PUSH  AF                ; 11
+6F07  32 C5 95           LD    (KeyPressedStorage),A; 13
+6F0A  CD 1D 62           CALL  clearMenuArea     ; 17
+6F0D  CD A9 60           CALL  drawView          ; 17
+6F10  F1                 POP   AF                ; 10
+6F11  5F                 LD    E,A               ; 4
+6F12  21 00 18           LD    HL,$1800          ; 10
+6F15  3E 47              LD    A,$47             ; 7
+6F17  CD ED 63           CALL  say               ; 17
+6F1A  3E FF              LD    A,$FF             ; 7
+6F1C  32 77 FD           LD    (cannotMove.v3),A ; 13
+6F1F                 cannotMove.rep:
+6F1F  CD 45 63           CALL  pause             ; 17
+6F22  CD 45 63           CALL  pause             ; 17
+6F25  CD 45 63           CALL  pause             ; 17
+6F28  CD 45 63           CALL  pause             ; 17
+6F2B  3A 77 FD           LD    A,(cannotMove.v3) ; 13
+6F2E  3D                 DEC   A                 ; 4
+6F2F  32 77 FD           LD    (cannotMove.v3),A ; 13
+6F32  20 EB              JR    NZ,cannotMove.rep ; 12/7
+6F34  CD 44 69           CALL  waitForNoKey      ; 17
+6F37                 resumeUnitMenu:             ; fun resumeUnitMenu () -> A -- 6 bytes, 34 T
+6F37  CD 05 6C           CALL  showSelectedUnitMenu; 17
+6F3A  CD 66 85           CALL  restoreView       ; 17
+6F3D                 stayInMenu:                 ; fun stayInMenu () -> A -- 16 bytes, 72..84 T
+6F3D  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+6F41  FD 7E 14           LD    A,(IY+$14)        ; 19
+6F44  FE C8              CP    FirstUnit         ; 7
+6F46  30 03              JR    NC,stayInMenu.endif; 12/7
+6F48  CD 98 6D           CALL  rememberPositionAndAp; 17
+6F4B                 stayInMenu.endif:
+6F4B  AF                 XOR   A                 ; 4
+6F4C  C9                 RET                     ; 10
+8286                 fireModeUnitInfo:           ; fun fireModeUnitInfo () -- 20 bytes, 91 T
+8286  CD 3A 82           CALL  fireCursorCell    ; 17
+8289  3A FA 95           LD    A,(OpportunityFireTargetRow); 13
+828C  DD 67              LD    IXH,A             ; 8
+828E  3A FB 95           LD    A,(OpportunityFireTargetColumn); 13
+8291  32 D5 95           LD    (Data8BDD),A      ; 13
+8294  CD 7F 69           CALL  showUnitInfo      ; 17
+8297  C3 17 76           JP    drawFireModeMenu  ; 10
+838D                 infoInUnitMenu:             ; fun infoInUnitMenu () -- 9 bytes, 44 T
+838D  CD 85 64           CALL  updateSelectedPosition; 17
+8390  CD 7F 69           CALL  showUnitInfo      ; 17
+8393  C3 05 6C           JP    showSelectedUnitMenu; 10
+8396                 cancelMoveOntoUnit:         ; fun cancelMoveOntoUnit () -- 88 bytes, 485 T
+8396  CD 85 64           CALL  updateSelectedPosition; 17
+8399  3A D5 95           LD    A,(Data8BDD)      ; 13
+839C  F5                 PUSH  AF                ; 11
+839D  DD 7C              LD    A,IXH             ; 8
+839F  5F                 LD    E,A               ; 4
+83A0  F1                 POP   AF                ; 10
+83A1  CD BF 5F           CALL  mapSquare         ; 17
+83A4  E5                 PUSH  HL                ; 11
+83A5  2A E5 95           LD    HL,(SelectedUnitLastXYPosition); 16
+83A8  EB                 EX    DE,HL             ; 4
+83A9  43                 LD    B,E               ; 4
+83AA  4A                 LD    C,D               ; 4
+83AB  78                 LD    A,B               ; 4
+83AC  32 B6 95           LD    (ViewStartCharacterPositionXY),A; 13
+83AF  79                 LD    A,C               ; 4
+83B0  32 B7 95           LD    (Data82B9),A      ; 13
+83B3  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+83B7  FD 7E 14           LD    A,(IY+$14)        ; 19
+83BA  E1                 POP   HL                ; 10
+83BB  77                 LD    (HL),A            ; 7
+83BC  58                 LD    E,B               ; 4
+83BD  79                 LD    A,C               ; 4
+83BE  C5                 PUSH  BC                ; 11
+83BF  CD BF 5F           CALL  mapSquare         ; 17
+83C2  C1                 POP   BC                ; 10
+83C3  E5                 PUSH  HL                ; 11
+83C4  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+83C8  46                 LD    B,(HL)            ; 7
+83C9  FD 70 14           LD    (IY+$14),B        ; 19
+83CC  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+83CF  E1                 POP   HL                ; 10
+83D0  77                 LD    (HL),A            ; 7
+83D1  AF                 XOR   A                 ; 4
+83D2  32 BF 95           LD    (ViewCursorPositionXY),A; 13
+83D5  32 C0 95           LD    (Data84DF),A      ; 13
+83D8  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+83DC  3A E7 95           LD    A,(SelectedUnitLastActionPoints); 13
+83DF  FD 77 07           LD    (IY+$07),A        ; 19
+83E2  CD 98 6D           CALL  rememberPositionAndAp; 17
+83E5  CD 5A 68           CALL  centreViewOnCursor; 17
+83E8  CD E4 6C           CALL  displayActionPoints; 17
+83EB  C3 44 69           JP    waitForNoKey      ; 10
+8566                 restoreView:                ; fun restoreView () -- 32 bytes, 153 T
+8566  2A DC 95           LD    HL,(SelectedUnitWorldXYOutsideMap); 16
+8569  7D                 LD    A,L               ; 4
+856A  32 BF 95           LD    (ViewCursorPositionXY),A; 13
+856D  2A DC 95           LD    HL,(SelectedUnitWorldXYOutsideMap); 16
+8570  7C                 LD    A,H               ; 4
+8571  32 C0 95           LD    (Data84DF),A      ; 13
+8574  2A DE 95           LD    HL,(SelectedUnitWorldXYCoordinate); 16
+8577  7D                 LD    A,L               ; 4
+8578  32 B6 95           LD    (ViewStartCharacterPositionXY),A; 13
+857B  2A DE 95           LD    HL,(SelectedUnitWorldXYCoordinate); 16
+857E  6C                 LD    L,H               ; 4
+857F  26 00              LD    H,$00             ; 7
+8581  7D                 LD    A,L               ; 4
+8582  32 B7 95           LD    (Data82B9),A      ; 13
+8585  C9                 RET                     ; 10
+8586                 analyseMove:                ; fun analyseMove () -> A -- 7 bytes, 40 T
+8586  CD 8D 85           CALL  moveResult        ; 17
+8589  32 D9 95           LD    (MovementAnalysisResult),A; 13
+858C  C9                 RET                     ; 10
+858D                 moveResult:                 ; fun moveResult () -> A -- 188 bytes, 307..810 T
+858D  AF                 XOR   A                 ; 4
+858E  32 D8 95           LD    (CurrentActionPointCost),A; 13
+8591  3A D5 95           LD    A,(Data8BDD)      ; 13
+8594  F5                 PUSH  AF                ; 11
+8595  DD 7C              LD    A,IXH             ; 8
+8597  5F                 LD    E,A               ; 4
+8598  F1                 POP   AF                ; 10
+8599  CD BF 5F           CALL  mapSquare         ; 17
+859C  22 E3 94           LD    (CurrentMapElementPointer),HL; 16
+859F  4E                 LD    C,(HL)            ; 7
+85A0  41                 LD    B,C               ; 4
+85A1  79                 LD    A,C               ; 4
+85A2  32 D7 95           LD    (FireTargetMapCell),A; 13
+85A5  FE C8              CP    FirstUnit         ; 7
+85A7  38 40              JR    C,moveResult.endif; 12/7
+85A9  78                 LD    A,B               ; 4
+85AA  C5                 PUSH  BC                ; 11
+85AB  CD C4 5E           CALL  unitRecord        ; 17
+85AE  C1                 POP   BC                ; 10
+85AF  EB                 EX    DE,HL             ; 4
+85B0  FD 62              LD    IYH,D             ; 8
+85B2  FD 6B              LD    IYL,E             ; 8
+85B4  FD 46 12           LD    B,(IY+$12)        ; 19
+85B7  3A DB 95           LD    A,(CurrentTeam)   ; 13
+85BA  4F                 LD    C,A               ; 4
+85BB  78                 LD    A,B               ; 4
+85BC  B9                 CP    C                 ; 4
+85BD  28 10              JR    Z,moveResult.endif1; 12/7
+85BF  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+85C3  FD 7E 14           LD    A,(IY+$14)        ; 19
+85C6  FE C8              CP    FirstUnit         ; 7
+85C8  38 03              JR    C,moveResult.elsev; 12/7
+85CA  3E 03              LD    A,$03             ; 7
+85CC  C9                 RET                     ; 10
+85CD                 moveResult.elsev:
+85CD  AF                 XOR   A                 ; 4
+85CE  C9                 RET                     ; 10
+85CF                 moveResult.endif1:
+85CF  FD 4E 14           LD    C,(IY+$14)        ; 19
+85D2  41                 LD    B,C               ; 4
+85D3  79                 LD    A,C               ; 4
+85D4  32 D7 95           LD    (FireTargetMapCell),A; 13
+85D7  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+85DA  23                 INC   HL                ; 6
+85DB  23                 INC   HL                ; 6
+85DC  23                 INC   HL                ; 6
+85DD  4E                 LD    C,(HL)            ; 7
+85DE  FD 7E 03           LD    A,(IY+$03)        ; 19
+85E1  81                 ADD   A,C               ; 4
+85E2  FE 15              CP    $15               ; 7
+85E4  38 03              JR    C,moveResult.endif2; 12/7
+85E6  3E 04              LD    A,MoveTooLarge    ; 7
+85E8  C9                 RET                     ; 10
+85E9                 moveResult.endif2:
+85E9                 moveResult.endif:
+85E9  78                 LD    A,B               ; 4
+85EA  FE 92              CP    FirstObject       ; 7
+85EC  38 17              JR    C,moveResult.endif3; 12/7
+85EE  78                 LD    A,B               ; 4
+85EF  CD 58 6D           CALL  objectRecord      ; 17
+85F2  11 0A 00           LD    DE,ObjectPriority ; 10
+85F5  19                 ADD   HL,DE             ; 11
+85F6  7E                 LD    A,(HL)            ; 7
+85F7  32 D8 95           LD    (CurrentActionPointCost),A; 13
+85FA  CD 12 64           CALL  gatherObjectsOnSquare; 17
+85FD  3A D9 A5           LD    A,(Data8BAD)      ; 13
+8600  4F                 LD    C,A               ; 4
+8601  41                 LD    B,C               ; 4
+8602  32 D7 95           LD    (FireTargetMapCell),A; 13
+8605                 moveResult.endif3:
+8605  78                 LD    A,B               ; 4
+8606  CD 27 60           CALL  cellRecord        ; 17
+8609  44                 LD    B,H               ; 4
+860A  4D                 LD    C,L               ; 4
+860B  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+860F  FD 7E 05           LD    A,(IY+$05)        ; 19
+8612  6F                 LD    L,A               ; 4
+8613  26 00              LD    H,$00             ; 7
+8615  EB                 EX    DE,HL             ; 4
+8616  60                 LD    H,B               ; 4
+8617  69                 LD    L,C               ; 4
+8618  19                 ADD   HL,DE             ; 11
+8619  46                 LD    B,(HL)            ; 7
+861A  78                 LD    A,B               ; 4
+861B  3C                 INC   A                 ; 4
+861C  20 03              JR    NZ,moveResult.endif4; 12/7
+861E  3E 01              LD    A,$01             ; 7
+8620  C9                 RET                     ; 10
+8621                 moveResult.endif4:
+8621  3A D8 95           LD    A,(CurrentActionPointCost); 13
+8624  80                 ADD   A,B               ; 4
+8625  47                 LD    B,A               ; 4
+8626  3A CB 95           LD    A,(WasDiagonalMoveKeyPressed); 13
+8629  B7                 OR    A                 ; 4
+862A  28 01              JR    Z,moveResult.endif5; 12/7
+862C  04                 INC   B                 ; 4
+862D                 moveResult.endif5:
+862D  3A F1 95           LD    A,(SelectedUnitBurdenedFlag); 13
+8630  B7                 OR    A                 ; 4
+8631  28 02              JR    Z,moveResult.endif6; 12/7
+8633  CB 20              SLA   B                 ; 8
+8635                 moveResult.endif6:
+8635  78                 LD    A,B               ; 4
+8636  32 D8 95           LD    (CurrentActionPointCost),A; 13
+8639  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+863D  FD 7E 07           LD    A,(IY+$07)        ; 19
+8640  B8                 CP    B                 ; 4
+8641  38 03              JR    C,moveResult.else7; 12/7
+8643  3E 05              LD    A,$05             ; 7
+8645  C9                 RET                     ; 10
+8646                 moveResult.else7:
+8646  3E 02              LD    A,MoveNoAp        ; 7
+8648  C9                 RET                     ; 10
+8737                 moveSelectedUnit:           ; fun moveSelectedUnit () -> A -- 141 bytes, 556..603 T
+8737  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+873A  11 07 00           LD    DE,UnitAp         ; 10
+873D  19                 ADD   HL,DE             ; 11
+873E  EB                 EX    DE,HL             ; 4
+873F  1A                 LD    A,(DE)            ; 7
+8740  47                 LD    B,A               ; 4
+8741  3A D8 95           LD    A,(CurrentActionPointCost); 13
+8744  4F                 LD    C,A               ; 4
+8745  78                 LD    A,B               ; 4
+8746  91                 SUB   C                 ; 4
+8747  12                 LD    (DE),A            ; 7
+8748  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+874B  11 22 00           LD    DE,UnitApSpent    ; 10
+874E  19                 ADD   HL,DE             ; 11
+874F  EB                 EX    DE,HL             ; 4
+8750  3A D8 95           LD    A,(CurrentActionPointCost); 13
+8753  62                 LD    H,D               ; 4
+8754  6B                 LD    L,E               ; 4
+8755  86                 ADD   A,(HL)            ; 7
+8756  12                 LD    (DE),A            ; 7
+8757  2A E0 95           LD    HL,(SelectedUnitMapAddress); 16
+875A  E5                 PUSH  HL                ; 11
+875B  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+875F  FD 7E 14           LD    A,(IY+$14)        ; 19
+8762  E1                 POP   HL                ; 10
+8763  77                 LD    (HL),A            ; 7
+8764  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+8768  2A E3 94           LD    HL,(CurrentMapElementPointer); 16
+876B  7E                 LD    A,(HL)            ; 7
+876C  FD 77 14           LD    (IY+$14),A        ; 19
+876F  2A E3 94           LD    HL,(CurrentMapElementPointer); 16
+8772  EB                 EX    DE,HL             ; 4
+8773  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+8776  12                 LD    (DE),A            ; 7
+8777  CD 5A 68           CALL  centreViewOnCursor; 17
+877A  21 D1 A9           LD    HL,SoundMovement  ; 10
+877D  CD 2F 5D           CALL  playSound         ; 17
+8780  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+8784  FD 7E 07           LD    A,(IY+$07)        ; 19
+8787  FE 02              CP    $02               ; 7
+8789  30 1B              JR    NC,moveSelectedUnit.endif; 12/7
+878B  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+878F  FD 36 07 00        LD    (IY+$07),$00      ; 19
+8793  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+8797  FD 7E 14           LD    A,(IY+$14)        ; 19
+879A  FE C8              CP    FirstUnit         ; 7
+879C  38 05              JR    C,moveSelectedUnit.endif1; 12/7
+879E  CD 96 83           CALL  cancelMoveOntoUnit; 17
+87A1  AF                 XOR   A                 ; 4
+87A2  C9                 RET                     ; 10
+87A3                 moveSelectedUnit.endif1:
+87A3  3E 01              LD    A,$01             ; 7
+87A5  C9                 RET                     ; 10
+87A6                 moveSelectedUnit.endif:
+87A6  CD 66 6D           CALL  updateView        ; 17
+87A9  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+87AD  FD 7E 14           LD    A,(IY+$14)        ; 19
+87B0  FE C8              CP    FirstUnit         ; 7
+87B2  30 03              JR    NC,moveSelectedUnit.endif2; 12/7
+87B4  CD 98 6D           CALL  rememberPositionAndAp; 17
+87B7                 moveSelectedUnit.endif2:
+87B7  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+87BB  FD 7E 09           LD    A,(IY+$09)        ; 19
+87BE  B7                 OR    A                 ; 4
+87BF  3E 00              LD    A,$00             ; 7
+87C1  C0                 RET   NZ                ; 11/5
+87C2  3C                 INC   A                 ; 4
+87C3  C9                 RET                     ; 10
+94E3                 CurrentMapElementPointer:   ; 2 bytes
+94E3  B7 C2             DW Map
+94E5                 NextUnitScanIndex:          ; 2 bytes
+94E5                 DB 00 00
+94E7                 InfoAt:                     ; 20 bytes
+94E7                 DB 07 18 07 1C 09 18 09 1C 0C 18 0C 1C 0E 18 11 18
+94F7                 DB 11 1C 14 18
+94FB                 InfoField:                  ; 10 bytes
+94FB                 DB 0C 0B 21 20 09 08 0D 07 06 10
+FCE0                 floorUnder.v0:              ; 1 byte
+FCE0                 DS 1,$00
+FCE1                 floorUnder.v1:              ; 1 byte
+FCE1                 DS 1,$00
+FCE2                 floorUnder.v3:              ; 1 byte
+FCE2                 DS 1,$00
+FCEA                 say.v2:                     ; 1 byte
+FCEA                 DS 1,$00
+FCED                 gatherObjectsOnSquare.v23:  ; 2 bytes
+FCED                 DS 2,$00
+FCF4                 moveCursorToNextUnit.v9:    ; 2 bytes
+FCF4                 DS 2,$00
+FCF6                 moveCursorToNextUnit.v10:   ; 1 byte
+FCF6                 DS 1,$00
+FCF7                 moveCursorToNextUnit.v14:   ; 2 bytes
+FCF7                 DS 2,$00
+FCF9                 showUnitInfo.v4:            ; 1 byte
+FCF9                 DS 1,$00
+FCFA                 showUnitInfo.v8:            ; 2 bytes
+FCFA                 DS 2,$00
+FCFC                 drawTwoDigits.v0:           ; 1 byte
+FCFC                 DS 1,$00
+FCFD                 selectUnitUnderCursor.v6:   ; 2 bytes
+FCFD                 DS 2,$00
+FCFF                 selectUnitUnderCursor.v19:  ; 2 bytes
+FCFF                 DS 2,$00
+FD01                 offerCoffee.v0:             ; 2 bytes
+FD01                 DS 2,$00
+FD03                 offerCoffee.v1:             ; 2 bytes
+FD03                 DS 2,$00
+FD05                 menuFor.v1:                 ; 1 byte
+FD05                 DS 1,$00
+FD06                 unitMenuStep.v0:            ; 1 byte
+FD06                 DS 1,$00
+FD68                 moveOntoSquare.v1:          ; 2 bytes
+FD68                 DS 2,$00
+FD6A                 moveOntoSquare.v27:         ; 1 byte
+FD6A                 DS 1,$00
+FD6B                 moveOntoSquare.v32:         ; 1 byte
+FD6B                 DS 1,$00
+FD6C                 moveOntoSquare.v35:         ; 1 byte
+FD6C                 DS 1,$00
+FD77                 cannotMove.v3:              ; 1 byte
+FD77                 DS 1,$00

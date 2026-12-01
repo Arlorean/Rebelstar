@@ -1,0 +1,150 @@
+                     MapWidth                        EQU   80
+                     MapHeight                       EQU   50
+                     FirstObject                     EQU   146
+                     FirstUnit                       EQU   200
+                     NoUnit                          EQU   $FF                  ; 255
+                     Raiders                         EQU   0
+                     Operatives                      EQU   1
+                     UnitClass                       EQU   0
+                     UnitActiveAmmo                  EQU   1
+                     UnitValue                       EQU   2
+                     UnitSize                        EQU   3
+                     UnitRemains                     EQU   4
+                     UnitMoveClass                   EQU   5
+                     UnitApMax                       EQU   6
+                     UnitAp                          EQU   7
+                     UnitConMax                      EQU   8
+                     UnitCon                         EQU   9
+                     UnitWoundLevel                  EQU   10
+                     UnitMoraleMax                   EQU   11
+                     UnitMorale                      EQU   12
+                     UnitArmour                      EQU   13
+                     UnitBody                        EQU   14
+                     UnitUnarmedRow                  EQU   15
+                     UnitSkill                       EQU   16
+                     UnitStrength                    EQU   17
+                     UnitTeam                        EQU   18
+                     UnitActiveObject                EQU   19
+                     UnitCellUnder                   EQU   20
+                     UnitSlot1                       EQU   21
+                     UnitSlot1Ammo                   EQU   22
+                     UnitArrivalRound                EQU   29
+                     UnitDeployY                     EQU   30
+                     UnitDeployX                     EQU   31
+                     UnitStaminaMax                  EQU   32
+                     UnitStamina                     EQU   33
+                     UnitApSpent                     EQU   34
+                     UnitStaminaCostDiv              EQU   35
+                     UnitStaminaRestDiv              EQU   36
+                     UnitDeployH                     EQU   37
+                     UnitDeployW                     EQU   38
+                     UnitFlags                       EQU   39
+                     ObjectFlags                     EQU   0
+                     ObjectAmmo                      EQU   1
+                     ObjectRange                     EQU   2
+                     ObjectToHit                     EQU   3
+                     ObjectToHitPerSkill             EQU   4
+                     ObjectAmmoType                  EQU   5
+                     ObjectAimedFactor               EQU   6
+                     ObjectSnapFactor                EQU   7
+                     ObjectWeight                    EQU   8
+                     ObjectBulk                      EQU   9
+                     ObjectPriority                  EQU   10
+                     ObjectMeleeRow                  EQU   11
+                     ObjectShotRow                   EQU   12
+                     ObjectMeleePower                EQU   13
+                     CellApLegs                      EQU   0
+                     CellApTracks                    EQU   1
+                     CellApHover                     EQU   2
+                     CellBody                        EQU   3
+                     CellToughness                   EQU   4
+                     CellValue                       EQU   5
+                     CellSeeThrough                  EQU   6
+                     CellProtection                  EQU   7
+                     CellKey                         EQU   8
+                     CellBecomes                     EQU   9
+                     FloorObject                     EQU   0
+                     FloorY                          EQU   1
+                     FloorX                          EQU   2
+                     FloorUnder                      EQU   3
+                     FloorAmmo                       EQU   4
+5EC4                 unitRecord:                 ; fun unitRecord (id: 1 bytes) -> HL -- 26 bytes, 189 T
+5EC4  D6 C8              SUB   FirstUnit         ; 7
+5EC6  6F                 LD    L,A               ; 4
+5EC7  26 00              LD    H,$00             ; 7
+5EC9  44                 LD    B,H               ; 4
+5ECA  4D                 LD    C,L               ; 4
+5ECB  29                 ADD   HL,HL             ; 11
+5ECC  29                 ADD   HL,HL             ; 11
+5ECD  29                 ADD   HL,HL             ; 11
+5ECE  29                 ADD   HL,HL             ; 11
+5ECF  29                 ADD   HL,HL             ; 11
+5ED0  11 E7 B5           LD    DE,Units          ; 10
+5ED3  19                 ADD   HL,DE             ; 11
+5ED4  E5                 PUSH  HL                ; 11
+5ED5  60                 LD    H,B               ; 4
+5ED6  69                 LD    L,C               ; 4
+5ED7  29                 ADD   HL,HL             ; 11
+5ED8  29                 ADD   HL,HL             ; 11
+5ED9  29                 ADD   HL,HL             ; 11
+5EDA  EB                 EX    DE,HL             ; 4
+5EDB  E1                 POP   HL                ; 10
+5EDC  19                 ADD   HL,DE             ; 11
+5EDD  C9                 RET                     ; 10
+5FBF                 mapSquare:                  ; fun mapSquare (x: 1 bytes, y: 1 bytes) -> HL -- 35 bytes, 254 T
+5FBF  47                 LD    B,A               ; 4
+5FC0  4B                 LD    C,E               ; 4
+5FC1  69                 LD    L,C               ; 4
+5FC2  26 00              LD    H,$00             ; 7
+5FC4  E5                 PUSH  HL                ; 11
+5FC5  29                 ADD   HL,HL             ; 11
+5FC6  29                 ADD   HL,HL             ; 11
+5FC7  29                 ADD   HL,HL             ; 11
+5FC8  29                 ADD   HL,HL             ; 11
+5FC9  29                 ADD   HL,HL             ; 11
+5FCA  29                 ADD   HL,HL             ; 11
+5FCB  11 B7 C2           LD    DE,Map            ; 10
+5FCE  19                 ADD   HL,DE             ; 11
+5FCF  22 DE FC           LD    (mapSquare.v4),HL ; 16
+5FD2  E1                 POP   HL                ; 10
+5FD3  29                 ADD   HL,HL             ; 11
+5FD4  29                 ADD   HL,HL             ; 11
+5FD5  29                 ADD   HL,HL             ; 11
+5FD6  29                 ADD   HL,HL             ; 11
+5FD7  EB                 EX    DE,HL             ; 4
+5FD8  2A DE FC           LD    HL,(mapSquare.v4) ; 16
+5FDB  19                 ADD   HL,DE             ; 11
+5FDC  EB                 EX    DE,HL             ; 4
+5FDD  68                 LD    L,B               ; 4
+5FDE  26 00              LD    H,$00             ; 7
+5FE0  19                 ADD   HL,DE             ; 11
+5FE1  C9                 RET                     ; 10
+6027                 cellRecord:                 ; fun cellRecord (id: 1 bytes) -> HL -- 20 bytes, 131 T
+6027  6F                 LD    L,A               ; 4
+6028  26 00              LD    H,$00             ; 7
+602A  54                 LD    D,H               ; 4
+602B  5D                 LD    E,L               ; 4
+602C  29                 ADD   HL,HL             ; 11
+602D  29                 ADD   HL,HL             ; 11
+602E  29                 ADD   HL,HL             ; 11
+602F  D5                 PUSH  DE                ; 11
+6030  11 26 F3           LD    DE,MapCells       ; 10
+6033  19                 ADD   HL,DE             ; 11
+6034  D1                 POP   DE                ; 10
+6035  CB 23              SLA   E                 ; 8
+6037  CB 12              RL    D                 ; 8
+6039  19                 ADD   HL,DE             ; 11
+603A  C9                 RET                     ; 10
+6D58                 objectRecord:               ; fun objectRecord (id: 1 bytes) -> HL -- 14 bytes, 93 T
+6D58  D6 92              SUB   FirstObject       ; 7
+6D5A  6F                 LD    L,A               ; 4
+6D5B  26 00              LD    H,$00             ; 7
+6D5D  29                 ADD   HL,HL             ; 11
+6D5E  29                 ADD   HL,HL             ; 11
+6D5F  29                 ADD   HL,HL             ; 11
+6D60  29                 ADD   HL,HL             ; 11
+6D61  11 66 F1           LD    DE,Objects        ; 10
+6D64  19                 ADD   HL,DE             ; 11
+6D65  C9                 RET                     ; 10
+FCDE                 mapSquare.v4:               ; 2 bytes
+FCDE                 DS 2,$00

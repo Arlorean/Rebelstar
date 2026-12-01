@@ -1,0 +1,1047 @@
+                     RoundLimit                      EQU   80
+                     IsaacComputer                   EQU   $72                  ; 114
+                     DefenceLaser                    EQU   $2A                  ; 42
+                     OpportunityCells                EQU   166
+                     BufferSize                      EQU   500
+5B00                 main:                       ; fun main () -- 18 bytes
+5B00  DD 26 00           LD    IXH,$00           ; 11
+5B03  DD 2E 00           LD    IXL,$00           ; 11
+5B06  F3                 DI                      ; 4
+5B07  31 00 00           LD    SP,$0000          ; 10
+5B0A  CD 12 5B           CALL  chooseDifficulty  ; 17
+5B0D                 main.while:
+5B0D  CD E3 5D           CALL  playRoundStep     ; 17
+5B10  18 FB              JR    main.while        ; 12
+5B12                 chooseDifficulty:           ; fun chooseDifficulty () -- 108 bytes, at least 335 T
+5B12  CD 7E 5B           CALL  wipeScreen        ; 17
+5B15  3E 46              LD    A,$46             ; 7
+5B17  32 BD 95           LD    (DrawColorAttribute),A; 13
+5B1A  21 0A 06           LD    HL,$060A          ; 10
+5B1D  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+5B20  3E 6E              LD    A,$6E             ; 7
+5B22  CD 9A 5B           CALL  showMapItemName   ; 17
+5B25  3E 44              LD    A,$44             ; 7
+5B27  32 BD 95           LD    (DrawColorAttribute),A; 13
+5B2A  21 0C 06           LD    HL,$060C          ; 10
+5B2D  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+5B30  3E 6F              LD    A,$6F             ; 7
+5B32  CD 9A 5B           CALL  showMapItemName   ; 17
+5B35  CD DD 5C           CALL  keyboard          ; 17
+5B38  47                 LD    B,A               ; 4
+5B39                 chooseDifficulty.while:
+5B39  78                 LD    A,B               ; 4
+5B3A  FE 31              CP    $31               ; 7
+5B3C  38 05              JR    C,chooseDifficulty.endif; 12/7
+5B3E  78                 LD    A,B               ; 4
+5B3F  FE 39              CP    $39               ; 7
+5B41  38 06              JR    C,chooseDifficulty.wend; 12/7
+5B43                 chooseDifficulty.endif:
+5B43  CD DD 5C           CALL  keyboard          ; 17
+5B46  47                 LD    B,A               ; 4
+5B47  18 F0              JR    chooseDifficulty.while; 12
+5B49                 chooseDifficulty.wend:
+5B49  21 03 AA           LD    HL,SoundA637      ; 10
+5B4C  C5                 PUSH  BC                ; 11
+5B4D  CD 2F 5D           CALL  playSound         ; 17
+5B50  C1                 POP   BC                ; 10
+5B51  3E 38              LD    A,$38             ; 7
+5B53  90                 SUB   B                 ; 4
+5B54  87                 ADD   A,A               ; 4
+5B55  87                 ADD   A,A               ; 4
+5B56  47                 LD    B,A               ; 4
+5B57  21 0A 96           LD    HL,DifficultyRemovalTable; 10
+5B5A  22 CB FC           LD    (chooseDifficulty.v8),HL; 16
+5B5D                 chooseDifficulty.while1:
+5B5D  78                 LD    A,B               ; 4
+5B5E  B7                 OR    A                 ; 4
+5B5F  C8                 RET   Z                 ; 11/5
+5B60  2A CB FC           LD    HL,(chooseDifficulty.v8); 16
+5B63  4E                 LD    C,(HL)            ; 7
+5B64  2A CB FC           LD    HL,(chooseDifficulty.v8); 16
+5B67  23                 INC   HL                ; 6
+5B68  7E                 LD    A,(HL)            ; 7
+5B69  67                 LD    H,A               ; 4
+5B6A  69                 LD    L,C               ; 4
+5B6B  CD 09 5C           CALL  pointerTo         ; 17
+5B6E  3E FF              LD    A,$FF             ; 7
+5B70  77                 LD    (HL),A            ; 7
+5B71  2A CB FC           LD    HL,(chooseDifficulty.v8); 16
+5B74  23                 INC   HL                ; 6
+5B75  23                 INC   HL                ; 6
+5B76  22 CB FC           LD    (chooseDifficulty.v8),HL; 16
+5B79  78                 LD    A,B               ; 4
+5B7A  3D                 DEC   A                 ; 4
+5B7B  47                 LD    B,A               ; 4
+5B7C  18 DF              JR    chooseDifficulty.while1; 12
+5B7E                 wipeScreen:                 ; fun wipeScreen () -- 28 bytes, 145204 T
+5B7E  AF                 XOR   A                 ; 4
+5B7F  4F                 LD    C,A               ; 4
+5B80  21 00 40           LD    HL,Pixels         ; 10
+5B83  71                 LD    (HL),C            ; 7
+5B84  54                 LD    D,H               ; 4
+5B85  5D                 LD    E,L               ; 4
+5B86  13                 INC   DE                ; 6
+5B87  01 FF 17           LD    BC,Pixels.Length-1; 10
+5B8A  ED B0              LDIR                    ; 21/16
+5B8C  4F                 LD    C,A               ; 4
+5B8D  21 00 58           LD    HL,Attributes     ; 10
+5B90  71                 LD    (HL),C            ; 7
+5B91  54                 LD    D,H               ; 4
+5B92  5D                 LD    E,L               ; 4
+5B93  13                 INC   DE                ; 6
+5B94  01 FF 02           LD    BC,Attributes.Length-1; 10
+5B97  ED B0              LDIR                    ; 21/16
+5B99  C9                 RET                     ; 10
+5DE3                 playRoundStep:              ; fun playRoundStep () -- 34 bytes, 80..163 T
+5DE3  3A 68 95           LD    A,(RoundCounter)  ; 13
+5DE6  B7                 OR    A                 ; 4
+5DE7  20 13              JR    NZ,playRoundStep.endif; 12/7
+5DE9  AF                 XOR   A                 ; 4
+5DEA  32 DB 95           LD    (CurrentTeam),A   ; 13
+5DED  CD 7A 5E           CALL  deployArrivingUnits; 17
+5DF0  3E 01              LD    A,Operatives      ; 7
+5DF2  32 DB 95           LD    (CurrentTeam),A   ; 13
+5DF5  CD 7A 5E           CALL  deployArrivingUnits; 17
+5DF8  AF                 XOR   A                 ; 4
+5DF9  32 DB 95           LD    (CurrentTeam),A   ; 13
+5DFC                 playRoundStep.endif:
+5DFC  CD 3B 60           CALL  drawViewBorder    ; 17
+5DFF  CD A9 60           CALL  drawView          ; 17
+5E02  CD 95 61           CALL  releaseSecondWave ; 17
+5E05                 playRound:                  ; fun playRound () -- 117 bytes, at least 101 T
+5E05  AF                 XOR   A                 ; 4
+5E06  32 DB 95           LD    (CurrentTeam),A   ; 13
+5E09  3A 68 95           LD    A,(RoundCounter)  ; 13
+5E0C  3C                 INC   A                 ; 4
+5E0D  32 68 95           LD    (RoundCounter),A  ; 13
+5E10  3A E2 95           LD    A,(NumberOfTeams) ; 13
+5E13  32 E6 FC           LD    (playRound.v3),A  ; 13
+5E16                 playRound.while:
+5E16  3A E6 FC           LD    A,(playRound.v3)  ; 13
+5E19  B7                 OR    A                 ; 4
+5E1A  C8                 RET   Z                 ; 11/5
+5E1B  3A DB 95           LD    A,(CurrentTeam)   ; 13
+5E1E  B7                 OR    A                 ; 4
+5E1F  20 03              JR    NZ,playRound.endif; 12/7
+5E21  CD E0 61           CALL  clearOpportunityFire; 17
+5E24                 playRound.endif:
+5E24  3A DB 95           LD    A,(CurrentTeam)   ; 13
+5E27  C6 1D              ADD   A,$1D             ; 7
+5E29  CD 03 62           CALL  announce          ; 17
+5E2C  3E C8              LD    A,FirstUnit       ; 7
+5E2E  32 D6 95           LD    (CurrentSelectedUnit),A; 13
+5E31  06 37              LD    B,$37             ; 7
+5E33                 playRound.rep:
+5E33  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+5E36  C5                 PUSH  BC                ; 11
+5E37  CD 34 62           CALL  recoverUnit       ; 17
+5E3A  C1                 POP   BC                ; 10
+5E3B  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+5E3E  3C                 INC   A                 ; 4
+5E3F  32 D6 95           LD    (CurrentSelectedUnit),A; 13
+5E42  10 EF              DJNZ  playRound.rep     ; 13/8
+5E44  CD 32 63           CALL  longPause         ; 17
+5E47  21 99 AA           LD    HL,SoundA6CD      ; 10
+5E4A  CD 2F 5D           CALL  playSound         ; 17
+5E4D  CD 4C 63           CALL  drawCursorModeMenu; 17
+5E50  CD A9 60           CALL  drawView          ; 17
+5E53  CD 7A 5E           CALL  deployArrivingUnits; 17
+5E56  CD A9 60           CALL  drawView          ; 17
+5E59  3A DB 95           LD    A,(CurrentTeam)   ; 13
+5E5C  B7                 OR    A                 ; 4
+5E5D  20 05              JR    NZ,playRound.else1; 12/7
+5E5F  CD 9B 64           CALL  humanTurn         ; 17
+5E62  18 03              JR    playRound.endif1  ; 12
+5E64                 playRound.else1:
+5E64  CD C0 88           CALL  aiPlayTurn        ; 17
+5E67                 playRound.endif1:
+5E67  CD 06 94           CALL  checkGameOver     ; 17
+5E6A  3A DB 95           LD    A,(CurrentTeam)   ; 13
+5E6D  3C                 INC   A                 ; 4
+5E6E  32 DB 95           LD    (CurrentTeam),A   ; 13
+5E71  3A E6 FC           LD    A,(playRound.v3)  ; 13
+5E74  3D                 DEC   A                 ; 4
+5E75  32 E6 FC           LD    (playRound.v3),A  ; 13
+5E78  18 9C              JR    playRound.while   ; 12
+5E7A                 deployArrivingUnits:        ; fun deployArrivingUnits () -- 74 bytes, at least 223 T
+5E7A  3E C8              LD    A,FirstUnit       ; 7
+5E7C  32 D6 95           LD    (CurrentSelectedUnit),A; 13
+5E7F  3E 37              LD    A,$37             ; 7
+5E81  32 D5 FC           LD    (deployArrivingUnits.v0),A; 13
+5E84                 deployArrivingUnits.rep:
+5E84  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+5E87  CD C4 5E           CALL  unitRecord        ; 17
+5E8A  EB                 EX    DE,HL             ; 4
+5E8B  FD 62              LD    IYH,D             ; 8
+5E8D  FD 6B              LD    IYL,E             ; 8
+5E8F  FD 46 12           LD    B,(IY+$12)        ; 19
+5E92  3A DB 95           LD    A,(CurrentTeam)   ; 13
+5E95  4F                 LD    C,A               ; 4
+5E96  78                 LD    A,B               ; 4
+5E97  B9                 CP    C                 ; 4
+5E98  20 19              JR    NZ,deployArrivingUnits.endif; 12/7
+5E9A  FD 46 1D           LD    B,(IY+$1D)        ; 19
+5E9D  3A 68 95           LD    A,(RoundCounter)  ; 13
+5EA0  4F                 LD    C,A               ; 4
+5EA1  78                 LD    A,B               ; 4
+5EA2  B9                 CP    C                 ; 4
+5EA3  20 0E              JR    NZ,deployArrivingUnits.endif1; 12/7
+5EA5  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+5EA8  FD E5              PUSH  IY                ; 15
+5EAA  E1                 POP   HL                ; 10
+5EAB  FD E5              PUSH  IY                ; 15
+5EAD  CD DE 5E           CALL  placeUnit         ; 17
+5EB0  FD E1              POP   IY                ; 14
+5EB2  D0                 RET   NC                ; 11/5
+5EB3                 deployArrivingUnits.endif1:
+5EB3                 deployArrivingUnits.endif:
+5EB3  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+5EB6  3C                 INC   A                 ; 4
+5EB7  32 D6 95           LD    (CurrentSelectedUnit),A; 13
+5EBA  3A D5 FC           LD    A,(deployArrivingUnits.v0); 13
+5EBD  3D                 DEC   A                 ; 4
+5EBE  32 D5 FC           LD    (deployArrivingUnits.v0),A; 13
+5EC1  20 C1              JR    NZ,deployArrivingUnits.rep; 12/7
+5EC3  C9                 RET                     ; 10
+5EDE                 placeUnit:                  ; fun placeUnit (id: 1 bytes, u: 2 bytes) -> carry -- 127 bytes, at least 101 T
+5EDE  32 D6 FC           LD    (placeUnit.v0),A  ; 13
+5EE1  E5                 PUSH  HL                ; 11
+5EE2  FD E1              POP   IY                ; 14
+5EE4  3E FF              LD    A,$FF             ; 7
+5EE6  32 D7 FC           LD    (placeUnit.v2),A  ; 13
+5EE9                 placeUnit.while:
+5EE9  3A D7 FC           LD    A,(placeUnit.v2)  ; 13
+5EEC  B7                 OR    A                 ; 4
+5EED  28 6C              JR    Z,placeUnit.wend  ; 12/7
+5EEF  FD 7E 25           LD    A,(IY+$25)        ; 19
+5EF2  CD 5D 5F           CALL  random            ; 17
+5EF5  FD 86 1E           ADD   A,(IY+$1E)        ; 19
+5EF8  32 D8 FC           LD    (placeUnit.v9),A  ; 13
+5EFB  FD 7E 26           LD    A,(IY+$26)        ; 19
+5EFE  CD 5D 5F           CALL  random            ; 17
+5F01  FD 86 1F           ADD   A,(IY+$1F)        ; 19
+5F04  32 D9 FC           LD    (placeUnit.v16),A ; 13
+5F07  3A D8 FC           LD    A,(placeUnit.v9)  ; 13
+5F0A  5F                 LD    E,A               ; 4
+5F0B  3A D9 FC           LD    A,(placeUnit.v16) ; 13
+5F0E  CD BF 5F           CALL  mapSquare         ; 17
+5F11  E5                 PUSH  HL                ; 11
+5F12  22 DA FC           LD    (placeUnit.v19),HL; 16
+5F15  E1                 POP   HL                ; 10
+5F16  7E                 LD    A,(HL)            ; 7
+5F17  32 DC FC           LD    (placeUnit.v20),A ; 13
+5F1A  FD 77 14           LD    (IY+$14),A        ; 19
+5F1D  FE C8              CP    FirstUnit         ; 7
+5F1F  30 31              JR    NC,placeUnit.endif; 12/7
+5F21  3A DC FC           LD    A,(placeUnit.v20) ; 13
+5F24  FE 92              CP    FirstObject       ; 7
+5F26  38 0D              JR    C,placeUnit.elsev ; 12/7
+5F28  3A D8 FC           LD    A,(placeUnit.v9)  ; 13
+5F2B  5F                 LD    E,A               ; 4
+5F2C  3A D9 FC           LD    A,(placeUnit.v16) ; 13
+5F2F  CD E2 5F           CALL  floorUnder        ; 17
+5F32  32 DC FC           LD    (placeUnit.v20),A ; 13
+5F35                 placeUnit.elsev:
+5F35  3A DC FC           LD    A,(placeUnit.v20) ; 13
+5F38  CD 27 60           CALL  cellRecord        ; 17
+5F3B  E5                 PUSH  HL                ; 11
+5F3C  FD 7E 05           LD    A,(IY+$05)        ; 19
+5F3F  6F                 LD    L,A               ; 4
+5F40  26 00              LD    H,$00             ; 7
+5F42  EB                 EX    DE,HL             ; 4
+5F43  E1                 POP   HL                ; 10
+5F44  19                 ADD   HL,DE             ; 11
+5F45  7E                 LD    A,(HL)            ; 7
+5F46  3C                 INC   A                 ; 4
+5F47  28 09              JR    Z,placeUnit.endif1; 12/7
+5F49  3A D6 FC           LD    A,(placeUnit.v0)  ; 13
+5F4C  2A DA FC           LD    HL,(placeUnit.v19); 16
+5F4F  77                 LD    (HL),A            ; 7
+5F50  37                 SCF                     ; 4
+5F51  C9                 RET                     ; 10
+5F52                 placeUnit.endif1:
+5F52                 placeUnit.endif:
+5F52  3A D7 FC           LD    A,(placeUnit.v2)  ; 13
+5F55  3D                 DEC   A                 ; 4
+5F56  32 D7 FC           LD    (placeUnit.v2),A  ; 13
+5F59  18 8E              JR    placeUnit.while   ; 12
+5F5B                 placeUnit.wend:
+5F5B  B7                 OR    A                 ; 4
+5F5C  C9                 RET                     ; 10
+6195                 releaseSecondWave:          ; fun releaseSecondWave () -- 75 bytes, 31..13307 T
+6195  3A E2 D0           LD    A,(Map+3627)      ; 13
+6198  FE 2A              CP    DefenceLaser      ; 7
+619A  C8                 RET   Z                 ; 11/5
+619B  3A F5 D0           LD    A,(Map+3646)      ; 13
+619E  FE 2A              CP    DefenceLaser      ; 7
+61A0  C8                 RET   Z                 ; 11/5
+61A1  3A 04 D1           LD    A,(Map+3661)      ; 13
+61A4  FE 2A              CP    DefenceLaser      ; 7
+61A6  C8                 RET   Z                 ; 11/5
+61A7  3E C8              LD    A,FirstUnit       ; 7
+61A9  32 D6 95           LD    (CurrentSelectedUnit),A; 13
+61AC  06 37              LD    B,$37             ; 7
+61AE                 releaseSecondWave.rep:
+61AE  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+61B1  C5                 PUSH  BC                ; 11
+61B2  CD C4 5E           CALL  unitRecord        ; 17
+61B5  C1                 POP   BC                ; 10
+61B6  EB                 EX    DE,HL             ; 4
+61B7  FD 62              LD    IYH,D             ; 8
+61B9  FD 6B              LD    IYL,E             ; 8
+61BB  FD 7E 12           LD    A,(IY+$12)        ; 19
+61BE  B7                 OR    A                 ; 4
+61BF  20 15              JR    NZ,releaseSecondWave.endif3; 12/7
+61C1  FD 4E 1D           LD    C,(IY+$1D)        ; 19
+61C4  79                 LD    A,C               ; 4
+61C5  FE 64              CP    $64               ; 7
+61C7  38 0D              JR    C,releaseSecondWave.endif4; 12/7
+61C9  79                 LD    A,C               ; 4
+61CA  D6 64              SUB   $64               ; 7
+61CC  4F                 LD    C,A               ; 4
+61CD  3A 68 95           LD    A,(RoundCounter)  ; 13
+61D0  5F                 LD    E,A               ; 4
+61D1  79                 LD    A,C               ; 4
+61D2  83                 ADD   A,E               ; 4
+61D3  FD 77 1D           LD    (IY+$1D),A        ; 19
+61D6                 releaseSecondWave.endif4:
+61D6                 releaseSecondWave.endif3:
+61D6  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+61D9  3C                 INC   A                 ; 4
+61DA  32 D6 95           LD    (CurrentSelectedUnit),A; 13
+61DD  10 CF              DJNZ  releaseSecondWave.rep; 13/8
+61DF  C9                 RET                     ; 10
+61E0                 clearOpportunityFire:       ; fun clearOpportunityFire () -- 35 bytes, 35574..42061 T
+61E0  01 F3 B3           LD    BC,OpportunityFireBuffers; 10
+61E3  11 00 00           LD    DE,$0000          ; 10
+61E6                 clearOpportunityFire.for:
+61E6  60                 LD    H,B               ; 4
+61E7  69                 LD    L,C               ; 4
+61E8  19                 ADD   HL,DE             ; 11
+61E9  3E FF              LD    A,$FF             ; 7
+61EB  77                 LD    (HL),A            ; 7
+61EC  7A                 LD    A,D               ; 4
+61ED  3D                 DEC   A                 ; 4
+61EE  20 05              JR    NZ,clearOpportunityFire.fornext; 12/7
+61F0  7B                 LD    A,E               ; 4
+61F1  FE F3              CP    $F3               ; 7
+61F3  28 03              JR    Z,clearOpportunityFire.forend; 12/7
+61F5                 clearOpportunityFire.fornext:
+61F5  13                 INC   DE                ; 6
+61F6  18 EE              JR    clearOpportunityFire.for; 12
+61F8                 clearOpportunityFire.forend:
+61F8  60                 LD    H,B               ; 4
+61F9  69                 LD    L,C               ; 4
+61FA  22 F7 95           LD    (OpportunityFireBufferPointer),HL; 16
+61FD  3E A6              LD    A,OpportunityCells; 7
+61FF  32 F9 95           LD    (OpportunityFireCellsLeft),A; 13
+6202  C9                 RET                     ; 10
+6203                 announce:                   ; fun announce (message: 1 bytes) -- 20 bytes, 89 T
+6203  32 E7 FC           LD    (announce.v0),A   ; 13
+6206  CD 1D 62           CALL  clearMenuArea     ; 17
+6209  3E 47              LD    A,$47             ; 7
+620B  32 BD 95           LD    (DrawColorAttribute),A; 13
+620E  21 00 18           LD    HL,$1800          ; 10
+6211  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+6214  3A E7 FC           LD    A,(announce.v0)   ; 13
+6234                 recoverUnit:                ; fun recoverUnit (id: 1 bytes) -- 140 bytes, 92..775 T
+6234  CD C4 5E           CALL  unitRecord        ; 17
+6237  EB                 EX    DE,HL             ; 4
+6238  FD 62              LD    IYH,D             ; 8
+623A  FD 6B              LD    IYL,E             ; 8
+623C  FD 46 12           LD    B,(IY+$12)        ; 19
+623F  3A DB 95           LD    A,(CurrentTeam)   ; 13
+6242  4F                 LD    C,A               ; 4
+6243  78                 LD    A,B               ; 4
+6244  B9                 CP    C                 ; 4
+6245  C0                 RET   NZ                ; 11/5
+6246  FD 46 06           LD    B,(IY+$06)        ; 19
+6249  78                 LD    A,B               ; 4
+624A  B7                 OR    A                 ; 4
+624B  C8                 RET   Z                 ; 11/5
+624C  78                 LD    A,B               ; 4
+624D  87                 ADD   A,A               ; 4
+624E  47                 LD    B,A               ; 4
+624F  FD 22 EF 95        LD    (CurrentSelectedUnitStats),IY; 20
+6253  FD 4E 22           LD    C,(IY+$22)        ; 19
+6256  CB 21              SLA   C                 ; 8
+6258  FD 71 22           LD    (IY+$22),C        ; 19
+625B  C5                 PUSH  BC                ; 11
+625C  FD E5              PUSH  IY                ; 15
+625E  CD C0 62           CALL  updateWounded     ; 17
+6261  FD E1              POP   IY                ; 14
+6263  C1                 POP   BC                ; 10
+6264  B7                 OR    A                 ; 4
+6265  28 04              JR    Z,recoverUnit.endif2; 12/7
+6267  78                 LD    A,B               ; 4
+6268  CB 3F              SRL   A                 ; 8
+626A  47                 LD    B,A               ; 4
+626B                 recoverUnit.endif2:
+626B  FD 7E 22           LD    A,(IY+$22)        ; 19
+626E  B8                 CP    B                 ; 4
+626F  38 03              JR    C,recoverUnit.endif3; 12/7
+6271  FD 70 22           LD    (IY+$22),B        ; 19
+6274                 recoverUnit.endif3:
+6274  FD 4E 22           LD    C,(IY+$22)        ; 19
+6277  FD 7E 23           LD    A,(IY+$23)        ; 19
+627A  5F                 LD    E,A               ; 4
+627B  79                 LD    A,C               ; 4
+627C  C5                 PUSH  BC                ; 11
+627D  CD D4 62           CALL  divRound          ; 17
+6280  C1                 POP   BC                ; 10
+6281  57                 LD    D,A               ; 4
+6282  78                 LD    A,B               ; 4
+6283  91                 SUB   C                 ; 4
+6284  4F                 LD    C,A               ; 4
+6285  FD 7E 24           LD    A,(IY+$24)        ; 19
+6288  5F                 LD    E,A               ; 4
+6289  79                 LD    A,C               ; 4
+628A  C5                 PUSH  BC                ; 11
+628B  CD D4 62           CALL  divRound          ; 17
+628E  C1                 POP   BC                ; 10
+628F  92                 SUB   D                 ; 4
+6290  EE 80              XOR   $80               ; 7
+6292  D6 80              SUB   $80               ; 7
+6294  5F                 LD    E,A               ; 4
+6295  FD E5              PUSH  IY                ; 15
+6297  E1                 POP   HL                ; 10
+6298  3E 20              LD    A,$20             ; 7
+629A  C5                 PUSH  BC                ; 11
+629B  FD E5              PUSH  IY                ; 15
+629D  CD EE 62           CALL  adjustUnitStat    ; 17
+62A0  FD E1              POP   IY                ; 14
+62A2  C1                 POP   BC                ; 10
+62A3  FD 7E 21           LD    A,(IY+$21)        ; 19
+62A6  FE 20              CP    $20               ; 7
+62A8  30 04              JR    NC,recoverUnit.endif4; 12/7
+62AA  78                 LD    A,B               ; 4
+62AB  CB 3F              SRL   A                 ; 8
+62AD  47                 LD    B,A               ; 4
+62AE                 recoverUnit.endif4:
+62AE  CB 38              SRL   B                 ; 8
+62B0  FD 70 07           LD    (IY+$07),B        ; 19
+62B3  FD 36 22 00        LD    (IY+$22),$00      ; 19
+62B7  FD 7E 27           LD    A,(IY+$27)        ; 19
+62BA  E6 3F              AND   $3F               ; 7
+62BC  FD 77 27           LD    (IY+$27),A        ; 19
+62BF  C9                 RET                     ; 10
+62EE                 adjustUnitStat:             ; fun adjustUnitStat (unit: 2 bytes, maxField: 1 bytes, delta: 1 bytes) -- 68 bytes, 221..240 T
+62EE  44                 LD    B,H               ; 4
+62EF  4D                 LD    C,L               ; 4
+62F0  53                 LD    D,E               ; 4
+62F1  D5                 PUSH  DE                ; 11
+62F2  6F                 LD    L,A               ; 4
+62F3  26 00              LD    H,$00             ; 7
+62F5  EB                 EX    DE,HL             ; 4
+62F6  60                 LD    H,B               ; 4
+62F7  69                 LD    L,C               ; 4
+62F8  19                 ADD   HL,DE             ; 11
+62F9  44                 LD    B,H               ; 4
+62FA  4D                 LD    C,L               ; 4
+62FB  D1                 POP   DE                ; 10
+62FC  FD 60              LD    IYH,B             ; 8
+62FE  FD 69              LD    IYL,C             ; 8
+6300  0A                 LD    A,(BC)            ; 7
+6301  5F                 LD    E,A               ; 4
+6302  03                 INC   BC                ; 6
+6303  0A                 LD    A,(BC)            ; 7
+6304  47                 LD    B,A               ; 4
+6305  4A                 LD    C,D               ; 4
+6306  7A                 LD    A,D               ; 4
+6307  FE 80              CP    $80               ; 7
+6309  38 17              JR    C,adjustUnitStat.else; 12/7
+630B  AF                 XOR   A                 ; 4
+630C  91                 SUB   C                 ; 4
+630D  32 E9 FC           LD    (adjustUnitStat.v13),A; 13
+6310  4F                 LD    C,A               ; 4
+6311  78                 LD    A,B               ; 4
+6312  B9                 CP    C                 ; 4
+6313  30 03              JR    NC,adjustUnitStat.elsev; 12/7
+6315  AF                 XOR   A                 ; 4
+6316  18 06              JR    adjustUnitStat.ifvend; 12
+6318                 adjustUnitStat.elsev:
+6318  3A E9 FC           LD    A,(adjustUnitStat.v13); 13
+631B  4F                 LD    C,A               ; 4
+631C  78                 LD    A,B               ; 4
+631D  91                 SUB   C                 ; 4
+631E                 adjustUnitStat.ifvend:
+631E  FD 77 01           LD    (IY+$01),A        ; 19
+6321  C9                 RET                     ; 10
+6322                 adjustUnitStat.else:
+6322  78                 LD    A,B               ; 4
+6323  81                 ADD   A,C               ; 4
+6324  57                 LD    D,A               ; 4
+6325  B8                 CP    B                 ; 4
+6326  30 01              JR    NC,adjustUnitStat.endif1; 12/7
+6328  53                 LD    D,E               ; 4
+6329                 adjustUnitStat.endif1:
+6329  7A                 LD    A,D               ; 4
+632A  BB                 CP    E                 ; 4
+632B  30 01              JR    NC,adjustUnitStat.ifvend1; 12/7
+632D  5A                 LD    E,D               ; 4
+632E                 adjustUnitStat.ifvend1:
+632E  FD 73 01           LD    (IY+$01),E        ; 19
+6331  C9                 RET                     ; 10
+6332                 longPause:                  ; fun longPause () -- 19 bytes, 21436 T
+6332  3E FF              LD    A,$FF             ; 7
+6334  5F                 LD    E,A               ; 4
+6335                 longPause.rep:
+6335  CD 45 63           CALL  pause             ; 17
+6338  CD 45 63           CALL  pause             ; 17
+633B  CD 45 63           CALL  pause             ; 17
+633E  CD 45 63           CALL  pause             ; 17
+6341  1D                 DEC   E                 ; 4
+6342  20 F1              JR    NZ,longPause.rep  ; 12/7
+6344  C9                 RET                     ; 10
+80A5                 addToTeamScore:             ; fun addToTeamScore (team: 1 bytes, points: 1 bytes) -- 39 bytes, 219 T
+80A5  47                 LD    B,A               ; 4
+80A6  4B                 LD    C,E               ; 4
+80A7  68                 LD    L,B               ; 4
+80A8  26 00              LD    H,$00             ; 7
+80AA  29                 ADD   HL,HL             ; 11
+80AB  11 2F A1           LD    DE,TeamScores     ; 10
+80AE  19                 ADD   HL,DE             ; 11
+80AF  E5                 PUSH  HL                ; 11
+80B0  FD E1              POP   IY                ; 14
+80B2  FD 46 00           LD    B,(IY+$00)        ; 19
+80B5  FD 7E 01           LD    A,(IY+$01)        ; 19
+80B8  67                 LD    H,A               ; 4
+80B9  68                 LD    L,B               ; 4
+80BA  EB                 EX    DE,HL             ; 4
+80BB  69                 LD    L,C               ; 4
+80BC  26 00              LD    H,$00             ; 7
+80BE  19                 ADD   HL,DE             ; 11
+80BF  EB                 EX    DE,HL             ; 4
+80C0  43                 LD    B,E               ; 4
+80C1  FD 70 00           LD    (IY+$00),B        ; 19
+80C4  6A                 LD    L,D               ; 4
+80C5  26 00              LD    H,$00             ; 7
+80C7  7D                 LD    A,L               ; 4
+80C8  FD 77 01           LD    (IY+$01),A        ; 19
+80CB  C9                 RET                     ; 10
+8166                 declareOpportunityFire:     ; fun declareOpportunityFire (unit: 2 bytes) -- 201 bytes, at least 43 T
+8166  22 5B FD           LD    (declareOpportunityFire.v0),HL; 16
+8169  3A F9 95           LD    A,(OpportunityFireCellsLeft); 13
+816C  B7                 OR    A                 ; 4
+816D  CA 2F 82           JP    Z,noMoreOpportunityFire; 10
+8170  11 27 00           LD    DE,UnitFlags      ; 10
+8173  2A 5B FD           LD    HL,(declareOpportunityFire.v0); 16
+8176  19                 ADD   HL,DE             ; 11
+8177  EB                 EX    DE,HL             ; 4
+8178  1A                 LD    A,(DE)            ; 7
+8179  F6 80              OR    $80               ; 7
+817B  12                 LD    (DE),A            ; 7
+817C  CD 3A 82           CALL  fireCursorCell    ; 17
+817F  2A 9D 95           LD    HL,(FireCachedViewStartCharacterPositionXY); 16
+8182  EB                 EX    DE,HL             ; 4
+8183  43                 LD    B,E               ; 4
+8184  2A A1 95           LD    HL,(FireCachedCursorCharacterPositionXY); 16
+8187  E5                 PUSH  HL                ; 11
+8188  4D                 LD    C,L               ; 4
+8189  78                 LD    A,B               ; 4
+818A  81                 ADD   A,C               ; 4
+818B  47                 LD    B,A               ; 4
+818C  4A                 LD    C,D               ; 4
+818D  E1                 POP   HL                ; 10
+818E  7C                 LD    A,H               ; 4
+818F  81                 ADD   A,C               ; 4
+8190  4F                 LD    C,A               ; 4
+8191  78                 LD    A,B               ; 4
+8192  DD 67              LD    IXH,A             ; 8
+8194  79                 LD    A,C               ; 4
+8195  32 D5 95           LD    (Data8BDD),A      ; 13
+8198  78                 LD    A,B               ; 4
+8199  32 82 95           LD    (FireSourceViewPixelPositionY),A; 13
+819C  79                 LD    A,C               ; 4
+819D  32 81 95           LD    (FireSourceViewPixelPositionX),A; 13
+81A0  3A FB 95           LD    A,(OpportunityFireTargetColumn); 13
+81A3  F5                 PUSH  AF                ; 11
+81A4  3A FA 95           LD    A,(OpportunityFireTargetRow); 13
+81A7  32 5D FD           LD    (declareOpportunityFire.v20),A; 13
+81AA  F1                 POP   AF                ; 10
+81AB  6F                 LD    L,A               ; 4
+81AC  26 00              LD    H,$00             ; 7
+81AE  22 C3 FC           LD    (startFireLine.toX),HL; 16
+81B1  3A 5D FD           LD    A,(declareOpportunityFire.v20); 13
+81B4  6F                 LD    L,A               ; 4
+81B5  22 C5 FC           LD    (startFireLine.toY),HL; 16
+81B8  68                 LD    L,B               ; 4
+81B9  EB                 EX    DE,HL             ; 4
+81BA  69                 LD    L,C               ; 4
+81BB  62                 LD    H,D               ; 4
+81BC  C5                 PUSH  BC                ; 11
+81BD  CD 17 7A           CALL  startFireLine     ; 17
+81C0  C1                 POP   BC                ; 10
+81C1  2A 8D 95           LD    HL,(FireLineLengthLongest); 16
+81C4  29                 ADD   HL,HL             ; 11
+81C5  44                 LD    B,H               ; 4
+81C6  4D                 LD    C,L               ; 4
+81C7  2A 8F 95           LD    HL,(FireLineLengthShortest); 16
+81CA  EB                 EX    DE,HL             ; 4
+81CB  60                 LD    H,B               ; 4
+81CC  69                 LD    L,C               ; 4
+81CD  19                 ADD   HL,DE             ; 11
+81CE  22 91 95           LD    (WeaponBulletPixelActionPoints),HL; 16
+81D1                 declareOpportunityFire.while:
+81D1  CD F5 7C           CALL  fireLineStepsBothAxes; 17
+81D4  30 26              JR    NC,declareOpportunityFire.else1; 12/7
+81D6  2A 93 95           LD    HL,(FireLineBulletPixelActionPointsSpent); 16
+81D9  23                 INC   HL                ; 6
+81DA  23                 INC   HL                ; 6
+81DB  23                 INC   HL                ; 6
+81DC  22 93 95           LD    (FireLineBulletPixelActionPointsSpent),HL; 16
+81DF  3A 82 95           LD    A,(FireSourceViewPixelPositionY); 13
+81E2  47                 LD    B,A               ; 4
+81E3  3A 87 95           LD    A,(FireLineYDirection); 13
+81E6  80                 ADD   A,B               ; 4
+81E7  32 82 95           LD    (FireSourceViewPixelPositionY),A; 13
+81EA  CD 5D 82           CALL  addOpportunityFireCell; 17
+81ED  30 40              JR    NC,noMoreOpportunityFire; 12/7
+81EF  3A 81 95           LD    A,(FireSourceViewPixelPositionX); 13
+81F2  47                 LD    B,A               ; 4
+81F3  3A 88 95           LD    A,(FireLineXDirection); 13
+81F6  80                 ADD   A,B               ; 4
+81F7  32 81 95           LD    (FireSourceViewPixelPositionX),A; 13
+81FA  18 1E              JR    declareOpportunityFire.endif1; 12
+81FC                 declareOpportunityFire.else1:
+81FC  3A 82 95           LD    A,(FireSourceViewPixelPositionY); 13
+81FF  47                 LD    B,A               ; 4
+8200  3A 89 95           LD    A,(FireLineStepY) ; 13
+8203  80                 ADD   A,B               ; 4
+8204  32 82 95           LD    (FireSourceViewPixelPositionY),A; 13
+8207  3A 81 95           LD    A,(FireSourceViewPixelPositionX); 13
+820A  47                 LD    B,A               ; 4
+820B  3A 8A 95           LD    A,(FireLineStepX) ; 13
+820E  80                 ADD   A,B               ; 4
+820F  32 81 95           LD    (FireSourceViewPixelPositionX),A; 13
+8212  2A 93 95           LD    HL,(FireLineBulletPixelActionPointsSpent); 16
+8215  23                 INC   HL                ; 6
+8216  23                 INC   HL                ; 6
+8217  22 93 95           LD    (FireLineBulletPixelActionPointsSpent),HL; 16
+821A                 declareOpportunityFire.endif1:
+821A  CD 5D 82           CALL  addOpportunityFireCell; 17
+821D  30 10              JR    NC,noMoreOpportunityFire; 12/7
+821F  2A 93 95           LD    HL,(FireLineBulletPixelActionPointsSpent); 16  bulletInRange (inlined)
+8222  EB                 EX    DE,HL             ; 4
+8223  2A 91 95           LD    HL,(WeaponBulletPixelActionPoints); 16
+8226  7B                 LD    A,E               ; 4
+8227  95                 SUB   L                 ; 4
+8228  7A                 LD    A,D               ; 4
+8229  9C                 SBC   A,H               ; 4
+822A  D2 44 69           JP    NC,waitForNoKey   ; 10
+822D  18 A2              JR    declareOpportunityFire.while; 12
+822F                 noMoreOpportunityFire:      ; fun noMoreOpportunityFire () -- 11 bytes, 51 T
+822F  3E 2A              LD    A,$2A             ; 7
+8231  CD 03 62           CALL  announce          ; 17
+8234  CD 32 63           CALL  longPause         ; 17
+8237  C3 17 76           JP    drawFireModeMenu  ; 10
+825D                 addOpportunityFireCell:     ; fun addOpportunityFireCell () -> carry -- 41 bytes, 222 T
+825D  FD 2A F7 95        LD    IY,(OpportunityFireBufferPointer); 20
+8261  3A 82 95           LD    A,(FireSourceViewPixelPositionY); 13
+8264  FD 77 00           LD    (IY+$00),A        ; 19
+8267  3A 81 95           LD    A,(FireSourceViewPixelPositionX); 13
+826A  FD 77 01           LD    (IY+$01),A        ; 19
+826D  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+8270  FD 77 02           LD    (IY+$02),A        ; 19
+8273  FD E5              PUSH  IY                ; 15
+8275  E1                 POP   HL                ; 10
+8276  23                 INC   HL                ; 6
+8277  23                 INC   HL                ; 6
+8278  23                 INC   HL                ; 6
+8279  22 F7 95           LD    (OpportunityFireBufferPointer),HL; 16
+827C  3A F9 95           LD    A,(OpportunityFireCellsLeft); 13
+827F  3D                 DEC   A                 ; 4
+8280  32 F9 95           LD    (OpportunityFireCellsLeft),A; 13
+8283  C6 FF              ADD   A,$FF             ; 7
+8285  C9                 RET                     ; 10
+9054                 checkOpportunityFire:       ; fun checkOpportunityFire () -- 148 bytes, at least 275 T
+9054  CD 85 64           CALL  updateSelectedPosition; 17
+9057  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+905A  32 FC 95           LD    (OpportunityFireSavedUnit),A; 13
+905D  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+9060  22 FD 95           LD    (OpportunityFireSavedUnitStats),HL; 16
+9063  DD 7C              LD    A,IXH             ; 8
+9065  47                 LD    B,A               ; 4
+9066  3A D5 95           LD    A,(Data8BDD)      ; 13
+9069  67                 LD    H,A               ; 4
+906A  68                 LD    L,B               ; 4
+906B  22 FF 95           LD    (OpportunityFireSavedUnitXY),HL; 16
+906E  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+9071  47                 LD    B,A               ; 4
+9072  3A B7 95           LD    A,(Data82B9)      ; 13
+9075  67                 LD    H,A               ; 4
+9076  68                 LD    L,B               ; 4
+9077  22 01 96           LD    (OpportunityFireSavedViewStart),HL; 16
+907A  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+907D  47                 LD    B,A               ; 4
+907E  3A C0 95           LD    A,(Data84DF)      ; 13
+9081  67                 LD    H,A               ; 4
+9082  68                 LD    L,B               ; 4
+9083  22 03 96           LD    (OpportunityFireSavedCursor),HL; 16
+9086  06 00              LD    B,$00             ; 7
+9088                 checkOpportunityFire.while:
+9088  3A E2 95           LD    A,(NumberOfTeams) ; 13
+908B  4F                 LD    C,A               ; 4
+908C  78                 LD    A,B               ; 4
+908D  B9                 CP    C                 ; 4
+908E  C8                 RET   Z                 ; 11/5
+908F  3A DB 95           LD    A,(CurrentTeam)   ; 13
+9092  4F                 LD    C,A               ; 4
+9093  78                 LD    A,B               ; 4
+9094  B9                 CP    C                 ; 4
+9095  28 4C              JR    Z,checkOpportunityFire.endif; 12/7
+9097  78                 LD    A,B               ; 4
+9098  B7                 OR    A                 ; 4
+9099  20 05              JR    NZ,checkOpportunityFire.elsev; 12/7
+909B  11 F3 B3           LD    DE,OpportunityFireBuffers; 10
+909E  18 03              JR    checkOpportunityFire.ifvend; 12
+90A0                 checkOpportunityFire.elsev:
+90A0  11 E7 B5           LD    DE,Units          ; 10
+90A3                 checkOpportunityFire.ifvend:
+90A3  62                 LD    H,D               ; 4
+90A4  6B                 LD    L,E               ; 4
+90A5  22 AD FD           LD    (checkOpportunityFire.v21),HL; 16
+90A8  0E A6              LD    C,OpportunityCells; 7
+90AA                 checkOpportunityFire.while1:
+90AA  79                 LD    A,C               ; 4
+90AB  B7                 OR    A                 ; 4
+90AC  28 35              JR    Z,checkOpportunityFire.wend1; 12/7
+90AE  2A AD FD           LD    HL,(checkOpportunityFire.v21); 16
+90B1  5E                 LD    E,(HL)            ; 7
+90B2  7B                 LD    A,E               ; 4
+90B3  3C                 INC   A                 ; 4
+90B4  28 2D              JR    Z,checkOpportunityFire.wend1; 12/7
+90B6  DD 7C              LD    A,IXH             ; 8
+90B8  57                 LD    D,A               ; 4
+90B9  7B                 LD    A,E               ; 4
+90BA  BA                 CP    D                 ; 4
+90BB  20 18              JR    NZ,checkOpportunityFire.endif2; 12/7
+90BD  2A AD FD           LD    HL,(checkOpportunityFire.v21); 16
+90C0  23                 INC   HL                ; 6
+90C1  5E                 LD    E,(HL)            ; 7
+90C2  3A D5 95           LD    A,(Data8BDD)      ; 13
+90C5  57                 LD    D,A               ; 4
+90C6  7B                 LD    A,E               ; 4
+90C7  BA                 CP    D                 ; 4
+90C8  20 0B              JR    NZ,checkOpportunityFire.endif3; 12/7
+90CA  2A AD FD           LD    HL,(checkOpportunityFire.v21); 16
+90CD  23                 INC   HL                ; 6
+90CE  23                 INC   HL                ; 6
+90CF  7E                 LD    A,(HL)            ; 7
+90D0  C5                 PUSH  BC                ; 11
+90D1  CD E8 90           CALL  opportunityFireShot; 17
+90D4  C1                 POP   BC                ; 10
+90D5                 checkOpportunityFire.endif3:
+90D5                 checkOpportunityFire.endif2:
+90D5  2A AD FD           LD    HL,(checkOpportunityFire.v21); 16
+90D8  23                 INC   HL                ; 6
+90D9  23                 INC   HL                ; 6
+90DA  23                 INC   HL                ; 6
+90DB  22 AD FD           LD    (checkOpportunityFire.v21),HL; 16
+90DE  79                 LD    A,C               ; 4
+90DF  3D                 DEC   A                 ; 4
+90E0  4F                 LD    C,A               ; 4
+90E1  18 C7              JR    checkOpportunityFire.while1; 12
+90E3                 checkOpportunityFire.wend1:
+90E3                 checkOpportunityFire.endif:
+90E3  78                 LD    A,B               ; 4
+90E4  3C                 INC   A                 ; 4
+90E5  47                 LD    B,A               ; 4
+90E6  18 A0              JR    checkOpportunityFire.while; 12
+90E8                 opportunityFireShot:        ; fun opportunityFireShot (watcher: 1 bytes) -- 95 bytes, 205..447 T
+90E8  32 AF FD           LD    (opportunityFireShot.v0),A; 13
+90EB  32 D6 95           LD    (CurrentSelectedUnit),A; 13
+90EE  CD C4 5E           CALL  unitRecord        ; 17
+90F1  54                 LD    D,H               ; 4
+90F2  5D                 LD    E,L               ; 4
+90F3  FD 62              LD    IYH,D             ; 8
+90F5  FD 6B              LD    IYL,E             ; 8
+90F7  22 EF 95           LD    (CurrentSelectedUnitStats),HL; 16
+90FA  FD 7E 09           LD    A,(IY+$09)        ; 19
+90FD  B7                 OR    A                 ; 4
+90FE  28 36              JR    Z,opportunityFireShot.endif; 12/7
+9100  FD 7E 01           LD    A,(IY+$01)        ; 19
+9103  B7                 OR    A                 ; 4
+9104  28 30              JR    Z,opportunityFireShot.endif1; 12/7
+9106  FD 7E 13           LD    A,(IY+$13)        ; 19
+9109  CD 58 6D           CALL  objectRecord      ; 17
+910C  44                 LD    B,H               ; 4
+910D  4D                 LD    C,L               ; 4
+910E  22 A3 95           LD    (SelectedWeaponStatsForFireMode),HL; 16
+9111  FD 7E 07           LD    A,(IY+$07)        ; 19
+9114  F5                 PUSH  AF                ; 11
+9115  FD 7E 06           LD    A,(IY+$06)        ; 19
+9118  F5                 PUSH  AF                ; 11
+9119  11 07 00           LD    DE,$0007          ; 10
+911C  60                 LD    H,B               ; 4
+911D  69                 LD    L,C               ; 4
+911E  19                 ADD   HL,DE             ; 11
+911F  7E                 LD    A,(HL)            ; 7
+9120  5F                 LD    E,A               ; 4
+9121  F1                 POP   AF                ; 10
+9122  CD DC 76           CALL  div8              ; 17
+9125  4F                 LD    C,A               ; 4
+9126  F1                 POP   AF                ; 10
+9127  B9                 CP    C                 ; 4
+9128  38 0C              JR    C,opportunityFireShot.endif2; 12/7
+912A  3A AF FD           LD    A,(opportunityFireShot.v0); 13
+912D  CD 47 91           CALL  aimAtMover        ; 17
+9130  CD 0C 77           CALL  snapShot          ; 17
+9133  C3 D8 91           JP    restoreAfterOpportunityFire; 10
+9136                 opportunityFireShot.endif2:
+9136                 opportunityFireShot.endif1:
+9136                 opportunityFireShot.endif:
+9136  FD 36 07 00        LD    (IY+$07),$00      ; 19
+913A  3A FC 95           LD    A,(OpportunityFireSavedUnit); 13
+913D  32 D6 95           LD    (CurrentSelectedUnit),A; 13
+9140  2A FD 95           LD    HL,(OpportunityFireSavedUnitStats); 16
+9143  22 EF 95           LD    (CurrentSelectedUnitStats),HL; 16
+9146  C9                 RET                     ; 10
+9147                 aimAtMover:                 ; fun aimAtMover (watcher: 1 bytes) -- 145 bytes, at least 418 T
+9147  47                 LD    B,A               ; 4
+9148  21 00 00           LD    HL,$0000          ; 10
+914B  22 B0 FD           LD    (aimAtMover.v9),HL; 16
+914E                 aimAtMover.while:
+914E  3A B1 FD           LD    A,(aimAtMover.v9+1); 13
+9151  FE 0F              CP    $0F               ; 7
+9153  38 09              JR    C,aimAtMover.wbody; 12/7
+9155  20 1B              JR    NZ,aimAtMover.wend; 12/7
+9157  3A B0 FD           LD    A,(aimAtMover.v9) ; 13
+915A  FE 9F              CP    $9F               ; 7
+915C  30 14              JR    NC,aimAtMover.wend; 12/7
+915E                 aimAtMover.wbody:
+915E  11 B7 C2           LD    DE,Map            ; 10
+9161  2A B0 FD           LD    HL,(aimAtMover.v9); 16
+9164  19                 ADD   HL,DE             ; 11
+9165  7E                 LD    A,(HL)            ; 7
+9166  B8                 CP    B                 ; 4
+9167  28 09              JR    Z,aimAtMover.wend ; 12/7
+9169  2A B0 FD           LD    HL,(aimAtMover.v9); 16
+916C  23                 INC   HL                ; 6
+916D  22 B0 FD           LD    (aimAtMover.v9),HL; 16
+9170  18 DC              JR    aimAtMover.while  ; 12
+9172                 aimAtMover.wend:
+9172  06 00              LD    B,$00             ; 7
+9174                 aimAtMover.while1:
+9174  3A B1 FD           LD    A,(aimAtMover.v9+1); 13
+9177  B7                 OR    A                 ; 4
+9178  38 18              JR    C,aimAtMover.wend1; 12/7
+917A  20 07              JR    NZ,aimAtMover.wbody1; 12/7
+917C  3A B0 FD           LD    A,(aimAtMover.v9) ; 13
+917F  FE 50              CP    MapWidth          ; 7
+9181  38 0F              JR    C,aimAtMover.wend1; 12/7
+9183                 aimAtMover.wbody1:
+9183  11 50 00           LD    DE,MapWidth       ; 10
+9186  2A B0 FD           LD    HL,(aimAtMover.v9); 16
+9189  A7                 AND   A                 ; 4
+918A  ED 52              SBC   HL,DE             ; 15
+918C  22 B0 FD           LD    (aimAtMover.v9),HL; 16
+918F  04                 INC   B                 ; 4
+9190  18 E2              JR    aimAtMover.while1 ; 12
+9192                 aimAtMover.wend1:
+9192  78                 LD    A,B               ; 4
+9193  32 B6 95           LD    (ViewStartCharacterPositionXY),A; 13
+9196  2A B0 FD           LD    HL,(aimAtMover.v9); 16
+9199  7D                 LD    A,L               ; 4
+919A  32 B7 95           LD    (Data82B9),A      ; 13
+919D  AF                 XOR   A                 ; 4
+919E  32 BF 95           LD    (ViewCursorPositionXY),A; 13
+91A1  32 C0 95           LD    (Data84DF),A      ; 13
+91A4  CD 5A 68           CALL  centreViewOnCursor; 17
+91A7  CD 87 75           CALL  startFireModeView ; 17
+91AA  2A 01 96           LD    HL,(OpportunityFireSavedViewStart); 16
+91AD  7D                 LD    A,L               ; 4
+91AE  32 B6 95           LD    (ViewStartCharacterPositionXY),A; 13
+91B1  2A 01 96           LD    HL,(OpportunityFireSavedViewStart); 16
+91B4  7C                 LD    A,H               ; 4
+91B5  32 B7 95           LD    (Data82B9),A      ; 13
+91B8  2A 03 96           LD    HL,(OpportunityFireSavedCursor); 16
+91BB  7D                 LD    A,L               ; 4
+91BC  87                 ADD   A,A               ; 4
+91BD  87                 ADD   A,A               ; 4
+91BE  87                 ADD   A,A               ; 4
+91BF  87                 ADD   A,A               ; 4
+91C0  C6 08              ADD   A,$08             ; 7
+91C2  32 BF 95           LD    (ViewCursorPositionXY),A; 13
+91C5  2A 03 96           LD    HL,(OpportunityFireSavedCursor); 16
+91C8  6C                 LD    L,H               ; 4
+91C9  26 00              LD    H,$00             ; 7
+91CB  7D                 LD    A,L               ; 4
+91CC  87                 ADD   A,A               ; 4
+91CD  87                 ADD   A,A               ; 4
+91CE  87                 ADD   A,A               ; 4
+91CF  87                 ADD   A,A               ; 4
+91D0  C6 08              ADD   A,$08             ; 7
+91D2  32 C0 95           LD    (Data84DF),A      ; 13
+91D5  C3 17 76           JP    drawFireModeMenu  ; 10
+91D8                 restoreAfterOpportunityFire: ; fun restoreAfterOpportunityFire () -- 78 bytes, 358 T
+91D8  3A FC 95           LD    A,(OpportunityFireSavedUnit); 13
+91DB  32 D6 95           LD    (CurrentSelectedUnit),A; 13
+91DE  2A FD 95           LD    HL,(OpportunityFireSavedUnitStats); 16
+91E1  22 EF 95           LD    (CurrentSelectedUnitStats),HL; 16
+91E4  2A FF 95           LD    HL,(OpportunityFireSavedUnitXY); 16
+91E7  7D                 LD    A,L               ; 4
+91E8  DD 67              LD    IXH,A             ; 8
+91EA  2A FF 95           LD    HL,(OpportunityFireSavedUnitXY); 16
+91ED  7C                 LD    A,H               ; 4
+91EE  32 D5 95           LD    (Data8BDD),A      ; 13
+91F1  2A 01 96           LD    HL,(OpportunityFireSavedViewStart); 16
+91F4  7D                 LD    A,L               ; 4
+91F5  32 B6 95           LD    (ViewStartCharacterPositionXY),A; 13
+91F8  2A 01 96           LD    HL,(OpportunityFireSavedViewStart); 16
+91FB  7C                 LD    A,H               ; 4
+91FC  32 B7 95           LD    (Data82B9),A      ; 13
+91FF  2A 03 96           LD    HL,(OpportunityFireSavedCursor); 16
+9202  7D                 LD    A,L               ; 4
+9203  32 BF 95           LD    (ViewCursorPositionXY),A; 13
+9206  2A 03 96           LD    HL,(OpportunityFireSavedCursor); 16
+9209  7C                 LD    A,H               ; 4
+920A  32 C0 95           LD    (Data84DF),A      ; 13
+920D  AF                 XOR   A                 ; 4
+920E  32 3D A2           LD    (IsFireModeEnabled),A; 13
+9211  3E 0A              LD    A,$0A             ; 7
+9213  32 CD 95           LD    (ScreenMaxCoord),A; 13
+9216  AF                 XOR   A                 ; 4
+9217  32 CE 95           LD    (ScreenMinCoord),A; 13
+921A  21 57 D2           LD    HL,ElementGraphics; 10
+921D  22 66 95           LD    (MapElementGraphicsTablePointer),HL; 16
+9220  CD A9 60           CALL  drawView          ; 17
+9223  C3 05 6C           JP    showSelectedUnitMenu; 10
+9406                 checkGameOver:              ; fun checkGameOver () -- 76 bytes, at least 161 T
+9406  3A 68 95           LD    A,(RoundCounter)  ; 13
+9409  FE 50              CP    RoundLimit        ; 7
+940B  20 06              JR    NZ,checkGameOver.endif; 12/7
+940D  21 8A A0           LD    HL,OperativesVictoryPicture; 10
+9410  CD 52 94           CALL  endGame           ; 17
+9413                 checkGameOver.endif:
+9413  01 00 00           LD    BC,$0000          ; 10
+9416                 checkGameOver.for:
+9416  11 B7 C2           LD    DE,Map            ; 10
+9419  60                 LD    H,B               ; 4
+941A  69                 LD    L,C               ; 4
+941B  19                 ADD   HL,DE             ; 11
+941C  7E                 LD    A,(HL)            ; 7
+941D  32 B6 FD           LD    (checkGameOver.v4),A; 13
+9420  FE C8              CP    FirstUnit         ; 7
+9422  38 1E              JR    C,checkGameOver.endif1; 12/7
+9424  3A B6 FD           LD    A,(checkGameOver.v4); 13
+9427  C5                 PUSH  BC                ; 11
+9428  CD C4 5E           CALL  unitRecord        ; 17
+942B  C1                 POP   BC                ; 10
+942C  11 12 00           LD    DE,UnitTeam       ; 10
+942F  19                 ADD   HL,DE             ; 11
+9430  7E                 LD    A,(HL)            ; 7
+9431  B7                 OR    A                 ; 4
+9432  20 0E              JR    NZ,checkGameOver.endif2; 12/7
+9434  3A ED C6           LD    A,(Map+1078)      ; 13
+9437  FE 72              CP    IsaacComputer     ; 7
+9439  C8                 RET   Z                 ; 11/5
+943A  21 E5 9F           LD    HL,RaidersVictoryPicture; 10
+943D  C5                 PUSH  BC                ; 11
+943E  CD 52 94           CALL  endGame           ; 17
+9441  C1                 POP   BC                ; 10
+9442                 checkGameOver.endif2:
+9442                 checkGameOver.endif1:
+9442  78                 LD    A,B               ; 4
+9443  FE 0F              CP    $0F               ; 7
+9445  20 05              JR    NZ,checkGameOver.fornext; 12/7
+9447  79                 LD    A,C               ; 4
+9448  FE 9F              CP    $9F               ; 7
+944A  28 03              JR    Z,checkGameOver.forend; 12/7
+944C                 checkGameOver.fornext:
+944C  03                 INC   BC                ; 6
+944D  18 C7              JR    checkGameOver.for ; 12
+944F                 checkGameOver.forend:
+944F  21 8A A0           LD    HL,OperativesVictoryPicture; 10
+9452                 endGame:                    ; fun endGame (picture: 2 bytes) -- 23 bytes, 132 T
+9452  E5                 PUSH  HL                ; 11
+9453  CD 7E 5B           CALL  wipeScreen        ; 17
+9456  E1                 POP   HL                ; 10
+9457  22 64 95           LD    (GameOverPicturePointer),HL; 16
+945A  CD 69 94           CALL  drawGameOverPicture; 17
+945D  CD 9B 94           CALL  playGameOverJingle; 17
+9460  CD 44 69           CALL  waitForNoKey      ; 17
+9463  CD 8F 6A           CALL  waitForKey        ; 17
+9466  C3 00 00           JP    $0000             ; 10
+9469                 drawGameOverPicture:        ; fun drawGameOverPicture () -- 50 bytes, 26607..33537 T
+9469  AF                 XOR   A                 ; 4
+946A  32 B8 95           LD    (DrawGridViewCursorPositionXY),A; 13
+946D  32 B9 95           LD    (Data82BB),A      ; 13
+9470  06 A5              LD    B,$A5             ; 7
+9472                 drawGameOverPicture.rep:
+9472  2A 64 95           LD    HL,(GameOverPicturePointer); 16
+9475  7E                 LD    A,(HL)            ; 7
+9476  C5                 PUSH  BC                ; 11
+9477  CD 24 61           CALL  drawElement       ; 17
+947A  C1                 POP   BC                ; 10
+947B  2A 64 95           LD    HL,(GameOverPicturePointer); 16
+947E  23                 INC   HL                ; 6
+947F  22 64 95           LD    (GameOverPicturePointer),HL; 16
+9482  3A B9 95           LD    A,(Data82BB)      ; 13
+9485  3C                 INC   A                 ; 4
+9486  32 B9 95           LD    (Data82BB),A      ; 13
+9489  FE 0F              CP    $0F               ; 7
+948B  20 0B              JR    NZ,drawGameOverPicture.endif; 12/7
+948D  AF                 XOR   A                 ; 4
+948E  32 B9 95           LD    (Data82BB),A      ; 13
+9491  3A B8 95           LD    A,(DrawGridViewCursorPositionXY); 13
+9494  3C                 INC   A                 ; 4
+9495  32 B8 95           LD    (DrawGridViewCursorPositionXY),A; 13
+9498                 drawGameOverPicture.endif:
+9498  10 D8              DJNZ  drawGameOverPicture.rep; 13/8
+949A  C9                 RET                     ; 10
+949B                 playGameOverJingle:         ; fun playGameOverJingle () -- 48 bytes, 889 T
+949B  21 03 AA           LD    HL,SoundA637      ; 10
+949E  CD 2F 5D           CALL  playSound         ; 17
+94A1  21 37 AA           LD    HL,SoundA66B      ; 10
+94A4  CD 2F 5D           CALL  playSound         ; 17
+94A7  21 8B AA           LD    HL,SoundA6BF      ; 10
+94AA  CD 2F 5D           CALL  playSound         ; 17
+94AD  21 A9 AA           LD    HL,SoundA6DD      ; 10
+94B0  CD 2F 5D           CALL  playSound         ; 17
+94B3  21 99 AA           LD    HL,SoundA6CD      ; 10
+94B6  CD 2F 5D           CALL  playSound         ; 17
+94B9  06 0C              LD    B,$0C             ; 7
+94BB                 playGameOverJingle.rep:
+94BB  21 D9 A9           LD    HL,SoundA5FB      ; 10
+94BE  C5                 PUSH  BC                ; 11
+94BF  CD 2F 5D           CALL  playSound         ; 17
+94C2  C1                 POP   BC                ; 10
+94C3  10 F6              DJNZ  playGameOverJingle.rep; 13/8
+94C5  21 23 AA           LD    HL,SoundA657      ; 10
+94C8  C3 2F 5D           JP    playSound         ; 10
+
+FCCB                 chooseDifficulty.v8:        ; 2 bytes
+FCCB                 DS 2,$00
+FCD5                 deployArrivingUnits.v0:     ; 1 byte
+FCD5                 DS 1,$00
+FCD6                 placeUnit.v0:               ; 1 byte
+FCD6                 DS 1,$00
+FCD7                 placeUnit.v2:               ; 1 byte
+FCD7                 DS 1,$00
+FCD8                 placeUnit.v9:               ; 1 byte
+FCD8                 DS 1,$00
+FCD9                 placeUnit.v16:              ; 1 byte
+FCD9                 DS 1,$00
+FCDA                 placeUnit.v19:              ; 2 bytes
+FCDA                 DS 2,$00
+FCDC                 placeUnit.v20:              ; 1 byte
+FCDC                 DS 1,$00
+FCE6                 playRound.v3:               ; 1 byte
+FCE6                 DS 1,$00
+FCE7                 announce.v0:                ; 1 byte
+FCE7                 DS 1,$00
+FCE9                 adjustUnitStat.v13:         ; 1 byte
+FCE9                 DS 1,$00
+FD5B                 declareOpportunityFire.v0:  ; 2 bytes
+FD5B                 DS 2,$00
+FD5D                 declareOpportunityFire.v20: ; 1 byte
+FD5D                 DS 1,$00
+FDAD                 checkOpportunityFire.v21:   ; 2 bytes
+FDAD                 DS 2,$00
+FDAF                 opportunityFireShot.v0:     ; 1 byte
+FDAF                 DS 1,$00
+FDB0                 aimAtMover.v9:              ; 2 bytes
+FDB0                 DS 2,$00
+FDB6                 checkGameOver.v4:           ; 1 byte
+FDB6                 DS 1,$00

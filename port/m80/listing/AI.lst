@@ -1,0 +1,1500 @@
+                     Killed                          EQU   0
+                     Stuck                           EQU   1
+                     Moved                           EQU   2
+                     WalkStop                        EQU   0
+                     WalkShoot                       EQU   1
+                     WalkOn                          EQU   2
+                     ScanVisible                     EQU   0
+                     ScanZone                        EQU   1
+                     ScanScore                       EQU   2
+88C0                 aiPlayTurn:                 ; fun aiPlayTurn () -- 204 bytes, 576079..23256059 T
+88C0  11 B7 C2           LD    DE,Map            ; 10
+88C3  21 00 00           LD    HL,$0000          ; 10
+88C6  22 78 FD           LD    (aiPlayTurn.v1),HL; 16
+88C9  D5                 PUSH  DE                ; 11
+88CA  11 6D 96           LD    DE,AITrail        ; 10
+88CD  2E 02              LD    L,$02             ; 7
+88CF  19                 ADD   HL,DE             ; 11
+88D0  22 7B FD           LD    (aiPlayTurn.v20),HL; 16
+88D3  D1                 POP   DE                ; 10
+88D4                 aiPlayTurn.for:
+88D4  1A                 LD    A,(DE)            ; 7
+88D5  32 7A FD           LD    (aiPlayTurn.v2),A ; 13
+88D8  32 CF 95           LD    (MapElementUnderCursor),A; 13
+88DB  FE C8              CP    FirstUnit         ; 7
+88DD  DA 72 89           JP    C,aiPlayTurn.endif; 10
+88E0  D5                 PUSH  DE                ; 11
+88E1  CD 2D 6B           CALL  isSelectable      ; 17
+88E4  D1                 POP   DE                ; 10
+88E5  D2 72 89           JP    NC,aiPlayTurn.endif1; 10
+88E8  3A 7A FD           LD    A,(aiPlayTurn.v2) ; 13
+88EB  32 D6 95           LD    (CurrentSelectedUnit),A; 13
+88EE  D5                 PUSH  DE                ; 11
+88EF  CD C4 5E           CALL  unitRecord        ; 17
+88F2  D1                 POP   DE                ; 10
+88F3  44                 LD    B,H               ; 4
+88F4  4D                 LD    C,L               ; 4
+88F5  FD 60              LD    IYH,B             ; 8
+88F7  FD 69              LD    IYL,C             ; 8
+88F9  22 EF 95           LD    (CurrentSelectedUnitStats),HL; 16
+88FC  FD 7E 07           LD    A,(IY+$07)        ; 19
+88FF  FE 02              CP    $02               ; 7
+8901  38 6F              JR    C,aiPlayTurn.endif2; 12/7
+8903  AF                 XOR   A                 ; 4
+8904  32 BF 95           LD    (ViewCursorPositionXY),A; 13
+8907  32 C0 95           LD    (Data84DF),A      ; 13
+890A  62                 LD    H,D               ; 4
+890B  6B                 LD    L,E               ; 4
+890C  22 4E 95           LD    (AIUnitCellAddress),HL; 16
+890F  D5                 PUSH  DE                ; 11
+8910  CD 1D 69           CALL  setSelectedPositionFromSquare; 17
+8913  D1                 POP   DE                ; 10
+8914  FD E5              PUSH  IY                ; 15
+8916  D5                 PUSH  DE                ; 11
+8917  CD 5D 68           CALL  centreViewOnSelected; 17
+891A  D1                 POP   DE                ; 10
+891B  FD E1              POP   IY                ; 14
+891D  FD E5              PUSH  IY                ; 15
+891F  CD 98 6D           CALL  rememberPositionAndAp; 17
+8922  FD E1              POP   IY                ; 14
+8924  FD E5              PUSH  IY                ; 15
+8926  E1                 POP   HL                ; 10
+8927  FD E5              PUSH  IY                ; 15
+8929  D5                 PUSH  DE                ; 11
+892A  CD 1F 6D           CALL  updateBurdened    ; 17
+892D  D1                 POP   DE                ; 10
+892E  FD E1              POP   IY                ; 14
+8930  FD E5              PUSH  IY                ; 15
+8932  CD C0 62           CALL  updateWounded     ; 17
+8935  FD E1              POP   IY                ; 14
+8937  FD E5              PUSH  IY                ; 15
+8939  D5                 PUSH  DE                ; 11
+893A  CD 05 6C           CALL  showSelectedUnitMenu; 17
+893D  D1                 POP   DE                ; 10
+893E  FD E1              POP   IY                ; 14
+8940  06 00              LD    B,$00             ; 7
+8942                 aiPlayTurn.for1:
+8942  D5                 PUSH  DE                ; 11
+8943  11 6D 96           LD    DE,AITrail        ; 10
+8946  68                 LD    L,B               ; 4
+8947  26 00              LD    H,$00             ; 7
+8949  19                 ADD   HL,DE             ; 11
+894A  D1                 POP   DE                ; 10
+894B  3E FF              LD    A,$FF             ; 7
+894D  77                 LD    (HL),A            ; 7
+894E  78                 LD    A,B               ; 4
+894F  04                 INC   B                 ; 4
+8950  FE 33              CP    $33               ; 7
+8952  20 EE              JR    NZ,aiPlayTurn.for1; 12/7
+8954  DD 7C              LD    A,IXH             ; 8
+8956  32 6D 96           LD    (AITrail),A       ; 13
+8959  3A D5 95           LD    A,(Data8BDD)      ; 13
+895C  32 6E 96           LD    (AITrail+1),A     ; 13
+895F  2A 7B FD           LD    HL,(aiPlayTurn.v20); 16
+8962  22 50 95           LD    (AITrailPointer),HL; 16
+8965  FD E5              PUSH  IY                ; 15
+8967  D5                 PUSH  DE                ; 11
+8968  CD 8C 89           CALL  unitThink         ; 17
+896B  D1                 POP   DE                ; 10
+896C  FD E1              POP   IY                ; 14
+896E  FD 36 07 00        LD    (IY+$07),$00      ; 19
+8972                 aiPlayTurn.endif2:
+8972                 aiPlayTurn.endif1:
+8972                 aiPlayTurn.endif:
+8972  EB                 EX    DE,HL             ; 4
+8973  23                 INC   HL                ; 6
+8974  EB                 EX    DE,HL             ; 4
+8975  3A 79 FD           LD    A,(aiPlayTurn.v1+1); 13
+8978  FE 0F              CP    $0F               ; 7
+897A  20 06              JR    NZ,aiPlayTurn.fornext; 12/7
+897C  3A 78 FD           LD    A,(aiPlayTurn.v1) ; 13
+897F  FE 9F              CP    $9F               ; 7
+8981  C8                 RET   Z                 ; 11/5
+8982                 aiPlayTurn.fornext:
+8982  2A 78 FD           LD    HL,(aiPlayTurn.v1); 16
+8985  23                 INC   HL                ; 6
+8986  22 78 FD           LD    (aiPlayTurn.v1),HL; 16
+8989  C3 D4 88           JP    aiPlayTurn.for    ; 10
+898C                 unitThink:                  ; fun unitThink () -- 25 bytes, at least 69 T
+898C                 unitThink.while:
+898C  CD A5 89           CALL  findVisibleEnemies; 17
+898F  3A CB 94           LD    A,(AIVisibleCount); 13
+8992  B7                 OR    A                 ; 4
+8993  28 06              JR    Z,unitThink.else  ; 12/7
+8995  CD BB 8B           CALL  shootOrTakeCover  ; 17
+8998  D0                 RET   NC                ; 11/5
+8999  18 F1              JR    unitThink.while   ; 12
+899B                 unitThink.else:
+899B  CD 26 92           CALL  chooseTargetZone  ; 17
+899E  D0                 RET   NC                ; 11/5
+899F  CD 08 93           CALL  advance           ; 17
+89A2  38 E8              JR    C,unitThink.while ; 12/7
+89A4  C9                 RET                     ; 10
+89A5                 findVisibleEnemies:         ; fun findVisibleEnemies () -- 9 bytes, 41 T
+89A5  3E 32              LD    A,$32             ; 7
+89A7  CD ED 8A           CALL  clearTargetList   ; 17
+89AA  AF                 XOR   A                 ; 4
+89AB  32 CB 94           LD    (AIVisibleCount),A; 13
+89AE                 scanRaiders:                ; fun scanRaiders (mode: 1 bytes) -- 319 bytes, 634514..2786516 T
+89AE  47                 LD    B,A               ; 4
+89AF  DD 7C              LD    A,IXH             ; 8
+89B1  32 7D FD           LD    (scanRaiders.v1),A; 13
+89B4  3A D5 95           LD    A,(Data8BDD)      ; 13
+89B7  32 7E FD           LD    (scanRaiders.v3),A; 13
+89BA  21 93 97           LD    HL,AITargetList   ; 10
+89BD  22 7F FD           LD    (scanRaiders.v5),HL; 16
+89C0  21 B7 C2           LD    HL,Map            ; 10
+89C3  22 81 FD           LD    (scanRaiders.v6),HL; 16
+89C6  AF                 XOR   A                 ; 4
+89C7  32 83 FD           LD    (scanRaiders.v7),A; 13
+89CA  78                 LD    A,B               ; 4
+89CB  B7                 OR    A                 ; 4
+89CC  3E 00              LD    A,$00             ; 7
+89CE  20 01              JR    NZ,scanRaiders.cmp; 12/7
+89D0  3C                 INC   A                 ; 4
+89D1                 scanRaiders.cmp:
+89D1  32 86 FD           LD    (scanRaiders.v17),A; 13
+89D4  78                 LD    A,B               ; 4
+89D5  3D                 DEC   A                 ; 4
+89D6  3E 00              LD    A,$00             ; 7
+89D8  20 01              JR    NZ,scanRaiders.cmp1; 12/7
+89DA  3C                 INC   A                 ; 4
+89DB                 scanRaiders.cmp1:
+89DB  32 87 FD           LD    (scanRaiders.v25),A; 13
+89DE                 scanRaiders.for:
+89DE  AF                 XOR   A                 ; 4
+89DF  32 84 FD           LD    (scanRaiders.v8),A; 13
+89E2                 scanRaiders.for1:
+89E2  2A 81 FD           LD    HL,(scanRaiders.v6); 16
+89E5  7E                 LD    A,(HL)            ; 7
+89E6  32 85 FD           LD    (scanRaiders.v9),A; 13
+89E9  FE C8              CP    FirstUnit         ; 7
+89EB  DA C5 8A           JP    C,scanRaiders.endif; 10
+89EE  3A 85 FD           LD    A,(scanRaiders.v9); 13
+89F1  CD C4 5E           CALL  unitRecord        ; 17
+89F4  44                 LD    B,H               ; 4
+89F5  4D                 LD    C,L               ; 4
+89F6  FD 60              LD    IYH,B             ; 8
+89F8  FD 69              LD    IYL,C             ; 8
+89FA  FD 7E 12           LD    A,(IY+$12)        ; 19
+89FD  B7                 OR    A                 ; 4
+89FE  C2 C5 8A           JP    NZ,scanRaiders.endif1; 10
+8A01  3A 86 FD           LD    A,(scanRaiders.v17); 13
+8A04  B7                 OR    A                 ; 4
+8A05  28 3E              JR    Z,scanRaiders.else2; 12/7
+8A07  3A 84 FD           LD    A,(scanRaiders.v8); 13
+8A0A  32 C7 FC           LD    (canSee.tx),A     ; 13
+8A0D  3A 85 FD           LD    A,(scanRaiders.v9); 13
+8A10  32 C8 FC           LD    (canSee.raider),A ; 13
+8A13  3A 7E FD           LD    A,(scanRaiders.v3); 13
+8A16  5F                 LD    E,A               ; 4
+8A17  3A 83 FD           LD    A,(scanRaiders.v7); 13
+8A1A  57                 LD    D,A               ; 4
+8A1B  3A 7D FD           LD    A,(scanRaiders.v1); 13
+8A1E  CD F8 8A           CALL  canSee            ; 17
+8A21  D2 C5 8A           JP    NC,scanRaiders.endif2; 10
+8A24  3A 83 FD           LD    A,(scanRaiders.v7); 13
+8A27  2A 7F FD           LD    HL,(scanRaiders.v5); 16
+8A2A  77                 LD    (HL),A            ; 7
+8A2B  2A 7F FD           LD    HL,(scanRaiders.v5); 16
+8A2E  23                 INC   HL                ; 6
+8A2F  3A 84 FD           LD    A,(scanRaiders.v8); 13
+8A32  77                 LD    (HL),A            ; 7
+8A33  2A 7F FD           LD    HL,(scanRaiders.v5); 16
+8A36  23                 INC   HL                ; 6
+8A37  23                 INC   HL                ; 6
+8A38  22 7F FD           LD    (scanRaiders.v5),HL; 16
+8A3B  3A CB 94           LD    A,(AIVisibleCount); 13
+8A3E  3C                 INC   A                 ; 4
+8A3F  32 CB 94           LD    (AIVisibleCount),A; 13
+8A42  C3 C5 8A           JP    scanRaiders.endif2; 10
+8A45                 scanRaiders.else2:
+8A45  3A 84 FD           LD    A,(scanRaiders.v8); 13
+8A48  5F                 LD    E,A               ; 4
+8A49  3A 83 FD           LD    A,(scanRaiders.v7); 13
+8A4C  FD E5              PUSH  IY                ; 15
+8A4E  CD 57 8B           CALL  zoneAt            ; 17
+8A51  FD E1              POP   IY                ; 14
+8A53  47                 LD    B,A               ; 4
+8A54  3A 87 FD           LD    A,(scanRaiders.v25); 13
+8A57  B7                 OR    A                 ; 4
+8A58  28 3E              JR    Z,scanRaiders.else4; 12/7
+8A5A  3A 4D 95           LD    A,(AIChaseZone)   ; 13
+8A5D  4F                 LD    C,A               ; 4
+8A5E  78                 LD    A,B               ; 4
+8A5F  B9                 CP    C                 ; 4
+8A60  20 63              JR    NZ,scanRaiders.endif4; 12/7
+8A62  3A 83 FD           LD    A,(scanRaiders.v7); 13
+8A65  2A 7F FD           LD    HL,(scanRaiders.v5); 16
+8A68  77                 LD    (HL),A            ; 7
+8A69  2A 7F FD           LD    HL,(scanRaiders.v5); 16
+8A6C  23                 INC   HL                ; 6
+8A6D  3A 84 FD           LD    A,(scanRaiders.v8); 13
+8A70  77                 LD    (HL),A            ; 7
+8A71  2A 7F FD           LD    HL,(scanRaiders.v5); 16
+8A74  23                 INC   HL                ; 6
+8A75  23                 INC   HL                ; 6
+8A76  E5                 PUSH  HL                ; 11
+8A77  3A 7E FD           LD    A,(scanRaiders.v3); 13
+8A7A  32 C9 FC           LD    (cellDistance.bx),A; 13
+8A7D  3A 84 FD           LD    A,(scanRaiders.v8); 13
+8A80  5F                 LD    E,A               ; 4
+8A81  3A 7D FD           LD    A,(scanRaiders.v1); 13
+8A84  57                 LD    D,A               ; 4
+8A85  3A 83 FD           LD    A,(scanRaiders.v7); 13
+8A88  CD 8E 8B           CALL  cellDistance      ; 17
+8A8B  E1                 POP   HL                ; 10
+8A8C  77                 LD    (HL),A            ; 7
+8A8D  2A 7F FD           LD    HL,(scanRaiders.v5); 16
+8A90  23                 INC   HL                ; 6
+8A91  23                 INC   HL                ; 6
+8A92  23                 INC   HL                ; 6
+8A93  22 7F FD           LD    (scanRaiders.v5),HL; 16
+8A96  18 2D              JR    scanRaiders.endif4; 12
+8A98                 scanRaiders.else4:
+8A98  78                 LD    A,B               ; 4
+8A99  3C                 INC   A                 ; 4
+8A9A  28 29              JR    Z,scanRaiders.endif6; 12/7
+8A9C  2A 54 95           LD    HL,(AIGroupWeightsPointer); 16
+8A9F  EB                 EX    DE,HL             ; 4
+8AA0  68                 LD    L,B               ; 4
+8AA1  26 00              LD    H,$00             ; 7
+8AA3  19                 ADD   HL,DE             ; 11
+8AA4  4E                 LD    C,(HL)            ; 7
+8AA5  79                 LD    A,C               ; 4
+8AA6  B7                 OR    A                 ; 4
+8AA7  28 1C              JR    Z,scanRaiders.endif7; 12/7
+8AA9  11 6B 97           LD    DE,AIZoneScores   ; 10
+8AAC  68                 LD    L,B               ; 4
+8AAD  26 00              LD    H,$00             ; 7
+8AAF  19                 ADD   HL,DE             ; 11
+8AB0  E5                 PUSH  HL                ; 11
+8AB1  46                 LD    B,(HL)            ; 7
+8AB2  FD 7E 02           LD    A,(IY+$02)        ; 19
+8AB5  0F                 RRCA                    ; 4
+8AB6  0F                 RRCA                    ; 4
+8AB7  E6 3F              AND   $3F               ; 7
+8AB9  5F                 LD    E,A               ; 4  Math.(*)(u8,u8) (inlined)
+8ABA  79                 LD    A,C               ; 4
+8ABB  C5                 PUSH  BC                ; 11
+8ABC  CD C4 76           CALL  Math.mul(u8,u8)   ; 17
+8ABF  C1                 POP   BC                ; 10
+8AC0  4F                 LD    C,A               ; 4
+8AC1  78                 LD    A,B               ; 4
+8AC2  81                 ADD   A,C               ; 4
+8AC3  E1                 POP   HL                ; 10
+8AC4  77                 LD    (HL),A            ; 7
+8AC5                 scanRaiders.endif7:
+8AC5                 scanRaiders.endif6:
+8AC5                 scanRaiders.endif4:
+8AC5                 scanRaiders.endif2:
+8AC5                 scanRaiders.endif1:
+8AC5                 scanRaiders.endif:
+8AC5  2A 81 FD           LD    HL,(scanRaiders.v6); 16
+8AC8  23                 INC   HL                ; 6
+8AC9  22 81 FD           LD    (scanRaiders.v6),HL; 16
+8ACC  3A 84 FD           LD    A,(scanRaiders.v8); 13
+8ACF  FE 4F              CP    $4F               ; 7
+8AD1  28 0A              JR    Z,scanRaiders.forend1; 12/7
+8AD3  3A 84 FD           LD    A,(scanRaiders.v8); 13
+8AD6  3C                 INC   A                 ; 4
+8AD7  32 84 FD           LD    (scanRaiders.v8),A; 13
+8ADA  C3 E2 89           JP    scanRaiders.for1  ; 10
+8ADD                 scanRaiders.forend1:
+8ADD  3A 83 FD           LD    A,(scanRaiders.v7); 13
+8AE0  FE 31              CP    $31               ; 7
+8AE2  C8                 RET   Z                 ; 11/5
+8AE3  3A 83 FD           LD    A,(scanRaiders.v7); 13
+8AE6  3C                 INC   A                 ; 4
+8AE7  32 83 FD           LD    (scanRaiders.v7),A; 13
+8AEA  C3 DE 89           JP    scanRaiders.for   ; 10
+8AED                 clearTargetList:            ; fun clearTargetList (n: 1 bytes) -- 11 bytes, 52..8467 T
+8AED  47                 LD    B,A               ; 4
+8AEE  11 93 97           LD    DE,AITargetList   ; 10
+8AF1                 clearTargetList.rep:
+8AF1  3E FF              LD    A,$FF             ; 7
+8AF3  12                 LD    (DE),A            ; 7
+8AF4  13                 INC   DE                ; 6
+8AF5  10 FA              DJNZ  clearTargetList.rep; 13/8
+8AF7  C9                 RET                     ; 10
+8AF8                 canSee:                     ; fun canSee (vy: 1 bytes, vx: 1 bytes, ty: 1 bytes, tx: 1 bytes, raider: 1 bytes) -> carry -- 95 bytes, at least 366 T
+8AF8  47                 LD    B,A               ; 4
+8AF9  4B                 LD    C,E               ; 4
+8AFA  7A                 LD    A,D               ; 4
+8AFB  F5                 PUSH  AF                ; 11
+8AFC  3A C7 FC           LD    A,(canSee.tx)     ; 13
+8AFF  F5                 PUSH  AF                ; 11
+8B00  3A C8 FC           LD    A,(canSee.raider) ; 13
+8B03  32 88 FD           LD    (canSee.v4),A     ; 13
+8B06  F1                 POP   AF                ; 10
+8B07  6F                 LD    L,A               ; 4
+8B08  26 00              LD    H,$00             ; 7
+8B0A  22 C3 FC           LD    (startFireLine.toX),HL; 16
+8B0D  F1                 POP   AF                ; 10
+8B0E  6F                 LD    L,A               ; 4
+8B0F  22 C5 FC           LD    (startFireLine.toY),HL; 16
+8B12  68                 LD    L,B               ; 4
+8B13  EB                 EX    DE,HL             ; 4
+8B14  69                 LD    L,C               ; 4
+8B15  62                 LD    H,D               ; 4
+8B16  C5                 PUSH  BC                ; 11
+8B17  CD 17 7A           CALL  startFireLine     ; 17
+8B1A  C1                 POP   BC                ; 10
+8B1B  79                 LD    A,C               ; 4
+8B1C  32 81 95           LD    (FireSourceViewPixelPositionX),A; 13
+8B1F  78                 LD    A,B               ; 4
+8B20  32 82 95           LD    (FireSourceViewPixelPositionY),A; 13
+8B23                 canSee.while:
+8B23  CD B1 7C           CALL  advanceFireLine   ; 17
+8B26  3A 81 95           LD    A,(FireSourceViewPixelPositionX); 13
+8B29  F5                 PUSH  AF                ; 11
+8B2A  3A 82 95           LD    A,(FireSourceViewPixelPositionY); 13
+8B2D  5F                 LD    E,A               ; 4
+8B2E  F1                 POP   AF                ; 10
+8B2F  CD BF 5F           CALL  mapSquare         ; 17
+8B32  46                 LD    B,(HL)            ; 7
+8B33  3A 88 FD           LD    A,(canSee.v4)     ; 13
+8B36  4F                 LD    C,A               ; 4
+8B37  78                 LD    A,B               ; 4
+8B38  B9                 CP    C                 ; 4
+8B39  20 02              JR    NZ,canSee.endif   ; 12/7
+8B3B  37                 SCF                     ; 4
+8B3C  C9                 RET                     ; 10
+8B3D                 canSee.endif:
+8B3D  78                 LD    A,B               ; 4
+8B3E  FE C8              CP    FirstUnit         ; 7
+8B40  38 02              JR    C,canSee.endif1   ; 12/7
+8B42  B7                 OR    A                 ; 4
+8B43  C9                 RET                     ; 10
+8B44                 canSee.endif1:
+8B44  78                 LD    A,B               ; 4
+8B45  FE 92              CP    FirstObject       ; 7
+8B47  30 DA              JR    NC,canSee.while   ; 12/7
+8B49  78                 LD    A,B               ; 4
+8B4A  CD 27 60           CALL  cellRecord        ; 17
+8B4D  11 06 00           LD    DE,CellSeeThrough ; 10
+8B50  19                 ADD   HL,DE             ; 11
+8B51  7E                 LD    A,(HL)            ; 7
+8B52  B7                 OR    A                 ; 4
+8B53  20 CE              JR    NZ,canSee.while   ; 12/7
+8B55  B7                 OR    A                 ; 4
+8B56  C9                 RET                     ; 10
+8B57                 zoneAt:                     ; fun zoneAt (y: 1 bytes, x: 1 bytes) -> A -- 55 bytes, 132..49458 T
+8B57  32 89 FD           LD    (zoneAt.v0),A     ; 13
+8B5A  4B                 LD    C,E               ; 4
+8B5B  FD 21 B1 9B        LD    IY,AIZoneRectangles; 14
+8B5F  06 34              LD    B,$34             ; 7
+8B61                 zoneAt.rep:
+8B61  3A 89 FD           LD    A,(zoneAt.v0)     ; 13
+8B64  FD BE 00           CP    (IY+$00)          ; 19
+8B67  38 1B              JR    C,zoneAt.endif    ; 12/7
+8B69  FD 5E 01           LD    E,(IY+$01)        ; 19
+8B6C  3A 89 FD           LD    A,(zoneAt.v0)     ; 13
+8B6F  BB                 CP    E                 ; 4
+8B70  30 12              JR    NC,zoneAt.endif1  ; 12/7
+8B72  FD 5E 02           LD    E,(IY+$02)        ; 19
+8B75  79                 LD    A,C               ; 4
+8B76  BB                 CP    E                 ; 4
+8B77  38 0B              JR    C,zoneAt.endif2   ; 12/7
+8B79  FD 5E 03           LD    E,(IY+$03)        ; 19
+8B7C  79                 LD    A,C               ; 4
+8B7D  BB                 CP    E                 ; 4
+8B7E  30 04              JR    NC,zoneAt.endif3  ; 12/7
+8B80  FD 7E 04           LD    A,(IY+$04)        ; 19
+8B83  C9                 RET                     ; 10
+8B84                 zoneAt.endif3:
+8B84                 zoneAt.endif2:
+8B84                 zoneAt.endif1:
+8B84                 zoneAt.endif:
+8B84  11 05 00           LD    DE,$0005          ; 10
+8B87  FD 19              ADD   IY,DE             ; 15
+8B89  10 D6              DJNZ  zoneAt.rep        ; 13/8
+8B8B  3E FF              LD    A,$FF             ; 7
+8B8D  C9                 RET                     ; 10
+8B8E                 cellDistance:               ; fun cellDistance (ay: 1 bytes, ax: 1 bytes, by: 1 bytes, bx: 1 bytes) -> A -- 33 bytes, 158..163 T
+8B8E  47                 LD    B,A               ; 4
+8B8F  4B                 LD    C,E               ; 4
+8B90  5A                 LD    E,D               ; 4
+8B91  3A C9 FC           LD    A,(cellDistance.bx); 13
+8B94  57                 LD    D,A               ; 4
+8B95  78                 LD    A,B               ; 4
+8B96  C5                 PUSH  BC                ; 11
+8B97  CD AF 8B           CALL  spread            ; 17
+8B9A  C1                 POP   BC                ; 10
+8B9B  47                 LD    B,A               ; 4
+8B9C  5A                 LD    E,D               ; 4
+8B9D  79                 LD    A,C               ; 4
+8B9E  C5                 PUSH  BC                ; 11
+8B9F  CD AF 8B           CALL  spread            ; 17
+8BA2  C1                 POP   BC                ; 10
+8BA3  4F                 LD    C,A               ; 4
+8BA4  B8                 CP    B                 ; 4
+8BA5  30 04              JR    NC,cellDistance.else; 12/7
+8BA7  78                 LD    A,B               ; 4
+8BA8  81                 ADD   A,C               ; 4
+8BA9  80                 ADD   A,B               ; 4
+8BAA  C9                 RET                     ; 10
+8BAB                 cellDistance.else:
+8BAB  79                 LD    A,C               ; 4
+8BAC  81                 ADD   A,C               ; 4
+8BAD  80                 ADD   A,B               ; 4
+8BAE  C9                 RET                     ; 10
+8BAF                 spread:                     ; fun spread (a: 1 bytes, b: 1 bytes) -> A -- 12 bytes, 44..45 T
+8BAF  4B                 LD    C,E               ; 4
+8BB0  91                 SUB   C                 ; 4
+8BB1  47                 LD    B,A               ; 4
+8BB2  FE 80              CP    $80               ; 7
+8BB4  38 03              JR    C,spread.else     ; 12/7
+8BB6  AF                 XOR   A                 ; 4
+8BB7  90                 SUB   B                 ; 4
+8BB8  C9                 RET                     ; 10
+8BB9                 spread.else:
+8BB9  78                 LD    A,B               ; 4
+8BBA  C9                 RET                     ; 10
+8BBB                 shootOrTakeCover:           ; fun shootOrTakeCover () -> carry -- 64 bytes, 328..333 T
+8BBB  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+8BBF  FD 7E 13           LD    A,(IY+$13)        ; 19
+8BC2  CD 58 6D           CALL  objectRecord      ; 17
+8BC5  E5                 PUSH  HL                ; 11
+8BC6  FD E1              POP   IY                ; 14
+8BC8  FD 22 A3 95        LD    (SelectedWeaponStatsForFireMode),IY; 20
+8BCC  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+8BCF  11 06 00           LD    DE,UnitApMax      ; 10
+8BD2  19                 ADD   HL,DE             ; 11
+8BD3  7E                 LD    A,(HL)            ; 7
+8BD4  F5                 PUSH  AF                ; 11
+8BD5  FD 7E 07           LD    A,(IY+$07)        ; 19
+8BD8  5F                 LD    E,A               ; 4
+8BD9  F1                 POP   AF                ; 10
+8BDA  CD DC 76           CALL  div8              ; 17
+8BDD  C6 03              ADD   A,$03             ; 7
+8BDF  32 53 95           LD    (AIFireAPThreshold),A; 13
+8BE2  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+8BE6  FD 46 07           LD    B,(IY+$07)        ; 19
+8BE9  3A 53 95           LD    A,(AIFireAPThreshold); 13
+8BEC  4F                 LD    C,A               ; 4
+8BED  78                 LD    A,B               ; 4
+8BEE  B9                 CP    C                 ; 4
+8BEF  38 05              JR    C,shootOrTakeCover.endif; 12/7
+8BF1  CD FB 8B           CALL  aimAtVisibleRaider; 17
+8BF4  37                 SCF                     ; 4
+8BF5  C9                 RET                     ; 10
+8BF6                 shootOrTakeCover.endif:
+8BF6  CD 8E 8C           CALL  takeCover         ; 17
+8BF9  0F                 RRCA                    ; 4
+8BFA  C9                 RET                     ; 10
+8BFB                 aimAtVisibleRaider:         ; fun aimAtVisibleRaider () -- 147 bytes, 672 T
+8BFB  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+8BFE  F5                 PUSH  AF                ; 11
+8BFF  3A C0 95           LD    A,(Data84DF)      ; 13
+8C02  32 8A FD           LD    (aimAtVisibleRaider.v2),A; 13
+8C05  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+8C08  32 8B FD           LD    (aimAtVisibleRaider.v4),A; 13
+8C0B  3A B7 95           LD    A,(Data82B9)      ; 13
+8C0E  32 8C FD           LD    (aimAtVisibleRaider.v6),A; 13
+8C11  DD 7C              LD    A,IXH             ; 8
+8C13  32 8D FD           LD    (aimAtVisibleRaider.v8),A; 13
+8C16  3A D5 95           LD    A,(Data8BDD)      ; 13
+8C19  32 8E FD           LD    (aimAtVisibleRaider.v10),A; 13
+8C1C  CD 87 75           CALL  startFireModeView ; 17
+8C1F  3A CB 94           LD    A,(AIVisibleCount); 13
+8C22  CD 5D 5F           CALL  random            ; 17
+8C25  6F                 LD    L,A               ; 4
+8C26  26 00              LD    H,$00             ; 7
+8C28  44                 LD    B,H               ; 4
+8C29  4D                 LD    C,L               ; 4
+8C2A  11 93 97           LD    DE,AITargetList   ; 10
+8C2D  19                 ADD   HL,DE             ; 11
+8C2E  EB                 EX    DE,HL             ; 4
+8C2F  60                 LD    H,B               ; 4
+8C30  69                 LD    L,C               ; 4
+8C31  19                 ADD   HL,DE             ; 11
+8C32  EB                 EX    DE,HL             ; 4
+8C33  1A                 LD    A,(DE)            ; 7
+8C34  32 B6 95           LD    (ViewStartCharacterPositionXY),A; 13
+8C37  EB                 EX    DE,HL             ; 4
+8C38  23                 INC   HL                ; 6
+8C39  7E                 LD    A,(HL)            ; 7
+8C3A  32 B7 95           LD    (Data82B9),A      ; 13
+8C3D  3E 08              LD    A,$08             ; 7
+8C3F  32 BF 95           LD    (ViewCursorPositionXY),A; 13
+8C42  32 C0 95           LD    (Data84DF),A      ; 13
+8C45  CD 17 76           CALL  drawFireModeMenu  ; 17
+8C48  3E 01              LD    A,$01             ; 7
+8C4A  32 2E A7           LD    (ExecutingShotFlag),A; 13
+8C4D  CD 0C 77           CALL  snapShot          ; 17
+8C50  AF                 XOR   A                 ; 4
+8C51  32 2E A7           LD    (ExecutingShotFlag),A; 13
+8C54  F1                 POP   AF                ; 10
+8C55  32 BF 95           LD    (ViewCursorPositionXY),A; 13
+8C58  3A 8A FD           LD    A,(aimAtVisibleRaider.v2); 13
+8C5B  32 C0 95           LD    (Data84DF),A      ; 13
+8C5E  3A 8B FD           LD    A,(aimAtVisibleRaider.v4); 13
+8C61  32 B6 95           LD    (ViewStartCharacterPositionXY),A; 13
+8C64  3A 8C FD           LD    A,(aimAtVisibleRaider.v6); 13
+8C67  32 B7 95           LD    (Data82B9),A      ; 13
+8C6A  3A 8D FD           LD    A,(aimAtVisibleRaider.v8); 13
+8C6D  DD 67              LD    IXH,A             ; 8
+8C6F  3A 8E FD           LD    A,(aimAtVisibleRaider.v10); 13
+8C72  32 D5 95           LD    (Data8BDD),A      ; 13
+8C75  AF                 XOR   A                 ; 4
+8C76  32 3D A2           LD    (IsFireModeEnabled),A; 13
+8C79  3E 0A              LD    A,$0A             ; 7
+8C7B  32 CD 95           LD    (ScreenMaxCoord),A; 13
+8C7E  AF                 XOR   A                 ; 4
+8C7F  32 CE 95           LD    (ScreenMinCoord),A; 13
+8C82  21 57 D2           LD    HL,ElementGraphics; 10
+8C85  22 66 95           LD    (MapElementGraphicsTablePointer),HL; 16
+8C88  CD A9 60           CALL  drawView          ; 17
+8C8B  C3 05 6C           JP    showSelectedUnitMenu; 10
+8C8E                 takeCover:                  ; fun takeCover () -> A -- 87 bytes, at least 137 T
+8C8E                 takeCover.while:
+8C8E  CD E5 8C           CALL  findCover         ; 17
+8C91  3A 61 95           LD    A,(AIStayInCover) ; 13
+8C94  B7                 OR    A                 ; 4
+8C95  28 1D              JR    Z,takeCover.endif ; 12/7
+8C97  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+8C9B  FD 7E 07           LD    A,(IY+$07)        ; 19
+8C9E  C6 03              ADD   A,$03             ; 7
+8CA0  47                 LD    B,A               ; 4
+8CA1  3A 53 95           LD    A,(AIFireAPThreshold); 13
+8CA4  4F                 LD    C,A               ; 4
+8CA5  78                 LD    A,B               ; 4
+8CA6  B9                 CP    C                 ; 4
+8CA7  30 02              JR    NC,takeCover.endif1; 12/7
+8CA9  AF                 XOR   A                 ; 4
+8CAA  C9                 RET                     ; 10
+8CAB                 takeCover.endif1:
+8CAB  CD A5 89           CALL  findVisibleEnemies; 17
+8CAE  CD FB 8B           CALL  aimAtVisibleRaider; 17
+8CB1  3E 01              LD    A,$01             ; 7
+8CB3  C9                 RET                     ; 10
+8CB4                 takeCover.endif:
+8CB4  3E 01              LD    A,$01             ; 7
+8CB6  32 52 95           LD    (AIRetreatMode),A ; 13
+8CB9  3A 52 96           LD    A,(AICandidates)  ; 13
+8CBC  32 3F 95           LD    (AIWaypointY),A   ; 13
+8CBF  3A 53 96           LD    A,(AICandidates+1); 13
+8CC2  32 40 95           LD    (AIWaypointX),A   ; 13
+8CC5  CD 5B 8E           CALL  stepTowards       ; 17
+8CC8  47                 LD    B,A               ; 4
+8CC9  AF                 XOR   A                 ; 4
+8CCA  32 52 95           LD    (AIRetreatMode),A ; 13
+8CCD  78                 LD    A,B               ; 4
+8CCE  FE 02              CP    Moved             ; 7
+8CD0  28 02              JR    Z,takeCover.endif2; 12/7
+8CD2  AF                 XOR   A                 ; 4
+8CD3  C9                 RET                     ; 10
+8CD4                 takeCover.endif2:
+8CD4  CD A5 89           CALL  findVisibleEnemies; 17
+8CD7  3A CB 94           LD    A,(AIVisibleCount); 13
+8CDA  B7                 OR    A                 ; 4
+8CDB  20 B1              JR    NZ,takeCover.while; 12/7
+8CDD  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+8CE0  CD A4 8F           CALL  leaveFriend       ; 17
+8CE3  AF                 XOR   A                 ; 4
+8CE4  C9                 RET                     ; 10
+8CE5                 findCover:                  ; fun findCover () -- 223 bytes, 4207..6613 T
+8CE5  AF                 XOR   A                 ; 4
+8CE6  32 61 95           LD    (AIStayInCover),A ; 13
+8CE9  DD 7C              LD    A,IXH             ; 8
+8CEB  32 8F FD           LD    (findCover.v0),A  ; 13
+8CEE  3A D5 95           LD    A,(Data8BDD)      ; 13
+8CF1  32 90 FD           LD    (findCover.v2),A  ; 13
+8CF4  3A 8F FD           LD    A,(findCover.v0)  ; 13
+8CF7  5F                 LD    E,A               ; 4
+8CF8  3A 90 FD           LD    A,(findCover.v2)  ; 13
+8CFB  CD BF 5F           CALL  mapSquare         ; 17
+8CFE  54                 LD    D,H               ; 4
+8CFF  5D                 LD    E,L               ; 4
+8D00  E5                 PUSH  HL                ; 11
+8D01  1A                 LD    A,(DE)            ; 7
+8D02  F5                 PUSH  AF                ; 11
+8D03  AF                 XOR   A                 ; 4
+8D04  12                 LD    (DE),A            ; 7
+8D05  FD 21 52 96        LD    IY,AICandidates   ; 14
+8D09  21 42 96           LD    HL,AINeighbourOffsets; 10
+8D0C  22 91 FD           LD    (findCover.v9),HL ; 16
+8D0F  3A 8F FD           LD    A,(findCover.v0)  ; 13
+8D12  4F                 LD    C,A               ; 4
+8D13  3A 90 FD           LD    A,(findCover.v2)  ; 13
+8D16  57                 LD    D,A               ; 4
+8D17  06 09              LD    B,$09             ; 7
+8D19                 findCover.rep:
+8D19  FD 71 00           LD    (IY+$00),C        ; 19
+8D1C  FD 72 01           LD    (IY+$01),D        ; 19
+8D1F  79                 LD    A,C               ; 4
+8D20  DD 67              LD    IXH,A             ; 8
+8D22  7A                 LD    A,D               ; 4
+8D23  32 D5 95           LD    (Data8BDD),A      ; 13
+8D26  59                 LD    E,C               ; 4
+8D27  D5                 PUSH  DE                ; 11
+8D28  C5                 PUSH  BC                ; 11
+8D29  CD BF 5F           CALL  mapSquare         ; 17
+8D2C  C1                 POP   BC                ; 10
+8D2D  D1                 POP   DE                ; 10
+8D2E  5E                 LD    E,(HL)            ; 7
+8D2F  3E FF              LD    A,$FF             ; 7
+8D31  32 93 FD           LD    (findCover.v18),A ; 13
+8D34  7B                 LD    A,E               ; 4
+8D35  FE C8              CP    FirstUnit         ; 7
+8D37  30 2C              JR    NC,findCover.endif; 12/7
+8D39  7B                 LD    A,E               ; 4
+8D3A  FE 92              CP    FirstObject       ; 7
+8D3C  38 0A              JR    C,findCover.elsev ; 12/7
+8D3E  59                 LD    E,C               ; 4
+8D3F  7A                 LD    A,D               ; 4
+8D40  D5                 PUSH  DE                ; 11
+8D41  C5                 PUSH  BC                ; 11
+8D42  CD E2 5F           CALL  floorUnder        ; 17
+8D45  C1                 POP   BC                ; 10
+8D46  D1                 POP   DE                ; 10
+8D47  5F                 LD    E,A               ; 4
+8D48                 findCover.elsev:
+8D48  7B                 LD    A,E               ; 4
+8D49  D5                 PUSH  DE                ; 11
+8D4A  CD 27 60           CALL  cellRecord        ; 17
+8D4D  D1                 POP   DE                ; 10
+8D4E  11 06 00           LD    DE,CellSeeThrough ; 10
+8D51  19                 ADD   HL,DE             ; 11
+8D52  7E                 LD    A,(HL)            ; 7
+8D53  B7                 OR    A                 ; 4
+8D54  28 0F              JR    Z,findCover.endif1; 12/7
+8D56  FD E5              PUSH  IY                ; 15
+8D58  C5                 PUSH  BC                ; 11
+8D59  CD A5 89           CALL  findVisibleEnemies; 17
+8D5C  C1                 POP   BC                ; 10
+8D5D  FD E1              POP   IY                ; 14
+8D5F  3A CB 94           LD    A,(AIVisibleCount); 13
+8D62  32 93 FD           LD    (findCover.v18),A ; 13
+8D65                 findCover.endif1:
+8D65                 findCover.endif:
+8D65  3A 93 FD           LD    A,(findCover.v18) ; 13
+8D68  FD 77 02           LD    (IY+$02),A        ; 19
+8D6B  FD E5              PUSH  IY                ; 15
+8D6D  E1                 POP   HL                ; 10
+8D6E  23                 INC   HL                ; 6
+8D6F  23                 INC   HL                ; 6
+8D70  23                 INC   HL                ; 6
+8D71  EB                 EX    DE,HL             ; 4
+8D72  FD 62              LD    IYH,D             ; 8
+8D74  FD 6B              LD    IYL,E             ; 8
+8D76  3A 8F FD           LD    A,(findCover.v0)  ; 13
+8D79  2A 91 FD           LD    HL,(findCover.v9) ; 16
+8D7C  86                 ADD   A,(HL)            ; 7
+8D7D  4F                 LD    C,A               ; 4
+8D7E  2A 91 FD           LD    HL,(findCover.v9) ; 16
+8D81  23                 INC   HL                ; 6
+8D82  5E                 LD    E,(HL)            ; 7
+8D83  3A 90 FD           LD    A,(findCover.v2)  ; 13
+8D86  83                 ADD   A,E               ; 4
+8D87  57                 LD    D,A               ; 4
+8D88  2A 91 FD           LD    HL,(findCover.v9) ; 16
+8D8B  23                 INC   HL                ; 6
+8D8C  23                 INC   HL                ; 6
+8D8D  22 91 FD           LD    (findCover.v9),HL ; 16
+8D90  10 87              DJNZ  findCover.rep     ; 13/8
+8D92  3A 8F FD           LD    A,(findCover.v0)  ; 13
+8D95  DD 67              LD    IXH,A             ; 8
+8D97  3A 90 FD           LD    A,(findCover.v2)  ; 13
+8D9A  32 D5 95           LD    (Data8BDD),A      ; 13
+8D9D  F1                 POP   AF                ; 10
+8D9E  E1                 POP   HL                ; 10
+8D9F  77                 LD    (HL),A            ; 7
+8DA0  21 52 96           LD    HL,AICandidates   ; 10
+8DA3  3E 08              LD    A,$08             ; 7
+8DA5  CD C4 8D           CALL  sortTriples       ; 17
+8DA8  3A 52 96           LD    A,(AICandidates)  ; 13
+8DAB  F5                 PUSH  AF                ; 11
+8DAC  3A 8F FD           LD    A,(findCover.v0)  ; 13
+8DAF  4F                 LD    C,A               ; 4
+8DB0  F1                 POP   AF                ; 10
+8DB1  B9                 CP    C                 ; 4
+8DB2  C0                 RET   NZ                ; 11/5
+8DB3  3A 53 96           LD    A,(AICandidates+1); 13
+8DB6  F5                 PUSH  AF                ; 11
+8DB7  3A 90 FD           LD    A,(findCover.v2)  ; 13
+8DBA  4F                 LD    C,A               ; 4
+8DBB  F1                 POP   AF                ; 10
+8DBC  B9                 CP    C                 ; 4
+8DBD  C0                 RET   NZ                ; 11/5
+8DBE  3E 01              LD    A,$01             ; 7
+8DC0  32 61 95           LD    (AIStayInCover),A ; 13
+8DC3  C9                 RET                     ; 10
+8DC4                 sortTriples:                ; fun sortTriples (list: 2 bytes, last: 1 bytes) -- 151 bytes, at least 180 T
+8DC4  44                 LD    B,H               ; 4
+8DC5  4D                 LD    C,L               ; 4
+8DC6  32 94 FD           LD    (sortTriples.v1),A; 13
+8DC9  32 9D FD           LD    (sortTriples.v31),A; 13
+8DCC  3A 94 FD           LD    A,(sortTriples.v1); 13
+8DCF  6F                 LD    L,A               ; 4
+8DD0  26 00              LD    H,$00             ; 7
+8DD2  54                 LD    D,H               ; 4
+8DD3  5D                 LD    E,L               ; 4
+8DD4  79                 LD    A,C               ; 4
+8DD5  83                 ADD   A,E               ; 4
+8DD6  4F                 LD    C,A               ; 4
+8DD7  78                 LD    A,B               ; 4
+8DD8  8A                 ADC   A,D               ; 4
+8DD9  47                 LD    B,A               ; 4
+8DDA  09                 ADD   HL,BC             ; 11
+8DDB  44                 LD    B,H               ; 4
+8DDC  4D                 LD    C,L               ; 4
+8DDD  EB                 EX    DE,HL             ; 4
+8DDE  09                 ADD   HL,BC             ; 11
+8DDF  23                 INC   HL                ; 6
+8DE0  23                 INC   HL                ; 6
+8DE1  22 95 FD           LD    (sortTriples.v8),HL; 16
+8DE4                 sortTriples.while:
+8DE4  3A 9D FD           LD    A,(sortTriples.v31); 13
+8DE7  B7                 OR    A                 ; 4
+8DE8  C8                 RET   Z                 ; 11/5
+8DE9  2A 95 FD           LD    HL,(sortTriples.v8); 16
+8DEC  EB                 EX    DE,HL             ; 4
+8DED  3A 94 FD           LD    A,(sortTriples.v1); 13
+8DF0  32 9C FD           LD    (sortTriples.v30),A; 13
+8DF3                 sortTriples.while1:
+8DF3  3A 9C FD           LD    A,(sortTriples.v30); 13
+8DF6  B7                 OR    A                 ; 4
+8DF7  28 59              JR    Z,sortTriples.wend1; 12/7
+8DF9  62                 LD    H,D               ; 4
+8DFA  6B                 LD    L,E               ; 4
+8DFB  2B                 DEC   HL                ; 6
+8DFC  2B                 DEC   HL                ; 6
+8DFD  2B                 DEC   HL                ; 6
+8DFE  44                 LD    B,H               ; 4
+8DFF  4D                 LD    C,L               ; 4
+8E00  E5                 PUSH  HL                ; 11
+8E01  1A                 LD    A,(DE)            ; 7
+8E02  F5                 PUSH  AF                ; 11
+8E03  0A                 LD    A,(BC)            ; 7
+8E04  4F                 LD    C,A               ; 4
+8E05  F1                 POP   AF                ; 10
+8E06  B9                 CP    C                 ; 4
+8E07  30 3E              JR    NC,sortTriples.endif; 12/7
+8E09  EB                 EX    DE,HL             ; 4
+8E0A  2B                 DEC   HL                ; 6
+8E0B  2B                 DEC   HL                ; 6
+8E0C  22 97 FD           LD    (sortTriples.v17),HL; 16
+8E0F  E1                 POP   HL                ; 10
+8E10  E5                 PUSH  HL                ; 11
+8E11  2B                 DEC   HL                ; 6
+8E12  2B                 DEC   HL                ; 6
+8E13  22 99 FD           LD    (sortTriples.v19),HL; 16
+8E16  AF                 XOR   A                 ; 4
+8E17  32 9B FD           LD    (sortTriples.v21),A; 13
+8E1A                 sortTriples.for:
+8E1A  3A 9B FD           LD    A,(sortTriples.v21); 13
+8E1D  6F                 LD    L,A               ; 4
+8E1E  26 00              LD    H,$00             ; 7
+8E20  44                 LD    B,H               ; 4
+8E21  4D                 LD    C,L               ; 4
+8E22  2A 97 FD           LD    HL,(sortTriples.v17); 16
+8E25  09                 ADD   HL,BC             ; 11
+8E26  EB                 EX    DE,HL             ; 4
+8E27  1A                 LD    A,(DE)            ; 7
+8E28  F5                 PUSH  AF                ; 11
+8E29  3A 9B FD           LD    A,(sortTriples.v21); 13
+8E2C  6F                 LD    L,A               ; 4
+8E2D  40                 LD    B,B               ; 4
+8E2E  4D                 LD    C,L               ; 4
+8E2F  2A 99 FD           LD    HL,(sortTriples.v19); 16
+8E32  09                 ADD   HL,BC             ; 11
+8E33  7E                 LD    A,(HL)            ; 7
+8E34  12                 LD    (DE),A            ; 7
+8E35  F1                 POP   AF                ; 10
+8E36  77                 LD    (HL),A            ; 7
+8E37  3A 9B FD           LD    A,(sortTriples.v21); 13
+8E3A  FE 02              CP    $02               ; 7
+8E3C  28 09              JR    Z,sortTriples.forend; 12/7
+8E3E  3A 9B FD           LD    A,(sortTriples.v21); 13
+8E41  3C                 INC   A                 ; 4
+8E42  32 9B FD           LD    (sortTriples.v21),A; 13
+8E45  18 D3              JR    sortTriples.for   ; 12
+8E47                 sortTriples.forend:
+8E47                 sortTriples.endif:
+8E47  E1                 POP   HL                ; 10
+8E48  EB                 EX    DE,HL             ; 4
+8E49  3A 9C FD           LD    A,(sortTriples.v30); 13
+8E4C  3D                 DEC   A                 ; 4
+8E4D  32 9C FD           LD    (sortTriples.v30),A; 13
+8E50  18 A1              JR    sortTriples.while1; 12
+8E52                 sortTriples.wend1:
+8E52  3A 9D FD           LD    A,(sortTriples.v31); 13
+8E55  3D                 DEC   A                 ; 4
+8E56  32 9D FD           LD    (sortTriples.v31),A; 13
+8E59  18 89              JR    sortTriples.while ; 12
+8E5B                 stepTowards:                ; fun stepTowards () -> A -- 227 bytes, at least 654 T
+8E5B  DD 7C              LD    A,IXH             ; 8
+8E5D  32 9E FD           LD    (stepTowards.v0),A; 13
+8E60  3A D5 95           LD    A,(Data8BDD)      ; 13
+8E63  32 9F FD           LD    (stepTowards.v2),A; 13
+8E66  5F                 LD    E,A               ; 4
+8E67  3A 9E FD           LD    A,(stepTowards.v0); 13
+8E6A  CD 3E 8F           CALL  listNeighbours    ; 17
+8E6D  21 52 96           LD    HL,AICandidates   ; 10
+8E70  22 A0 FD           LD    (stepTowards.v4),HL; 16
+8E73  06 08              LD    B,$08             ; 7
+8E75                 stepTowards.rep:
+8E75  2A A0 FD           LD    HL,(stepTowards.v4); 16
+8E78  7E                 LD    A,(HL)            ; 7
+8E79  32 A2 FD           LD    (stepTowards.v6),A; 13
+8E7C  2A A0 FD           LD    HL,(stepTowards.v4); 16
+8E7F  23                 INC   HL                ; 6
+8E80  7E                 LD    A,(HL)            ; 7
+8E81  32 A3 FD           LD    (stepTowards.v9),A; 13
+8E84  2A A0 FD           LD    HL,(stepTowards.v4); 16
+8E87  23                 INC   HL                ; 6
+8E88  23                 INC   HL                ; 6
+8E89  23                 INC   HL                ; 6
+8E8A  22 A0 FD           LD    (stepTowards.v4),HL; 16
+8E8D  3A A2 FD           LD    A,(stepTowards.v6); 13
+8E90  DD 67              LD    IXH,A             ; 8
+8E92  3A A3 FD           LD    A,(stepTowards.v9); 13
+8E95  32 D5 95           LD    (Data8BDD),A      ; 13
+8E98  AF                 XOR   A                 ; 4
+8E99  32 CB 95           LD    (WasDiagonalMoveKeyPressed),A; 13
+8E9C  3A 9E FD           LD    A,(stepTowards.v0); 13
+8E9F  4F                 LD    C,A               ; 4
+8EA0  3A A2 FD           LD    A,(stepTowards.v6); 13
+8EA3  B9                 CP    C                 ; 4
+8EA4  28 0F              JR    Z,stepTowards.endif; 12/7
+8EA6  3A 9F FD           LD    A,(stepTowards.v2); 13
+8EA9  4F                 LD    C,A               ; 4
+8EAA  3A A3 FD           LD    A,(stepTowards.v9); 13
+8EAD  B9                 CP    C                 ; 4
+8EAE  28 05              JR    Z,stepTowards.endif1; 12/7
+8EB0  3E 01              LD    A,$01             ; 7
+8EB2  32 CB 95           LD    (WasDiagonalMoveKeyPressed),A; 13
+8EB5                 stepTowards.endif1:
+8EB5                 stepTowards.endif:
+8EB5  C5                 PUSH  BC                ; 11
+8EB6  CD 86 85           CALL  analyseMove       ; 17
+8EB9  C1                 POP   BC                ; 10
+8EBA  32 A4 FD           LD    (stepTowards.v14),A; 13
+8EBD  3A A2 FD           LD    A,(stepTowards.v6); 13
+8EC0  DD 67              LD    IXH,A             ; 8
+8EC2  3A A3 FD           LD    A,(stepTowards.v9); 13
+8EC5  32 D5 95           LD    (Data8BDD),A      ; 13
+8EC8  3A A2 FD           LD    A,(stepTowards.v6); 13
+8ECB  5F                 LD    E,A               ; 4
+8ECC  3A A3 FD           LD    A,(stepTowards.v9); 13
+8ECF  C5                 PUSH  BC                ; 11
+8ED0  CD BF 5F           CALL  mapSquare         ; 17
+8ED3  C1                 POP   BC                ; 10
+8ED4  22 A5 FD           LD    (stepTowards.v17),HL; 16
+8ED7  0E 01              LD    C,$01             ; 7
+8ED9  3A 52 95           LD    A,(AIRetreatMode) ; 13
+8EDC  B7                 OR    A                 ; 4
+8EDD  28 0A              JR    Z,stepTowards.endif2; 12/7
+8EDF  2A A5 FD           LD    HL,(stepTowards.v17); 16
+8EE2  7E                 LD    A,(HL)            ; 7
+8EE3  FE C8              CP    FirstUnit         ; 7
+8EE5  38 02              JR    C,stepTowards.endif3; 12/7
+8EE7  0E 00              LD    C,$00             ; 7
+8EE9                 stepTowards.endif3:
+8EE9                 stepTowards.endif2:
+8EE9  79                 LD    A,C               ; 4
+8EEA  B7                 OR    A                 ; 4
+8EEB  28 44              JR    Z,stepTowards.endif4; 12/7
+8EED  3A A4 FD           LD    A,(stepTowards.v14); 13
+8EF0  FE 02              CP    $02               ; 7
+8EF2  20 09              JR    NZ,stepTowards.endif5; 12/7
+8EF4  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+8EF7  CD A4 8F           CALL  leaveFriend       ; 17
+8EFA  3E 01              LD    A,$01             ; 7
+8EFC  C9                 RET                     ; 10
+8EFD                 stepTowards.endif5:
+8EFD  3A 52 95           LD    A,(AIRetreatMode) ; 13
+8F00  B7                 OR    A                 ; 4
+8F01  20 10              JR    NZ,stepTowards.endif6; 12/7
+8F03  3A A3 FD           LD    A,(stepTowards.v9); 13
+8F06  5F                 LD    E,A               ; 4
+8F07  3A A2 FD           LD    A,(stepTowards.v6); 13
+8F0A  C5                 PUSH  BC                ; 11
+8F0B  CD AF 8F           CALL  onTrail           ; 17
+8F0E  C1                 POP   BC                ; 10
+8F0F  30 02              JR    NC,stepTowards.endif7; 12/7
+8F11  0E 00              LD    C,$00             ; 7
+8F13                 stepTowards.endif7:
+8F13                 stepTowards.endif6:
+8F13  79                 LD    A,C               ; 4
+8F14  B7                 OR    A                 ; 4
+8F15  28 1A              JR    Z,stepTowards.endif8; 12/7
+8F17  3A A4 FD           LD    A,(stepTowards.v14); 13
+8F1A  FE 05              CP    $05               ; 7
+8F1C  20 13              JR    NZ,stepTowards.endif9; 12/7
+8F1E  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+8F21  3A A3 FD           LD    A,(stepTowards.v9); 13
+8F24  32 CA FC           LD    (moveTo.x),A      ; 13
+8F27  ED 5B A5 FD        LD    DE,(stepTowards.v17); 20
+8F2B  3A A2 FD           LD    A,(stepTowards.v6); 13
+8F2E  C3 D5 8F           JP    moveTo            ; 10
+8F31                 stepTowards.endif9:
+8F31                 stepTowards.endif8:
+8F31                 stepTowards.endif4:
+8F31  05                 DEC   B                 ; 4
+8F32  C2 75 8E           JP    NZ,stepTowards.rep; 10
+8F35  2A EF 95           LD    HL,(CurrentSelectedUnitStats); 16
+8F38  CD A4 8F           CALL  leaveFriend       ; 17
+8F3B  3E 01              LD    A,$01             ; 7
+8F3D  C9                 RET                     ; 10
+8F3E                 listNeighbours:             ; fun listNeighbours (cy: 1 bytes, cx: 1 bytes) -- 102 bytes, 3368 T
+8F3E  32 A7 FD           LD    (listNeighbours.v0),A; 13
+8F41  7B                 LD    A,E               ; 4
+8F42  32 A8 FD           LD    (listNeighbours.v1),A; 13
+8F45  FD 21 52 96        LD    IY,AICandidates   ; 14
+8F49  01 42 96           LD    BC,AINeighbourOffsets; 10
+8F4C  3E 08              LD    A,$08             ; 7
+8F4E  32 A9 FD           LD    (listNeighbours.v4),A; 13
+8F51                 listNeighbours.rep:
+8F51  3A A7 FD           LD    A,(listNeighbours.v0); 13
+8F54  60                 LD    H,B               ; 4
+8F55  69                 LD    L,C               ; 4
+8F56  86                 ADD   A,(HL)            ; 7
+8F57  57                 LD    D,A               ; 4
+8F58  60                 LD    H,B               ; 4
+8F59  69                 LD    L,C               ; 4
+8F5A  23                 INC   HL                ; 6
+8F5B  5E                 LD    E,(HL)            ; 7
+8F5C  3A A8 FD           LD    A,(listNeighbours.v1); 13
+8F5F  83                 ADD   A,E               ; 4
+8F60  F5                 PUSH  AF                ; 11
+8F61  FD 72 00           LD    (IY+$00),D        ; 19
+8F64  FD 77 01           LD    (IY+$01),A        ; 19
+8F67  3A 3F 95           LD    A,(AIWaypointY)   ; 13
+8F6A  32 AA FD           LD    (listNeighbours.v14),A; 13
+8F6D  3A 40 95           LD    A,(AIWaypointX)   ; 13
+8F70  5F                 LD    E,A               ; 4
+8F71  F1                 POP   AF                ; 10
+8F72  32 C9 FC           LD    (cellDistance.bx),A; 13
+8F75  3A AA FD           LD    A,(listNeighbours.v14); 13
+8F78  C5                 PUSH  BC                ; 11
+8F79  D5                 PUSH  DE                ; 11
+8F7A  CD 8E 8B           CALL  cellDistance      ; 17
+8F7D  D1                 POP   DE                ; 10
+8F7E  C1                 POP   BC                ; 10
+8F7F  FD 77 02           LD    (IY+$02),A        ; 19
+8F82  FD E5              PUSH  IY                ; 15
+8F84  E1                 POP   HL                ; 10
+8F85  23                 INC   HL                ; 6
+8F86  23                 INC   HL                ; 6
+8F87  23                 INC   HL                ; 6
+8F88  EB                 EX    DE,HL             ; 4
+8F89  FD 62              LD    IYH,D             ; 8
+8F8B  FD 6B              LD    IYL,E             ; 8
+8F8D  60                 LD    H,B               ; 4
+8F8E  69                 LD    L,C               ; 4
+8F8F  23                 INC   HL                ; 6
+8F90  23                 INC   HL                ; 6
+8F91  44                 LD    B,H               ; 4
+8F92  4D                 LD    C,L               ; 4
+8F93  3A A9 FD           LD    A,(listNeighbours.v4); 13
+8F96  3D                 DEC   A                 ; 4
+8F97  32 A9 FD           LD    (listNeighbours.v4),A; 13
+8F9A  20 B5              JR    NZ,listNeighbours.rep; 12/7
+8F9C  21 52 96           LD    HL,AICandidates   ; 10
+8F9F  3E 07              LD    A,$07             ; 7
+8FA1  C3 C4 8D           JP    sortTriples       ; 10
+8FA4                 leaveFriend:                ; fun leaveFriend (u: 2 bytes) -- 11 bytes, 46..50 T
+8FA4  11 14 00           LD    DE,UnitCellUnder  ; 10
+8FA7  19                 ADD   HL,DE             ; 11
+8FA8  7E                 LD    A,(HL)            ; 7
+8FA9  FE C8              CP    FirstUnit         ; 7
+8FAB  D8                 RET   C                 ; 11/5
+8FAC  C3 96 83           JP    cancelMoveOntoUnit; 10
+8FAF                 onTrail:                    ; fun onTrail (y: 1 bytes, x: 1 bytes) -> carry -- 38 bytes, 72..34850 T
+8FAF  57                 LD    D,A               ; 4
+8FB0  FD 21 6D 96        LD    IY,AITrail        ; 14
+8FB4  06 18              LD    B,$18             ; 7
+8FB6                 onTrail.rep:
+8FB6  FD 7E 00           LD    A,(IY+$00)        ; 19
+8FB9  FE FF              CP    $FF               ; 7
+8FBB  20 02              JR    NZ,onTrail.endif  ; 12/7
+8FBD  B7                 OR    A                 ; 4
+8FBE  C9                 RET                     ; 10
+8FBF                 onTrail.endif:
+8FBF  FD 7E 00           LD    A,(IY+$00)        ; 19
+8FC2  BA                 CP    D                 ; 4
+8FC3  20 08              JR    NZ,onTrail.endif1 ; 12/7
+8FC5  FD 7E 01           LD    A,(IY+$01)        ; 19
+8FC8  BB                 CP    E                 ; 4
+8FC9  20 02              JR    NZ,onTrail.endif2 ; 12/7
+8FCB  37                 SCF                     ; 4
+8FCC  C9                 RET                     ; 10
+8FCD                 onTrail.endif2:
+8FCD                 onTrail.endif1:
+8FCD  FD 23              INC   IY                ; 10
+8FCF  FD 23              INC   IY                ; 10
+8FD1  10 E3              DJNZ  onTrail.rep       ; 13/8
+8FD3  B7                 OR    A                 ; 4
+8FD4  C9                 RET                     ; 10
+8FD5                 moveTo:                     ; fun moveTo (u: 2 bytes, square: 2 bytes, y: 1 bytes, x: 1 bytes) -> A -- 127 bytes, 530..701 T
+8FD5  E5                 PUSH  HL                ; 11
+8FD6  FD E1              POP   IY                ; 14
+8FD8  32 AB FD           LD    (moveTo.v2),A     ; 13
+8FDB  3A CA FC           LD    A,(moveTo.x)      ; 13
+8FDE  32 AC FD           LD    (moveTo.v3),A     ; 13
+8FE1  FD 46 07           LD    B,(IY+$07)        ; 19
+8FE4  3A D8 95           LD    A,(CurrentActionPointCost); 13
+8FE7  4F                 LD    C,A               ; 4
+8FE8  78                 LD    A,B               ; 4
+8FE9  91                 SUB   C                 ; 4
+8FEA  47                 LD    B,A               ; 4
+8FEB  FD 70 07           LD    (IY+$07),B        ; 19
+8FEE  FD 46 07           LD    B,(IY+$07)        ; 19
+8FF1  3A D8 95           LD    A,(CurrentActionPointCost); 13
+8FF4  80                 ADD   A,B               ; 4
+8FF5  FD 77 22           LD    (IY+$22),A        ; 19
+8FF8  2A 4E 95           LD    HL,(AIUnitCellAddress); 16
+8FFB  44                 LD    B,H               ; 4
+8FFC  4D                 LD    C,L               ; 4
+8FFD  FD 7E 14           LD    A,(IY+$14)        ; 19
+9000  02                 LD    (BC),A            ; 7
+9001  62                 LD    H,D               ; 4
+9002  6B                 LD    L,E               ; 4
+9003  22 4E 95           LD    (AIUnitCellAddress),HL; 16
+9006  1A                 LD    A,(DE)            ; 7
+9007  47                 LD    B,A               ; 4
+9008  FD 70 14           LD    (IY+$14),B        ; 19
+900B  3A D6 95           LD    A,(CurrentSelectedUnit); 13
+900E  12                 LD    (DE),A            ; 7
+900F  FD E5              PUSH  IY                ; 15
+9011  CD 5D 68           CALL  centreViewOnSelected; 17
+9014  FD E1              POP   IY                ; 14
+9016  FD E5              PUSH  IY                ; 15
+9018  CD E4 6C           CALL  displayActionPoints; 17
+901B  FD E1              POP   IY                ; 14
+901D  FD 7E 14           LD    A,(IY+$14)        ; 19
+9020  FE C8              CP    FirstUnit         ; 7
+9022  30 07              JR    NC,moveTo.endif   ; 12/7
+9024  FD E5              PUSH  IY                ; 15
+9026  CD 98 6D           CALL  rememberPositionAndAp; 17
+9029  FD E1              POP   IY                ; 14
+902B                 moveTo.endif:
+902B  FD E5              PUSH  IY                ; 15
+902D  CD 54 90           CALL  checkOpportunityFire; 17
+9030  FD E1              POP   IY                ; 14
+9032  FD 7E 09           LD    A,(IY+$09)        ; 19
+9035  B7                 OR    A                 ; 4
+9036  20 02              JR    NZ,moveTo.endif1  ; 12/7
+9038  AF                 XOR   A                 ; 4
+9039  C9                 RET                     ; 10
+903A                 moveTo.endif1:
+903A  2A 50 95           LD    HL,(AITrailPointer); 16
+903D  3A AB FD           LD    A,(moveTo.v2)     ; 13
+9040  77                 LD    (HL),A            ; 7
+9041  2A 50 95           LD    HL,(AITrailPointer); 16
+9044  23                 INC   HL                ; 6
+9045  3A AC FD           LD    A,(moveTo.v3)     ; 13
+9048  77                 LD    (HL),A            ; 7
+9049  2A 50 95           LD    HL,(AITrailPointer); 16
+904C  23                 INC   HL                ; 6
+904D  23                 INC   HL                ; 6
+904E  22 50 95           LD    (AITrailPointer),HL; 16
+9051  3E 02              LD    A,$02             ; 7
+9053  C9                 RET                     ; 10
+9226                 chooseTargetZone:           ; fun chooseTargetZone () -> carry -- 93 bytes, 11216..13536 T
+9226  CD 83 92           CALL  scoreZones        ; 17
+9229  DD 7C              LD    A,IXH             ; 8
+922B  F5                 PUSH  AF                ; 11
+922C  3A D5 95           LD    A,(Data8BDD)      ; 13
+922F  5F                 LD    E,A               ; 4
+9230  F1                 POP   AF                ; 10
+9231  CD 57 8B           CALL  zoneAt            ; 17
+9234  32 56 95           LD    (AIUnitZone),A    ; 13
+9237  06 00              LD    B,$00             ; 7
+9239                 chooseTargetZone.for:
+9239  11 6B 97           LD    DE,AIZoneScores   ; 10
+923C  68                 LD    L,B               ; 4
+923D  26 00              LD    H,$00             ; 7
+923F  19                 ADD   HL,DE             ; 11
+9240  E5                 PUSH  HL                ; 11
+9241  4E                 LD    C,(HL)            ; 7
+9242  3A 56 95           LD    A,(AIUnitZone)    ; 13
+9245  58                 LD    E,B               ; 4
+9246  C5                 PUSH  BC                ; 11
+9247  CD BC 92           CALL  zoneProximity     ; 17
+924A  C1                 POP   BC                ; 10
+924B  5F                 LD    E,A               ; 4  Math.(*)(u8,u8) (inlined)
+924C  79                 LD    A,C               ; 4
+924D  C5                 PUSH  BC                ; 11
+924E  CD C4 76           CALL  Math.mul(u8,u8)   ; 17
+9251  C1                 POP   BC                ; 10
+9252  E1                 POP   HL                ; 10
+9253  77                 LD    (HL),A            ; 7
+9254  78                 LD    A,B               ; 4
+9255  04                 INC   B                 ; 4
+9256  FE 27              CP    $27               ; 7
+9258  20 DF              JR    NZ,chooseTargetZone.for; 12/7
+925A  AF                 XOR   A                 ; 4
+925B  4F                 LD    C,A               ; 4
+925C  32 42 95           LD    (AITargetZone),A  ; 13
+925F  47                 LD    B,A               ; 4
+9260                 chooseTargetZone.for1:
+9260  11 6B 97           LD    DE,AIZoneScores   ; 10
+9263  68                 LD    L,B               ; 4
+9264  26 00              LD    H,$00             ; 7
+9266  19                 ADD   HL,DE             ; 11
+9267  7E                 LD    A,(HL)            ; 7
+9268  B9                 CP    C                 ; 4
+9269  38 0E              JR    C,chooseTargetZone.endif; 12/7
+926B  28 0C              JR    Z,chooseTargetZone.endif; 12/7
+926D  11 6B 97           LD    DE,AIZoneScores   ; 10
+9270  68                 LD    L,B               ; 4
+9271  26 00              LD    H,$00             ; 7
+9273  19                 ADD   HL,DE             ; 11
+9274  4E                 LD    C,(HL)            ; 7
+9275  78                 LD    A,B               ; 4
+9276  32 42 95           LD    (AITargetZone),A  ; 13
+9279                 chooseTargetZone.endif:
+9279  78                 LD    A,B               ; 4
+927A  04                 INC   B                 ; 4
+927B  FE 27              CP    $27               ; 7
+927D  20 E1              JR    NZ,chooseTargetZone.for1; 12/7
+927F  79                 LD    A,C               ; 4
+9280  C6 FF              ADD   A,$FF             ; 7
+9282  C9                 RET                     ; 10
+9283                 scoreZones:                 ; fun scoreZones () -- 57 bytes, 3053 T
+9283  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+9287  FD 7E 11           LD    A,(IY+$11)        ; 19
+928A  D6 C9              SUB   $C9               ; 7
+928C  6F                 LD    L,A               ; 4
+928D  26 00              LD    H,$00             ; 7
+928F  E5                 PUSH  HL                ; 11
+9290  29                 ADD   HL,HL             ; 11
+9291  29                 ADD   HL,HL             ; 11
+9292  29                 ADD   HL,HL             ; 11
+9293  29                 ADD   HL,HL             ; 11
+9294  29                 ADD   HL,HL             ; 11
+9295  11 A3 96           LD    DE,AIGroupWeights ; 10
+9298  19                 ADD   HL,DE             ; 11
+9299  44                 LD    B,H               ; 4
+929A  4D                 LD    C,L               ; 4
+929B  E1                 POP   HL                ; 10
+929C  29                 ADD   HL,HL             ; 11
+929D  29                 ADD   HL,HL             ; 11
+929E  29                 ADD   HL,HL             ; 11
+929F  EB                 EX    DE,HL             ; 4
+92A0  60                 LD    H,B               ; 4
+92A1  69                 LD    L,C               ; 4
+92A2  19                 ADD   HL,DE             ; 11
+92A3  22 54 95           LD    (AIGroupWeightsPointer),HL; 16
+92A6  06 00              LD    B,$00             ; 7
+92A8                 scoreZones.for:
+92A8  11 6B 97           LD    DE,AIZoneScores   ; 10
+92AB  68                 LD    L,B               ; 4
+92AC  26 00              LD    H,$00             ; 7
+92AE  19                 ADD   HL,DE             ; 11
+92AF  AF                 XOR   A                 ; 4
+92B0  77                 LD    (HL),A            ; 7
+92B1  78                 LD    A,B               ; 4
+92B2  04                 INC   B                 ; 4
+92B3  FE 27              CP    $27               ; 7
+92B5  20 F1              JR    NZ,scoreZones.for ; 12/7
+92B7  3E 02              LD    A,ScanScore       ; 7
+92B9  C3 AE 89           JP    scanRaiders       ; 10
+92BC                 zoneProximity:              ; fun zoneProximity (a: 1 bytes, b: 1 bytes) -> A -- 76 bytes, at least 293 T
+92BC  47                 LD    B,A               ; 4
+92BD  4B                 LD    C,E               ; 4
+92BE  32 B2 FD           LD    (zoneProximity.v2),A; 13
+92C1  79                 LD    A,C               ; 4
+92C2  32 B3 FD           LD    (zoneProximity.v3),A; 13
+92C5  78                 LD    A,B               ; 4
+92C6  B9                 CP    C                 ; 4
+92C7  30 08              JR    NC,zoneProximity.endif; 12/7
+92C9  79                 LD    A,C               ; 4
+92CA  32 B2 FD           LD    (zoneProximity.v2),A; 13
+92CD  78                 LD    A,B               ; 4
+92CE  32 B3 FD           LD    (zoneProximity.v3),A; 13
+92D1                 zoneProximity.endif:
+92D1  21 B5 9C           LD    HL,AIZoneProximityMatrix; 10
+92D4  2B                 DEC   HL                ; 6
+92D5  EB                 EX    DE,HL             ; 4
+92D6  AF                 XOR   A                 ; 4
+92D7  32 B4 FD           LD    (zoneProximity.v7),A; 13
+92DA                 zoneProximity.while:
+92DA  EB                 EX    DE,HL             ; 4
+92DB  23                 INC   HL                ; 6
+92DC  44                 LD    B,H               ; 4
+92DD  4D                 LD    C,L               ; 4
+92DE  50                 LD    D,B               ; 4
+92DF  59                 LD    E,C               ; 4
+92E0  0A                 LD    A,(BC)            ; 7
+92E1  3C                 INC   A                 ; 4
+92E2  20 F6              JR    NZ,zoneProximity.while; 12/7
+92E4  3A B4 FD           LD    A,(zoneProximity.v7); 13
+92E7  3C                 INC   A                 ; 4
+92E8  47                 LD    B,A               ; 4
+92E9  32 B4 FD           LD    (zoneProximity.v7),A; 13
+92EC  3A B2 FD           LD    A,(zoneProximity.v2); 13
+92EF  4F                 LD    C,A               ; 4
+92F0  78                 LD    A,B               ; 4
+92F1  B9                 CP    C                 ; 4
+92F2  20 E6              JR    NZ,zoneProximity.while; 12/7
+92F4  3A B3 FD           LD    A,(zoneProximity.v3); 13
+92F7  6F                 LD    L,A               ; 4
+92F8  26 00              LD    H,$00             ; 7
+92FA  19                 ADD   HL,DE             ; 11
+92FB  EB                 EX    DE,HL             ; 4
+92FC  13                 INC   DE                ; 6
+92FD  42                 LD    B,D               ; 4
+92FE  4B                 LD    C,E               ; 4
+92FF  1A                 LD    A,(DE)            ; 7
+9300  3C                 INC   A                 ; 4
+9301  20 03              JR    NZ,zoneProximity.else3; 12/7
+9303  3E 06              LD    A,$06             ; 7
+9305  C9                 RET                     ; 10
+9306                 zoneProximity.else3:
+9306  0A                 LD    A,(BC)            ; 7
+9307  C9                 RET                     ; 10
+9308                 advance:                    ; fun advance () -> carry -- 84 bytes, at least 143 T
+9308                 advance.while:
+9308  DD 7C              LD    A,IXH             ; 8
+930A  F5                 PUSH  AF                ; 11
+930B  3A D5 95           LD    A,(Data8BDD)      ; 13
+930E  5F                 LD    E,A               ; 4
+930F  F1                 POP   AF                ; 10
+9310  CD 57 8B           CALL  zoneAt            ; 17
+9313  32 41 95           LD    (AICurrentZone),A ; 13
+9316  47                 LD    B,A               ; 4
+9317  3A 42 95           LD    A,(AITargetZone)  ; 13
+931A  4F                 LD    C,A               ; 4
+931B  78                 LD    A,B               ; 4
+931C  B9                 CP    C                 ; 4
+931D  20 05              JR    NZ,advance.endif  ; 12/7
+931F  CD 5C 93           CALL  chase             ; 17
+9322  0F                 RRCA                    ; 4
+9323  C9                 RET                     ; 10
+9324                 advance.endif:
+9324  CD BD 93           CALL  findWaypoint      ; 17
+9327  3E 01              LD    A,$01             ; 7
+9329  32 B5 FD           LD    (advance.v7),A    ; 13
+932C                 advance.while1:
+932C  3A B5 FD           LD    A,(advance.v7)    ; 13
+932F  B7                 OR    A                 ; 4
+9330  28 D6              JR    Z,advance.while   ; 12/7
+9332  CD 9A 93           CALL  stepAndLook       ; 17
+9335  47                 LD    B,A               ; 4
+9336  FE 02              CP    WalkOn            ; 7
+9338  28 05              JR    Z,advance.endif1  ; 12/7
+933A  78                 LD    A,B               ; 4
+933B  3D                 DEC   A                 ; 4
+933C  FE 01              CP    $01               ; 7
+933E  C9                 RET                     ; 10
+933F                 advance.endif1:
+933F  DD 7C              LD    A,IXH             ; 8
+9341  47                 LD    B,A               ; 4
+9342  3A 3F 95           LD    A,(AIWaypointY)   ; 13
+9345  4F                 LD    C,A               ; 4
+9346  78                 LD    A,B               ; 4
+9347  B9                 CP    C                 ; 4
+9348  20 E2              JR    NZ,advance.while1 ; 12/7
+934A  3A D5 95           LD    A,(Data8BDD)      ; 13
+934D  47                 LD    B,A               ; 4
+934E  3A 40 95           LD    A,(AIWaypointX)   ; 13
+9351  4F                 LD    C,A               ; 4
+9352  78                 LD    A,B               ; 4
+9353  B9                 CP    C                 ; 4
+9354  20 D6              JR    NZ,advance.while1 ; 12/7
+9356  AF                 XOR   A                 ; 4
+9357  32 B5 FD           LD    (advance.v7),A    ; 13
+935A  18 D0              JR    advance.while1    ; 12
+935C                 chase:                      ; fun chase () -> A -- 30 bytes, at least 130 T
+935C  CD 7A 93           CALL  listRaidersInZone ; 17
+935F  3A 93 97           LD    A,(AITargetList)  ; 13
+9362  32 3F 95           LD    (AIWaypointY),A   ; 13
+9365  3A 94 97           LD    A,(AITargetList+1); 13
+9368  32 40 95           LD    (AIWaypointX),A   ; 13
+936B                 chase.while:
+936B  CD 9A 93           CALL  stepAndLook       ; 17
+936E  47                 LD    B,A               ; 4
+936F  FE 02              CP    WalkOn            ; 7
+9371  28 F8              JR    Z,chase.while     ; 12/7
+9373  78                 LD    A,B               ; 4
+9374  3D                 DEC   A                 ; 4
+9375  3E 00              LD    A,$00             ; 7
+9377  C0                 RET   NZ                ; 11/5
+9378  3C                 INC   A                 ; 4
+9379  C9                 RET                     ; 10
+937A                 listRaidersInZone:          ; fun listRaidersInZone () -- 32 bytes, 151 T
+937A  3E 4B              LD    A,$4B             ; 7
+937C  CD ED 8A           CALL  clearTargetList   ; 17
+937F  DD 7C              LD    A,IXH             ; 8
+9381  F5                 PUSH  AF                ; 11
+9382  3A D5 95           LD    A,(Data8BDD)      ; 13
+9385  5F                 LD    E,A               ; 4
+9386  F1                 POP   AF                ; 10
+9387  CD 57 8B           CALL  zoneAt            ; 17
+938A  32 4D 95           LD    (AIChaseZone),A   ; 13
+938D  3E 01              LD    A,ScanZone        ; 7
+938F  CD AE 89           CALL  scanRaiders       ; 17
+9392  21 93 97           LD    HL,AITargetList   ; 10
+9395  3E 18              LD    A,$18             ; 7
+9397  C3 C4 8D           JP    sortTriples       ; 10
+939A                 stepAndLook:                ; fun stepAndLook () -> A -- 35 bytes, 45..152 T
+939A  CD 5B 8E           CALL  stepTowards       ; 17
+939D  FE 02              CP    $02               ; 7
+939F  28 02              JR    Z,stepAndLook.endif; 12/7
+93A1  AF                 XOR   A                 ; 4
+93A2  C9                 RET                     ; 10
+93A3                 stepAndLook.endif:
+93A3  CD A5 89           CALL  findVisibleEnemies; 17
+93A6  FD 2A EF 95        LD    IY,(CurrentSelectedUnitStats); 20
+93AA  FD 7E 14           LD    A,(IY+$14)        ; 19
+93AD  FE C8              CP    FirstUnit         ; 7
+93AF  30 09              JR    NC,stepAndLook.endif1; 12/7
+93B1  3A CB 94           LD    A,(AIVisibleCount); 13
+93B4  B7                 OR    A                 ; 4
+93B5  28 03              JR    Z,stepAndLook.endif2; 12/7
+93B7  3E 01              LD    A,WalkShoot       ; 7
+93B9  C9                 RET                     ; 10
+93BA                 stepAndLook.endif2:
+93BA                 stepAndLook.endif1:
+93BA  3E 02              LD    A,$02             ; 7
+93BC  C9                 RET                     ; 10
+93BD                 findWaypoint:               ; fun findWaypoint () -- 73 bytes, at least 213 T
+93BD  FD 21 E1 97        LD    IY,AIRouteTable   ; 14
+93C1                 findWaypoint.while:
+93C1                 findWaypoint.while1:
+93C1  FD 7E 00           LD    A,(IY+$00)        ; 19
+93C4  3C                 INC   A                 ; 4
+93C5  28 04              JR    Z,findWaypoint.wend1; 12/7
+93C7  FD 23              INC   IY                ; 10
+93C9  18 F6              JR    findWaypoint.while1; 12
+93CB                 findWaypoint.wend1:
+93CB  FD 46 01           LD    B,(IY+$01)        ; 19
+93CE  FD 23              INC   IY                ; 10
+93D0  FD 23              INC   IY                ; 10
+93D2  3A 41 95           LD    A,(AICurrentZone) ; 13
+93D5  4F                 LD    C,A               ; 4
+93D6  78                 LD    A,B               ; 4
+93D7  B9                 CP    C                 ; 4
+93D8  20 E7              JR    NZ,findWaypoint.while; 12/7
+93DA                 findWaypoint.while2:
+93DA  FD 7E 00           LD    A,(IY+$00)        ; 19
+93DD  FE FE              CP    $FE               ; 7
+93DF  20 12              JR    NZ,findWaypoint.endif1; 12/7
+93E1  FD 7E 01           LD    A,(IY+$01)        ; 19
+93E4  32 3F 95           LD    (AIWaypointY),A   ; 13
+93E7  FD 7E 02           LD    A,(IY+$02)        ; 19
+93EA  32 40 95           LD    (AIWaypointX),A   ; 13
+93ED  FD 23              INC   IY                ; 10
+93EF  FD 23              INC   IY                ; 10
+93F1  FD 23              INC   IY                ; 10
+93F3                 findWaypoint.endif1:
+93F3  FD 46 00           LD    B,(IY+$00)        ; 19
+93F6  3A 42 95           LD    A,(AITargetZone)  ; 13
+93F9  4F                 LD    C,A               ; 4
+93FA  78                 LD    A,B               ; 4
+93FB  B9                 CP    C                 ; 4
+93FC  C8                 RET   Z                 ; 11/5
+93FD  FD 7E 00           LD    A,(IY+$00)        ; 19
+9400  3C                 INC   A                 ; 4
+9401  C8                 RET   Z                 ; 11/5
+9402  FD 23              INC   IY                ; 10
+9404  18 D4              JR    findWaypoint.while2; 12
+94CB                 AIVisibleCount:             ; 1 byte
+94CB                 DB 00
+FCC7                 canSee.tx:                  ; 1 byte
+FCC7                 DS 1,$00
+FCC8                 canSee.raider:              ; 1 byte
+FCC8                 DS 1,$00
+FCC9                 cellDistance.bx:            ; 1 byte
+FCC9                 DS 1,$00
+FCCA                 moveTo.x:                   ; 1 byte
+FCCA                 DS 1,$00
+FD78                 aiPlayTurn.v1:              ; 2 bytes
+FD78                 DS 2,$00
+FD7A                 aiPlayTurn.v2:              ; 1 byte
+FD7A                 DS 1,$00
+FD7B                 aiPlayTurn.v20:             ; 2 bytes
+FD7B                 DS 2,$00
+FD7D                 scanRaiders.v1:             ; 1 byte
+FD7D                 DS 1,$00
+FD7E                 scanRaiders.v3:             ; 1 byte
+FD7E                 DS 1,$00
+FD7F                 scanRaiders.v5:             ; 2 bytes
+FD7F                 DS 2,$00
+FD81                 scanRaiders.v6:             ; 2 bytes
+FD81                 DS 2,$00
+FD83                 scanRaiders.v7:             ; 1 byte
+FD83                 DS 1,$00
+FD84                 scanRaiders.v8:             ; 1 byte
+FD84                 DS 1,$00
+FD85                 scanRaiders.v9:             ; 1 byte
+FD85                 DS 1,$00
+FD86                 scanRaiders.v17:            ; 1 byte
+FD86                 DS 1,$00
+FD87                 scanRaiders.v25:            ; 1 byte
+FD87                 DS 1,$00
+FD88                 canSee.v4:                  ; 1 byte
+FD88                 DS 1,$00
+FD89                 zoneAt.v0:                  ; 1 byte
+FD89                 DS 1,$00
+FD8A                 aimAtVisibleRaider.v2:      ; 1 byte
+FD8A                 DS 1,$00
+FD8B                 aimAtVisibleRaider.v4:      ; 1 byte
+FD8B                 DS 1,$00
+FD8C                 aimAtVisibleRaider.v6:      ; 1 byte
+FD8C                 DS 1,$00
+FD8D                 aimAtVisibleRaider.v8:      ; 1 byte
+FD8D                 DS 1,$00
+FD8E                 aimAtVisibleRaider.v10:     ; 1 byte
+FD8E                 DS 1,$00
+FD8F                 findCover.v0:               ; 1 byte
+FD8F                 DS 1,$00
+FD90                 findCover.v2:               ; 1 byte
+FD90                 DS 1,$00
+FD91                 findCover.v9:               ; 2 bytes
+FD91                 DS 2,$00
+FD93                 findCover.v18:              ; 1 byte
+FD93                 DS 1,$00
+FD94                 sortTriples.v1:             ; 1 byte
+FD94                 DS 1,$00
+FD95                 sortTriples.v8:             ; 2 bytes
+FD95                 DS 2,$00
+FD97                 sortTriples.v17:            ; 2 bytes
+FD97                 DS 2,$00
+FD99                 sortTriples.v19:            ; 2 bytes
+FD99                 DS 2,$00
+FD9B                 sortTriples.v21:            ; 1 byte
+FD9B                 DS 1,$00
+FD9C                 sortTriples.v30:            ; 1 byte
+FD9C                 DS 1,$00
+FD9D                 sortTriples.v31:            ; 1 byte
+FD9D                 DS 1,$00
+FD9E                 stepTowards.v0:             ; 1 byte
+FD9E                 DS 1,$00
+FD9F                 stepTowards.v2:             ; 1 byte
+FD9F                 DS 1,$00
+FDA0                 stepTowards.v4:             ; 2 bytes
+FDA0                 DS 2,$00
+FDA2                 stepTowards.v6:             ; 1 byte
+FDA2                 DS 1,$00
+FDA3                 stepTowards.v9:             ; 1 byte
+FDA3                 DS 1,$00
+FDA4                 stepTowards.v14:            ; 1 byte
+FDA4                 DS 1,$00
+FDA5                 stepTowards.v17:            ; 2 bytes
+FDA5                 DS 2,$00
+FDA7                 listNeighbours.v0:          ; 1 byte
+FDA7                 DS 1,$00
+FDA8                 listNeighbours.v1:          ; 1 byte
+FDA8                 DS 1,$00
+FDA9                 listNeighbours.v4:          ; 1 byte
+FDA9                 DS 1,$00
+FDAA                 listNeighbours.v14:         ; 1 byte
+FDAA                 DS 1,$00
+FDAB                 moveTo.v2:                  ; 1 byte
+FDAB                 DS 1,$00
+FDAC                 moveTo.v3:                  ; 1 byte
+FDAC                 DS 1,$00
+FDB2                 zoneProximity.v2:           ; 1 byte
+FDB2                 DS 1,$00
+FDB3                 zoneProximity.v3:           ; 1 byte
+FDB3                 DS 1,$00
+FDB4                 zoneProximity.v7:           ; 1 byte
+FDB4                 DS 1,$00
+FDB5                 advance.v7:                 ; 1 byte
+FDB5                 DS 1,$00

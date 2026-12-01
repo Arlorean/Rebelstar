@@ -1,0 +1,777 @@
+                     ViewSize                        EQU   11
+                     ViewMaxX                        EQU   MapWidth - ViewSize  ; 69
+                     ViewMaxY                        EQU   MapHeight - ViewSize ; 39
+                     MenuTop                         EQU   $1800                ; 6144
+                     BorderLast                      EQU   23
+5B9A                 showMapItemName:            ; fun showMapItemName (n: 1 bytes) -- 3 bytes, 10 T
+5B9A  21 BD AA           LD    HL,MapItemNamePointers; 10
+5B9D                 displayText:                ; fun displayText (table: 2 bytes, n: 1 bytes) -- 98 bytes, at least 310 T
+5B9D  E5                 PUSH  HL                ; 11
+5B9E  47                 LD    B,A               ; 4
+5B9F  CD FF 5B           CALL  characterBase     ; 17
+5BA2  22 CC 94           LD    (DrawBitmapPointer),HL; 16
+5BA5  68                 LD    L,B               ; 4
+5BA6  26 00              LD    H,$00             ; 7
+5BA8  29                 ADD   HL,HL             ; 11
+5BA9  29                 ADD   HL,HL             ; 11
+5BAA  EB                 EX    DE,HL             ; 4
+5BAB  E1                 POP   HL                ; 10
+5BAC  19                 ADD   HL,DE             ; 11
+5BAD  E5                 PUSH  HL                ; 11
+5BAE  FD E1              POP   IY                ; 14
+5BB0  FD 7E 01           LD    A,(IY+$01)        ; 19
+5BB3  FD 46 00           LD    B,(IY+$00)        ; 19
+5BB6  67                 LD    H,A               ; 4
+5BB7  68                 LD    L,B               ; 4
+5BB8  CD 09 5C           CALL  pointerTo         ; 17
+5BBB  22 D0 95           LD    (MessageTextToDisplayPointer),HL; 16
+5BBE  FD 7E 02           LD    A,(IY+$02)        ; 19
+5BC1  32 D2 95           LD    (MessageTextToDisplayLength),A; 13
+5BC4  2A D3 95           LD    HL,(ScreenPositionToStartNextLineAt); 16
+5BC7  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+5BCA  3A D2 95           LD    A,(MessageTextToDisplayLength); 13
+5BCD  47                 LD    B,A               ; 4
+5BCE                 displayText.while:
+5BCE  78                 LD    A,B               ; 4
+5BCF  B7                 OR    A                 ; 4
+5BD0  C8                 RET   Z                 ; 11/5
+5BD1  2A D0 95           LD    HL,(MessageTextToDisplayPointer); 16
+5BD4  EB                 EX    DE,HL             ; 4
+5BD5  1A                 LD    A,(DE)            ; 7
+5BD6  4F                 LD    C,A               ; 4
+5BD7  13                 INC   DE                ; 6
+5BD8  62                 LD    H,D               ; 4
+5BD9  6B                 LD    L,E               ; 4
+5BDA  22 D0 95           LD    (MessageTextToDisplayPointer),HL; 16
+5BDD  FE 2F              CP    $2F               ; 7
+5BDF  20 0C              JR    NZ,displayText.else; 12/7
+5BE1  2A D3 95           LD    HL,(ScreenPositionToStartNextLineAt); 16
+5BE4  23                 INC   HL                ; 6
+5BE5  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+5BE8  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+5BEB  18 0D              JR    displayText.endif ; 12
+5BED                 displayText.else:
+5BED  79                 LD    A,C               ; 4
+5BEE  C5                 PUSH  BC                ; 11
+5BEF  CD 97 5C           CALL  drawCharacter     ; 17
+5BF2  C1                 POP   BC                ; 10
+5BF3  2A BA 95           LD    HL,(ScreenCharacterPositionToWriteToXY); 16
+5BF6  24                 INC   H                 ; 4
+5BF7  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+5BFA                 displayText.endif:
+5BFA  78                 LD    A,B               ; 4
+5BFB  3D                 DEC   A                 ; 4
+5BFC  47                 LD    B,A               ; 4
+5BFD  18 CF              JR    displayText.while ; 12
+5BFF                 characterBase:              ; fun characterBase () -> HL -- 10 bytes, 49 T
+5BFF  11 F8 00           LD    DE,$00F8          ; 10
+5C02  21 DF BF           LD    HL,Font           ; 10
+5C05  A7                 AND   A                 ; 4
+5C06  ED 52              SBC   HL,DE             ; 15
+5C08  C9                 RET                     ; 10
+5C97                 drawCharacter:              ; fun drawCharacter (c: 1 bytes) -- 70 bytes, 612 T
+5C97  47                 LD    B,A               ; 4
+5C98  2A BA 95           LD    HL,(ScreenCharacterPositionToWriteToXY); 16
+5C9B  5D                 LD    E,L               ; 4
+5C9C  7C                 LD    A,H               ; 4
+5C9D  E6 1F              AND   $1F               ; 7
+5C9F  4F                 LD    C,A               ; 4
+5CA0  7B                 LD    A,E               ; 4
+5CA1  F5                 PUSH  AF                ; 11
+5CA2  E6 1F              AND   $1F               ; 7
+5CA4  32 CD FC           LD    (drawCharacter.v7),A; 13
+5CA7  E6 18              AND   $18               ; 7
+5CA9  F6 40              OR    $40               ; 7
+5CAB  57                 LD    D,A               ; 4
+5CAC  F1                 POP   AF                ; 10
+5CAD  0F                 RRCA                    ; 4
+5CAE  0F                 RRCA                    ; 4
+5CAF  0F                 RRCA                    ; 4
+5CB0  E6 E0              AND   $E0               ; 7
+5CB2  5F                 LD    E,A               ; 4
+5CB3  79                 LD    A,C               ; 4
+5CB4  B3                 OR    E                 ; 4
+5CB5  5F                 LD    E,A               ; 4
+5CB6  2A CC 94           LD    HL,(DrawBitmapPointer); 16
+5CB9  E5                 PUSH  HL                ; 11
+5CBA  68                 LD    L,B               ; 4
+5CBB  26 00              LD    H,$00             ; 7
+5CBD  29                 ADD   HL,HL             ; 11
+5CBE  29                 ADD   HL,HL             ; 11
+5CBF  29                 ADD   HL,HL             ; 11
+5CC0  44                 LD    B,H               ; 4
+5CC1  4D                 LD    C,L               ; 4
+5CC2  E1                 POP   HL                ; 10
+5CC3  09                 ADD   HL,BC             ; 11
+5CC4  06 08              LD    B,$08             ; 7
+5CC6                 drawCharacter.rep:
+5CC6  7E                 LD    A,(HL)            ; 7
+5CC7  12                 LD    (DE),A            ; 7
+5CC8  23                 INC   HL                ; 6
+5CC9  14                 INC   D                 ; 4
+5CCA  10 FA              DJNZ  drawCharacter.rep ; 13/8
+5CCC  3A CD FC           LD    A,(drawCharacter.v7); 13
+5CCF  0F                 RRCA                    ; 4
+5CD0  0F                 RRCA                    ; 4
+5CD1  0F                 RRCA                    ; 4
+5CD2  E6 1F              AND   $1F               ; 7
+5CD4  F6 58              OR    $58               ; 7
+5CD6  47                 LD    B,A               ; 4
+5CD7  50                 LD    D,B               ; 4
+5CD8  3A BD 95           LD    A,(DrawColorAttribute); 13
+5CDB  12                 LD    (DE),A            ; 7
+5CDC  C9                 RET                     ; 10
+603B                 drawViewBorder:             ; fun drawViewBorder () -- 100 bytes, 5711 T
+603B  2A CC 94           LD    HL,(DrawBitmapPointer); 16
+603E  E5                 PUSH  HL                ; 11
+603F  21 3E A2           LD    HL,ViewBorderBitmaps; 10
+6042  22 CC 94           LD    (DrawBitmapPointer),HL; 16
+6045  3A BC 95           LD    A,(Data82BE)      ; 13
+6048  32 BD 95           LD    (DrawColorAttribute),A; 13
+604B  06 01              LD    B,$01             ; 7
+604D                 drawViewBorder.for:
+604D  58                 LD    E,B               ; 4
+604E  16 00              LD    D,$00             ; 7
+6050  3E 01              LD    A,$01             ; 7
+6052  C5                 PUSH  BC                ; 11
+6053  CD 9F 60           CALL  drawCharacterAt   ; 17
+6056  C1                 POP   BC                ; 10
+6057  58                 LD    E,B               ; 4
+6058  16 17              LD    D,BorderLast      ; 7
+605A  3E 03              LD    A,$03             ; 7
+605C  C5                 PUSH  BC                ; 11
+605D  CD 9F 60           CALL  drawCharacterAt   ; 17
+6060  C1                 POP   BC                ; 10
+6061  1E 00              LD    E,$00             ; 7
+6063  50                 LD    D,B               ; 4
+6064  7B                 LD    A,E               ; 4
+6065  C5                 PUSH  BC                ; 11
+6066  CD 9F 60           CALL  drawCharacterAt   ; 17
+6069  C1                 POP   BC                ; 10
+606A  1E 17              LD    E,BorderLast      ; 7
+606C  50                 LD    D,B               ; 4
+606D  3E 02              LD    A,$02             ; 7
+606F  C5                 PUSH  BC                ; 11
+6070  CD 9F 60           CALL  drawCharacterAt   ; 17
+6073  C1                 POP   BC                ; 10
+6074  78                 LD    A,B               ; 4
+6075  04                 INC   B                 ; 4
+6076  FE 16              CP    $16               ; 7
+6078  20 D3              JR    NZ,drawViewBorder.for; 12/7
+607A  1E 00              LD    E,$00             ; 7
+607C  53                 LD    D,E               ; 4
+607D  3E 04              LD    A,$04             ; 7
+607F  CD 9F 60           CALL  drawCharacterAt   ; 17
+6082  11 17 00           LD    DE,BorderLast     ; 10
+6085  3E 05              LD    A,$05             ; 7
+6087  CD 9F 60           CALL  drawCharacterAt   ; 17
+608A  1E 17              LD    E,BorderLast      ; 7
+608C  53                 LD    D,E               ; 4
+608D  3E 07              LD    A,$07             ; 7
+608F  CD 9F 60           CALL  drawCharacterAt   ; 17
+6092  11 00 17           LD    DE,$1700          ; 10
+6095  3E 06              LD    A,$06             ; 7
+6097  CD 9F 60           CALL  drawCharacterAt   ; 17
+609A  E1                 POP   HL                ; 10
+609B  22 CC 94           LD    (DrawBitmapPointer),HL; 16
+609E  C9                 RET                     ; 10
+609F                 drawCharacterAt:            ; fun drawCharacterAt (c: 1 bytes, x: 1 bytes, y: 1 bytes) -- 10 bytes, 42 T
+609F  43                 LD    B,E               ; 4
+60A0  5A                 LD    E,D               ; 4
+60A1  60                 LD    H,B               ; 4
+60A2  6B                 LD    L,E               ; 4
+60A3  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+60A6  C3 97 5C           JP    drawCharacter     ; 10
+60A9                 drawView:                   ; fun drawView () -- 1 byte, 4 T
+60A9  AF                 XOR   A                 ; 4
+60AA                 drawViewInOrder:            ; fun drawViewInOrder (byColumns: 1 bytes) -- 122 bytes, 23044..28566 T
+60AA  32 E3 FC           LD    (drawViewInOrder.v0),A; 13
+60AD  3A B7 95           LD    A,(Data82B9)      ; 13
+60B0  F5                 PUSH  AF                ; 11
+60B1  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+60B4  5F                 LD    E,A               ; 4
+60B5  F1                 POP   AF                ; 10
+60B6  CD BF 5F           CALL  mapSquare         ; 17
+60B9  22 E4 FC           LD    (drawViewInOrder.v4),HL; 16
+60BC  1E 00              LD    E,$00             ; 7
+60BE                 drawViewInOrder.for:
+60BE  2A E4 FC           LD    HL,(drawViewInOrder.v4); 16
+60C1  44                 LD    B,H               ; 4
+60C2  4D                 LD    C,L               ; 4
+60C3  16 00              LD    D,$00             ; 7
+60C5                 drawViewInOrder.for1:
+60C5  3A E3 FC           LD    A,(drawViewInOrder.v0); 13
+60C8  B7                 OR    A                 ; 4
+60C9  28 1C              JR    Z,drawViewInOrder.else; 12/7
+60CB  7B                 LD    A,E               ; 4
+60CC  32 B9 95           LD    (Data82BB),A      ; 13
+60CF  7A                 LD    A,D               ; 4
+60D0  32 B8 95           LD    (DrawGridViewCursorPositionXY),A; 13
+60D3  0A                 LD    A,(BC)            ; 7
+60D4  D5                 PUSH  DE                ; 11
+60D5  C5                 PUSH  BC                ; 11
+60D6  CD 24 61           CALL  drawElement       ; 17
+60D9  C1                 POP   BC                ; 10
+60DA  D1                 POP   DE                ; 10
+60DB  D5                 PUSH  DE                ; 11
+60DC  11 50 00           LD    DE,MapWidth       ; 10
+60DF  60                 LD    H,B               ; 4
+60E0  69                 LD    L,C               ; 4
+60E1  19                 ADD   HL,DE             ; 11
+60E2  D1                 POP   DE                ; 10
+60E3  44                 LD    B,H               ; 4
+60E4  4D                 LD    C,L               ; 4
+60E5  18 15              JR    drawViewInOrder.endif; 12
+60E7                 drawViewInOrder.else:
+60E7  7B                 LD    A,E               ; 4
+60E8  32 B8 95           LD    (DrawGridViewCursorPositionXY),A; 13
+60EB  7A                 LD    A,D               ; 4
+60EC  32 B9 95           LD    (Data82BB),A      ; 13
+60EF  0A                 LD    A,(BC)            ; 7
+60F0  D5                 PUSH  DE                ; 11
+60F1  C5                 PUSH  BC                ; 11
+60F2  CD 24 61           CALL  drawElement       ; 17
+60F5  C1                 POP   BC                ; 10
+60F6  D1                 POP   DE                ; 10
+60F7  60                 LD    H,B               ; 4
+60F8  69                 LD    L,C               ; 4
+60F9  23                 INC   HL                ; 6
+60FA  44                 LD    B,H               ; 4
+60FB  4D                 LD    C,L               ; 4
+60FC                 drawViewInOrder.endif:
+60FC  7A                 LD    A,D               ; 4
+60FD  14                 INC   D                 ; 4
+60FE  FE 0A              CP    $0A               ; 7
+6100  20 C3              JR    NZ,drawViewInOrder.for1; 12/7
+6102  3A E3 FC           LD    A,(drawViewInOrder.v0); 13
+6105  B7                 OR    A                 ; 4
+6106  28 09              JR    Z,drawViewInOrder.else1; 12/7
+6108  2A E4 FC           LD    HL,(drawViewInOrder.v4); 16
+610B  23                 INC   HL                ; 6
+610C  22 E4 FC           LD    (drawViewInOrder.v4),HL; 16
+610F  18 0C              JR    drawViewInOrder.endif1; 12
+6111                 drawViewInOrder.else1:
+6111  D5                 PUSH  DE                ; 11
+6112  11 50 00           LD    DE,MapWidth       ; 10
+6115  2A E4 FC           LD    HL,(drawViewInOrder.v4); 16
+6118  19                 ADD   HL,DE             ; 11
+6119  D1                 POP   DE                ; 10
+611A  22 E4 FC           LD    (drawViewInOrder.v4),HL; 16
+611D                 drawViewInOrder.endif1:
+611D  7B                 LD    A,E               ; 4
+611E  1C                 INC   E                 ; 4
+611F  FE 0A              CP    $0A               ; 7
+6121  20 9B              JR    NZ,drawViewInOrder.for; 12/7
+6123  C9                 RET                     ; 10
+6156                 drawTile:                   ; fun drawTile () -- 55 bytes, 259 T
+6156  3A B9 95           LD    A,(Data82BB)      ; 13
+6159  47                 LD    B,A               ; 4
+615A  80                 ADD   A,B               ; 4
+615B  3C                 INC   A                 ; 4
+615C  4F                 LD    C,A               ; 4
+615D  3A B8 95           LD    A,(DrawGridViewCursorPositionXY); 13
+6160  47                 LD    B,A               ; 4
+6161  80                 ADD   A,B               ; 4
+6162  3C                 INC   A                 ; 4
+6163  6F                 LD    L,A               ; 4
+6164  61                 LD    H,C               ; 4
+6165  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+6168  AF                 XOR   A                 ; 4
+6169  CD 97 5C           CALL  drawCharacter     ; 17
+616C  CD 8D 61           CALL  nextColumn        ; 17
+616F  3E 01              LD    A,$01             ; 7
+6171  CD 97 5C           CALL  drawCharacter     ; 17
+6174  2A BA 95           LD    HL,(ScreenCharacterPositionToWriteToXY); 16
+6177  11 FF 00           LD    DE,$00FF          ; 10
+617A  A7                 AND   A                 ; 4
+617B  ED 52              SBC   HL,DE             ; 15
+617D  22 BA 95           LD    (ScreenCharacterPositionToWriteToXY),HL; 16
+6180  3E 02              LD    A,$02             ; 7
+6182  CD 97 5C           CALL  drawCharacter     ; 17
+6185  CD 8D 61           CALL  nextColumn        ; 17
+6188  3E 03              LD    A,$03             ; 7
+618A  C3 97 5C           JP    drawCharacter     ; 10
+6217                 showMessage:                ; fun showMessage (n: 1 bytes) -- 6 bytes, 20 T
+6217  21 2B A8           LD    HL,MessagePointerTable; 10
+621A  C3 9D 5B           JP    displayText       ; 10
+621D                 clearMenuArea:              ; fun clearMenuArea () -- 4 bytes, 14 T
+621D  1E 00              LD    E,$00             ; 7
+621F  3E 36              LD    A,$36             ; 7
+6221                 menuHeading:                ; fun menuHeading (n: 1 bytes, colour: 1 bytes) -- 19 bytes, 79 T
+6221  32 E8 FC           LD    (menuHeading.v0),A; 13
+6224  7B                 LD    A,E               ; 4
+6225  32 BD 95           LD    (DrawColorAttribute),A; 13
+6228  21 00 18           LD    HL,MenuTop        ; 10
+622B  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+622E  3A E8 FC           LD    A,(menuHeading.v0); 13
+6231  C3 9A 5B           JP    showMapItemName   ; 10
+6345                 pause:                      ; fun pause () -- 7 bytes, 46..3361 T
+6345  C5                 PUSH  BC                ; 11
+6346  06 FF              LD    B,$FF             ; 7
+6348                 pause.wait:
+6348  10 FE              DJNZ  pause.wait        ; 13/8
+634A  C1                 POP   BC                ; 10
+634B  C9                 RET                     ; 10
+6359                 describeCellUnderCursor:    ; fun describeCellUnderCursor () -- 141 bytes, 249..504 T
+6359  3E 46              LD    A,$46             ; 7
+635B  32 BD 95           LD    (DrawColorAttribute),A; 13
+635E  3A B7 95           LD    A,(Data82B9)      ; 13
+6361  47                 LD    B,A               ; 4
+6362  3A C0 95           LD    A,(Data84DF)      ; 13
+6365  80                 ADD   A,B               ; 4
+6366  F5                 PUSH  AF                ; 11
+6367  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+636A  47                 LD    B,A               ; 4
+636B  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+636E  80                 ADD   A,B               ; 4
+636F  5F                 LD    E,A               ; 4
+6370  F1                 POP   AF                ; 10
+6371  CD BF 5F           CALL  mapSquare         ; 17
+6374  7E                 LD    A,(HL)            ; 7
+6375  32 EB FC           LD    (describeCellUnderCursor.v8),A; 13
+6378  32 CF 95           LD    (MapElementUnderCursor),A; 13
+637B  FE C8              CP    FirstUnit         ; 7
+637D  38 44              JR    C,describeCellUnderCursor.else; 12/7
+637F  21 09 18           LD    HL,$1809          ; 10
+6382  3A EB FC           LD    A,(describeCellUnderCursor.v8); 13
+6385  CD 03 64           CALL  showElementName   ; 17
+6388  3A EB FC           LD    A,(describeCellUnderCursor.v8); 13
+638B  CD C4 5E           CALL  unitRecord        ; 17
+638E  E5                 PUSH  HL                ; 11
+638F  11 13 00           LD    DE,UnitActiveObject; 10
+6392  19                 ADD   HL,DE             ; 11
+6393  7E                 LD    A,(HL)            ; 7
+6394  21 0E 18           LD    HL,$180E          ; 10
+6397  CD 03 64           CALL  showElementName   ; 17
+639A  11 14 00           LD    DE,UnitCellUnder  ; 10
+639D  E1                 POP   HL                ; 10
+639E  19                 ADD   HL,DE             ; 11
+639F  46                 LD    B,(HL)            ; 7
+63A0  78                 LD    A,B               ; 4
+63A1  32 EC FC           LD    (describeCellUnderCursor.v19),A; 13
+63A4  78                 LD    A,B               ; 4
+63A5  FE 92              CP    FirstObject       ; 7
+63A7  38 12              JR    C,describeCellUnderCursor.endif1; 12/7
+63A9  21 05 18           LD    HL,$1805          ; 10
+63AC  3A EC FC           LD    A,(describeCellUnderCursor.v19); 13
+63AF  CD 03 64           CALL  showElementName   ; 17
+63B2  CD 12 64           CALL  gatherObjectsOnSquare; 17
+63B5  3A D9 A5           LD    A,(Data8BAD)      ; 13
+63B8  32 EC FC           LD    (describeCellUnderCursor.v19),A; 13
+63BB                 describeCellUnderCursor.endif1:
+63BB  21 01 18           LD    HL,$1801          ; 10
+63BE  3A EC FC           LD    A,(describeCellUnderCursor.v19); 13
+63C1  18 40              JR    showElementName   ; 12
+63C3                 describeCellUnderCursor.else:
+63C3  3A EB FC           LD    A,(describeCellUnderCursor.v8); 13
+63C6  FE 92              CP    FirstObject       ; 7
+63C8  38 14              JR    C,describeCellUnderCursor.else2; 12/7
+63CA  CD 12 64           CALL  gatherObjectsOnSquare; 17
+63CD  3A D9 A5           LD    A,(Data8BAD)      ; 13
+63D0  21 01 18           LD    HL,$1801          ; 10
+63D3  CD 03 64           CALL  showElementName   ; 17
+63D6  21 05 18           LD    HL,$1805          ; 10
+63D9  3A EB FC           LD    A,(describeCellUnderCursor.v8); 13
+63DC  18 25              JR    showElementName   ; 12
+63DE                 describeCellUnderCursor.else2:
+63DE  21 01 18           LD    HL,$1801          ; 10
+63E1  3A EB FC           LD    A,(describeCellUnderCursor.v8); 13
+63E4  18 1D              JR    showElementName   ; 12
+63E6                 drawCursorMenuHeadings:     ; fun drawCursorMenuHeadings () -- 7 bytes, 24 T
+63E6  1E 44              LD    E,$44             ; 7
+63E8  3E 35              LD    A,$35             ; 7
+63EA  C3 21 62           JP    menuHeading       ; 10
+6403                 showElementName:            ; fun showElementName (id: 1 bytes, at: 2 bytes) -- 15 bytes, 69 T
+6403  47                 LD    B,A               ; 4
+6404  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+6407  11 5E B2           LD    DE,MapItemNameIndices; 10
+640A  68                 LD    L,B               ; 4
+640B  26 00              LD    H,$00             ; 7
+640D  19                 ADD   HL,DE             ; 11
+640E  7E                 LD    A,(HL)            ; 7
+640F  C3 9A 5B           JP    showMapItemName   ; 10
+64D1                 scanKeyboard:               ; fun scanKeyboard () -> A -- 69 bytes, at least 72 T
+64D1  3E 01              LD    A,$01             ; 7
+64D3  32 EF FC           LD    (scanKeyboard.v0),A; 13
+64D6                 scanKeyboard.while:
+64D6  3A EF FC           LD    A,(scanKeyboard.v0); 13
+64D9  B7                 OR    A                 ; 4
+64DA  28 36              JR    Z,scanKeyboard.wend; 12/7
+64DC  CD 16 65           CALL  flashCursor       ; 17
+64DF  CD F0 5C           CALL  keyScan           ; 17
+64E2  32 C5 95           LD    (KeyPressedStorage),A; 13
+64E5  CD A8 66           CALL  checkMovementKey  ; 17
+64E8  3A 3D A2           LD    A,(IsFireModeEnabled); 13
+64EB  B7                 OR    A                 ; 4
+64EC  20 09              JR    NZ,scanKeyboard.endif; 12/7
+64EE  3A CA 95           LD    A,(WasMoveKeyPressed); 13
+64F1  B7                 OR    A                 ; 4
+64F2  28 03              JR    Z,scanKeyboard.endif; 12/7
+64F4  CD DF 67           CALL  moveKeyWasPressed ; 17
+64F7                 scanKeyboard.endif:
+64F7  CD 17 68           CALL  updateMenuIfCursorMoved; 17
+64FA  3A CA 95           LD    A,(WasMoveKeyPressed); 13
+64FD  B7                 OR    A                 ; 4
+64FE  28 0C              JR    Z,scanKeyboard.else1; 12/7
+6500  21 01 00           LD    HL,$0001          ; 10
+6503  22 C6 95           LD    (FlashSelectionCursorCounter),HL; 16
+6506  7C                 LD    A,H               ; 4
+6507  32 C8 95           LD    (FlashSelectionCursor),A; 13
+650A  18 CA              JR    scanKeyboard.while; 12
+650C                 scanKeyboard.else1:
+650C  AF                 XOR   A                 ; 4
+650D  32 EF FC           LD    (scanKeyboard.v0),A; 13
+6510  18 C4              JR    scanKeyboard.while; 12
+6512                 scanKeyboard.wend:
+6512  3A C5 95           LD    A,(KeyPressedStorage); 13
+6515  C9                 RET                     ; 10
+6516                 flashCursor:                ; fun flashCursor () -- 51 bytes, 80..173 T
+6516  2A C6 95           LD    HL,(FlashSelectionCursorCounter); 16
+6519  2B                 DEC   HL                ; 6
+651A  22 C6 95           LD    (FlashSelectionCursorCounter),HL; 16
+651D  54                 LD    D,H               ; 4
+651E  5D                 LD    E,L               ; 4
+651F  6C                 LD    L,H               ; 4
+6520  26 00              LD    H,$00             ; 7
+6522  45                 LD    B,L               ; 4
+6523  7B                 LD    A,E               ; 4
+6524  80                 ADD   A,B               ; 4
+6525  C0                 RET   NZ                ; 11/5
+6526  3A C8 95           LD    A,(FlashSelectionCursor); 13
+6529  B7                 OR    A                 ; 4
+652A  20 0F              JR    NZ,flashCursor.else1; 12/7
+652C  CD 49 65           CALL  drawSelectionCursor; 17
+652F  3E 01              LD    A,$01             ; 7
+6531  32 C8 95           LD    (FlashSelectionCursor),A; 13
+6534  21 E8 FD           LD    HL,$FDE8          ; 10
+6537  22 C6 95           LD    (FlashSelectionCursorCounter),HL; 16
+653A  C9                 RET                     ; 10
+653B                 flashCursor.else1:
+653B  CD 78 66           CALL  drawElementUnderCursor; 17
+653E  AF                 XOR   A                 ; 4
+653F  32 C8 95           LD    (FlashSelectionCursor),A; 13
+6542  21 38 C7           LD    HL,$C738          ; 10
+6545  22 C6 95           LD    (FlashSelectionCursorCounter),HL; 16
+6548  C9                 RET                     ; 10
+6549                 drawSelectionCursor:        ; fun drawSelectionCursor () -- 32 bytes, 29..138 T
+6549  3A 3D A2           LD    A,(IsFireModeEnabled); 13
+654C  B7                 OR    A                 ; 4
+654D  20 1A              JR    NZ,updateFireModeCursor; 12/7
+654F  2A C1 95           LD    HL,(CurrentCursorBitmap); 16
+6552  22 CC 94           LD    (DrawBitmapPointer),HL; 16
+6555  3E 47              LD    A,$47             ; 7
+6557  32 BD 95           LD    (DrawColorAttribute),A; 13
+655A  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+655D  32 B8 95           LD    (DrawGridViewCursorPositionXY),A; 13
+6560  3A C0 95           LD    A,(Data84DF)      ; 13
+6563  32 B9 95           LD    (Data82BB),A      ; 13
+6566  C3 56 61           JP    drawTile          ; 10
+6678                 drawElementUnderCursor:     ; fun drawElementUnderCursor () -- 20 bytes, 27..83 T
+6678  3A 3D A2           LD    A,(IsFireModeEnabled); 13
+667B  B7                 OR    A                 ; 4
+667C  C2 69 65           JP    NZ,updateFireModeCursor; 10
+667F  3A C0 95           LD    A,(Data84DF)      ; 13
+6682  32 F3 FC           LD    (drawElementUnderCursor.v2),A; 13
+6685  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+6688  5F                 LD    E,A               ; 4
+6689  3A F3 FC           LD    A,(drawElementUnderCursor.v2); 13
+668C                 drawElementInView:          ; fun drawElementInView (x: 1 bytes, y: 1 bytes) -- 28 bytes, 135 T
+668C  47                 LD    B,A               ; 4
+668D  4B                 LD    C,E               ; 4
+668E  79                 LD    A,C               ; 4
+668F  32 B8 95           LD    (DrawGridViewCursorPositionXY),A; 13
+6692  78                 LD    A,B               ; 4
+6693  32 B9 95           LD    (Data82BB),A      ; 13
+6696  3A B7 95           LD    A,(Data82B9)      ; 13
+6699  80                 ADD   A,B               ; 4
+669A  F5                 PUSH  AF                ; 11
+669B  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+669E  81                 ADD   A,C               ; 4
+669F  5F                 LD    E,A               ; 4
+66A0  F1                 POP   AF                ; 10
+66A1  CD BF 5F           CALL  mapSquare         ; 17
+66A4  7E                 LD    A,(HL)            ; 7
+66A5  C3 24 61           JP    drawElement       ; 10
+66A8                 checkMovementKey:           ; fun checkMovementKey (key: 1 bytes) -> A -- 124 bytes, 178..350 T
+66A8  47                 LD    B,A               ; 4
+66A9  AF                 XOR   A                 ; 4
+66AA  32 C9 95           LD    (ViewHasAlsoScrolled),A; 13
+66AD  32 CA 95           LD    (WasMoveKeyPressed),A; 13
+66B0  32 CB 95           LD    (WasDiagonalMoveKeyPressed),A; 13
+66B3  3A C0 95           LD    A,(Data84DF)      ; 13
+66B6  4F                 LD    C,A               ; 4
+66B7  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+66BA  6F                 LD    L,A               ; 4
+66BB  61                 LD    H,C               ; 4
+66BC  22 C3 95           LD    (ScreenCursorXYPosition),HL; 16
+66BF  78                 LD    A,B               ; 4
+66C0  FE 16              CP    $16               ; 7
+66C2  20 05              JR    NZ,checkMovementKey.else; 12/7
+66C4  CD 24 67           CALL  moveCursorEast    ; 17
+66C7  18 55              JR    checkMovementKey.endif; 12
+66C9                 checkMovementKey.else:
+66C9  78                 LD    A,B               ; 4
+66CA  FE 26              CP    $26               ; 7
+66CC  20 05              JR    NZ,checkMovementKey.else1; 12/7
+66CE  CD 56 67           CALL  moveCursorWest    ; 17
+66D1  18 4B              JR    checkMovementKey.endif1; 12
+66D3                 checkMovementKey.else1:
+66D3  78                 LD    A,B               ; 4
+66D4  FE 1D              CP    $1D               ; 7
+66D6  20 05              JR    NZ,checkMovementKey.else2; 12/7
+66D8  CD 7A 67           CALL  moveCursorNorth   ; 17
+66DB  18 41              JR    checkMovementKey.endif2; 12
+66DD                 checkMovementKey.else2:
+66DD  78                 LD    A,B               ; 4
+66DE  FE 17              CP    $17               ; 7
+66E0  20 05              JR    NZ,checkMovementKey.else3; 12/7
+66E2  CD 9D 67           CALL  moveCursorSouth   ; 17
+66E5  18 37              JR    checkMovementKey.endif3; 12
+66E7                 checkMovementKey.else3:
+66E7  78                 LD    A,B               ; 4
+66E8  FE 15              CP    $15               ; 7
+66EA  20 08              JR    NZ,checkMovementKey.else4; 12/7
+66EC  1E 01              LD    E,$01             ; 7
+66EE  7B                 LD    A,E               ; 4
+66EF  CD C1 67           CALL  moveDiagonally    ; 17
+66F2  18 2A              JR    checkMovementKey.endif4; 12
+66F4                 checkMovementKey.else4:
+66F4  78                 LD    A,B               ; 4
+66F5  FE 25              CP    $25               ; 7
+66F7  20 09              JR    NZ,checkMovementKey.else5; 12/7
+66F9  1E 00              LD    E,$00             ; 7
+66FB  3E 01              LD    A,$01             ; 7
+66FD  CD C1 67           CALL  moveDiagonally    ; 17
+6700  18 1C              JR    checkMovementKey.endif5; 12
+6702                 checkMovementKey.else5:
+6702  78                 LD    A,B               ; 4
+6703  FE 1F              CP    $1F               ; 7
+6705  20 08              JR    NZ,checkMovementKey.else6; 12/7
+6707  1E 00              LD    E,$00             ; 7
+6709  7B                 LD    A,E               ; 4
+670A  CD C1 67           CALL  moveDiagonally    ; 17
+670D  18 0F              JR    checkMovementKey.endif6; 12
+670F                 checkMovementKey.else6:
+670F  78                 LD    A,B               ; 4
+6710  FE 0F              CP    $0F               ; 7
+6712  20 08              JR    NZ,checkMovementKey.else7; 12/7
+6714  1E 01              LD    E,$01             ; 7
+6716  AF                 XOR   A                 ; 4
+6717  CD C1 67           CALL  moveDiagonally    ; 17
+671A  18 02              JR    checkMovementKey.endif7; 12
+671C                 checkMovementKey.else7:
+671C  AF                 XOR   A                 ; 4
+671D  C9                 RET                     ; 10
+671E                 checkMovementKey.endif7:
+671E                 checkMovementKey.endif6:
+671E                 checkMovementKey.endif5:
+671E                 checkMovementKey.endif4:
+671E                 checkMovementKey.endif3:
+671E                 checkMovementKey.endif2:
+671E                 checkMovementKey.endif1:
+671E                 checkMovementKey.endif:
+671E  3E 01              LD    A,$01             ; 7
+6720  32 CA 95           LD    (WasMoveKeyPressed),A; 13
+6723  C9                 RET                     ; 10
+6724                 moveCursorEast:             ; fun moveCursorEast () -- 35 bytes, 85..116 T
+6724  3A C0 95           LD    A,(Data84DF)      ; 13
+6727  47                 LD    B,A               ; 4
+6728  3A CD 95           LD    A,(ScreenMaxCoord); 13
+672B  4F                 LD    C,A               ; 4
+672C  78                 LD    A,B               ; 4
+672D  B9                 CP    C                 ; 4
+672E  28 08              JR    Z,moveCursorEast.else; 12/7
+6730  3A C0 95           LD    A,(Data84DF)      ; 13
+6733  3C                 INC   A                 ; 4
+6734  32 C0 95           LD    (Data84DF),A      ; 13
+6737  C9                 RET                     ; 10
+6738                 moveCursorEast.else:
+6738  3A B7 95           LD    A,(Data82B9)      ; 13
+673B  FE 45              CP    ViewMaxX          ; 7
+673D  C8                 RET   Z                 ; 11/5
+673E  3A B7 95           LD    A,(Data82B9)      ; 13
+6741  3C                 INC   A                 ; 4
+6742  32 B7 95           LD    (Data82B9),A      ; 13
+6745  3E 01              LD    A,$01             ; 7
+6747                 scrolled:                   ; fun scrolled (sideways: 1 bytes) -- 15 bytes, 43..67 T
+6747  47                 LD    B,A               ; 4
+6748  3E 01              LD    A,$01             ; 7
+674A  32 CC 95           LD    (ViewHasScrolled),A; 13
+674D  78                 LD    A,B               ; 4
+674E  B7                 OR    A                 ; 4
+674F  C8                 RET   Z                 ; 11/5
+6750  3E 01              LD    A,$01             ; 7
+6752  32 C9 95           LD    (ViewHasAlsoScrolled),A; 13
+6755  C9                 RET                     ; 10
+6756                 moveCursorWest:             ; fun moveCursorWest () -- 36 bytes, 82..125 T
+6756  3A C0 95           LD    A,(Data84DF)      ; 13
+6759  47                 LD    B,A               ; 4
+675A  3A CE 95           LD    A,(ScreenMinCoord); 13
+675D  4F                 LD    C,A               ; 4
+675E  78                 LD    A,B               ; 4
+675F  B9                 CP    C                 ; 4
+6760  28 08              JR    Z,moveCursorWest.else; 12/7
+6762  3A C0 95           LD    A,(Data84DF)      ; 13
+6765  3D                 DEC   A                 ; 4
+6766  32 C0 95           LD    (Data84DF),A      ; 13
+6769  C9                 RET                     ; 10
+676A                 moveCursorWest.else:
+676A  3A B7 95           LD    A,(Data82B9)      ; 13
+676D  B7                 OR    A                 ; 4
+676E  C8                 RET   Z                 ; 11/5
+676F  3A B7 95           LD    A,(Data82B9)      ; 13
+6772  3D                 DEC   A                 ; 4
+6773  32 B7 95           LD    (Data82B9),A      ; 13
+6776  3E 01              LD    A,$01             ; 7
+6778  18 CD              JR    scrolled          ; 12
+677A                 moveCursorNorth:            ; fun moveCursorNorth () -- 35 bytes, 82..122 T
+677A  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+677D  47                 LD    B,A               ; 4
+677E  3A CE 95           LD    A,(ScreenMinCoord); 13
+6781  4F                 LD    C,A               ; 4
+6782  78                 LD    A,B               ; 4
+6783  B9                 CP    C                 ; 4
+6784  28 08              JR    Z,moveCursorNorth.else; 12/7
+6786  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+6789  3D                 DEC   A                 ; 4
+678A  32 BF 95           LD    (ViewCursorPositionXY),A; 13
+678D  C9                 RET                     ; 10
+678E                 moveCursorNorth.else:
+678E  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+6791  B7                 OR    A                 ; 4
+6792  C8                 RET   Z                 ; 11/5
+6793  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+6796  3D                 DEC   A                 ; 4
+6797  32 B6 95           LD    (ViewStartCharacterPositionXY),A; 13
+679A  AF                 XOR   A                 ; 4
+679B  18 AA              JR    scrolled          ; 12
+679D                 moveCursorSouth:            ; fun moveCursorSouth () -- 36 bytes, 85..125 T
+679D  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+67A0  47                 LD    B,A               ; 4
+67A1  3A CD 95           LD    A,(ScreenMaxCoord); 13
+67A4  4F                 LD    C,A               ; 4
+67A5  78                 LD    A,B               ; 4
+67A6  B9                 CP    C                 ; 4
+67A7  28 08              JR    Z,moveCursorSouth.else; 12/7
+67A9  3A BF 95           LD    A,(ViewCursorPositionXY); 13
+67AC  3C                 INC   A                 ; 4
+67AD  32 BF 95           LD    (ViewCursorPositionXY),A; 13
+67B0  C9                 RET                     ; 10
+67B1                 moveCursorSouth.else:
+67B1  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+67B4  FE 27              CP    ViewMaxY          ; 7
+67B6  C8                 RET   Z                 ; 11/5
+67B7  3A B6 95           LD    A,(ViewStartCharacterPositionXY); 13
+67BA  3C                 INC   A                 ; 4
+67BB  32 B6 95           LD    (ViewStartCharacterPositionXY),A; 13
+67BE  AF                 XOR   A                 ; 4
+67BF  18 86              JR    scrolled          ; 12
+67C1                 moveDiagonally:             ; fun moveDiagonally (north: 1 bytes, east: 1 bytes) -- 30 bytes, 104..118 T
+67C1  47                 LD    B,A               ; 4
+67C2  B7                 OR    A                 ; 4
+67C3  28 05              JR    Z,moveDiagonally.else; 12/7
+67C5  CD 7A 67           CALL  moveCursorNorth   ; 17
+67C8  18 03              JR    moveDiagonally.endif; 12
+67CA                 moveDiagonally.else:
+67CA  CD 9D 67           CALL  moveCursorSouth   ; 17
+67CD                 moveDiagonally.endif:
+67CD  7B                 LD    A,E               ; 4
+67CE  B7                 OR    A                 ; 4
+67CF  28 05              JR    Z,moveDiagonally.else1; 12/7
+67D1  CD 24 67           CALL  moveCursorEast    ; 17
+67D4  18 03              JR    moveDiagonally.endif1; 12
+67D6                 moveDiagonally.else1:
+67D6  CD 56 67           CALL  moveCursorWest    ; 17
+67D9                 moveDiagonally.endif1:
+67D9  3E 01              LD    A,$01             ; 7
+67DB  32 CB 95           LD    (WasDiagonalMoveKeyPressed),A; 13
+67DE  C9                 RET                     ; 10
+67DF                 moveKeyWasPressed:          ; fun moveKeyWasPressed () -- 44 bytes, 103..130 T
+67DF  3A CC 95           LD    A,(ViewHasScrolled); 13
+67E2  B7                 OR    A                 ; 4
+67E3  28 13              JR    Z,moveKeyWasPressed.else; 12/7
+67E5  AF                 XOR   A                 ; 4
+67E6  32 CC 95           LD    (ViewHasScrolled),A; 13
+67E9  3A C9 95           LD    A,(ViewHasAlsoScrolled); 13
+67EC  B7                 OR    A                 ; 4
+67ED  3E 00              LD    A,$00             ; 7
+67EF  28 01              JR    Z,moveKeyWasPressed.cmp; 12/7
+67F1  3C                 INC   A                 ; 4
+67F2                 moveKeyWasPressed.cmp:
+67F2  CD AA 60           CALL  drawViewInOrder   ; 17
+67F5  C3 49 65           JP    drawSelectionCursor; 10
+67F8                 moveKeyWasPressed.else:
+67F8  CD 49 65           CALL  drawSelectionCursor; 17
+67FB  2A C3 95           LD    HL,(ScreenCursorXYPosition); 16
+67FE  54                 LD    D,H               ; 4
+67FF  5D                 LD    E,L               ; 4
+6800  6C                 LD    L,H               ; 4
+6801  26 00              LD    H,$00             ; 7
+6803  7D                 LD    A,L               ; 4
+6804  F5                 PUSH  AF                ; 11
+6805  F1                 POP   AF                ; 10
+6806  CD 8C 66           CALL  drawElementInView ; 17
+6809  3E 50              LD    A,$50             ; 7
+680B                 pauseFor:                   ; fun pauseFor (n: 1 bytes) -- 12 bytes, at least 23 T
+680B  5F                 LD    E,A               ; 4
+680C                 pauseFor.while:
+680C  7B                 LD    A,E               ; 4
+680D  B7                 OR    A                 ; 4
+680E  C8                 RET   Z                 ; 11/5
+680F  CD 45 63           CALL  pause             ; 17
+6812  7B                 LD    A,E               ; 4
+6813  3D                 DEC   A                 ; 4
+6814  5F                 LD    E,A               ; 4
+6815  18 F5              JR    pauseFor.while    ; 12
+6817                 updateMenuIfCursorMoved:    ; fun updateMenuIfCursorMoved () -- 67 bytes, 52..185 T
+6817  3A CA 95           LD    A,(WasMoveKeyPressed); 13
+681A  B7                 OR    A                 ; 4
+681B  20 25              JR    NZ,updateMenuIfCursorMoved.else; 12/7
+681D  3A BE 95           LD    A,(IsSelectionCursorMode); 13
+6820  B7                 OR    A                 ; 4
+6821  C0                 RET   NZ                ; 11/5
+6822  3E 01              LD    A,$01             ; 7
+6824  32 BE 95           LD    (IsSelectionCursorMode),A; 13
+6827  3A 3D A2           LD    A,(IsFireModeEnabled); 13
+682A  B7                 OR    A                 ; 4
+682B  C0                 RET   NZ                ; 11/5
+682C  CD E6 63           CALL  drawCursorMenuHeadings; 17
+682F  CD 59 63           CALL  describeCellUnderCursor; 17
+6832  21 11 18           LD    HL,$1811          ; 10
+6835  22 D3 95           LD    (ScreenPositionToStartNextLineAt),HL; 16
+6838  3E 05              LD    A,$05             ; 7
+683A  32 BD 95           LD    (DrawColorAttribute),A; 13
+683D  3E 04              LD    A,$04             ; 7
+683F  C3 17 62           JP    showMessage       ; 10
+6842                 updateMenuIfCursorMoved.else:
+6842  3A BE 95           LD    A,(IsSelectionCursorMode); 13
+6845  B7                 OR    A                 ; 4
+6846  C8                 RET   Z                 ; 11/5
+6847  3A 3D A2           LD    A,(IsFireModeEnabled); 13
+684A  B7                 OR    A                 ; 4
+684B  20 03              JR    NZ,updateMenuIfCursorMoved.endif4; 12/7
+684D  CD E6 63           CALL  drawCursorMenuHeadings; 17
+6850                 updateMenuIfCursorMoved.endif4:
+6850  3E A0              LD    A,$A0             ; 7
+6852  CD 0B 68           CALL  pauseFor          ; 17
+6855  AF                 XOR   A                 ; 4
+6856  32 BE 95           LD    (IsSelectionCursorMode),A; 13
+6859  C9                 RET                     ; 10
+94CC                 DrawBitmapPointer:          ; 2 bytes
+94CC  DF BF             DW Font
+FCCD                 drawCharacter.v7:           ; 1 byte
+FCCD                 DS 1,$00
+FCE3                 drawViewInOrder.v0:         ; 1 byte
+FCE3                 DS 1,$00
+FCE4                 drawViewInOrder.v4:         ; 2 bytes
+FCE4                 DS 2,$00
+FCE8                 menuHeading.v0:             ; 1 byte
+FCE8                 DS 1,$00
+FCEB                 describeCellUnderCursor.v8: ; 1 byte
+FCEB                 DS 1,$00
+FCEC                 describeCellUnderCursor.v19: ; 1 byte
+FCEC                 DS 1,$00
+FCEF                 scanKeyboard.v0:            ; 1 byte
+FCEF                 DS 1,$00
+FCF3                 drawElementUnderCursor.v2:  ; 1 byte
+FCF3                 DS 1,$00

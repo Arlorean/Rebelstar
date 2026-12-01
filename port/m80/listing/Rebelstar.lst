@@ -1,0 +1,3 @@
+                     Stack.Depth                     EQU   50
+                     Stack.Limit                     EQU   $FFCE                ; 65486
+                     ORG   $5B00

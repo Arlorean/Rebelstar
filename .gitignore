@@ -15,5 +15,9 @@ skool/Rebelstar1P.skool
 skool/Rebelstar1P.asm
 skool/Rebelstar1P.bas
 port/m80/game/generated/
+# The port's listing of the game's tables, and what m80 writes when run in game/: both hold the game's bytes
+port/m80/listing/Data.lst
+port/m80/game/*.lst
+port/m80/game/*.tap
 Games/REB1_PL1.TAP
 Games/Rebelstar - 1 Player (1986)(Firebird).z80

@@ -1,0 +1,39 @@
+76C4                 Math.mul(u8,u8):            ; fun Math.mul(u8,u8) (a: 1 bytes, b: 1 bytes) -> A -- 24 bytes, at least 49 T
+76C4  47                 LD    B,A               ; 4
+76C5  4B                 LD    C,E               ; 4
+76C6  1E 00              LD    E,$00             ; 7
+76C8                 Math.mul(u8,u8).while:
+76C8  79                 LD    A,C               ; 4
+76C9  B7                 OR    A                 ; 4
+76CA  28 0E              JR    Z,Math.mul(u8,u8).wend; 12/7
+76CC  CB 41              BIT   0,C               ; 8
+76CE  28 03              JR    Z,Math.mul(u8,u8).endif; 12/7
+76D0  7B                 LD    A,E               ; 4
+76D1  80                 ADD   A,B               ; 4
+76D2  5F                 LD    E,A               ; 4
+76D3                 Math.mul(u8,u8).endif:
+76D3  78                 LD    A,B               ; 4
+76D4  80                 ADD   A,B               ; 4
+76D5  47                 LD    B,A               ; 4
+76D6  CB 39              SRL   C                 ; 8
+76D8  18 EE              JR    Math.mul(u8,u8).while; 12
+76DA                 Math.mul(u8,u8).wend:
+76DA  7B                 LD    A,E               ; 4
+76DB  C9                 RET                     ; 10
+799D                 Math.mul(u16,u16):          ; fun Math.mul(u16,u16) (a: 2 bytes, b: 2 bytes) -> HL -- 23 bytes, at least 37 T
+799D  44                 LD    B,H               ; 4
+799E  4D                 LD    C,L               ; 4
+799F  21 00 00           LD    HL,$0000          ; 10
+79A2                 Math.mul(u16,u16).while:
+79A2  7A                 LD    A,D               ; 4
+79A3  B3                 OR    E                 ; 4
+79A4  C8                 RET   Z                 ; 11/5
+79A5  CB 43              BIT   0,E               ; 8
+79A7  28 01              JR    Z,Math.mul(u16,u16).endif; 12/7
+79A9  09                 ADD   HL,BC             ; 11
+79AA                 Math.mul(u16,u16).endif:
+79AA  CB 21              SLA   C                 ; 8
+79AC  CB 10              RL    B                 ; 8
+79AE  CB 3A              SRL   D                 ; 8
+79B0  CB 1B              RR    E                 ; 8
+79B2  18 EE              JR    Math.mul(u16,u16).while; 12

@@ -1,0 +1,85 @@
+                     Pixels                          EQU   $4000                ; 16384
+                     Attributes                      EQU   $5800                ; 22528
+                     UlaPort                         EQU   $FE                  ; 254
+                     NoKey                           EQU   $FF                  ; 255
+                     Pixels.Length                   EQU   6144
+                     Attributes.Length               EQU   768
+                     HalfRows.Length                 EQU   8
+                     KeyCharacters.Length            EQU   40
+5CDD                 keyboard:                   ; fun keyboard () -> A -- 19 bytes, 54..84 T
+5CDD  CD F0 5C           CALL  keyScan           ; 17
+5CE0  47                 LD    B,A               ; 4
+5CE1  FE 28              CP    $28               ; 7
+5CE3  30 09              JR    NC,keyboard.else  ; 12/7
+5CE5  11 15 95           LD    DE,KeyCharacters  ; 10
+5CE8  68                 LD    L,B               ; 4
+5CE9  26 00              LD    H,$00             ; 7
+5CEB  19                 ADD   HL,DE             ; 11
+5CEC  7E                 LD    A,(HL)            ; 7
+5CED  C9                 RET                     ; 10
+5CEE                 keyboard.else:
+5CEE  AF                 XOR   A                 ; 4
+5CEF  C9                 RET                     ; 10
+5CF0                 keyScan:                    ; fun keyScan () -> A -- 58 bytes, at least 1815 T
+5CF0  16 FF              LD    D,NoKey           ; 7
+5CF2  06 00              LD    B,$00             ; 7
+5CF4                 keyScan.for:
+5CF4  68                 LD    L,B               ; 4
+5CF5  26 00              LD    H,$00             ; 7
+5CF7  29                 ADD   HL,HL             ; 11
+5CF8  D5                 PUSH  DE                ; 11
+5CF9  11 05 95           LD    DE,HalfRows       ; 10
+5CFC  19                 ADD   HL,DE             ; 11
+5CFD  D1                 POP   DE                ; 10
+5CFE  D5                 PUSH  DE                ; 11
+5CFF  5E                 LD    E,(HL)            ; 7
+5D00  23                 INC   HL                ; 6
+5D01  56                 LD    D,(HL)            ; 7
+5D02  EB                 EX    DE,HL             ; 4
+5D03  D1                 POP   DE                ; 10
+5D04  C5                 PUSH  BC                ; 11
+5D05  CD 2A 5D           CALL  readHalfRow       ; 17
+5D08  C1                 POP   BC                ; 10
+5D09  2F                 CPL                     ; 4
+5D0A  E6 1F              AND   $1F               ; 7
+5D0C  4F                 LD    C,A               ; 4
+5D0D  3E 2F              LD    A,$2F             ; 7
+5D0F  90                 SUB   B                 ; 4
+5D10  5F                 LD    E,A               ; 4
+5D11                 keyScan.while:
+5D11  79                 LD    A,C               ; 4
+5D12  B7                 OR    A                 ; 4
+5D13  28 0D              JR    Z,keyScan.wend    ; 12/7
+5D15  7B                 LD    A,E               ; 4
+5D16  D6 08              SUB   $08               ; 7
+5D18  5F                 LD    E,A               ; 4
+5D19  CB 41              BIT   0,C               ; 8
+5D1B  28 01              JR    Z,keyScan.endif   ; 12/7
+5D1D  53                 LD    D,E               ; 4
+5D1E                 keyScan.endif:
+5D1E  CB 39              SRL   C                 ; 8
+5D20  18 EF              JR    keyScan.while     ; 12
+5D22                 keyScan.wend:
+5D22  78                 LD    A,B               ; 4
+5D23  04                 INC   B                 ; 4
+5D24  FE 07              CP    $07               ; 7
+5D26  20 CC              JR    NZ,keyScan.for    ; 12/7
+5D28  7A                 LD    A,D               ; 4
+5D29  C9                 RET                     ; 10
+5D2A                 readHalfRow:                ; fun readHalfRow (port: 2 bytes) -> A -- 5 bytes, 30 T
+5D2A  44                 LD    B,H               ; 4
+5D2B  4D                 LD    C,L               ; 4
+5D2C  ED 78              IN    A,(C)             ; 12
+5D2E  C9                 RET                     ; 10
+5DE0                 beeper:                     ; fun beeper (level: 1 bytes) -- 3 bytes, 21 T
+5DE0  D3 FE              OUT   ($FE),A           ; 11
+5DE2  C9                 RET                     ; 10
+5F9E                 refresh:                    ; fun refresh () -> A -- 3 bytes, 19 T
+5F9E  ED 5F              LD    A,R               ; 9
+5FA0  C9                 RET                     ; 10
+9505                 HalfRows:                   ; 16 bytes
+9505                 DB FE FE FE FD FE FB FE F7 FE EF FE DF FE BF FE 7F
+9515                 KeyCharacters:              ; 40 bytes
+9515                 DB 42 48 59 36 35 54 47 56 4E 4A 55 37 34 52 46 43
+9525                 DB 4D 4B 49 38 33 45 44 58 00 4C 4F 39 32 57 53 5A
+9535                 DB 20 0D 50 30 31 51 41 00

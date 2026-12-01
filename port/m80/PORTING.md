@@ -84,7 +84,7 @@ Write `game/<Area>.m80` and `stubs/<Area>Main.m80`, and compile alone, from the 
 mkdir -p build/check-<Area> && cd build/check-<Area>
 m80 ../../port/m80/game/core ../../port/m80/game/generated ../../port/m80/game/<Area>.m80 \
     <every stubs/api/*.m80 except yours, as ../../port/m80/stubs/api/X.m80> \
-    ../../port/m80/stubs/<Area>Main.m80 ../../../M80_assembler/M80/lib/math/Math.m80 -o <Area>
+    ../../port/m80/stubs/<Area>Main.m80 -o <Area>
 ```
 
 Paths must be relative (`m80` exits silently with an absolute `C:/` path).

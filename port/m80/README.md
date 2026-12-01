@@ -23,6 +23,7 @@ build makes a tape, `RebelstarM80.tap`, and a snapshot, `Rebelstar.sna`;
 | `game/core/` | record layouts and lookups, the machine (keyboard, screen), the original's variables |
 | `game/<Area>.m80` | AI, Turns, FireLine, FireMode, Display, Player, Objects |
 | `game/generated/` | the game's tables, from your snapshot (gitignored) |
+| `listing/<File>.lst` | the compiled game's listing, split by the source file that declares each name, written by the build |
 | `stubs/` | each area's API, used to compile one area alone |
 | `findings/` | what the compiler did, area by area, and the summary |
 | `rules/` | the earlier combat-rules module and its test |
@@ -30,8 +31,8 @@ build makes a tape, `RebelstarM80.tap`, and a snapshot, `Rebelstar.sna`;
 
 ## Build and run
 
-Needs `Games/Rebelstar1P.Z80`, the installed `m80`, the M80 sources beside
-this repository (for `lib/math`) and .NET 10.
+Needs `Games/Rebelstar1P.Z80`, the installed `m80` (which carries the
+`Math` library the game imports) and .NET 10.
 
 ```
 m80 skool Games/Rebelstar1P.Z80 -o skool --ctl skool/annotations --analysis AnalysisJson/Rebelstar1P.json
@@ -47,6 +48,14 @@ frames, `key:K:N` holds a key for N frames, and `shot:NAME` writes
 the lowest SP it saw. `m80 run Games/Rebelstar1P.Z80 ...` runs the same
 steps on the original, and `m80 --window build/port/RebelstarM80.tap`
 plays it.
+
+The build also writes `listing/`: m80's listing of the whole game, one
+file per source file (`AI.lst`, `Display.lst`, ...), each line with its
+address, bytes, instruction and T-states, and the build prints each file's
+bytes. They are committed, so a change to the source shows its effect on
+the generated code in the same diff. `Data.lst`, the game's tables, is
+gitignored like `generated/`, and `Rebelstar.lst` is what is the build's
+own (`ORG`, the stack).
 
 The tape's BASIC loader holds a short machine-code stub in a REM line: it
 copies itself into the screen and loads the program over the system
