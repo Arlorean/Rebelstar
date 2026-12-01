@@ -60,12 +60,12 @@ with the installed `m80`:
   names, packed text) and about 6 KB more with code changes (map cells
   by type, tiles as shared 8x8 cells, constant unit fields); see the
   data review below.
-- **Then 41,681 bytes, to `$FDD0`**, with the 50-byte stack at `$FFCE`
-  and 509 bytes to spare, after [compact-code-plan.md](compact-code-plan.md):
+- **Then 41,655 bytes, to `$FDB6`**, with the 50-byte stack at `$FFCE`
+  and 535 bytes to spare, after [compact-code-plan.md](compact-code-plan.md):
   M80's ADRs 0225–0237 took the port from 42,166 to 41,854 bytes, and
   the port's own changes to 41,639, before the `cellRecord` fix spent
-  126 of them; ADRs 0238–0241, from `drawCharacter`'s remaining gap,
-  took it to 41,681.
+  126 of them; ADRs 0238–0242, from `drawCharacter`'s remaining gap,
+  took it to 41,655.
 
   | Step | Port (bytes) |
   | --- | ---: |
@@ -90,8 +90,9 @@ with the installed `m80`:
   | 0239: a byte kept across a loop offered a free register | 41,758 |
   | 0240: `LD (DE),A` where `DE` went through `HL` | → 41,721 |
   | 0241: a constant loaded where it is copied | → 41,681 |
+  | 0242: a byte copied direct, not through a dead register | → 41,655 |
 
-  `drawCharacter` is 71 bytes and 616 T, from 135 and 1,372 T; the
+  `drawCharacter` is 70 bytes and 612 T, from 135 and 1,372 T; the
   hand-written target is 51. What is left there: the row kept in a slot
   across the loop, where `C` would need `BC` saved round the glyph's add,
   which the model scores dearer; the position loaded into `HL` and
